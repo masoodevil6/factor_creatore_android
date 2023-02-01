@@ -6,9 +6,8 @@ import java.util.List;
 
 import Public.Helpers;
 import Room.Context.BaseDatabase;
-import Room.Context.LocalBaseContext;
+import Room.Context.LocalContext;
 import Room.Interfaces.Dao.IFactorDao;
-import Room.Interfaces.Repository.IFactorProductRepository;
 import Room.Interfaces.Repository.IFactorRepository;
 import Room.Models.FactorModel;
 import Room.Models.FactorProductModel;
@@ -53,7 +52,7 @@ public class FactorRepository extends BaseRepository<FactorModel , IFactorDao> i
                 id = _dao.InsertResult(factor);
                 for (FactorProductModel product: products){
                     product.setFactorId(id);
-                    LocalBaseContext.factorProductRepository(context).InsertResult(product);
+                    LocalContext.factorProductRepository(context).InsertResult(product);
                 }
             }
 
@@ -71,7 +70,7 @@ public class FactorRepository extends BaseRepository<FactorModel , IFactorDao> i
 
         if (factorInfo != null){
             if (factor.getFactorStoreId() > 0){
-               UserStoreModel store =  LocalBaseContext.userStoreRepository(context).GetResult(factor.getFactorStoreId());
+               UserStoreModel store =  LocalContext.userStoreRepository(context).GetResult(factor.getFactorStoreId());
 
                 if (store != null)
                 {
@@ -85,12 +84,12 @@ public class FactorRepository extends BaseRepository<FactorModel , IFactorDao> i
                 }
 
                 for (FactorProductModel product: ListProduct){
-                    LocalBaseContext.factorProductRepository(context).DeleteResult(product);
+                    LocalContext.factorProductRepository(context).DeleteResult(product);
                 }
 
                 for (FactorProductModel product: products){
                     product.setFactorId(factor.getFactorId());
-                    LocalBaseContext.factorProductRepository(context).InsertResult(product);
+                    LocalContext.factorProductRepository(context).InsertResult(product);
                 }
 
                 if (UpdateResult(factor))
@@ -134,7 +133,7 @@ public class FactorRepository extends BaseRepository<FactorModel , IFactorDao> i
     /// =====================================================
     private UserStoreModel getInfoStoreSelected(long StoreId)
     {
-        return LocalBaseContext.userStoreRepository(context).GetResult(StoreId);
+        return LocalContext.userStoreRepository(context).GetResult(StoreId);
     }
 
 

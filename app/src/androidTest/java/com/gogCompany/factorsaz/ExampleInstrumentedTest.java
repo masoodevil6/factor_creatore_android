@@ -1,4 +1,4 @@
-package com.example.factorsaz;
+package com.gogCompany.factorsaz;
 
 import android.content.Context;
 

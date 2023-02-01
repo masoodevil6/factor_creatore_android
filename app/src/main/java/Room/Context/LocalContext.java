@@ -12,7 +12,7 @@ import Room.Repositories.FactorRepository;
 import Room.Repositories.ProductUnitRepository;
 import Room.Repositories.UserStoreRepository;
 
-public class LocalBaseContext {
+public class LocalContext {
 
     private static IFactorRepository _factorRepository;
     private static IFactorProductRepository _factorProductRepository;

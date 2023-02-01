@@ -1,4 +1,4 @@
-package Retrofit;
+package Retrofit.Context;
 
 import android.content.Context;
 import android.content.SharedPreferences;

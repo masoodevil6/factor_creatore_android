@@ -1,0 +1,72 @@
+package Retrofit.Context;
+
+import android.content.Context;
+
+import Retrofit.APIs.IApiFactorRequest;
+import Retrofit.APIs.IApiFormRequest;
+import Retrofit.APIs.IApiLoginRequest;
+import Retrofit.APIs.IApiPublicRequest;
+import Retrofit.APIs.IApiSubscribeRequest;
+import Room.Repositories.FactorRepository;
+import retrofit2.Retrofit;
+
+public class NetworkContext {
+
+    private static Retrofit _retrofit;
+    private static IApiFactorRequest _apiFactorRequest;
+    private static IApiFormRequest _apiFormRequest;
+    private static IApiLoginRequest _apiLoginRequest;
+    private static IApiPublicRequest _apiPublicRequest;
+    private static IApiSubscribeRequest _apiSubscribeRequest;
+
+
+    public static IApiFactorRequest ApiFactorRequest(Context context){
+        if (_apiFactorRequest == null)
+        {
+            _apiFactorRequest = getRetrofit(context).create(IApiFactorRequest.class);
+        }
+        return _apiFactorRequest;
+    }
+
+    public static IApiFormRequest ApiFormRequest(Context context){
+        if (_apiFormRequest == null)
+        {
+            _apiFormRequest = getRetrofit(context).create(IApiFormRequest.class);
+        }
+        return _apiFormRequest;
+    }
+
+    public static IApiLoginRequest ApiLoginRequest(Context context){
+        if (_apiLoginRequest == null)
+        {
+            _apiLoginRequest = getRetrofit(context).create(IApiLoginRequest.class);
+        }
+        return _apiLoginRequest;
+    }
+
+    public static IApiPublicRequest ApiPublicRequest(Context context){
+        if (_apiPublicRequest == null)
+        {
+            _apiPublicRequest = getRetrofit(context).create(IApiPublicRequest.class);
+        }
+        return _apiPublicRequest;
+    }
+
+    public static IApiSubscribeRequest ApiSubscribeRequest(Context context){
+        if (_apiSubscribeRequest == null)
+        {
+            _apiSubscribeRequest = getRetrofit(context).create(IApiSubscribeRequest.class);
+        }
+        return _apiSubscribeRequest;
+    }
+
+
+    //// ---------------------------------------------------
+    private static Retrofit getRetrofit(Context context){
+        if (_retrofit == null)
+        {
+            _retrofit = ApiClient.getApiClient(context);
+        }
+        return _retrofit;
+    }
+}
