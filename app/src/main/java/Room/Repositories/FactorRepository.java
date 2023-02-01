@@ -4,6 +4,7 @@ import android.content.Context;
 
 import java.util.List;
 
+import Public.Helpers;
 import Room.Context.BaseDatabase;
 import Room.Context.LocalBaseContext;
 import Room.Interfaces.Dao.IFactorDao;
@@ -44,8 +45,7 @@ public class FactorRepository extends BaseRepository<FactorModel , IFactorDao> i
             UserStoreModel store = getInfoStoreSelected(factor.getFactorStoreId());
             if (store != null)
             {
-                factor.setFactorResNum("123");
-                //FactorResNum = Helpers.RandomNumber().ToString(),
+                factor.setFactorResNum(String.valueOf(Helpers.GenerateRandomNum()));
                 factor.setFactorStoreName(store.getStoreName());
                 factor.setFactorStorePhone(store.getStorePhone());
                 factor.setFactorStoreAddress(store.getStoreAddress());

@@ -32,6 +32,7 @@ ext {
     picasso_version = '2.5.2'
     retrofit_version = '2.8.1'
     room_version = '2.3.0'
+    persian_date_version = '4.2.1'
 }
 
 dependencies {
@@ -44,9 +45,13 @@ dependencies {
 
     implementation "com.squareup.retrofit2:retrofit:$retrofit_version"
     implementation "com.squareup.retrofit2:converter-gson:$retrofit_version"
+    implementation "com.squareup.retrofit2:converter-scalars:$retrofit_version"
 
     implementation "androidx.room:room-runtime:$room_version"
     annotationProcessor "androidx.room:room-compiler:$room_version"
+
+    implementation "com.github.mfathi91:persian-date-time:$persian_date_version"
+
 
     testImplementation 'junit:junit:4.+'
     androidTestImplementation 'androidx.test.ext:junit:1.1.1'
