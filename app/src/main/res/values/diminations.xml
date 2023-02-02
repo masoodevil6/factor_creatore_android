@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="textSizeLow">12sp</dimen>
+    <dimen name="textSizeMedium">14sp</dimen>
+    <dimen name="textSizeLarge">16sp</dimen>
+    <dimen name="textSizeXLarge">18sp</dimen>
+
+
+    <dimen name="cardView_radiusLow">5dp</dimen>
+    <dimen name="cardView_radiusMedium">10dp</dimen>
+    <dimen name="cardView_radiusLarge">15dp</dimen>
+
+
+    <dimen name="marginForm">32dp</dimen>
+    <dimen name="marginMidForm">16dp</dimen>
+    <dimen name="marginDoubleSurroundingStandard">16dp</dimen>
+    <dimen name="marginSurroundingStandard">8dp</dimen>
+    <dimen name="marginCenterStandard">4dp</dimen>
+    <dimen name="marginMidCenterStandard">2dp</dimen>
+
+
+    <dimen name="heightFormPriceProductActivity">60dp</dimen>
+
+
+</resources>

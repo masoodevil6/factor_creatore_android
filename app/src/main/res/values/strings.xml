@@ -1,3 +1,21 @@
 <resources>
-    <string name="app_name">FactorSaz</string>
+
+    <string name="app_name">فاکتور ساز</string>
+    <string name="dismissToastMassage">باشه</string>
+    <string name="toastExitFromApp">برای خروج دوباره دکمه برگشت را بزنید</string>
+    <string name="leftEditTextSearch"> جستجو در </string>
+    <string name="rightEditTextSearch"> تــــک تــــاز خــــریـد </string>
+
+
+    <!--==========================================================================================-->
+    <!-- errors -->
+    <!--==========================================================================================-->
+    <string name="Errors_notConnectedToInternet">کاربرگرامی شما به اینترنت متصل نمی باشید </string>
+
+
+    <!--==========================================================================================-->
+    <!-- splash activity -->
+    <!--==========================================================================================-->
+    <string name="SplashActivity_titleTextCompany">ساخته شده توسط </string>
+
 </resources>

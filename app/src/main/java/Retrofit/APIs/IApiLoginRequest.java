@@ -15,20 +15,18 @@ import retrofit2.http.Path;
 
 public interface IApiLoginRequest {
 
-    @FormUrlEncoded
-    @POST("/login/check-last-login")
+    @POST("login/check-last-login")
     Call<CheckTokenAndEmailModel> checkTokenAndEmail();
 
     @FormUrlEncoded
-    @POST("/login/register")
+    @POST("login/register")
     Call<RegisterEmailOrPhoneClientModel> RegisterEmailOrPhoneClient(@Field("inputLogin") String inputLogin);
 
-    @FormUrlEncoded
-    @POST("/login/resend-otp-token")
+    @POST("login/resend-otp-token")
     Call<RegisterEmailOrPhoneClientModel> ResendMessageTokenClientModel(@Header("Authorization") String authorization);
 
     @FormUrlEncoded
-    @POST("/login/confirm-login")
+    @POST("login/confirm-login")
     Call<ConfirmLoginClientModel> ConfirmLoginClient(@Header("Authorization") String authorization, @Field("otp_code") String otpCode);
 
 }

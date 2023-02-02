@@ -13,14 +13,14 @@ public class BaseModel {
     }
 
     protected String[] getDataLastLogin(){
-        SharedPreferences sharedPreferences = context.getSharedPreferences("userDataLogin" , Context.MODE_PRIVATE);
+        SharedPreferences sharedPreferences = getSharedPreferencesLogin();
         String email = sharedPreferences.getString("clientEmail" , "");
         String token = sharedPreferences.getString("clientToken" , "");
         return new String[]{email, token};
     }
 
     public void setupDataLogin(String clientEmail , String clientToken){
-        SharedPreferences sharedPreferences = context.getSharedPreferences("userDataLogin" , Context.MODE_PRIVATE);
+        SharedPreferences sharedPreferences = getSharedPreferencesLogin();
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.putString("clientEmail" , clientEmail)
                 .putString("clientToken" , clientToken)
@@ -29,7 +29,7 @@ public class BaseModel {
     }
 
     protected void existFromPanelClient(){
-        SharedPreferences sharedPreferences = context.getSharedPreferences("userDataLogin" , Context.MODE_PRIVATE);
+        SharedPreferences sharedPreferences = getSharedPreferencesLogin();
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.putString("clientEmail" , "")
                 .putString("clientToken" , "")
@@ -38,9 +38,16 @@ public class BaseModel {
     }
 
 
+    protected void setClientEmailConnected(){
+        SharedPreferences sharedPreferences = getSharedPreferencesLogin();
+        ClientEmail = sharedPreferences.getString("clientEmail" , "");
+    }
 
 
+    ////// ================================================================
 
-
+    private SharedPreferences getSharedPreferencesLogin(){
+        return context.getSharedPreferences("userDataLogin" , Context.MODE_PRIVATE);
+    }
 
 }

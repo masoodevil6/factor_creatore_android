@@ -8,11 +8,11 @@ import com.gogCompany.factorsaz.Core.BaseView;
 public interface ISplashContract {
 
     interface SplashView extends BaseView {
-
+        void getAnimationLogo(Animation animation);
     }
 
     interface SplashPresenter extends BasePresenter<SplashView> {
-
+        void createAnimationLogo();
     }
 
 }

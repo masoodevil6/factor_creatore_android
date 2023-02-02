@@ -31,19 +31,24 @@ public class ApiClient {
                 .addInterceptor(new Interceptor() {
                     @Override
                     public Response intercept(Chain chain) throws IOException {
-                        Request oldRequest = chain.request();
-                        Request.Builder newRequest = oldRequest.newBuilder();
 
-                        SharedPreferences sharedPreferences = context.getSharedPreferences("userDataLogin" , Context.MODE_PRIVATE);
-                        String email = sharedPreferences.getString("inputLogin" , "");
-                        String token = sharedPreferences.getString("clientToken" , "");
+                        if (chain.request().method().equals("post")){
+                            Request oldRequest = chain.request();
+                            Request.Builder newRequest = oldRequest.newBuilder();
 
-                        newRequest.addHeader("inputLogin" , email);
-                        newRequest.addHeader("Authorization" ,"Bearer " +  token);
+                            SharedPreferences sharedPreferences = context.getSharedPreferences("userDataLogin" , Context.MODE_PRIVATE);
+                            String email = sharedPreferences.getString("inputLogin" , "");
+                            String token = sharedPreferences.getString("clientToken" , "");
 
-                        newRequest.method(oldRequest.method(),oldRequest.body());
+                            newRequest.addHeader("inputLogin" , email);
+                            newRequest.addHeader("Authorization" ,"Bearer " +  token);
 
-                        return chain.proceed(newRequest.build());
+                            newRequest.method(oldRequest.method(),oldRequest.body());
+
+                            return chain.proceed(newRequest.build());
+                        }
+
+                        return chain.proceed(chain.request().newBuilder().build());
                     }
                 })
                 .build();

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal">
+
+    <ImageView
+        android:id="@+id/imageView_layoutLoadingData_doteOne"
+        android:layout_width="15dp"
+        android:layout_height="15dp"
+        android:layout_marginLeft="4dp"
+        android:layout_marginRight="4dp"
+        android:layout_marginTop="25dp"
+        android:layout_marginBottom="25dp"
+        app:srcCompat="@drawable/icon_dote_loading_blue"
+        tools:ignore="VectorDrawableCompat" />
+
+    <ImageView
+        android:id="@+id/imageView_layoutLoadingData_doteTwo"
+        android:layout_width="15dp"
+        android:layout_height="15dp"
+        android:layout_marginLeft="4dp"
+        android:layout_marginRight="4dp"
+        android:layout_marginTop="25dp"
+        android:layout_marginBottom="25dp"
+        app:srcCompat="@drawable/icon_dote_loading_blue"
+        android:tint="@color/red_400"
+        tools:ignore="VectorDrawableCompat" />
+
+    <ImageView
+        android:id="@+id/imageView_layoutLoadingData_doteThree"
+        android:layout_width="15dp"
+        android:layout_height="15dp"
+        android:layout_marginLeft="4dp"
+        android:layout_marginRight="4dp"
+        android:layout_marginTop="25dp"
+        android:layout_marginBottom="25dp"
+        app:srcCompat="@drawable/icon_dote_loading_blue"
+        tools:ignore="VectorDrawableCompat" />
+
+    <ImageView
+        android:id="@+id/imageView_layoutLoadingData_doteFour"
+        android:layout_width="15dp"
+        android:layout_height="15dp"
+        android:layout_marginLeft="4dp"
+        android:layout_marginRight="4dp"
+        android:layout_marginTop="25dp"
+        android:layout_marginBottom="25dp"
+        app:srcCompat="@drawable/icon_dote_loading_blue"
+        android:tint="@color/red_400"
+        tools:ignore="VectorDrawableCompat" />
+
+    <ImageView
+        android:id="@+id/imageView_layoutLoadingData_doteFive"
+        android:layout_width="15dp"
+        android:layout_height="15dp"
+        android:layout_marginLeft="4dp"
+        android:layout_marginRight="4dp"
+        android:layout_marginTop="25dp"
+        android:layout_marginBottom="25dp"
+        app:srcCompat="@drawable/icon_dote_loading_blue"
+        tools:ignore="VectorDrawableCompat" />
+
+
+</LinearLayout>

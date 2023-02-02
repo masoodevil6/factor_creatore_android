@@ -33,6 +33,8 @@ ext {
     retrofit_version = '2.8.1'
     room_version = '2.3.0'
     persian_date_version = '4.2.1'
+    cardview_version = '1.0.0'
+    recyclerview_version = '1.2.1'
 }
 
 dependencies {
@@ -52,6 +54,8 @@ dependencies {
 
     implementation "com.github.mfathi91:persian-date-time:$persian_date_version"
 
+    implementation "androidx.cardview:cardview:$cardview_version"
+    implementation "androidx.recyclerview:recyclerview:$recyclerview_version"
 
     testImplementation 'junit:junit:4.+'
     androidTestImplementation 'androidx.test.ext:junit:1.1.1'
