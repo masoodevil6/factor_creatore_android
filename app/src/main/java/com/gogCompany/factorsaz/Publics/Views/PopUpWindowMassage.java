@@ -1,4 +1,4 @@
-package Public;
+package com.gogCompany.factorsaz.Publics.Views;
 
 import android.annotation.SuppressLint;
 import android.content.Context;

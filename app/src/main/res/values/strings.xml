@@ -6,6 +6,8 @@
     <string name="leftEditTextSearch"> جستجو در </string>
     <string name="rightEditTextSearch"> تــــک تــــاز خــــریـد </string>
 
+
+
     <!--==========================================================================================-->
     <!-- public -->
     <!--==========================================================================================-->
@@ -19,6 +21,7 @@
     <!-- errors -->
     <!--==========================================================================================-->
     <string name="Errors_notConnectedToInternet">کاربرگرامی شما به اینترنت متصل نمی باشید </string>
+    <string name="Errors_getErrorInResponse">مشکلی در هنگام ارسال اطلاعات رخ داده است، لطفا دوباره تلاش نمایید </string>
 
 
     <!--==========================================================================================-->
@@ -26,6 +29,9 @@
     <!--==========================================================================================-->
     <string name="SplashActivity_titleTextCompany">ساخته شده توسط </string>
     <string name="title_activity_login">LoginActivity</string>
+
+
+
     <!-- Strings used for fragments for navigation -->
     <string name="first_fragment_label">First Fragment</string>
     <string name="second_fragment_label">Second Fragment</string>
@@ -34,5 +40,62 @@
 
     <string name="hello_first_fragment">Hello first fragment</string>
     <string name="hello_second_fragment">Hello second fragment. Arg: %1$s</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+
+
+
+    <!--==========================================================================================-->
+    <!-- login activity -->
+    <!--==========================================================================================-->
+    <string name="textView_loginActivity_insertEmailOrPhone">
+        ورود / ثبت نام
+    </string>
+
+    <string name="editText_loginActivity_hintInsertEmailOrPhone">
+        پست الکترونیک یا شماره همراه
+    </string>
+
+    <string name="button_loginActivity_submitRegister">
+        ورود
+    </string>
+
+    <string name="textView_loginActivity_stateLogin">
+        <span>با ورود یا ثبت نام ، تمامی </span>
+        <a href="http://192.168.1.5:8000/auth/login-register"> شرایط و قوانین </a>
+        <span> را می پذیرید. </span>
+    </string>
+
+
+
+    <string name="textView_loginActivity_insertOtpCode">
+        کد تایید را وارد نمایید
+    </string>
+
+    <string name="editText_loginActivity_hintInsertOtpCode">
+        کد تایید
+    </string>
+
+    <string name="textView_loginActivity_stateInputLoginEmail">
+ایمیل
+    </string>
+    <string name="textView_loginActivity_stateInputLoginPhone">
+موبایل
+    </string>
+
+    <string name="button_loginActivity_submitOtp">
+        تایید
+    </string>
+
+    <string name="textView_loginActivity_stateTimerOtpCode">
+ارسال مجدد کد تایید
+    </string>
+    <string name="textView_loginActivity_stateTimerMinuteOtpCode">
+دقیقه و
+    </string>
+    <string name="textView_loginActivity_stateTimerSecondOtpCode">
+ثانیه دیگر
+    </string>
 
 </resources>

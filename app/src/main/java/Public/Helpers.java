@@ -1,5 +1,9 @@
 package Public;
 
+import android.content.Context;
+
+import com.gogCompany.factorsaz.R;
+
 public class Helpers {
 
     private static final int _minNumRandom = 10;
@@ -13,5 +17,12 @@ public class Helpers {
     /*public static String PersianDateToString(DateTime dt = default(DateTime))
 
     }*/
+
+
+
+
+    public static String getPublicErrorResponse(Context context){
+        return context.getString(R.string.Errors_getErrorInResponse);
+    }
 
 }

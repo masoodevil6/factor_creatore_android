@@ -16,6 +16,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FactorSaz"
         android:usesCleartextTraffic="true">
+        <activity android:name=".Activities.Login.LoginActivity"></activity>
         <activity
             android:name=".Activities.Home.HomeActivity"
             android:screenOrientation="portrait" />

@@ -1,15 +1,12 @@
-package Public;
+package com.gogCompany.factorsaz.Publics;
 
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
-import android.os.Parcelable;
 
 import com.gogCompany.factorsaz.Activities.Home.HomeActivity;
-
-import java.util.ArrayList;
-import java.util.List;
+import com.gogCompany.factorsaz.Activities.Login.LoginActivity;
 
 public class IntentBetweenActivity {
 
@@ -27,10 +24,15 @@ public class IntentBetweenActivity {
     }
 
 
-    public void goHomeActivity(){
+    public void goToHomeActivityWithFinishActivity(){
         Intent intent = new Intent(context , HomeActivity.class);
         goToActivity(intent);
         ((Activity) context).finish();
+    }
+
+    public void goToLoginActivity(){
+        Intent intent = new Intent(context , LoginActivity.class);
+        goToActivity(intent);
     }
 
 

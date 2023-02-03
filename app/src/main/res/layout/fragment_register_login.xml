@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@color/SecondaryColor"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Activities.Login.Fragments.Register.RegisterLoginFragment">
+
+
+
+    <ImageView
+        android:id="@+id/imageView_registerLoginFragment_logo"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="150dp"
+        android:src="@drawable/logo"
+        android:layout_width="150dp"
+        android:layout_height="150dp"/>
+
+
+    <LinearLayout
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
+        android:orientation="vertical"
+        android:paddingBottom="40dp"
+        android:layout_marginRight="16dp"
+        android:layout_marginLeft="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            style="@style/text_white_x_large"
+            android:gravity="center"
+            android:text="@string/textView_loginActivity_insertEmailOrPhone"
+            android:justificationMode="inter_word"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <EditText
+            android:id="@+id/editText_registerLoginFragment_inputLogin"
+            style="@style/editText_gray_large"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginRight="16dp"
+            android:drawableLeft="@drawable/icon_email_black"
+            android:hint="@string/editText_loginActivity_hintInsertEmailOrPhone" />
+
+
+        <include
+            android:id="@+id/layout_registerLoginFragment_layoutBtnSubmit"
+            layout="@layout/custom_layout_button_submit"/>
+
+        <View
+            android:background="@color/white"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/marginSurroundingStandard"
+            style="@style/line_separately"/>
+
+        <TextView
+            android:textAlignment="center"
+            android:textColorLink="@color/lightBlue_500"
+            android:text="@string/textView_loginActivity_stateLogin"
+            android:id="@+id/TextView_registerLoginFragment_textStateLogin"
+            android:textDirection="rtl"
+            style="@style/text_white_medium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/marginSurroundingStandard"
+            android:layout_marginLeft="@dimen/marginDoubleSurroundingStandard"
+            android:layout_marginRight="@dimen/marginDoubleSurroundingStandard"
+            android:gravity="center_horizontal" />
+
+    </LinearLayout>
+
+</RelativeLayout>

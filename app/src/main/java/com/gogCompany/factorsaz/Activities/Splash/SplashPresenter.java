@@ -1,12 +1,9 @@
 package com.gogCompany.factorsaz.Activities.Splash;
 
-import android.app.Activity;
 import android.content.Context;
-import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.Build;
 import android.os.Handler;
-import android.util.Log;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 
@@ -15,9 +12,8 @@ import androidx.annotation.RequiresApi;
 import com.gogCompany.factorsaz.BroadCast.BroadCastCheckInternet;
 import com.gogCompany.factorsaz.R;
 
-import Public.IntentBetweenActivity;
-import Public.PopUpWindowMassage;
-import Public.Variables;
+import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
+import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 
 public class SplashPresenter extends SplashModel
         implements ISplashContract.SplashPresenter {
@@ -68,7 +64,6 @@ public class SplashPresenter extends SplashModel
             @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
             @Override
             public void isDisconnected() {
-                Log.e(Variables.LOG, "isDisconnected: " );
                 _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_notConnectedToInternet) , false);
                 gotoHomeActivity();
             }
@@ -80,7 +75,7 @@ public class SplashPresenter extends SplashModel
             @Override
             public void run() {
                 IntentBetweenActivity intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
-                intentBetweenActivity.goHomeActivity();
+                intentBetweenActivity.goToHomeActivityWithFinishActivity();
             }
         }, 2500);
     }

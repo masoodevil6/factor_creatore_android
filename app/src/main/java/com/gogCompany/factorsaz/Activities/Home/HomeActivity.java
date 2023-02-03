@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.drawerlayout.widget.DrawerLayout;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -16,10 +17,9 @@ import com.gogCompany.factorsaz.R;
 
 public class HomeActivity extends AppCompatActivity implements IHomeContract.HomeView {
 
-
-    private HomePresenter _homePresenter;
-    DrawerLayout _drawerLayout;
-    Toolbar _toolbar;
+    private IHomeContract.HomePresenter _homePresenter;
+    private DrawerLayout _drawerLayout;
+    private Toolbar _toolbar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,10 +27,11 @@ public class HomeActivity extends AppCompatActivity implements IHomeContract.Hom
         setContentView(R.layout.activity_home);
 
         castViews();
+        preparationTooBar();
         preparationDrawerLayout();
 
+
         preparationMVP();
-        preparationTooBar();
     }
 
     private void castViews() {
@@ -43,9 +44,8 @@ public class HomeActivity extends AppCompatActivity implements IHomeContract.Hom
         _homePresenter.onAttach(this);
     }
 
-
-
     private void preparationTooBar() {
+        _toolbar.setTitle("");
         setSupportActionBar(_toolbar);
     }
 
@@ -55,12 +55,13 @@ public class HomeActivity extends AppCompatActivity implements IHomeContract.Hom
         return true;
     }
 
+    @SuppressLint("NonConstantResourceId")
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        int id = item.getGroupId();
+        int id = item.getItemId();
         switch (id){
             case R.id.menu_toolbar_login:
-
+                _homePresenter.goToLoginActivity();
                 break;
         }
         return  true;

@@ -13,7 +13,7 @@ public interface IHomeContract {
     }
 
     interface HomePresenter extends BasePresenter<IHomeContract.HomeView> {
-
+        void goToLoginActivity();
     }
 
 }
