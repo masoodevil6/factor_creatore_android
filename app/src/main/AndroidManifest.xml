@@ -17,8 +17,8 @@
         android:theme="@style/Theme.FactorSaz"
         android:usesCleartextTraffic="true">
         <activity
-            android:screenOrientation="portrait"
-            android:name=".Activities.Home.HomeActivity" />
+            android:name=".Activities.Home.HomeActivity"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".Activities.Splash.SplashActivity"
             android:exported="true"
