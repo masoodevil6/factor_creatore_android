@@ -1,5 +1,6 @@
 package com.gogCompany.factorsaz.Activities.Login.Fragments.Confirm;
 
+import android.app.Activity;
 import android.content.Context;
 import android.os.Build;
 import android.os.Handler;
@@ -22,11 +23,12 @@ public class ConfirmLoginPresenter extends ConfirmLoginModel implements IConfirm
     IConfirmLoginContract.ConfirmLoginView _view;
     Context _context;
     ButtonSubmitData _buttonSubmitData;
+    ButtonSubmitData _buttonResendOtpCodeData;
     RegisterEmailOrPhoneClientModel _dataRegister;
     PopUpWindowMassage _popUpWindowMassage;
     Timer _timer;
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
-    public ConfirmLoginPresenter(Context context, View _layoutBtnSubmit , RegisterEmailOrPhoneClientModel dataRegister){
+    public ConfirmLoginPresenter(Context context, View _layoutBtnSubmit, View _layoutBtnResendOtp , RegisterEmailOrPhoneClientModel dataRegister){
         super(context);
         _context = context;
         _dataRegister = dataRegister;
@@ -41,16 +43,26 @@ public class ConfirmLoginPresenter extends ConfirmLoginModel implements IConfirm
                         _view.onClickSubmitDataOtpCode();
                     }
                 });
-        _timer = new Timer();
+
+        _buttonResendOtpCodeData = new ButtonSubmitData(
+                _layoutBtnResendOtp,
+                context.getString(R.string.button_loginActivity_resendSubmitOtpCode),
+                new ButtonSubmitData.OnClickButtonSubmit() {
+                    @Override
+                    public void onclick() {
+                        resendOtpCodeToClient();
+                    }
+                });
+
     }
+
 
 
     @Override
     public void onAttach(IConfirmLoginContract.ConfirmLoginView view) {
         _view = view;
         readyInfoTitleOtpView();
-
-
+        readyTimerView();
     }
 
     private void readyInfoTitleOtpView() {
@@ -67,12 +79,15 @@ public class ConfirmLoginPresenter extends ConfirmLoginModel implements IConfirm
     }
 
     private void readyTimerView() {
+        _timer = new Timer();
+        long timeNow = System.currentTimeMillis();
+        long timeEnd = timeNow + _dataRegister.getTimerDown();
 
         _timer.schedule(new TimerTask() {
             @Override
             public void run() {
+
                 long timeNow = System.currentTimeMillis();
-                long timeEnd = timeNow + _dataRegister.getTimerDown();
                 String otpTimer = "";
                 String otpTimerTitle = _context.getString(R.string.textView_loginActivity_stateTimerOtpCode);
                 String otpTimerMinute = _context.getString(R.string.textView_loginActivity_stateTimerMinuteOtpCode)+ " ";
@@ -82,8 +97,8 @@ public class ConfirmLoginPresenter extends ConfirmLoginModel implements IConfirm
 
                 if (distance > 0)
                 {
-                    double minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                    double seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                    int minutes = (int) Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    int seconds = (int) Math.floor((distance % (1000 * 60)) / 1000);
 
                     if (minutes == 0)
                     {
@@ -91,16 +106,27 @@ public class ConfirmLoginPresenter extends ConfirmLoginModel implements IConfirm
                     }
                     else
                     {
-                        otpTimer = otpTimerTitle  + " " + minutes + " " + otpTimerMinute  + " " + seconds + otpTimerSecond;
+                        otpTimer = otpTimerTitle  + " " + minutes + " " + otpTimerMinute  + " " + seconds  + " " + otpTimerSecond;
                     }
 
-                    //runOnUiThread(new );
-                    _view.onGetTimerConfirm(otpTimer);
+                    String finalOtpTimer = otpTimer;
+                    ((Activity) _context).runOnUiThread(new TimerTask() {
+                        @Override
+                        public void run() {
+                            _view.onGetTimerConfirm(finalOtpTimer);
+                        }
+                    });
+
                 }
 
                 else
                 {
-                    _view.onFinishTimerConfirm();
+                    ((Activity) _context).runOnUiThread(new TimerTask() {
+                        @Override
+                        public void run() {
+                            _view.onFinishTimerConfirm();
+                        }
+                    });
                     _timer.cancel();
                 }
             }
@@ -129,8 +155,29 @@ public class ConfirmLoginPresenter extends ConfirmLoginModel implements IConfirm
     }
 
 
+    private void resendOtpCodeToClient() {
+        _buttonResendOtpCodeData.showProgress();
+        setOnReSendOtpCodeClient(_dataRegister.getToken(),
+                new OnReSendOtpCodeClient() {
+                    @Override
+                    public void onRegisterFinish(RegisterEmailOrPhoneClientModel dataRegister) {
+                        _dataRegister = dataRegister;
+                        readyTimerView();
+                        _view.onFinishResendOtpConfirm();
+                    }
+
+                    @Override
+                    public void onError(String errorMsg) {
+                        _buttonSubmitData.showButton();
+                        _popUpWindowMassage.showMassage(errorMsg);
+                    }
+                });
+    }
+
+
     @Override
     public void onDetach() {
+        _timer.cancel();
         _view= null;
     }
 

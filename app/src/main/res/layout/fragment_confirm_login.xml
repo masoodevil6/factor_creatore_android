@@ -57,44 +57,89 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
 
+        <LinearLayout
+            android:id="@+id/linearLayout_confirmLoginFragment_layoutConfirm"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="visible"
+            android:orientation="vertical">
 
-        <EditText
-            android:id="@+id/editText_confirmLoginFragment_inputOtpCode"
-            style="@style/editText_gray_large"
+            <EditText
+                android:id="@+id/editText_confirmLoginFragment_inputOtpCode"
+                style="@style/editText_number_gray_large"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginLeft="@dimen/marginDoubleSurroundingStandard"
+                android:layout_marginTop="@dimen/marginDoubleSurroundingStandard"
+                android:layout_marginRight="@dimen/marginDoubleSurroundingStandard"
+                android:drawableLeft="@drawable/icon_otp_black"
+                android:hint="@string/editText_loginActivity_hintInsertOtpCode" />
+
+            <include
+                android:id="@+id/layout_confirmLoginFragment_layoutBtnSubmit"
+                layout="@layout/custom_layout_button_submit"/>
+
+            <View
+                android:background="@color/white"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="@dimen/marginSurroundingStandard"
+                style="@style/line_separately"/>
+
+            <TextView
+                android:id="@+id/TextView_confirmLoginFragment_textStateTimerOtpCode"
+                android:textAlignment="center"
+                tools:text="@string/textView_loginActivity_stateTimerOtpCode"
+                android:textDirection="rtl"
+                style="@style/text_white_medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/marginSurroundingStandard"
+                android:layout_marginLeft="@dimen/marginDoubleSurroundingStandard"
+                android:layout_marginRight="@dimen/marginDoubleSurroundingStandard"
+                android:gravity="center_horizontal" />
+
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:id="@+id/linearLayout_confirmLoginFragment_layoutResend"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginLeft="@dimen/marginDoubleSurroundingStandard"
-            android:layout_marginTop="@dimen/marginDoubleSurroundingStandard"
-            android:layout_marginRight="@dimen/marginDoubleSurroundingStandard"
-            android:drawableLeft="@drawable/icon_otp_black"
-            android:hint="@string/editText_loginActivity_hintInsertOtpCode" />
+            android:visibility="gone"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/textView_red_large"
+                android:text="@string/textView_loginActivity_expiredInsertOtpCode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:layout_marginLeft="@dimen/marginDoubleSurroundingStandard"
+                android:layout_marginTop="@dimen/marginDoubleSurroundingStandard"
+                android:layout_marginRight="@dimen/marginDoubleSurroundingStandard" />
+
+            <TextView
+                android:text="@string/textView_loginActivity_descriptionexpiredInsertOtpCode"
+                style="@style/text_white_medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:layout_marginLeft="@dimen/marginDoubleSurroundingStandard"
+                android:layout_marginTop="@dimen/marginSurroundingStandard"
+                android:layout_marginRight="@dimen/marginDoubleSurroundingStandard" />
+
+            <include
+                android:id="@+id/layout_confirmLoginFragment_layoutBtnResendOtp"
+                layout="@layout/custom_layout_button_submit"/>
+
+        </LinearLayout>
 
 
 
-        <include
-            android:id="@+id/layout_confirmLoginFragment_layoutBtnSubmit"
-            layout="@layout/custom_layout_button_submit"/>
-
-        <View
-            android:background="@color/white"
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="@dimen/marginSurroundingStandard"
-            style="@style/line_separately"/>
-
-        <TextView
-            android:id="@+id/TextView_confirmLoginFragment_textStateTimerOtpCode"
-            android:textAlignment="center"
-            tools:text="@string/textView_loginActivity_stateTimerOtpCode"
-            android:textDirection="rtl"
-            style="@style/text_white_medium"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/marginSurroundingStandard"
-            android:layout_marginLeft="@dimen/marginDoubleSurroundingStandard"
-            android:layout_marginRight="@dimen/marginDoubleSurroundingStandard"
-            android:gravity="center_horizontal" />
 
     </LinearLayout>
 

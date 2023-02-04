@@ -41,7 +41,7 @@
 
         <EditText
             android:id="@+id/editText_registerLoginFragment_inputLogin"
-            style="@style/editText_gray_large"
+            style="@style/editText_email_gray_large"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center"

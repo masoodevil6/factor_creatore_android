@@ -37,8 +37,11 @@ public class RegisterLoginModel extends BaseModel {
                 if (result!= null && result.isValid() && !result.getToken().equals("")){
                     _onSendRegisterDataClient.onRegisterFinish(result);
                 }
-                else {
+                 else if (result!= null){
                     _onSendRegisterDataClient.onError(result.getMsg());
+                }
+                else{
+                    _onSendRegisterDataClient.onError(Helpers.getPublicErrorResponse(_context));
                 }
             }
 

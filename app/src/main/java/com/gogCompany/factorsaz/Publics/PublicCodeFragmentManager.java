@@ -29,7 +29,14 @@ public class PublicCodeFragmentManager {
         if (!titleBackStack.equals("")){
             fragmentTransaction.addToBackStack(titleBackStack);
         }
-        fragmentTransaction.replace(ViewFragmentId , fragment);
+
+        if (replace){
+            fragmentTransaction.replace(ViewFragmentId , fragment);
+        }
+        else {
+            fragmentTransaction.add(ViewFragmentId , fragment);
+        }
+
         fragmentTransaction.commit();
     }
 
@@ -41,6 +48,13 @@ public class PublicCodeFragmentManager {
             if (tag.equals(titleBackStack)){
                 fragmentManager.popBackStack();
             }
+        }
+    }
+
+
+    public void deleteAllBackStackFragments(){
+        for(int i = 0; i < fragmentManager.getBackStackEntryCount(); ++i) {
+            fragmentManager.popBackStack();
         }
     }
 

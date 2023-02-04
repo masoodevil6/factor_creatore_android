@@ -16,8 +16,7 @@ import Retrofit.Models.Login.RegisterEmailOrPhoneClientModel;
 
 public class LoginPresenter implements ILoginContract.LoginPresenter {
 
-    private final String BACK_STACK_REGISTER_FRAGMENT="BACK_STACK_REGISTER_FRAGMENT";
-
+    private final String BACK_STACK_CONFIRM_FRAGMENT="BACK_STACK_CONFIRM_FRAGMENT";
 
     ILoginContract.LoginView _view;
     FragmentTransaction _transaction;
@@ -48,19 +47,20 @@ public class LoginPresenter implements ILoginContract.LoginPresenter {
                 preparationConfirmFragment(dataRegister);
             }
         });
-        _publicCodeFragmentManager.commitFragment(registerLoginFragment , BACK_STACK_REGISTER_FRAGMENT);
+        _publicCodeFragmentManager.commitFragment(registerLoginFragment);
     }
 
 
     private void preparationConfirmFragment(RegisterEmailOrPhoneClientModel dataRegister) {
         ConfirmLoginFragment confirmLoginFragment = new ConfirmLoginFragment(dataRegister , new ConfirmLoginFragment.OnFinishConfirmLoginClient() {
             @Override
-            public void onRegisterFinish() {
+            public void onConfirmFinish() {
                 IntentBetweenActivity intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
                 intentBetweenActivity.goToHomeActivityWithFinishActivity();
+                _publicCodeFragmentManager.deleteAllBackStackFragments();
             }
         });
-        _publicCodeFragmentManager.commitFragment(confirmLoginFragment);
+        _publicCodeFragmentManager.commitFragment(confirmLoginFragment , BACK_STACK_CONFIRM_FRAGMENT);
     }
 
 

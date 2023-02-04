@@ -89,13 +89,23 @@
     </string>
 
     <string name="textView_loginActivity_stateTimerOtpCode">
-ارسال مجدد کد تایید
+ارسال مجدد کد تایید تا
     </string>
     <string name="textView_loginActivity_stateTimerMinuteOtpCode">
 دقیقه و
     </string>
     <string name="textView_loginActivity_stateTimerSecondOtpCode">
 ثانیه دیگر
+    </string>
+
+    <string name="textView_loginActivity_expiredInsertOtpCode">
+        باطل شد
+    </string>
+    <string name="textView_loginActivity_descriptionexpiredInsertOtpCode">
+        کد ارسال شده منقضی شده است، لطفا دکمه "دریافت مجدد کدد تایید" را کلیک کنید.
+    </string>
+    <string name="button_loginActivity_resendSubmitOtpCode">
+        دریافت مجدد کد تایید
     </string>
 
 </resources>

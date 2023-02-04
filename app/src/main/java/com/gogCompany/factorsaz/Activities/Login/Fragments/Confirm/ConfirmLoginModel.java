@@ -10,6 +10,7 @@ import Retrofit.APIs.IApiLoginRequest;
 import Retrofit.Context.NetworkContext;
 import Retrofit.Models.Login.CheckTokenAndEmailModel;
 import Retrofit.Models.Login.ConfirmLoginClientModel;
+import Retrofit.Models.Login.RegisterEmailOrPhoneClientModel;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -18,6 +19,7 @@ public class ConfirmLoginModel extends BaseModel {
 
     private IApiLoginRequest _apiLoginRequest;
     OnSendConfirmDataClient _onSendConfirmDataClient;
+    OnReSendOtpCodeClient _onReSendOtpCodeClient;
     Context _context;
     public ConfirmLoginModel(Context context){
         super(context);
@@ -58,6 +60,36 @@ public class ConfirmLoginModel extends BaseModel {
 
 
 
-    ////
+
+    public void setOnReSendOtpCodeClient(String token ,OnReSendOtpCodeClient onReSendOtpCodeClient){
+        _onReSendOtpCodeClient = onReSendOtpCodeClient;
+
+        _apiLoginRequest.ResendMessageTokenClientModel("Bearer " + token ).enqueue(new Callback<RegisterEmailOrPhoneClientModel>() {
+            @Override
+            public void onResponse(Call<RegisterEmailOrPhoneClientModel> call, Response<RegisterEmailOrPhoneClientModel> response) {
+                RegisterEmailOrPhoneClientModel result = response.body();
+                if (result!= null && result.isValid() && !result.getToken().equals("")){
+                    _onReSendOtpCodeClient.onRegisterFinish(result);
+                }
+                else if (result!= null){
+                    _onReSendOtpCodeClient.onError(result.getMsg());
+                }
+                else{
+                    _onReSendOtpCodeClient.onError(Helpers.getPublicErrorResponse(_context));
+                }
+            }
+
+            @Override
+            public void onFailure(Call<RegisterEmailOrPhoneClientModel> call, Throwable t) {
+                _onReSendOtpCodeClient.onError(Helpers.getPublicErrorResponse(_context));
+            }
+        });
+    }
+
+
+    public interface OnReSendOtpCodeClient{
+        void onRegisterFinish(RegisterEmailOrPhoneClientModel data);
+        void onError(String errorMsg);
+    }
 
 }

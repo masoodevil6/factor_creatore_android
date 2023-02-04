@@ -10,6 +10,7 @@ public interface IConfirmLoginContract {
         void onReadyRegisterClient(String inputLoginClient);
         void onGetTimerConfirm(String timer);
         void onFinishTimerConfirm();
+        void onFinishResendOtpConfirm();
         void onClickSubmitDataOtpCode();
         void onFinishConfirmClient();
     }

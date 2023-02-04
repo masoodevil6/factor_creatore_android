@@ -13,10 +13,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import com.gogCompany.factorsaz.Activities.Login.Fragments.Register.IRegisterLoginContract;
-import com.gogCompany.factorsaz.Activities.Login.Fragments.Register.RegisterLoginPresenter;
 import com.gogCompany.factorsaz.R;
 
 import Retrofit.Models.Login.RegisterEmailOrPhoneClientModel;
@@ -28,10 +27,11 @@ public class ConfirmLoginFragment extends Fragment implements IConfirmLoginContr
     private ConfirmLoginPresenter _confirmLoginPresenter;
     RegisterEmailOrPhoneClientModel _dataRegister;
 
-    private View _view , _layoutBtnSubmit;
+    private View _view , _layoutBtnSubmit , _layoutBtnResendOtp;
     private ImageView _btnBack;
     private TextView _inputLogin , _textStateTimerOtpCode;
     private EditText _inputOtpCode;
+    LinearLayout _layoutConfirm , _layoutResend;
 
     OnFinishConfirmLoginClient _onFinishConfirmLoginClient;
 
@@ -61,13 +61,16 @@ public class ConfirmLoginFragment extends Fragment implements IConfirmLoginContr
         _btnBack = (ImageView)_view.findViewById(R.id.imageView_confirmLoginFragment_btnBack);
         _inputLogin = (TextView) _view.findViewById(R.id.textView_confirmLoginFragment_inputLogin);
         _inputOtpCode = (EditText) _view.findViewById(R.id.editText_confirmLoginFragment_inputOtpCode);
-        _layoutBtnSubmit = (View) _view.findViewById(R.id.layout_confirmLoginFragment_layoutBtnSubmit);
         _textStateTimerOtpCode = (TextView) _view.findViewById(R.id.TextView_confirmLoginFragment_textStateTimerOtpCode);
+        _layoutBtnSubmit = (View) _view.findViewById(R.id.layout_confirmLoginFragment_layoutBtnSubmit);
+        _layoutBtnResendOtp = (View) _view.findViewById(R.id.layout_confirmLoginFragment_layoutBtnResendOtp);
+        _layoutConfirm = (LinearLayout) _view.findViewById(R.id.linearLayout_confirmLoginFragment_layoutConfirm);
+        _layoutResend = (LinearLayout) _view.findViewById(R.id.linearLayout_confirmLoginFragment_layoutResend);
     }
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
-        _confirmLoginPresenter = new ConfirmLoginPresenter(getContext() , _layoutBtnSubmit , _dataRegister);
+        _confirmLoginPresenter = new ConfirmLoginPresenter(getContext() , _layoutBtnSubmit , _layoutBtnResendOtp , _dataRegister);
         _confirmLoginPresenter.onAttach(this);
     }
 
@@ -92,7 +95,14 @@ public class ConfirmLoginFragment extends Fragment implements IConfirmLoginContr
 
     @Override
     public void onFinishTimerConfirm() {
+        _layoutConfirm.setVisibility(View.GONE);
+        _layoutResend.setVisibility(View.VISIBLE);
+    }
 
+    @Override
+    public void onFinishResendOtpConfirm() {
+        _layoutConfirm.setVisibility(View.VISIBLE);
+        _layoutResend.setVisibility(View.GONE);
     }
 
     @Override
@@ -102,7 +112,7 @@ public class ConfirmLoginFragment extends Fragment implements IConfirmLoginContr
 
     @Override
     public void onFinishConfirmClient() {
-        _onFinishConfirmLoginClient.onRegisterFinish();
+        _onFinishConfirmLoginClient.onConfirmFinish();
     }
 
 
@@ -114,7 +124,7 @@ public class ConfirmLoginFragment extends Fragment implements IConfirmLoginContr
 
 
     public interface OnFinishConfirmLoginClient{
-        void onRegisterFinish();
+        void onConfirmFinish();
     }
 
 }
