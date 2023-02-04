@@ -185,11 +185,11 @@ public class HomeActivity extends AppCompatActivity
                 break;
 
             case R.id.menu_drawer_site:
-                _homePresenter.gotToSite();
+                _homePresenter.goToSite();
                 break;
 
             case R.id.menu_drawer_goToAddUnit:
-                ////// ==============
+                _homePresenter.goToListUnitsActivity();
                 break;
 
             case R.id.menu_drawer_goToAddStores:

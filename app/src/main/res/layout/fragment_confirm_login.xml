@@ -31,10 +31,8 @@
 
         <ImageView
             android:id="@+id/imageView_confirmLoginFragment_btnBack"
-            android:layout_alignParentRight="true"
-            android:layout_alignParentTop="true"
             android:layout_gravity="right"
-            app:srcCompat="@drawable/icon_back_white"
+            app:srcCompat="@drawable/drawable_rotate_btn_back_white"
             android:layout_width="30dp"
             android:layout_height="30dp"
             android:layout_margin="16dp"

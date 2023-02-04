@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/SecondaryColor"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".Activities.Login.Fragments.Register.RegisterLoginFragment">
-
-
 
     <ImageView
         android:id="@+id/imageView_registerLoginFragment_logo"
@@ -20,6 +18,7 @@
         android:layout_height="150dp"/>
 
 
+
     <LinearLayout
         android:layout_alignParentLeft="true"
         android:layout_alignParentRight="true"
@@ -30,6 +29,16 @@
         android:layout_marginLeft="16dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/imageView_registerLoginFragment_btnBack"
+            android:layout_gravity="right"
+            app:srcCompat="@drawable/drawable_rotate_btn_back_white"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_margin="16dp"
+            tools:ignore="VectorDrawableCompat" />
+
 
         <TextView
             style="@style/text_white_x_large"

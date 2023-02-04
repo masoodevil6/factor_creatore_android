@@ -12,6 +12,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.ImageView;
 
 import com.gogCompany.factorsaz.R;
 
@@ -24,6 +25,8 @@ public class RegisterLoginFragment extends Fragment implements IRegisterLoginCon
     View _view;
     View _layoutBtnSubmit;
     EditText _inputLogin;
+    private ImageView _btnBack;
+
     OnSendRegisterDataClient _onSendRegisterDataClient;
     public RegisterLoginFragment(OnSendRegisterDataClient onSendRegisterDataClient) {
         _onSendRegisterDataClient = onSendRegisterDataClient;
@@ -42,12 +45,23 @@ public class RegisterLoginFragment extends Fragment implements IRegisterLoginCon
 
         castViews();
         preparationMVP();
+        actionPage();
     }
 
 
     private void castViews() {
+        _btnBack = (ImageView)_view.findViewById(R.id.imageView_registerLoginFragment_btnBack);
         _layoutBtnSubmit = (View) _view.findViewById(R.id.layout_registerLoginFragment_layoutBtnSubmit);
         _inputLogin = (EditText) _view.findViewById(R.id.editText_registerLoginFragment_inputLogin);
+    }
+
+    private void actionPage() {
+        _btnBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                getActivity().onBackPressed();
+            }
+        });
     }
 
 

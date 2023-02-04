@@ -46,9 +46,13 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
         readyFragmentsTab();
     }
 
+    @Override
+    public void goToListUnitsActivity() {
+        _intentBetweenActivity.goToListUnitsActivity();
+    }
 
     @Override
-    public void gotToSite() {
+    public void goToSite() {
         _intentBetweenActivity.goToUrl(Variables.Web);
     }
 
