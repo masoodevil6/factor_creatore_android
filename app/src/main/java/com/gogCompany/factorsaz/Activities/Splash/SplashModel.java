@@ -39,7 +39,6 @@ public class SplashModel extends BaseModel {
                 }
                 onGetStateLoginClient.onCheckedFinish();
             }
-
             @Override
             public void onFailure(Call<CheckTokenAndEmailModel> call, Throwable t) {
                 onGetStateLoginClient.onCheckedFinish();

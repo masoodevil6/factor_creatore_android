@@ -9,11 +9,15 @@ import com.gogCompany.factorsaz.Core.BaseView;
 public interface IHomeContract {
 
     interface HomeView extends BaseView {
-
+        void readyItemMainMenu();
+        void readyItemDrawerMenus();
     }
 
     interface HomePresenter extends BasePresenter<IHomeContract.HomeView> {
+        void gotToSite();
         void goToLoginActivity();
+        void logoutClient();
+
     }
 
 }

@@ -1,4 +1,89 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item android:id="@+id/menu_drawer_buySubscribe"
+        android:title="@string/btnSubscribeClient"
+        android:icon="@drawable/icon_basket_black" />
+
+    <item android:id="@+id/menu_drawer_createFactor"
+        android:title="@string/btnCreateFactorClient"
+        android:icon="@drawable/icon_text_black"/>
+
+    <item android:id="@+id/menu_drawer_aboutUs"
+        android:title="@string/btnAboutUs"
+        android:icon="@drawable/icon_info_black"/>
+
+    <item android:id="@+id/menu_drawer_site"
+        android:title="@string/btnSite"
+        android:icon="@drawable/icon_web_black"/>
+
+
+    <group
+        android:checkableBehavior="single">
+        <item
+            android:title="@string/titleDataBase">
+            <menu>
+                <item
+                    android:id="@+id/menu_drawer_goToAddUnit"
+                    android:icon="@drawable/icon_hash_number_black"
+                    android:title="@string/btnGoToDataUnits" />
+
+                <item
+                    android:id="@+id/menu_drawer_goToAddStores"
+                    android:icon="@drawable/icon_store_black"
+                    android:title="@string/btnGoToDataStores" />
+
+                <item
+                    android:id="@+id/menu_drawer_goToListForms"
+                    android:icon="@drawable/icon_form_black"
+                    android:title="@string/btnGoToListForms" />
+
+            </menu>
+        </item>
+    </group>
+
+
+    <group
+        android:id="@+id/menu_drawer_groupLoginClient"
+        android:checkableBehavior="single">
+        <item
+            android:title="@string/titlePanelClient">
+            <menu>
+                <item
+                    android:id="@+id/menu_drawer_goToLoginClient"
+                    android:icon="@drawable/icon_login_black"
+                    android:title="@string/btnLoginClient" />
+            </menu>
+        </item>
+    </group>
+
+
+    <group
+        android:id="@+id/menu_drawer_groupPanelClient"
+        android:checkableBehavior="single">
+        <item
+            android:title="@string/titlePanelClient">
+            <menu>
+                <item
+                    android:id="@+id/menu_drawer_goToProfileClient"
+                    android:icon="@drawable/icon_profile_black"
+                    android:title="@string/btnGoPanelClient" />
+
+                <item
+                    android:id="@+id/menu_drawer_goFactorsClient"
+                    android:icon="@drawable/icon_library_book_black"
+                    android:title="@string/btnGoFactorsClient" />
+
+                <item
+                    android:id="@+id/menu_drawer_logoutClient"
+                    android:icon="@drawable/icon_logout_black"
+                    android:title="@string/btnLogoutClient" />
+
+            </menu>
+        </item>
+    </group>
+
+
 
 </menu>

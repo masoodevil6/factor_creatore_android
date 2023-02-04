@@ -32,7 +32,7 @@ public class ApiClient {
                     @Override
                     public Response intercept(Chain chain) throws IOException {
 
-                        if (chain.request().method().equals("post")){
+                        if (chain.request().method().equals("POST")){
                             Request oldRequest = chain.request();
                             Request.Builder newRequest = oldRequest.newBuilder();
 

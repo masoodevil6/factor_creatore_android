@@ -14,7 +14,7 @@ public class BaseModel {
 
     protected String[] getDataLastLogin(){
         SharedPreferences sharedPreferences = getSharedPreferencesLogin();
-        String email = sharedPreferences.getString("clientEmail" , "");
+        String email = sharedPreferences.getString("inputLogin" , "");
         String token = sharedPreferences.getString("clientToken" , "");
         return new String[]{email, token};
     }
@@ -22,16 +22,16 @@ public class BaseModel {
     public void setupDataLogin(String clientEmail , String clientToken){
         SharedPreferences sharedPreferences = getSharedPreferencesLogin();
         SharedPreferences.Editor editor = sharedPreferences.edit();
-        editor.putString("clientEmail" , clientEmail)
+        editor.putString("inputLogin" , clientEmail)
                 .putString("clientToken" , clientToken)
                 .apply();
         ClientEmail = clientEmail;
     }
 
-    protected void existFromPanelClient(){
+    protected void exitFromPanelClient(){
         SharedPreferences sharedPreferences = getSharedPreferencesLogin();
         SharedPreferences.Editor editor = sharedPreferences.edit();
-        editor.putString("clientEmail" , "")
+        editor.putString("inputLogin" , "")
                 .putString("clientToken" , "")
                 .apply();
         ClientEmail = "";
@@ -40,7 +40,7 @@ public class BaseModel {
 
     protected void setClientEmailConnected(){
         SharedPreferences sharedPreferences = getSharedPreferencesLogin();
-        ClientEmail = sharedPreferences.getString("clientEmail" , "");
+        ClientEmail = sharedPreferences.getString("inputLogin" , "");
     }
 
 

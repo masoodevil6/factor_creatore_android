@@ -13,8 +13,23 @@
     <!--==========================================================================================-->
     <string name="btnOpenDrawer"> باز </string>
     <string name="btnCloseDrawer"> بسته </string>
+    <string name="btnPanelClient"> پنل </string>
     <string name="btnLoginClient"> ورود </string>
     <string name="btnLogoutClient"> خروج </string>
+
+    <string name="btnSubscribeClient"> خرید اشتراک </string>
+    <string name="btnCreateFactorClient"> فاکتور جدید </string>
+    <string name="btnAboutUs">درباره ما </string>
+    <string name="btnSite">سایت</string>
+
+    <string name="titlePanelClient"> پنل </string>
+    <string name="btnGoPanelClient"> پرفایل کاربری </string>
+    <string name="btnGoFactorsClient"> فاکتورها </string>
+
+    <string name="titleDataBase"> اطلاعات </string>
+    <string name="btnGoToDataUnits"> واحدها </string>
+    <string name="btnGoToDataStores"> فروشگاه ها </string>
+    <string name="btnGoToListForms"> فرم ها </string>
 
 
     <!--==========================================================================================-->

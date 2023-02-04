@@ -8,4 +8,9 @@
         android:icon="@drawable/icon_login_black"
         app:showAsAction="always"/>
 
+    <item android:id="@+id/menu_toolbar_panel"
+        android:title="@string/btnPanelClient"
+        android:icon="@drawable/icon_person_black"
+        app:showAsAction="always"/>
+
 </menu>
