@@ -9,6 +9,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.animation.Animation;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.gogCompany.factorsaz.Publics.Views.LoadingCustom;
@@ -21,7 +22,7 @@ public class SplashActivity extends AppCompatActivity implements ISplashContract
 
     ImageView _logo;
     View _loadingInternet;
-    CardView _provideByCompany;
+    LinearLayout _provideByCompany;
     LoadingCustom _loadingCustom;
     TextView _appName;
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
@@ -37,7 +38,7 @@ public class SplashActivity extends AppCompatActivity implements ISplashContract
     private void castViews() {
         _logo = (ImageView) findViewById(R.id.imageView_splashActivity_logo);
         _appName = (TextView) findViewById(R.id.textView_splashActivity_appName);
-        _provideByCompany = (CardView) findViewById(R.id.SplashActivity_ProvideByCompany);
+        _provideByCompany = (LinearLayout) findViewById(R.id.SplashActivity_ProvideByCompany);
         _loadingInternet = (View) findViewById(R.id.progress_introActivity_loadingInternet);
         _loadingCustom = new LoadingCustom(SplashActivity.this , _loadingInternet);
     }
@@ -51,7 +52,7 @@ public class SplashActivity extends AppCompatActivity implements ISplashContract
     @Override
     public void getAnimationLogo(Animation animation) {
         _logo.setAnimation(animation);
-        _provideByCompany.setAnimation(animation);
+        //_provideByCompany.setAnimation(animation);
         _appName.setAnimation(animation);
         animation.start();
         _loadingCustom.showLoadingLayout();

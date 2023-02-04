@@ -7,7 +7,6 @@
     <string name="rightEditTextSearch"> تــــک تــــاز خــــریـد </string>
 
 
-
     <!--==========================================================================================-->
     <!-- public -->
     <!--==========================================================================================-->
@@ -46,19 +45,13 @@
     <string name="title_activity_login">LoginActivity</string>
 
 
+    <!--==========================================================================================-->
+    <!-- home activity -->
+    <!--==========================================================================================-->
 
-    <!-- Strings used for fragments for navigation -->
-    <string name="first_fragment_label">First Fragment</string>
-    <string name="second_fragment_label">Second Fragment</string>
-    <string name="next">Next</string>
-    <string name="previous">Previous</string>
-
-    <string name="hello_first_fragment">Hello first fragment</string>
-    <string name="hello_second_fragment">Hello second fragment. Arg: %1$s</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
-
-
+    <string name="textView_homeActivity_tabOffline"> افلاین </string>
+    <string name="textView_homeActivity_tabOnline"> انلاین </string>
+    <string name="textView_homeActivity_btnGoToAddFactor"> فاکتور جدید </string>
 
 
     <!--==========================================================================================-->
@@ -81,7 +74,6 @@
         <a href="http://192.168.1.5:8000/auth/login-register"> شرایط و قوانین </a>
         <span> را می پذیرید. </span>
     </string>
-
 
 
     <string name="textView_loginActivity_insertOtpCode">
@@ -122,5 +114,12 @@
     <string name="button_loginActivity_resendSubmitOtpCode">
         دریافت مجدد کد تایید
     </string>
+    <string name="title_activity_info_factor">InfoFactorActivity</string>
+
+
+
+
+
+
 
 </resources>

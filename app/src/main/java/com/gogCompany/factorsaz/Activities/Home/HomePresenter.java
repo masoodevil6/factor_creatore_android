@@ -3,7 +3,17 @@ package com.gogCompany.factorsaz.Activities.Home;
 import android.content.Context;
 import android.os.Handler;
 
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
+import androidx.lifecycle.Lifecycle;
+
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Offline.OnlineFactorsFragment;
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Online.OfflineFactorsFragment;
+import com.gogCompany.factorsaz.Adapters.HomeViewPagerAdapter;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
+import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
+import com.gogCompany.factorsaz.R;
 
 import Public.Variables;
 
@@ -14,17 +24,28 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     IHomeContract.HomeView _view;
     IntentBetweenActivity _intentBetweenActivity;
 
+    HomeViewPagerAdapter _homeViewPagerAdapter;
+    OfflineFactorsFragment _offlineFactorsFragment;
+    OnlineFactorsFragment _onlineFactorsFragment;
+
     Context _context;
-    public HomePresenter(Context context){
+    FragmentManager _fragmentManager;
+    public HomePresenter(Context context , FragmentManager fragmentManager , Lifecycle lifecycle){
         super(context);
         _context = context;
+        _fragmentManager = fragmentManager;
+
         _intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
+        _homeViewPagerAdapter = new HomeViewPagerAdapter(_fragmentManager , lifecycle);
     }
 
     @Override
     public void onAttach(IHomeContract.HomeView view) {
         _view = view;
+
+        readyFragmentsTab();
     }
+
 
     @Override
     public void gotToSite() {
@@ -50,6 +71,50 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
                 _view.readyItemDrawerMenus();
             }
         }, 1000);
+    }
+
+    @Override
+    public void goToAddNewFactor() {
+        _intentBetweenActivity.goToAddFactorActivity();
+    }
+
+
+    private void readyFragmentsTab() {
+        _offlineFactorsFragment = new OfflineFactorsFragment();
+        _onlineFactorsFragment = new OnlineFactorsFragment();
+        _homeViewPagerAdapter.addFragmentInList(_offlineFactorsFragment);
+        _homeViewPagerAdapter.addFragmentInList(_onlineFactorsFragment);
+        _view.setupTabLayoutAndPagerAdapter(_homeViewPagerAdapter);
+    }
+
+
+    @Override
+    public boolean goToOfflineFactorsFragment() {
+        if (true){
+            showTabSelected(0);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean goToOnlineFactorsFragment() {
+        if (true){
+            showTabSelected(1);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public void showTabSelected(int tabNum) {
+        int grey = _context.getResources().getColor(R.color.SecondaryColor);
+        int blue = _context.getResources().getColor(R.color.lightBlue_600);
+
+        FragmentTransaction fragmentTransaction = _fragmentManager.beginTransaction();
+        fragmentTransaction.commit();
+
+        _view.getDataItemTabFragment(tabNum , grey , blue);
     }
 
 

@@ -5,28 +5,38 @@ import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.viewpager2.widget.ViewPager2;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import static com.gogCompany.factorsaz.Core.G.ClientEmail;
 
+import com.gogCompany.factorsaz.Adapters.HomeViewPagerAdapter;
 import com.gogCompany.factorsaz.R;
 import com.google.android.material.navigation.NavigationView;
 
 public class HomeActivity extends AppCompatActivity
-        implements IHomeContract.HomeView , NavigationView.OnNavigationItemSelectedListener {
+        implements IHomeContract.HomeView , NavigationView.OnNavigationItemSelectedListener  , View.OnClickListener  {
 
     private IHomeContract.HomePresenter _homePresenter;
     private DrawerLayout _drawerLayout;
     private Toolbar _toolbar;
     private NavigationView _navigationView;
-
-    Menu _menu;
-    Menu _menuNav;
+    Menu _menuMain , _menuNav;
+    ViewPager2 _viewPager;
+    LinearLayout _itemTabOnlineFactor, _itemTabOfflineFactor;
+    ImageView _imageTabOnlineFactor, _imageTabOfflineFactor;
+    TextView _textTabOnlineFactor, _textTabOfflineFactor;
+    Button _btnGoToAddFactor;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,14 +60,29 @@ public class HomeActivity extends AppCompatActivity
         _navigationView = (NavigationView) findViewById(R.id.NavigationView_homeActivity);
         _menuNav = _navigationView.getMenu();
         ReadyItemsDrawerMenu();
+
+        _viewPager = (ViewPager2) findViewById(R.id.viewPager_homeActivity_fragments);
+        _itemTabOnlineFactor = (LinearLayout) findViewById(R.id.linearLayout_HomeActivity_itemTabOnlineFactor);
+        _imageTabOnlineFactor = (ImageView) findViewById(R.id.imageView_HomeActivity_itemTabOnlineFactor);
+        _textTabOnlineFactor = (TextView) findViewById(R.id.textView_HomeActivity_itemTabOnlineFactor);
+        _itemTabOfflineFactor = (LinearLayout) findViewById(R.id.linearLayout_HomeActivity_itemTabOfflineFactor);
+        _imageTabOfflineFactor = (ImageView) findViewById(R.id.imageView_HomeActivity_itemTabOfflineFactor);
+        _textTabOfflineFactor = (TextView) findViewById(R.id.textView_HomeActivity_itemTabOfflineFactor);
+
+        _btnGoToAddFactor = (Button) findViewById(R.id.button_homeActivity_btnGoToAddFactor);
     }
 
     private void actionPage() {
         _navigationView.setNavigationItemSelectedListener(this);
+
+        _itemTabOnlineFactor.setOnClickListener(this);
+        _itemTabOfflineFactor.setOnClickListener(this);
+
+        _btnGoToAddFactor.setOnClickListener(this);
     }
 
     private void preparationMVP() {
-        _homePresenter = new HomePresenter(HomeActivity.this);
+        _homePresenter = new HomePresenter(HomeActivity.this , getSupportFragmentManager() ,  getLifecycle());
         _homePresenter.onAttach(this);
     }
 
@@ -69,7 +94,7 @@ public class HomeActivity extends AppCompatActivity
     @Override
     protected void onResume() {
         super.onResume();
-        if (_menu != null){
+        if (_menuMain != null){
             ReadyItemsHeaderMenu();
         }
         if (_menuNav != null){
@@ -80,19 +105,19 @@ public class HomeActivity extends AppCompatActivity
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_toolbar_home , menu);
-        _menu = menu;
+        _menuMain = menu;
         ReadyItemsHeaderMenu();
         return true;
     }
 
     private void ReadyItemsHeaderMenu(){
         if (ClientEmail.equals("")){
-            _menu.findItem(R.id.menu_toolbar_login).setVisible(true);
-            _menu.findItem(R.id.menu_toolbar_panel).setVisible(false);
+            _menuMain.findItem(R.id.menu_toolbar_login).setVisible(true);
+            _menuMain.findItem(R.id.menu_toolbar_panel).setVisible(false);
         }
         else {
-            _menu.findItem(R.id.menu_toolbar_login).setVisible(false);
-            _menu.findItem(R.id.menu_toolbar_panel).setVisible(true);
+            _menuMain.findItem(R.id.menu_toolbar_login).setVisible(false);
+            _menuMain.findItem(R.id.menu_toolbar_panel).setVisible(true);
         }
     }
 
@@ -106,7 +131,6 @@ public class HomeActivity extends AppCompatActivity
             _menuNav.setGroupVisible(R.id.menu_drawer_groupLoginClient , false);
         }
     }
-
 
     @SuppressLint("NonConstantResourceId")
     @Override
@@ -129,8 +153,6 @@ public class HomeActivity extends AppCompatActivity
         return  false;
     }
 
-
-
     private void preparationDrawerLayout() {
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
                 HomeActivity.this ,
@@ -144,7 +166,6 @@ public class HomeActivity extends AppCompatActivity
 
     }
 
-
     @SuppressLint("NonConstantResourceId")
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
@@ -156,7 +177,7 @@ public class HomeActivity extends AppCompatActivity
                 break;
 
             case R.id.menu_drawer_createFactor:
-                ////// ==============
+                _homePresenter.goToAddNewFactor();
                 break;
 
             case R.id.menu_drawer_aboutUs:
@@ -198,15 +219,70 @@ public class HomeActivity extends AppCompatActivity
         return true;
     }
 
+    @SuppressLint("NonConstantResourceId")
+    @Override
+    public void onClick(View v) {
+        int itemId = v.getId();
+        switch (itemId){
+            case R.id.linearLayout_HomeActivity_itemTabOfflineFactor:
+                selectedTab(0);
+                break;
+            case R.id.linearLayout_HomeActivity_itemTabOnlineFactor:
+                selectedTab(1);
+                break;
+
+            case R.id.button_homeActivity_btnGoToAddFactor:
+                _homePresenter.goToAddNewFactor();
+                break;
+        }
+    }
+
 
     @Override
     public void readyItemMainMenu() {
         ReadyItemsHeaderMenu();
     }
+
     @Override
     public void readyItemDrawerMenus() {
         ReadyItemsDrawerMenu();
     }
+
+    @Override
+    public void setupTabLayoutAndPagerAdapter(HomeViewPagerAdapter homeViewPagerAdapter) {
+        _viewPager.setAdapter(homeViewPagerAdapter);
+        _viewPager.setUserInputEnabled(false);
+        if (_homePresenter.goToOfflineFactorsFragment()){
+            selectedTab(0);
+        }
+        else if (_homePresenter.goToOnlineFactorsFragment()){
+            selectedTab(1);
+        }
+    }
+
+    private void selectedTab(int itemId){
+        _viewPager.setCurrentItem(itemId);
+        _homePresenter.showTabSelected(itemId);
+    }
+
+    @Override
+    public void getDataItemTabFragment(int tabNum, int ColorItemNotSelected, int ColorItemSelected) {
+        _imageTabOnlineFactor.setColorFilter(ColorItemNotSelected);
+        _imageTabOfflineFactor.setColorFilter(ColorItemNotSelected);
+        _textTabOnlineFactor.setTextColor(ColorItemNotSelected);
+        _textTabOfflineFactor.setTextColor(ColorItemNotSelected);
+        switch (tabNum){
+            case 0:
+                _textTabOfflineFactor.setTextColor(ColorItemSelected);
+                _imageTabOfflineFactor.setColorFilter(ColorItemSelected);
+                break;
+            case 1:
+                _textTabOnlineFactor.setTextColor(ColorItemSelected);
+                _imageTabOnlineFactor.setColorFilter(ColorItemSelected);
+                break;
+        }
+    }
+
 
 
 

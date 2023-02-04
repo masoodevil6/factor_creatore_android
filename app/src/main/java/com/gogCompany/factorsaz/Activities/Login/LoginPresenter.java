@@ -19,19 +19,15 @@ public class LoginPresenter implements ILoginContract.LoginPresenter {
     private final String BACK_STACK_CONFIRM_FRAGMENT="BACK_STACK_CONFIRM_FRAGMENT";
 
     ILoginContract.LoginView _view;
-    FragmentTransaction _transaction;
     PublicCodeFragmentManager _publicCodeFragmentManager;
 
     Context _context;
-    FragmentManager _fragmentManager;
     int _frameLayoutFragmentId;
     public LoginPresenter(Context context , FragmentManager fragmentManager , int frameLayoutFragmentId){
         _context = context;
-        _fragmentManager = fragmentManager;
         _frameLayoutFragmentId = frameLayoutFragmentId;
-        _transaction = _fragmentManager.beginTransaction();
 
-        _publicCodeFragmentManager = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_loginActivity_formFragment);
+        _publicCodeFragmentManager = new PublicCodeFragmentManager(fragmentManager , R.id.frameLayout_loginActivity_formFragment);
     }
 
     @Override

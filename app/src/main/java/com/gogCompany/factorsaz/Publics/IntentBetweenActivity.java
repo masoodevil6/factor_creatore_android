@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.net.Uri;
 
 import com.gogCompany.factorsaz.Activities.Home.HomeActivity;
+import com.gogCompany.factorsaz.Activities.InfoFactor.InfoFactorActivity;
 import com.gogCompany.factorsaz.Activities.Login.LoginActivity;
 
 public class IntentBetweenActivity {
@@ -32,6 +33,11 @@ public class IntentBetweenActivity {
 
     public void goToLoginActivity(){
         Intent intent = new Intent(context , LoginActivity.class);
+        goToActivity(intent);
+    }
+
+    public void goToAddFactorActivity(){
+        Intent intent = new Intent(context , InfoFactorActivity.class);
         goToActivity(intent);
     }
 

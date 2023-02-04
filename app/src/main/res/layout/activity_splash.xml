@@ -91,48 +91,39 @@
         app:layout_constraintTop_toBottomOf="@+id/imageView_splashActivity_logo" />
 
 
-    <androidx.cardview.widget.CardView
+
+
+    <LinearLayout
         android:id="@+id/SplashActivity_ProvideByCompany"
+        android:layoutDirection="ltr"
+        android:padding="@dimen/marginCenterStandard"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/marginDoubleSurroundingStandard"
-        app:cardBackgroundColor="@color/glass"
-        app:cardCornerRadius="@dimen/marginSurroundingStandard"
+        android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
-        <LinearLayout
-            android:layoutDirection="ltr"
-            android:padding="@dimen/marginCenterStandard"
+        <ImageView
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:src="@drawable/logo_company"
+            android:layout_marginRight="@dimen/marginSurroundingStandard"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:ignore="MissingConstraints" />
+
+        <TextView
+            android:layout_gravity="center"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            android:textSize="@dimen/textSizeMedium"
+            android:text="@string/SplashActivity_titleTextCompany"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:layout_height="wrap_content"/>
 
-            <ImageView
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:src="@drawable/logo_company"
-                android:layout_marginRight="@dimen/marginSurroundingStandard"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                tools:ignore="MissingConstraints" />
-
-            <TextView
-                android:layout_gravity="center"
-                android:textColor="@color/white"
-                android:textStyle="bold"
-                android:textSize="@dimen/textSizeXLarge"
-                android:text="@string/SplashActivity_titleTextCompany"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
-
-        </LinearLayout>
-
-    </androidx.cardview.widget.CardView>
-
-
+    </LinearLayout>
 
 
 

@@ -159,6 +159,15 @@
     </style>
 
 
+
+    <style name="line_vertical_white_separately">
+        <item name="android:background">@color/white</item>
+        <item name="android:layout_marginStart" tools:targetApi="jelly_bean_mr1">@dimen/marginCenterStandard</item>
+        <item name="android:layout_marginEnd" tools:targetApi="jelly_bean_mr1">@dimen/marginCenterStandard</item>
+    </style>
+
+
+
     <style name="SCBSwitch" parent="Theme.AppCompat.Light">
         <!-- active thumb & track color (30% transparency) -->
         <item name="colorControlActivated">@color/lightBlue_700</item>
