@@ -12,4 +12,14 @@ public class Variables {
     ////-------------------------------------------------------
     public static final String LOG  = "log";
 
+    ////-------------------------------------------------------
+    public static final String BACK_STACK_CONFIRM_FRAGMENT="BACK_STACK_CONFIRM_FRAGMENT";
+
+    ////-------------------------------------------------------
+    public static final int REQUEST_CODE_LOGIN_ACTIVITY=1000;
+    public static final int REQUEST_CODE_ADD_UNIT_ACTIVITY=1001;
+    public static final int REQUEST_CODE_ADD_STORE_ACTIVITY=1002;
+    public static final int REQUEST_CODE_ADD_FACTOR_ACTIVITY=1003;
+
+
 }

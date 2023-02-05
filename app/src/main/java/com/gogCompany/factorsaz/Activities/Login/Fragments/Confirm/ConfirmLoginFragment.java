@@ -22,8 +22,6 @@ import Retrofit.Models.Login.RegisterEmailOrPhoneClientModel;
 
 public class ConfirmLoginFragment extends Fragment implements IConfirmLoginContract.ConfirmLoginView{
 
-    public static final String ARG_DATA="DATA_REGISTER";
-
     private ConfirmLoginPresenter _confirmLoginPresenter;
     RegisterEmailOrPhoneClientModel _dataRegister;
 

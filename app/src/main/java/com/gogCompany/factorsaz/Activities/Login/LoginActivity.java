@@ -30,7 +30,7 @@ public class LoginActivity extends AppCompatActivity implements ILoginContract.L
     }
 
     private void preparationMVP() {
-        _loginPresenter = new LoginPresenter(LoginActivity.this ,getSupportFragmentManager() , R.id.frameLayout_loginActivity_formFragment);
+        _loginPresenter = new LoginPresenter(LoginActivity.this , this ,getSupportFragmentManager() , R.id.frameLayout_loginActivity_formFragment);
         _loginPresenter.onAttach(this);
     }
 

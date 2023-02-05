@@ -20,7 +20,8 @@ public class ListUnitModel extends BaseModel {
 
     IProductUnitRepository _productUnitRepository;
     OnGetListProductUnitClient _onGetListProductUnitClient;
-    PopUpWindowMassage _popUpWindowMassage;
+    OnDeleteProductUnitClient _onDeleteProductUnitClient;
+
 
     Context _context;
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
@@ -28,7 +29,7 @@ public class ListUnitModel extends BaseModel {
         super(context);
         _context = context;
         _productUnitRepository = LocalContext.productUnitRepository(context);
-        _popUpWindowMassage = new PopUpWindowMassage(_context);
+
     }
 
     protected void setOnGetProductUnitClient(OnGetListProductUnitClient onGetProductUnitClient){
@@ -41,12 +42,27 @@ public class ListUnitModel extends BaseModel {
         }
     }
 
+    protected void setOnDeleteProductUnitClient(long unitId ,OnDeleteProductUnitClient onDeleteProductUnitClient){
+        _onDeleteProductUnitClient = onDeleteProductUnitClient;
+        try {
+            _productUnitRepository.DeleteResult(unitId);
+            _onDeleteProductUnitClient.onSuccess();
+        }
+        catch (Exception e){
+            _onDeleteProductUnitClient.onError(Helpers.getPublicErrorResponse(_context));
+        }
+    }
 
 
 
 
     public interface OnGetListProductUnitClient {
         void onGetProductUnit(List<ProductUnitModel> listProductUnit);
+        void onError(String errorMsg);
+    }
+
+    public interface OnDeleteProductUnitClient {
+        void onSuccess();
         void onError(String errorMsg);
     }
 }

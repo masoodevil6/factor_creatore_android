@@ -37,6 +37,12 @@
     <string name="Errors_notConnectedToInternet">کاربرگرامی شما به اینترنت متصل نمی باشید </string>
     <string name="Errors_getErrorInResponse">مشکلی در هنگام ارسال اطلاعات رخ داده است، لطفا دوباره تلاش نمایید </string>
 
+    <!--==========================================================================================-->
+    <!-- delete Confirm Dialog -->
+    <!--==========================================================================================-->
+    <string name="textView_confirmDeleteRequestDialog_title"> آیا از حذف این مورد مطمئن هستید؟ </string>
+    <string name="button_confirmDeleteRequestDialog_doRequest"> بله </string>
+    <string name="button_confirmDeleteRequestDialog_dismiss"> خیر </string>
 
     <!--==========================================================================================-->
     <!-- splash activity -->
@@ -127,5 +133,7 @@
     <!--==========================================================================================-->
 
     <string name="textView_unitActivity_titlePage"> واحد  </string>
+    <string name="textView_unitActivity_titleUnit"> عنوان واحد  </string>
+    <string name="button_unitActivity_submitInfoUnit"> ثبت  </string>
 
 </resources>

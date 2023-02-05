@@ -1,6 +1,7 @@
 package com.gogCompany.factorsaz.Activities.Unit.List;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -9,10 +10,13 @@ import androidx.recyclerview.widget.RecyclerView;
 //import androidx.appcompat.widget.Toolbar;
 
 import android.annotation.SuppressLint;
+import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
+import android.widget.Button;
 
 
 import com.gogCompany.factorsaz.R;
@@ -30,6 +34,7 @@ public class ListUnitActivity extends AppCompatActivity implements IListUnitCont
 
     Toolbar _toolbar;
     RecyclerView _listUnits;
+    Button _btnAddUnit;
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
@@ -39,7 +44,10 @@ public class ListUnitActivity extends AppCompatActivity implements IListUnitCont
 
         castViews();
         preparationMVP();
+        actionPage();
     }
+
+
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void castViews() {
@@ -48,6 +56,7 @@ public class ListUnitActivity extends AppCompatActivity implements IListUnitCont
         setSupportActionBar(_toolbar);
 
         _listUnits = (RecyclerView) findViewById(R.id.recyclerView_listUnitActivity_listUnits);
+        _btnAddUnit = (Button) findViewById(R.id.button_listUnitActivity_btnAddUnit);
     }
 
     @Override
@@ -70,9 +79,27 @@ public class ListUnitActivity extends AppCompatActivity implements IListUnitCont
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
-        _listUnitPresenter = new ListUnitPresenter(ListUnitActivity.this);
+        _listUnitPresenter = new ListUnitPresenter(ListUnitActivity.this , this);
         _listUnitPresenter.onAttach(this);
     }
+
+    private void actionPage() {
+        _btnAddUnit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                _listUnitPresenter.goToInfoUnit();
+            }
+        });
+    }
+
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        _listUnitPresenter.getResultInfoUnitActivity(requestCode , resultCode);
+    }
+
+
 
     @Override
     public void onGetListUnits(RecyclerViewItemUnits recyclerViewItemUnits ,  LinearLayoutManager linearLayoutManager) {

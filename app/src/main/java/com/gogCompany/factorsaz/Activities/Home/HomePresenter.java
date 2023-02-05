@@ -1,9 +1,9 @@
 package com.gogCompany.factorsaz.Activities.Home;
 
+import android.app.Activity;
 import android.content.Context;
 import android.os.Handler;
 
-import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.Lifecycle;
@@ -12,7 +12,6 @@ import com.gogCompany.factorsaz.Activities.Home.Fragments.Offline.OnlineFactorsF
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Online.OfflineFactorsFragment;
 import com.gogCompany.factorsaz.Adapters.HomeViewPagerAdapter;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
-import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
 import com.gogCompany.factorsaz.R;
 
 import Public.Variables;
@@ -29,10 +28,12 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     OnlineFactorsFragment _onlineFactorsFragment;
 
     Context _context;
+    Activity _activity;
     FragmentManager _fragmentManager;
-    public HomePresenter(Context context , FragmentManager fragmentManager , Lifecycle lifecycle){
+    public HomePresenter(Context context , Activity activity, FragmentManager fragmentManager , Lifecycle lifecycle){
         super(context);
         _context = context;
+        _activity = activity;
         _fragmentManager = fragmentManager;
 
         _intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
@@ -59,7 +60,13 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     @Override
     public void goToLoginActivity() {
         if (ClientEmail.equals("")){
-            _intentBetweenActivity.goToLoginActivity();
+            _intentBetweenActivity.goToLoginActivityForResult(_activity);
+        }
+    }
+
+    @Override
+    public void getResultLoginActivity(int requestCode, int resultCode) {
+        if (requestCode == Variables.REQUEST_CODE_LOGIN_ACTIVITY && resultCode == Activity.RESULT_OK){
             _view.readyItemMainMenu();
             _view.readyItemDrawerMenus();
         }
@@ -112,8 +119,8 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
     @Override
     public void showTabSelected(int tabNum) {
-        int grey = _context.getResources().getColor(R.color.SecondaryColor);
-        int blue = _context.getResources().getColor(R.color.lightBlue_600);
+        int grey = _context.getResources().getColor(R.color.white);
+        int blue = _context.getResources().getColor(R.color.SecondaryColor);
 
         FragmentTransaction fragmentTransaction = _fragmentManager.beginTransaction();
         fragmentTransaction.commit();

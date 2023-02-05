@@ -1,6 +1,7 @@
 package com.gogCompany.factorsaz.Activities.Home;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -8,6 +9,7 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.viewpager2.widget.ViewPager2;
 
 import android.annotation.SuppressLint;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.Menu;
@@ -82,7 +84,7 @@ public class HomeActivity extends AppCompatActivity
     }
 
     private void preparationMVP() {
-        _homePresenter = new HomePresenter(HomeActivity.this , getSupportFragmentManager() ,  getLifecycle());
+        _homePresenter = new HomePresenter(HomeActivity.this , this , getSupportFragmentManager() ,  getLifecycle());
         _homePresenter.onAttach(this);
     }
 
@@ -237,6 +239,11 @@ public class HomeActivity extends AppCompatActivity
         }
     }
 
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        _homePresenter.getResultLoginActivity(requestCode , resultCode);
+    }
 
     @Override
     public void readyItemMainMenu() {
@@ -247,6 +254,9 @@ public class HomeActivity extends AppCompatActivity
     public void readyItemDrawerMenus() {
         ReadyItemsDrawerMenu();
     }
+
+
+
 
     @Override
     public void setupTabLayoutAndPagerAdapter(HomeViewPagerAdapter homeViewPagerAdapter) {

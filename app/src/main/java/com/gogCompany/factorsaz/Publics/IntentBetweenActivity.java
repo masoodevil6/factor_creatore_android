@@ -8,7 +8,11 @@ import android.net.Uri;
 import com.gogCompany.factorsaz.Activities.Home.HomeActivity;
 import com.gogCompany.factorsaz.Activities.InfoFactor.InfoFactorActivity;
 import com.gogCompany.factorsaz.Activities.Login.LoginActivity;
+import com.gogCompany.factorsaz.Activities.Unit.Info.InfoUnitActivity;
+import com.gogCompany.factorsaz.Activities.Unit.Info.InfoUnitModel;
 import com.gogCompany.factorsaz.Activities.Unit.List.ListUnitActivity;
+
+import Public.Variables;
 
 public class IntentBetweenActivity {
 
@@ -29,23 +33,52 @@ public class IntentBetweenActivity {
     public void goToHomeActivityWithFinishActivity(){
         Intent intent = new Intent(context , HomeActivity.class);
         goToActivity(intent);
-        ((Activity) context).finish();
+        finishActivity();
     }
 
-    public void goToLoginActivity(){
+
+
+    public void goToLoginActivityForResult(Activity activity){
         Intent intent = new Intent(context , LoginActivity.class);
-        goToActivity(intent);
+        goToActivityForResult(intent , activity , Variables.REQUEST_CODE_LOGIN_ACTIVITY);
     }
+    public void goBackHomeFromLoginActivityForResult(Activity activity){
+        Intent intent = new Intent(context , HomeActivity.class);
+        activity.setResult(Activity.RESULT_OK , intent);
+        activity.finish();
+    }
+
+
 
     public void goToAddFactorActivity(){
         Intent intent = new Intent(context , InfoFactorActivity.class);
         goToActivity(intent);
     }
 
+
+
+
     public void goToListUnitsActivity(){
         Intent intent = new Intent(context , ListUnitActivity.class);
         goToActivity(intent);
     }
+    public void goToInfoUnitActivityForResult(long unitId , Activity activity){
+        Intent intent = new Intent(context , InfoUnitActivity.class);
+        intent.putExtra("unitId" , unitId);
+        goToActivityForResult(intent , activity , Variables.REQUEST_CODE_ADD_UNIT_ACTIVITY);
+    }
+    public void goBackListUnitsFromInfoActivityForResult(Activity activity , boolean withError){
+        Intent intent = new Intent(context , ListUnitActivity.class);
+        if (withError){
+            activity.setResult(Activity.RESULT_CANCELED , intent);
+        }
+        else {
+            activity.setResult(Activity.RESULT_OK , intent);
+        }
+        activity.finish();
+    }
+
+
 
 
 
@@ -63,10 +96,19 @@ public class IntentBetweenActivity {
     }
 
 
+
+    ///// ====================================================================
     private void goToActivity(Intent intent){
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         context.startActivity(intent);
     }
 
+    private void goToActivityForResult(Intent intent , Activity activity , int requestCode){
+        activity.startActivityForResult(intent , requestCode);
+    }
+
+    private void finishActivity(){
+        ((Activity) context).finish();
+    }
 
 }

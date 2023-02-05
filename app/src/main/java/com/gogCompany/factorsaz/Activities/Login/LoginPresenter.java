@@ -1,5 +1,6 @@
 package com.gogCompany.factorsaz.Activities.Login;
 
+import android.app.Activity;
 import android.content.Context;
 import android.os.Bundle;
 
@@ -12,19 +13,20 @@ import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
 import com.gogCompany.factorsaz.R;
 
+import Public.Variables;
 import Retrofit.Models.Login.RegisterEmailOrPhoneClientModel;
 
 public class LoginPresenter implements ILoginContract.LoginPresenter {
-
-    private final String BACK_STACK_CONFIRM_FRAGMENT="BACK_STACK_CONFIRM_FRAGMENT";
 
     ILoginContract.LoginView _view;
     PublicCodeFragmentManager _publicCodeFragmentManager;
 
     Context _context;
+    Activity _activity;
     int _frameLayoutFragmentId;
-    public LoginPresenter(Context context , FragmentManager fragmentManager , int frameLayoutFragmentId){
+    public LoginPresenter(Context context , Activity activity, FragmentManager fragmentManager , int frameLayoutFragmentId){
         _context = context;
+        _activity = activity;
         _frameLayoutFragmentId = frameLayoutFragmentId;
 
         _publicCodeFragmentManager = new PublicCodeFragmentManager(fragmentManager , R.id.frameLayout_loginActivity_formFragment);
@@ -52,11 +54,11 @@ public class LoginPresenter implements ILoginContract.LoginPresenter {
             @Override
             public void onConfirmFinish() {
                 IntentBetweenActivity intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
-                intentBetweenActivity.goToHomeActivityWithFinishActivity();
+                intentBetweenActivity.goBackHomeFromLoginActivityForResult(_activity);
                 _publicCodeFragmentManager.deleteAllBackStackFragments();
             }
         });
-        _publicCodeFragmentManager.commitFragment(confirmLoginFragment , BACK_STACK_CONFIRM_FRAGMENT);
+        _publicCodeFragmentManager.commitFragment(confirmLoginFragment , Variables.BACK_STACK_CONFIRM_FRAGMENT);
     }
 
 

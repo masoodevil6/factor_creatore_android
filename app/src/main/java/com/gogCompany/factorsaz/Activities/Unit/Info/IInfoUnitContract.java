@@ -10,11 +10,12 @@ import Room.Models.ProductUnitModel;
 public interface IInfoUnitContract {
 
     interface InfoUnitView extends BaseView {
-
+        void onGetInfoUnitSelected(String unitTitle);
+        void onClickSubmitDataUnit();
     }
 
     interface InfoUnitPresenter extends BasePresenter<IInfoUnitContract.InfoUnitView> {
-
+        void submitInfoUnit(String unitTitle);
     }
 
 }

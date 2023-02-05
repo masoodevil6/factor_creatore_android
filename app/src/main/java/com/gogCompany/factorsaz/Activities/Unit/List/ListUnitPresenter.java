@@ -1,29 +1,40 @@
 package com.gogCompany.factorsaz.Activities.Unit.List;
 
+import android.app.Activity;
 import android.content.Context;
 import android.os.Build;
 
 import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.gogCompany.factorsaz.R;
+import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
+import com.gogCompany.factorsaz.Publics.Views.DialogConfirmDelete;
+import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemUnits;
 
 import java.util.List;
 
+import Public.Variables;
 import Room.Models.ProductUnitModel;
 
 public class ListUnitPresenter extends ListUnitModel implements IListUnitContract.ListUnitPresenter {
 
     IListUnitContract.ListUnitView _view;
+    DialogConfirmDelete _dialogConfirmDelete;
+    IntentBetweenActivity _intentBetweenActivity;
+    PopUpWindowMassage _popUpWindowMassage;
 
     Context _context;
+    Activity _activity;
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
-    public ListUnitPresenter(Context context){
+    public ListUnitPresenter(Context context , Activity activity){
         super(context);
         _context = context;
+        _activity = activity;
 
-
+        _dialogConfirmDelete = new DialogConfirmDelete(context);
+        _intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
+        _popUpWindowMassage = new PopUpWindowMassage(_context);
     }
 
     @Override
@@ -43,15 +54,21 @@ public class ListUnitPresenter extends ListUnitModel implements IListUnitContrac
                 RecyclerViewItemUnits recyclerViewItemUnits = new RecyclerViewItemUnits(_context, listProductUnit, new RecyclerViewItemUnits.OnClickItemUnit() {
                     @Override
                     public void onClickEditIcon(long unitId) {
-
+                        goToInfoUnitActivity(unitId);
                     }
 
                     @Override
                     public void onClickDeleteIcon(long unitId) {
-
+                        _dialogConfirmDelete.show(unitId,
+                                new DialogConfirmDelete.OnGetResultDeleteConfirm() {
+                                    @Override
+                                    public void doDelete(long requestId) {
+                                        _dialogConfirmDelete.ShowLoadingDialog();
+                                        setOnDeleteUnitItem(requestId);
+                                    }
+                                });
                     }
                 });
-
                 _view.onGetListUnits(recyclerViewItemUnits , linearLayoutManager);
             }
             @Override
@@ -61,8 +78,46 @@ public class ListUnitPresenter extends ListUnitModel implements IListUnitContrac
         });
     }
 
+    private void setOnDeleteUnitItem(long unitId){
+        setOnDeleteProductUnitClient(unitId,
+                new OnDeleteProductUnitClient() {
+                    @Override
+                    public void onSuccess() {
+                        getListUnits();
+                        _dialogConfirmDelete.ShowButtonDialog();
+                        _dialogConfirmDelete.DismisDialog();
+                    }
+
+                    @Override
+                    public void onError(String errorMsg) {
+                        _popUpWindowMassage.showMassage(errorMsg);
+                    }
+                });
+    }
+
+
+    @Override
+    public void goToInfoUnit() {
+        goToInfoUnitActivity(0);
+    }
+
+    private void goToInfoUnitActivity(long UnitId){
+        _intentBetweenActivity.goToInfoUnitActivityForResult(UnitId , _activity);
+    }
+
+    @Override
+    public void getResultInfoUnitActivity(int requestCode, int resultCode) {
+        if (requestCode == Variables.REQUEST_CODE_ADD_UNIT_ACTIVITY && resultCode == Activity.RESULT_OK){
+            getListUnits();
+        }
+    }
+
+
+
     @Override
     public void onDetach() {
         _view = null;
     }
+
+
 }

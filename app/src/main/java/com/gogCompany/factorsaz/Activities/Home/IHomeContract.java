@@ -18,9 +18,14 @@ public interface IHomeContract {
     }
 
     interface HomePresenter extends BasePresenter<IHomeContract.HomeView> {
+
+        void goToLoginActivity();
+        void getResultLoginActivity(int requestCode , int resultCode);
+
+
         void goToListUnitsActivity();
         void goToSite();
-        void goToLoginActivity();
+
         void logoutClient();
 
         void goToAddNewFactor();
