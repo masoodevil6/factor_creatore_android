@@ -54,7 +54,6 @@
     <!--==========================================================================================-->
     <!-- home activity -->
     <!--==========================================================================================-->
-
     <string name="textView_homeActivity_tabOffline"> افلاین </string>
     <string name="textView_homeActivity_tabOnline"> انلاین </string>
     <string name="textView_homeActivity_btnGoToAddFactor"> فاکتور جدید </string>
@@ -122,7 +121,6 @@
     </string>
     <string name="title_activity_info_factor">InfoFactorActivity</string>
 
-
     <!--==========================================================================================-->
     <!-- List unit activity -->
     <!--==========================================================================================-->
@@ -151,5 +149,37 @@
     <string name="textView_StoreActivity_phoneStore"> شماره فروشگاه  </string>
     <string name="button_StoreActivity_submitInfoStore"> ثبت  </string>
 
+
+    <!--==========================================================================================-->
+    <!-- info factor activity -->
+    <!--==========================================================================================-->
+    <string name="textView_infoFactorActivity_titlePage"> ویرایش/افزودن فاکتور </string>
+    <string name="button_infoFactorActivity_btnAddFactor"> ثبت </string>
+    <string name="button_infoFactorActivity_btnCancelAddFactor"> لغو </string>
+
+    <string name="textView_infoFactorActivity_titleResNum"> شماره رزرو </string>
+    <string name="button_infoFactorActivity_btnExportFactor"> استخراج فایل </string>
+
+    <string name="textView_infoFactorActivity_titleFormStore"> فروشنده </string>
+    <string name="textView_infoFactorActivity_titleSpinnerSelectStore"> فروشگاه </string>
+    <string name="textView_infoFactorActivity_textNameStore"> نام فروشنده </string>
+    <string name="textView_infoFactorActivity_textPhoneStore"> شماره فروشنده </string>
+    <string name="textView_infoFactorActivity_textAddressStore"> آدرس فروشنده </string>
+
+
+    <string name="textView_infoFactorActivity_titleFormCustomer"> خریدار </string>
+    <string name="textView_infoFactorActivity_textNameCustomer"> نام خریدار </string>
+    <string name="textView_infoFactorActivity_textPhoneCustomer"> شماره خریدار </string>
+    <string name="textView_infoFactorActivity_textAddressCustomer"> آدرس خریدار </string>
+
+    <string name="textView_infoFactorActivity_titleFormProducts"> کالاها </string>
+    <string name="textView_infoFactorActivity_headerNumRow"> # </string>
+    <string name="textView_infoFactorActivity_headerNameProduct"> کالا </string>
+    <string name="textView_infoFactorActivity_headerNumProduct"> تعداد </string>
+    <string name="textView_infoFactorActivity_headerPriceTotalProduct"> کل </string>
+    <string name="textView_infoFactorActivity_headerOptionProduct"> تنظیمات </string>
+    <string name="textView_infoFactorActivity_footerTotalPriceProducts"> جمع کل </string>
+
+    <string name="textView_infoFactorActivity_titleFormDescription"> توضیحات </string>
 
 </resources>

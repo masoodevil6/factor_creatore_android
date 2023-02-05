@@ -52,8 +52,9 @@ public class IntentBetweenActivity {
 
 
 
-    public void goToAddFactorActivity(){
+    public void goToAddFactorActivity(long factorId){
         Intent intent = new Intent(context , InfoFactorActivity.class);
+        intent.putExtra("factorId" , factorId);
         goToActivity(intent);
     }
 

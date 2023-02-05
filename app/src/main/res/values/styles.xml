@@ -160,10 +160,12 @@
 
 
 
-    <style name="line_vertical_white_separately">
+    <style name="line_vertical_table_white_separately">
         <item name="android:background">@color/white</item>
-        <item name="android:layout_marginStart" tools:targetApi="jelly_bean_mr1">@dimen/marginCenterStandard</item>
-        <item name="android:layout_marginEnd" tools:targetApi="jelly_bean_mr1">@dimen/marginCenterStandard</item>
+    </style>
+
+    <style name="line_horizontal_table_white_separately">
+        <item name="android:background">@color/white</item>
     </style>
 
 

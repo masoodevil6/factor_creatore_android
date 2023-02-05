@@ -3,7 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    app:cardBackgroundColor="@color/PrimaryColor"
+    app:cardBackgroundColor="@color/lightBlue_600"
     app:cardCornerRadius="@dimen/cardView_radiusLow"
     android:layout_marginLeft="@dimen/marginSurroundingStandard"
     android:layout_marginTop="@dimen/marginSurroundingStandard"
@@ -13,7 +13,6 @@
 
     <RelativeLayout
         android:clickable="true"
-        android:background="@color/lightBlue_600"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 

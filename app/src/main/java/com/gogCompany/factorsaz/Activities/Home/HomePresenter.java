@@ -91,7 +91,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
     @Override
     public void goToAddNewFactor() {
-        _intentBetweenActivity.goToAddFactorActivity();
+        _intentBetweenActivity.goToAddFactorActivity(0);
     }
 
 
