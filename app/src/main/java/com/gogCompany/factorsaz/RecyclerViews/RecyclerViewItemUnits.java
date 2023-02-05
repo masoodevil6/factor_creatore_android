@@ -28,7 +28,6 @@ public class RecyclerViewItemUnits  extends RecyclerView.Adapter<RecyclerViewIte
         _onClickItemUnit = onClickItemUnit;
     }
 
-
     @NonNull
     @Override
     public ItemUnitViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -55,7 +54,6 @@ public class RecyclerViewItemUnits  extends RecyclerView.Adapter<RecyclerViewIte
                 _onClickItemUnit.onClickDeleteIcon(unit.getProductUnitId());
             }
         });
-
     }
 
     @Override

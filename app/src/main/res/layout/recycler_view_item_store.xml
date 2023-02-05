@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_margin="@dimen/marginCenterStandard"
+    app:cardCornerRadius="5dp"
+    app:cardBackgroundColor="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <RelativeLayout
+        android:paddingTop="@dimen/marginCenterStandard"
+        android:paddingBottom="@dimen/marginCenterStandard"
+        android:paddingRight="@dimen/marginSurroundingStandard"
+        android:paddingLeft="@dimen/marginSurroundingStandard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/textView_recyclerViewItemStore_titleStore"
+            tools:text="عنوان فروشگاه"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentRight="true"
+            android:layout_toRightOf="@+id/imageView_recyclerViewItemStore_btnDelete"
+            android:layout_centerVertical="true"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/textView_recyclerViewItemStore_addressStore"
+            tools:text="آدرس فروشگاه"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:layout_below="@+id/textView_recyclerViewItemStore_titleStore"
+            android:layout_alignParentRight="true"
+            android:layout_alignParentLeft="true"
+            android:layout_centerVertical="true"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/textView_recyclerViewItemStore_phoneStore"
+            tools:text="شماره فروشگاه"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:layout_below="@+id/textView_recyclerViewItemStore_addressStore"
+            android:layout_alignParentRight="true"
+            android:layout_alignParentLeft="true"
+            android:layout_centerVertical="true"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <ImageView
+            android:id="@+id/imageView_recyclerViewItemStore_btnEdit"
+            app:srcCompat="@drawable/icon_edit_black"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentLeft="true"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_marginLeft="@dimen/marginCenterStandard"
+            android:layout_marginRight="@dimen/marginCenterStandard"
+            tools:ignore="VectorDrawableCompat" />
+
+        <ImageView
+            android:id="@+id/imageView_recyclerViewItemStore_btnDelete"
+            app:srcCompat="@drawable/icon_delete_black"
+            android:layout_alignParentTop="true"
+            android:layout_toRightOf="@+id/imageView_recyclerViewItemStore_btnEdit"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_marginLeft="@dimen/marginCenterStandard"
+            android:layout_marginRight="@dimen/marginCenterStandard"
+            tools:ignore="VectorDrawableCompat" />
+
+    </RelativeLayout>
+
+</androidx.cardview.widget.CardView>

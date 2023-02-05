@@ -8,6 +8,8 @@ import android.net.Uri;
 import com.gogCompany.factorsaz.Activities.Home.HomeActivity;
 import com.gogCompany.factorsaz.Activities.InfoFactor.InfoFactorActivity;
 import com.gogCompany.factorsaz.Activities.Login.LoginActivity;
+import com.gogCompany.factorsaz.Activities.Store.Info.InfoStoreActivity;
+import com.gogCompany.factorsaz.Activities.Store.List.ListStoreActivity;
 import com.gogCompany.factorsaz.Activities.Unit.Info.InfoUnitActivity;
 import com.gogCompany.factorsaz.Activities.Unit.Info.InfoUnitModel;
 import com.gogCompany.factorsaz.Activities.Unit.List.ListUnitActivity;
@@ -77,6 +79,35 @@ public class IntentBetweenActivity {
         }
         activity.finish();
     }
+
+
+
+
+    public void goToListStoresActivity(){
+        Intent intent = new Intent(context , ListStoreActivity.class);
+        goToActivity(intent);
+    }
+    public void goToInfoStoreActivityForResult(long storeId , Activity activity){
+        Intent intent = new Intent(context , InfoStoreActivity.class);
+        intent.putExtra("storeId" , storeId);
+        goToActivityForResult(intent , activity , Variables.REQUEST_CODE_ADD_STORE_ACTIVITY);
+    }
+    public void goBackListStoreFromInfoActivityForResult(Activity activity , boolean withError){
+        Intent intent = new Intent(context , ListStoreActivity.class);
+        if (withError){
+            activity.setResult(Activity.RESULT_CANCELED , intent);
+        }
+        else {
+            activity.setResult(Activity.RESULT_OK , intent);
+        }
+        activity.finish();
+    }
+
+
+
+
+
+
 
 
 

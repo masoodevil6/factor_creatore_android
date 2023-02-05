@@ -122,18 +122,34 @@
     </string>
     <string name="title_activity_info_factor">InfoFactorActivity</string>
 
+
     <!--==========================================================================================-->
     <!-- List unit activity -->
     <!--==========================================================================================-->
-
     <string name="textView_listUnitActivity_titlePage"> لیست واحد ها </string>
+    <string name="button_listUnitActivity_btnAddUnit"> واحد جدید </string>
 
     <!--==========================================================================================-->
     <!-- unit activity -->
     <!--==========================================================================================-->
-
     <string name="textView_unitActivity_titlePage"> واحد  </string>
     <string name="textView_unitActivity_titleUnit"> عنوان واحد  </string>
     <string name="button_unitActivity_submitInfoUnit"> ثبت  </string>
+
+    <!--==========================================================================================-->
+    <!-- List unit activity -->
+    <!--==========================================================================================-->
+    <string name="textView_listStoreActivity_titlePage"> لیست فروشگاه ها </string>
+    <string name="button_lisStoreActivity_btnAddUnit"> فروشگاه جدید </string>
+
+    <!--==========================================================================================-->
+    <!-- unit activity -->
+    <!--==========================================================================================-->
+    <string name="textView_StoreActivity_titlePage"> فروشگاه  </string>
+    <string name="textView_StoreActivity_titleStore"> نام فروشگاه  </string>
+    <string name="textView_StoreActivity_addressStore"> آدرس  فروشگاه  </string>
+    <string name="textView_StoreActivity_phoneStore"> شماره فروشگاه  </string>
+    <string name="button_StoreActivity_submitInfoStore"> ثبت  </string>
+
 
 </resources>

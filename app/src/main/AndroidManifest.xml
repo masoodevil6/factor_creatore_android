@@ -16,7 +16,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FactorSaz"
         android:usesCleartextTraffic="true">
-        <activity android:name=".Activities.Unit.Info.InfoUnitActivity"></activity>
+        <activity android:name=".Activities.Store.Info.InfoStoreActivity"></activity>
+        <activity android:name=".Activities.Store.List.ListStoreActivity" />
+        <activity android:name=".Activities.Unit.Info.InfoUnitActivity" />
         <activity android:name=".Activities.Unit.List.ListUnitActivity" />
         <activity android:name=".Activities.InfoFactor.InfoFactorActivity" />
         <activity android:name=".Activities.Login.LoginActivity" />

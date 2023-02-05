@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Activities.Store.Info.InfoStoreActivity">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar_infoStoreActivity"
+        android:background="@color/PrimaryColor"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_scrollFlags="enterAlways"
+        android:layoutDirection="ltr"
+        app:menu="@menu/menu_public_layout_with_back_and_title"/>
+
+    <include
+        android:id="@+id/button_infoStoreActivity_btnSubmitInfoStore"
+        layout="@layout/custom_layout_button_submit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/marginCenterStandard"
+        android:layout_marginRight="@dimen/marginCenterStandard"
+        android:layout_marginBottom="@dimen/marginSurroundingStandard"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentLeft="true"/>
+
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/toolbar_infoStoreActivity"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentLeft="true"
+        android:layout_above="@+id/button_infoStoreActivity_btnSubmitInfoStore">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginRight="@dimen/marginCenterStandard"
+            android:layout_marginLeft="@dimen/marginCenterStandard">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="@dimen/marginCenterStandard">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/grey_500"
+                    android:textColor="@color/white"
+                    android:text="@string/textView_StoreActivity_titleStore"
+                    android:paddingTop="@dimen/marginCenterStandard"
+                    android:paddingRight="@dimen/marginSurroundingStandard"
+                    android:paddingLeft="@dimen/marginSurroundingStandard" />
+
+                <EditText
+                    android:id="@+id/editText_infoStoreActivity_nameStore"
+                    android:hint="@string/textView_StoreActivity_titleStore"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="@dimen/marginCenterStandard">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/grey_500"
+                    android:textColor="@color/white"
+                    android:text="@string/textView_StoreActivity_phoneStore"
+                    android:paddingTop="@dimen/marginCenterStandard"
+                    android:paddingRight="@dimen/marginSurroundingStandard"
+                    android:paddingLeft="@dimen/marginSurroundingStandard" />
+
+                <EditText
+                    android:id="@+id/editText_infoStoreActivity_phoneStore"
+                    android:hint="@string/textView_StoreActivity_phoneStore"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="@dimen/marginCenterStandard">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/grey_500"
+                    android:textColor="@color/white"
+                    android:text="@string/textView_StoreActivity_addressStore"
+                    android:paddingTop="@dimen/marginCenterStandard"
+                    android:paddingRight="@dimen/marginSurroundingStandard"
+                    android:paddingLeft="@dimen/marginSurroundingStandard" />
+
+                <EditText
+                    android:id="@+id/editText_infoStoreActivity_addressStore"
+                    android:hint="@string/textView_StoreActivity_addressStore"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</RelativeLayout>

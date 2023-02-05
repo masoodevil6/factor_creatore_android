@@ -1,0 +1,118 @@
+package com.gogCompany.factorsaz.Activities.Store.List;
+
+import android.app.Activity;
+import android.content.Context;
+import android.os.Build;
+
+import androidx.annotation.RequiresApi;
+import androidx.recyclerview.widget.LinearLayoutManager;
+
+import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
+import com.gogCompany.factorsaz.Publics.Views.DialogConfirmDelete;
+import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
+import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemStores;
+
+import java.util.List;
+
+import Public.Variables;
+import Room.Models.UserStoreModel;
+
+public class ListStorePresenter extends ListStoreModel implements IListStoreContract.ListStorePresenter{
+
+    IListStoreContract.ListStoreView _view;
+    DialogConfirmDelete _dialogConfirmDelete;
+    IntentBetweenActivity _intentBetweenActivity;
+    PopUpWindowMassage _popUpWindowMassage;
+
+    Context _context;
+    Activity _activity;
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+    public ListStorePresenter(Context context , Activity activity) {
+        super(context);
+        _context = context;
+        _activity = activity;
+
+        _dialogConfirmDelete = new DialogConfirmDelete(context);
+        _intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
+        _popUpWindowMassage = new PopUpWindowMassage(_context);
+    }
+
+    @Override
+    public void onAttach(IListStoreContract.ListStoreView view) {
+        _view = view;
+        getListStores();
+    }
+
+    private void getListStores() {
+        setOnGetListStoresClient(new OnGetListStoresClient() {
+            @Override
+            public void onGetStores(List<UserStoreModel> listStores) {
+                LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
+                RecyclerViewItemStores recyclerViewItemStores = new RecyclerViewItemStores(_context, listStores,
+                        new RecyclerViewItemStores.OnClickItemStore() {
+                            @Override
+                            public void onClickEditIcon(long storeId) {
+                                goToInfoStoreActivity(storeId);
+                            }
+
+                            @Override
+                            public void onClickDeleteIcon(long storeId) {
+                                _dialogConfirmDelete.show(storeId,
+                                        new DialogConfirmDelete.OnGetResultDeleteConfirm() {
+                                            @Override
+                                            public void doDelete(long requestId) {
+                                                _dialogConfirmDelete.ShowLoadingDialog();
+                                                set_onDeleteStoreClient(requestId);
+                                            }
+                                        });
+                            }
+                        });
+                _view.onGetListStores(recyclerViewItemStores , linearLayoutManager);
+            }
+
+            @Override
+            public void onError(String errorMsg) {
+                _popUpWindowMassage.showMassage(errorMsg);
+            }
+        });
+    }
+
+    private void set_onDeleteStoreClient(long requestId) {
+        setOnDeleteStoreClient(requestId,
+                new OnDeleteStoreClient() {
+                    @Override
+                    public void onSuccess() {
+                        getListStores();
+                        _dialogConfirmDelete.ShowButtonDialog();
+                        _dialogConfirmDelete.DismisDialog();
+                    }
+
+                    @Override
+                    public void onError(String errorMsg) {
+                        _popUpWindowMassage.showMassage(errorMsg);
+                    }
+                });
+    }
+
+
+    @Override
+    public void goToInfoStore() {
+        goToInfoStoreActivity(0);
+    }
+
+    private void goToInfoStoreActivity(long storeId) {
+        _intentBetweenActivity.goToInfoStoreActivityForResult(storeId , _activity);
+    }
+
+    @Override
+    public void getResultInfoStoreActivity(int requestCode, int resultCode) {
+        if (requestCode == Variables.REQUEST_CODE_ADD_STORE_ACTIVITY && resultCode == Activity.RESULT_OK){
+            getListStores();
+        }
+    }
+
+    @Override
+    public void onDetach() {
+        _view = null;
+    }
+}

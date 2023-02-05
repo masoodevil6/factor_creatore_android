@@ -195,7 +195,7 @@ public class HomeActivity extends AppCompatActivity
                 break;
 
             case R.id.menu_drawer_goToAddStores:
-                ////// ==============
+                _homePresenter.goToListStoresActivity();
                 break;
 
             case R.id.menu_drawer_goToListForms:

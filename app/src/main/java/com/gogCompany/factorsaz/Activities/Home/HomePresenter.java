@@ -53,6 +53,11 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     }
 
     @Override
+    public void goToListStoresActivity() {
+        _intentBetweenActivity.goToListStoresActivity();
+    }
+
+    @Override
     public void goToSite() {
         _intentBetweenActivity.goToUrl(Variables.Web);
     }

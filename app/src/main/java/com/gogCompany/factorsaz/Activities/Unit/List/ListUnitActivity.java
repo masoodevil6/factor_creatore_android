@@ -47,8 +47,6 @@ public class ListUnitActivity extends AppCompatActivity implements IListUnitCont
         actionPage();
     }
 
-
-
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void castViews() {
         _toolbar = (Toolbar) findViewById(R.id.toolbar_listUnitActivity);
@@ -92,21 +90,17 @@ public class ListUnitActivity extends AppCompatActivity implements IListUnitCont
         });
     }
 
-
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         _listUnitPresenter.getResultInfoUnitActivity(requestCode , resultCode);
     }
 
-
-
     @Override
     public void onGetListUnits(RecyclerViewItemUnits recyclerViewItemUnits ,  LinearLayoutManager linearLayoutManager) {
         _listUnits.setLayoutManager(linearLayoutManager);
         _listUnits.setAdapter(recyclerViewItemUnits);
     }
-
 
     @Override
     protected void onDestroy() {
