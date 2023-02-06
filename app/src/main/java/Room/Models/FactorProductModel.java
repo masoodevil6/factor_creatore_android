@@ -7,10 +7,11 @@ import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 import androidx.room.Relation;
 
+import java.io.Serializable;
 import java.util.List;
 
 @Entity(tableName = FactorProductModel.tableName)
-public class FactorProductModel {
+public class FactorProductModel implements Serializable {
 
     public static final String tableName = "factor_product";
     public FactorProductModel(){}
@@ -99,4 +100,7 @@ public class FactorProductModel {
     public double getProductTotalPrice() {
         return (getFactorProductPrice() - getFactorProductOff()) * getFactorProductNum();
     }
+
+
+
 }

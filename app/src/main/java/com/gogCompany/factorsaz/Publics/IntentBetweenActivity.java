@@ -4,17 +4,22 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Parcelable;
 
 import com.gogCompany.factorsaz.Activities.Home.HomeActivity;
 import com.gogCompany.factorsaz.Activities.InfoFactor.InfoFactorActivity;
 import com.gogCompany.factorsaz.Activities.Login.LoginActivity;
+import com.gogCompany.factorsaz.Activities.Product.ProductActivity;
 import com.gogCompany.factorsaz.Activities.Store.Info.InfoStoreActivity;
 import com.gogCompany.factorsaz.Activities.Store.List.ListStoreActivity;
 import com.gogCompany.factorsaz.Activities.Unit.Info.InfoUnitActivity;
 import com.gogCompany.factorsaz.Activities.Unit.Info.InfoUnitModel;
 import com.gogCompany.factorsaz.Activities.Unit.List.ListUnitActivity;
 
+import java.util.ArrayList;
+
 import Public.Variables;
+import Room.Models.FactorProductModel;
 
 public class IntentBetweenActivity {
 
@@ -107,6 +112,20 @@ public class IntentBetweenActivity {
 
 
 
+
+    public void goToProductActivityForResult(FactorProductModel productModel , long productKey , Activity activity ){
+        Intent intent = new Intent(context , ProductActivity.class);
+        intent.putExtra("productModel" ,  productModel);
+        intent.putExtra("productKey" , productKey);
+        goToActivityForResult(intent , activity , Variables.REQUEST_CODE_ADD_PRODUCT_ACTIVITY);
+    }
+    public void goBackInfoFactorFromProductActivityForResultSuccess(FactorProductModel productModel , long productKey ,Activity activity){
+        Intent intent = new Intent(context , ListUnitActivity.class);
+        intent.putExtra("productModel" ,  productModel);
+        intent.putExtra("productKey" , productKey);
+        activity.setResult(Activity.RESULT_OK , intent);
+        activity.finish();
+    }
 
 
 

@@ -21,7 +21,7 @@ public class BaseRepository<TModel , T extends IBaseDao> implements IBaseReposit
 
     @Override
     public List<TModel> GetAllResult() {
-        SimpleSQLiteQuery query = new SimpleSQLiteQuery("SELECT * FROM "+_tableName);
+        SimpleSQLiteQuery query = new SimpleSQLiteQuery("SELECT * FROM "+_tableName+" ORDER BY id desc ");
         return _dao.GetAllResult(query);
     }
 

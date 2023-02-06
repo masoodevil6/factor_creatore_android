@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Activities.Product.ProductActivity">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar_productActivity"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/PrimaryColor"
+        android:layoutDirection="ltr"
+        app:layout_scrollFlags="enterAlways"
+        app:menu="@menu/menu_public_layout_with_back_and_title" />
+
+    <LinearLayout
+        android:id="@+id/linearLayout_productActivity_layoutButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal">
+
+        <include
+            android:id="@+id/button_productActivity_btnAddFactor"
+            layout="@layout/custom_layout_button_submit"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/marginCenterStandard"
+            android:layout_marginTop="@dimen/marginCenterStandard"
+            android:layout_marginRight="@dimen/marginCenterStandard"
+            android:layout_marginBottom="@dimen/marginCenterStandard"
+            android:layout_weight="1" />
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/marginCenterStandard"
+            android:layout_marginTop="@dimen/marginCenterStandard"
+            android:layout_marginRight="@dimen/marginCenterStandard"
+            android:layout_marginBottom="@dimen/marginCenterStandard"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:cardBackgroundColor="@color/PrimaryColor"
+            app:cardCornerRadius="@dimen/cardView_radiusLow">
+
+            <RelativeLayout
+                android:id="@+id/relativeLayout_productActivity_btnCancelAddFactor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true">
+
+                <TextView
+                    style="@style/text_grey_large"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    android:gravity="center_horizontal|center_vertical"
+                    android:text="@string/button_productActivity_btnCancelAddFactor" />
+
+                <ImageView
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:layout_alignParentLeft="true"
+                    android:layout_alignParentTop="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginLeft="@dimen/marginCenterStandard"
+                    android:layout_marginRight="@dimen/marginCenterStandard"
+                    android:background="@drawable/icon_cancel_black" />
+
+            </RelativeLayout>
+
+        </androidx.cardview.widget.CardView>
+
+    </LinearLayout>
+
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/linearLayout_productActivity_layoutButtons"
+        android:layout_below="@+id/toolbar_productActivity"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentRight="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/marginCenterStandard"
+            android:layout_marginRight="@dimen/marginCenterStandard"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="@dimen/marginSurroundingStandard"
+                android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                android:background="@drawable/drawable_border_black"
+                android:layoutDirection="rtl"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/text_white_medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/marginCenterStandard"
+                    android:background="@color/grey_700"
+                    android:gravity="center_horizontal"
+                    android:text="@string/textView_productActivity_titleInsertProduct"
+                    android:textAlignment="center" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/marginCenterStandard"
+                    android:layout_marginRight="@dimen/marginCenterStandard"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/grey_500"
+                        android:paddingLeft="@dimen/marginSurroundingStandard"
+                        android:paddingTop="@dimen/marginCenterStandard"
+                        android:paddingRight="@dimen/marginSurroundingStandard"
+                        android:text="@string/textView_productActivity_textNameProduct"
+                        android:textColor="@color/white" />
+
+                    <EditText
+                        android:id="@+id/editText_infoFactorActivity_nameProduct"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/textView_productActivity_textNameProduct" />
+
+
+
+
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/grey_500"
+                        android:paddingLeft="@dimen/marginSurroundingStandard"
+                        android:paddingTop="@dimen/marginCenterStandard"
+                        android:paddingRight="@dimen/marginSurroundingStandard"
+                        android:text="@string/textView_productActivity_textNumProduct"
+                        android:textColor="@color/white" />
+
+                    <EditText
+                        android:id="@+id/editText_infoFactorActivity_numProduct"
+                        android:text=""
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="numberDecimal"
+                        android:hint="@string/textView_productActivity_textNumProduct" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/grey_500"
+                        android:paddingLeft="@dimen/marginSurroundingStandard"
+                        android:paddingTop="@dimen/marginCenterStandard"
+                        android:paddingRight="@dimen/marginSurroundingStandard"
+                        android:text="@string/textView_productActivity_textUnitProduct"
+                        android:textColor="@color/white" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/marginCenterStandard"
+                        android:layout_marginBottom="@dimen/marginCenterStandard"
+                        android:orientation="horizontal">
+
+                        <Spinner
+                            android:id="@+id/spinner_productActivity_spinnerSelectUnit"
+                            android:layout_width="0dp"
+                            android:layout_height="30dp"
+                            android:layout_weight="1"
+                            android:gravity="center_vertical" />
+
+                        <androidx.cardview.widget.CardView
+                            android:id="@+id/cardView_productActivity_btnAddUnit"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_margin="@dimen/marginCenterStandard"
+                            app:cardBackgroundColor="@color/SecondaryColor"
+                            app:cardCornerRadius="5px">
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                app:srcCompat="@drawable/icon_add_white"
+                                tools:ignore="VectorDrawableCompat" />
+
+                        </androidx.cardview.widget.CardView>
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/textView_productActivity_txtNumAndUnitProduct"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:gravity="center"
+                        android:layout_marginBottom="@dimen/marginSurroundingStandard"
+                        style="@style/text_red_large"
+                        tools:text="1 کیلوگرم" />
+
+
+
+
+
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/grey_500"
+                        android:paddingLeft="@dimen/marginSurroundingStandard"
+                        android:paddingTop="@dimen/marginCenterStandard"
+                        android:paddingRight="@dimen/marginSurroundingStandard"
+                        android:text="@string/textView_productActivity_textOnePriceProduct"
+                        android:textColor="@color/white" />
+
+                    <EditText
+                        android:id="@+id/editText_infoFactorActivity_onePriceProduct"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:hint="@string/textView_productActivity_textOnePriceProduct" />
+
+                    <TextView
+                        android:id="@+id/textView_productActivity_txtOnePriceProduct"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:gravity="center"
+                        android:layout_marginBottom="@dimen/marginSurroundingStandard"
+                        style="@style/text_red_large"
+                        tools:text="100,000 تومان" />
+
+
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/grey_500"
+                        android:paddingLeft="@dimen/marginSurroundingStandard"
+                        android:paddingTop="@dimen/marginCenterStandard"
+                        android:paddingRight="@dimen/marginSurroundingStandard"
+                        android:text="@string/textView_productActivity_textOffPriceProduct"
+                        android:textColor="@color/white" />
+
+                    <EditText
+                        android:id="@+id/editText_infoFactorActivity_offPriceProduct"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:hint="@string/textView_productActivity_textOffPriceProduct" />
+
+                    <TextView
+                        android:id="@+id/textView_productActivity_txtOffPriceProduct"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:gravity="center"
+                        android:layout_marginBottom="@dimen/marginSurroundingStandard"
+                        style="@style/text_red_large"
+                        tools:text="100,000 تومان" />
+
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/grey_500"
+                        android:paddingLeft="@dimen/marginSurroundingStandard"
+                        android:paddingTop="@dimen/marginCenterStandard"
+                        android:paddingRight="@dimen/marginSurroundingStandard"
+                        android:text="@string/textView_productActivity_textTotalPriceProduct"
+                        android:textColor="@color/white" />
+
+                    <TextView
+                        android:id="@+id/textView_productActivity_txtTotalPriceProduct"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:gravity="center"
+                        android:layout_marginBottom="@dimen/marginSurroundingStandard"
+                        style="@style/text_red_large"
+                        tools:text="100,000 تومان" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</RelativeLayout>

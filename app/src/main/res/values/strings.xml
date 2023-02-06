@@ -173,6 +173,7 @@
     <string name="textView_infoFactorActivity_textAddressCustomer"> آدرس خریدار </string>
 
     <string name="textView_infoFactorActivity_titleFormProducts"> کالاها </string>
+    <string name="button_infoFactorActivity_btnAddProduct"> کالا جدید </string>
     <string name="textView_infoFactorActivity_headerNumRow"> # </string>
     <string name="textView_infoFactorActivity_headerNameProduct"> کالا </string>
     <string name="textView_infoFactorActivity_headerNumProduct"> تعداد </string>
@@ -181,5 +182,21 @@
     <string name="textView_infoFactorActivity_footerTotalPriceProducts"> جمع کل </string>
 
     <string name="textView_infoFactorActivity_titleFormDescription"> توضیحات </string>
+
+
+    <!--==========================================================================================-->
+    <!-- product activity -->
+    <!--==========================================================================================-->
+    <string name="textView_productActivity_titlePage"> ویرایش/افزودن کالا </string>
+    <string name="button_productActivity_btnAddFactor"> ثبت </string>
+    <string name="button_productActivity_btnCancelAddFactor"> لغو </string>
+
+    <string name="textView_productActivity_titleInsertProduct"> مشخصات کالا را وارد نمایید </string>
+    <string name="textView_productActivity_textNameProduct"> نام کالا </string>
+    <string name="textView_productActivity_textNumProduct"> تعداد </string>
+    <string name="textView_productActivity_textUnitProduct"> واحد </string>
+    <string name="textView_productActivity_textOnePriceProduct"> قیمت واحد </string>
+    <string name="textView_productActivity_textOffPriceProduct"> تخفیف </string>
+    <string name="textView_productActivity_textTotalPriceProduct"> جمع کل </string>
 
 </resources>
