@@ -15,10 +15,12 @@ import Room.Models.UserStoreModel;
 public interface IInfoFactorContract {
 
     interface InfoFactorView extends BaseView {
+        void onGetInfoFactorSelected(String customerName, String customerPhone , String customerAddress , String description);
         void onGetListStoreClient( ArrayAdapter<String> arrayAdapter);
         void onGetInfoStoreSelected(String storeName , String StorePhone , String StoreAddress);
         void onGetListStores(RecyclerViewItemProductsInFactor recyclerViewItemProductsInFactor , LinearLayoutManager linearLayoutManager);
         void onGetTotalPriceProduct(String totalPrice);
+        void onRequestFactorAndProducts();
     }
 
     interface InfoFactorPresenter extends BasePresenter<IInfoFactorContract.InfoFactorView> {
@@ -29,6 +31,8 @@ public interface IInfoFactorContract {
 
         void onGoToAddProductActivity();
         void getResultInfoProductActivity(int requestCode , int resultCode , Intent data);
+
+        void onInsertFactorAndProducts(String storeName , String customerName , String customerPhone , String customerAddress , String description);
     }
 
 }

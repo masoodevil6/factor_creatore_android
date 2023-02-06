@@ -91,7 +91,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
     @Override
     public void goToAddNewFactor() {
-        _intentBetweenActivity.goToAddFactorActivity(0);
+        _intentBetweenActivity.goToAddFactorActivityForResult(0 , _activity);
     }
 
 
@@ -131,6 +131,14 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
         fragmentTransaction.commit();
 
         _view.getDataItemTabFragment(tabNum , grey , blue);
+    }
+
+
+    @Override
+    public void getResultInfoFactorActivity(int requestCode, int resultCode) {
+        if (requestCode == Variables.REQUEST_CODE_ADD_FACTOR_ACTIVITY && resultCode == Activity.RESULT_OK){
+
+        }
     }
 
 

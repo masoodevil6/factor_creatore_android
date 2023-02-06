@@ -45,6 +45,7 @@ public class IntentBetweenActivity {
 
 
 
+
     public void goToLoginActivityForResult(Activity activity){
         Intent intent = new Intent(context , LoginActivity.class);
         goToActivityForResult(intent , activity , Variables.REQUEST_CODE_LOGIN_ACTIVITY);
@@ -57,12 +58,17 @@ public class IntentBetweenActivity {
 
 
 
-    public void goToAddFactorActivity(long factorId){
+
+    public void goToAddFactorActivityForResult(long factorId, Activity activity){
         Intent intent = new Intent(context , InfoFactorActivity.class);
         intent.putExtra("factorId" , factorId);
-        goToActivity(intent);
+        goToActivityForResult(intent ,activity , Variables.REQUEST_CODE_ADD_FACTOR_ACTIVITY);
     }
-
+    public void goBackHomeFromInfoFactorActivityForResult(Activity activity){
+        Intent intent = new Intent(context , HomeActivity.class);
+        activity.setResult(Activity.RESULT_OK , intent);
+        activity.finish();
+    }
 
 
 

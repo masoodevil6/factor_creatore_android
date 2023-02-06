@@ -164,6 +164,14 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
     }
 
     @Override
+    public void onGetInfoFactorSelected(String customerName, String customerPhone, String customerAddress, String description) {
+        _nameCustomer.setText(customerName);
+        _phoneCustomer.setText(customerPhone);
+        _addressCustomer.setText(customerAddress);
+        _description.setText(description);
+    }
+
+    @Override
     public void onGetListStoreClient(ArrayAdapter<String> arrayAdapter) {
         _spinnerSelectStore.setAdapter(arrayAdapter);
     }
@@ -186,8 +194,6 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
         _totalPriceProduct.setText(totalPrice);
     }
 
-
-
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -195,6 +201,16 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
         _infoFactorPresenter.getResultInfoProductActivity(requestCode , resultCode , data);
     }
 
+    @Override
+    public void onRequestFactorAndProducts() {
+        _infoFactorPresenter.onInsertFactorAndProducts(
+                _spinnerSelectStore.getSelectedItem().toString() ,
+                _nameCustomer.getText().toString() ,
+                _phoneCustomer.getText().toString() ,
+                _addressCustomer.getText().toString() ,
+                _description.getText().toString()
+        );
+    }
 
     @Override
     protected void onDestroy() {

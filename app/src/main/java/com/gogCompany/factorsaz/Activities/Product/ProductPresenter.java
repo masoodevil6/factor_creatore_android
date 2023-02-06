@@ -68,8 +68,6 @@ public class ProductPresenter extends ProductModel implements IProductContract.P
                     String.valueOf(_productModel.getFactorProductPrice())  ,
                     String.valueOf(_productModel.getFactorProductOff())
             );
-
-
         }
 
     }

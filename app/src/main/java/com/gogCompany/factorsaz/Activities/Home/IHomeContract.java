@@ -1,5 +1,6 @@
 package com.gogCompany.factorsaz.Activities.Home;
 
+import android.content.Intent;
 import android.view.animation.Animation;
 
 import com.gogCompany.factorsaz.Activities.Splash.ISplashContract;
@@ -15,6 +16,8 @@ public interface IHomeContract {
 
         void setupTabLayoutAndPagerAdapter(HomeViewPagerAdapter homeViewPagerAdapter);
         void getDataItemTabFragment(int tabNum , int ColorItemNotSelected , int ColorItemSelected);
+
+
     }
 
     interface HomePresenter extends BasePresenter<IHomeContract.HomeView> {
@@ -33,6 +36,8 @@ public interface IHomeContract {
         boolean goToOnlineFactorsFragment();
         boolean goToOfflineFactorsFragment();
         void showTabSelected(int tabNum);
+
+        void getResultInfoFactorActivity(int requestCode , int resultCode);
     }
 
 }

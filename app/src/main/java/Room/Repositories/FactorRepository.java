@@ -42,18 +42,17 @@ public class FactorRepository extends BaseRepository<FactorModel , IFactorDao> i
         if (factor.getFactorStoreId() > 0){
 
             UserStoreModel store = getInfoStoreSelected(factor.getFactorStoreId());
-            if (store != null)
-            {
-                factor.setFactorResNum(String.valueOf(Helpers.GenerateRandomNum()));
+            if (store != null) {
                 factor.setFactorStoreName(store.getStoreName());
                 factor.setFactorStorePhone(store.getStorePhone());
                 factor.setFactorStoreAddress(store.getStoreAddress());
+            }
 
-                id = _dao.InsertResult(factor);
-                for (FactorProductModel product: products){
-                    product.setFactorId(id);
-                    LocalContext.factorProductRepository(context).InsertResult(product);
-                }
+            factor.setFactorResNum(String.valueOf(Helpers.GenerateRandomNum()));
+            id = _dao.InsertResult(factor);
+            for (FactorProductModel product: products){
+                product.setFactorId(id);
+                LocalContext.factorProductRepository(context).InsertResult(product);
             }
 
         }
@@ -70,17 +69,13 @@ public class FactorRepository extends BaseRepository<FactorModel , IFactorDao> i
 
         if (factorInfo != null){
             if (factor.getFactorStoreId() > 0){
-               UserStoreModel store =  LocalContext.userStoreRepository(context).GetResult(factor.getFactorStoreId());
 
+               UserStoreModel store =  LocalContext.userStoreRepository(context).GetResult(factor.getFactorStoreId());
                 if (store != null)
                 {
                     factor.setFactorStoreName(store.getStoreName());
                     factor.setFactorStorePhone(store.getStorePhone());
                     factor.setFactorStoreAddress(store.getStoreAddress());
-                }
-                else
-                {
-                    return 0;
                 }
 
                 for (FactorProductModel product: ListProduct){
