@@ -4,9 +4,9 @@ import android.content.Context;
 
 import com.gogCompany.factorsaz.Core.BaseModel;
 
-public class OfflineFactorsModel extends BaseModel {
+public class OnlineFactorModel extends BaseModel {
 
-    public OfflineFactorsModel(Context context) {
+    public OnlineFactorModel(Context context) {
         super(context);
     }
 }

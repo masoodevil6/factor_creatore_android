@@ -1,14 +1,83 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".Activities.Home.Fragments.Online.OfflineFactorsFragment">
+    tools:context=".Activities.Home.Fragments.Offline.OfflineFactorsFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layoutDirection="rtl">
+
+        <EditText
+            android:id="@+id/editText_fragmentOfflineFactor_editTextSearchResNum"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:hint="@string/textView_homeActivity_hintSearchFactor" />
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardView_fragmentOfflineFactor_btnSearchFactor"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_margin="@dimen/marginCenterStandard"
+            app:cardBackgroundColor="@color/SecondaryColor"
+            app:cardCornerRadius="5px">
+
+            <ImageView
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_margin="5dp"
+                app:srcCompat="@drawable/icon_search_white"
+                tools:ignore="VectorDrawableCompat" />
+
+        </androidx.cardview.widget.CardView>
+
+    </LinearLayout>
 
 
-    <TextView
+    <LinearLayout
+        android:id="@+id/linearLayout_fragmentOfflineActivity_layoutOfflineFactors"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:text="offline" />
+        android:visibility="visible"
+        android:layout_marginVertical="@dimen/marginSurroundingStandard"
+        android:layout_marginHorizontal="@dimen/marginCenterStandard"
+        android:orientation="vertical">
 
-</FrameLayout>
+        <include layout="@layout/custom_layout_header_factors_table" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView_fragmentOfflineActivity_listOfflineFactors"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/grey_200" />
+
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/linearLayout_fragmentOfflineActivity_layoutProgressSearch"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ProgressBar
+            android:layout_centerVertical="true"
+            android:layout_centerHorizontal="true"
+            android:gravity="center_horizontal|center_vertical"
+            style="?android:attr/progressBarStyleInverse"
+            android:layout_gravity="center_vertical|center_horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+    </FrameLayout>
+
+
+
+
+</LinearLayout>

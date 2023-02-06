@@ -1,0 +1,19 @@
+package com.gogCompany.factorsaz.Activities.Home.Fragments.Offline;
+
+import androidx.recyclerview.widget.LinearLayoutManager;
+
+import com.gogCompany.factorsaz.Core.BasePresenter;
+import com.gogCompany.factorsaz.Core.BaseView;
+import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOfflineFactor;
+import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemStores;
+
+public interface IOfflineFactorsContract {
+
+    interface OfflineFactorView extends BaseView {
+        void onGetListOfflineFactors(RecyclerViewItemOfflineFactor recyclerViewItemOfflineFactor , LinearLayoutManager linearLayoutManager);
+    }
+
+    interface OfflineFactorPresenter extends BasePresenter<IOfflineFactorsContract.OfflineFactorView> {
+
+    }
+}

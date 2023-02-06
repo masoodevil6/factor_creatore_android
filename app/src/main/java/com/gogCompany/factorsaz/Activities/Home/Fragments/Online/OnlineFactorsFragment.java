@@ -10,28 +10,23 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import com.gogCompany.factorsaz.Activities.Home.Fragments.Offline.OnlineFactorsPresenter;
 import com.gogCompany.factorsaz.R;
 
 
-public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsContract.OfflineFactorView {
+public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsContract.OnlineFactorView {
 
-    IOfflineFactorsContract.OfflineFactorPresenter _offlineFactorPresenter;
-    View _View;
+    IOnlineFactorsContract.OnlineFactorPresenter _onlineFactorPresenter;
 
-    public OfflineFactorsFragment() {
+    View _view;
+    public OnlineFactorsFragment() {
         // Required empty public constructor
     }
 
-
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        _View = inflater.inflate(R.layout.fragment_offline_factors, container, false);
-        return _View;
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        _view = inflater.inflate(R.layout.fragment_online_factors, container, false);
+        return _view;
     }
-
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
@@ -41,21 +36,21 @@ public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsC
         preparationMVP();
     }
 
-
     private void castViews() {
 
     }
 
     private void preparationMVP() {
-        _offlineFactorPresenter = new OfflineFactorPresenter(getContext());
-        _offlineFactorPresenter.onAttach(this);
+        _onlineFactorPresenter = new OnlineFactorsPresenter(getContext());
+        _onlineFactorPresenter.onAttach(this);
     }
 
 
     @Override
     public void onDestroyView() {
-        _offlineFactorPresenter.onDetach();
+        _onlineFactorPresenter.onDetach();
         super.onDestroyView();
     }
+
 
 }

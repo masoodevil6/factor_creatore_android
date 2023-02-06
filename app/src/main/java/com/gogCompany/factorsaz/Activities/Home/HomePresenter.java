@@ -8,8 +8,8 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.Lifecycle;
 
-import com.gogCompany.factorsaz.Activities.Home.Fragments.Offline.OnlineFactorsFragment;
-import com.gogCompany.factorsaz.Activities.Home.Fragments.Online.OfflineFactorsFragment;
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Online.OnlineFactorsFragment;
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Offline.OfflineFactorsFragment;
 import com.gogCompany.factorsaz.Adapters.HomeViewPagerAdapter;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.R;

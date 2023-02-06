@@ -1,4 +1,4 @@
-package com.gogCompany.factorsaz.Activities.Home.Fragments.Offline;
+package com.gogCompany.factorsaz.Activities.Home.Fragments.Online;
 
 import com.gogCompany.factorsaz.Core.BasePresenter;
 import com.gogCompany.factorsaz.Core.BaseView;

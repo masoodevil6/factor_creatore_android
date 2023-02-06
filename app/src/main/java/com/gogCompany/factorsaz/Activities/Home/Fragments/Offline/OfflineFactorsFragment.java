@@ -1,0 +1,89 @@
+package com.gogCompany.factorsaz.Activities.Home.Fragments.Offline;
+
+import android.os.Build;
+import android.os.Bundle;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
+import androidx.cardview.widget.CardView;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+
+import com.gogCompany.factorsaz.R;
+import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOfflineFactor;
+
+
+public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsContract.OfflineFactorView {
+
+    IOfflineFactorsContract.OfflineFactorPresenter _offlineFactorPresenter;
+    View _view;
+
+    RecyclerView _listOfflineFactors;
+    EditText _editTextSearchResNum;
+    CardView _btnSearchFactor;
+    LinearLayout _layoutOfflineFactors;
+    FrameLayout _layoutProgressSearch;
+
+    public OfflineFactorsFragment() {
+        // Required empty public constructor
+    }
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        _view = inflater.inflate(R.layout.fragment_offline_factors, container, false);
+        return _view;
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        castViews();
+        preparationMVP();
+        actionPage();
+    }
+
+
+    private void castViews() {
+        _listOfflineFactors = (RecyclerView) _view.findViewById(R.id.recyclerView_fragmentOfflineActivity_listOfflineFactors);
+        _editTextSearchResNum = (EditText) _view.findViewById(R.id.editText_fragmentOfflineFactor_editTextSearchResNum);
+        _btnSearchFactor = (CardView) _view.findViewById(R.id.cardView_fragmentOfflineFactor_btnSearchFactor);
+        _layoutOfflineFactors = (LinearLayout) _view.findViewById(R.id.linearLayout_fragmentOfflineActivity_layoutOfflineFactors);
+        _layoutProgressSearch = (FrameLayout) _view.findViewById(R.id.linearLayout_fragmentOfflineActivity_layoutProgressSearch);
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+    private void preparationMVP() {
+        _offlineFactorPresenter = new OfflineFactorPresenter(getContext() , getActivity());
+        _offlineFactorPresenter.onAttach(this);
+    }
+
+    private void actionPage() {
+
+    }
+
+    @Override
+    public void onGetListOfflineFactors(RecyclerViewItemOfflineFactor recyclerViewItemOfflineFactor, LinearLayoutManager linearLayoutManager) {
+        _listOfflineFactors.setLayoutManager(linearLayoutManager);
+        _listOfflineFactors.setAdapter(recyclerViewItemOfflineFactor);
+    }
+
+    @Override
+    public void onDestroyView() {
+        _offlineFactorPresenter.onDetach();
+        super.onDestroyView();
+    }
+
+
+}

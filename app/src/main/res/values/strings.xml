@@ -58,6 +58,13 @@
     <string name="textView_homeActivity_tabOnline"> انلاین </string>
     <string name="textView_homeActivity_btnGoToAddFactor"> فاکتور جدید </string>
 
+    <string name="textView_homeActivity_hintSearchFactor"> جستجو شماره رزرو </string>
+
+    <string name="textView_homeActivity_txtHeaderResNum"> شماره رزرو </string>
+    <string name="textView_homeActivity_txtHeaderCustomerName"> خریدار </string>
+    <string name="textView_homeActivity_txtHeaderDateCreated"> تاریخ </string>
+    <string name="textView_homeActivity_txtHeaderOption"> تنظیمات </string>
+
 
     <!--==========================================================================================-->
     <!-- login activity -->
