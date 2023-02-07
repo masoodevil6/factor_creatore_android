@@ -17,7 +17,7 @@ public interface IBaseRepository<T> {
 
     T GetResult(long resultId);
 
-    boolean InsertResult(T Result);
+    long InsertResult(T Result);
 
     boolean UpdateResult(T Result);
 

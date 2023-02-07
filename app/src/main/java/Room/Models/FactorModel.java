@@ -25,9 +25,9 @@ public class FactorModel   {
     private long formId;
 
     @ColumnInfo(name = "created_at")
-    private long factorDateCreate;
+    private String factorDateCreate;
     @ColumnInfo(name = "updated_at")
-    private long factorDateUpdate;
+    private String factorDateUpdate;
 
     @ColumnInfo(name = "res_num")
     private String factorResNum;
@@ -70,19 +70,19 @@ public class FactorModel   {
         this.formId = formId;
     }
 
-    public long getFactorDateCreate() {
+    public String getFactorDateCreate() {
         return factorDateCreate;
     }
 
-    public void setFactorDateCreate(long factorDateCreate) {
+    public void setFactorDateCreate(String factorDateCreate) {
         this.factorDateCreate = factorDateCreate;
     }
 
-    public long getFactorDateUpdate() {
+    public String getFactorDateUpdate() {
         return factorDateUpdate;
     }
 
-    public void setFactorDateUpdate(long factorDateUpdate) {
+    public void setFactorDateUpdate(String factorDateUpdate) {
         this.factorDateUpdate = factorDateUpdate;
     }
 

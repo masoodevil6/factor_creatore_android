@@ -15,6 +15,8 @@ import Room.Models.UserStoreModel;
 
 public class ProductModel extends BaseModel {
 
+    IProductContract.ProductView _view;
+
     IProductUnitRepository _productUnitRepository;
     OnGetListUnitsClient _onGetListUnitsClient;
 

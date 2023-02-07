@@ -29,7 +29,7 @@ import Room.Models.UserStoreModel;
 
 public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorContract.InfoFactorPresenter {
 
-    IInfoFactorContract.InfoFactorView _view;
+
     ButtonSubmitData _buttonSubmitData;
     PopUpWindowMassage _popUpWindowMassage;
     IntentBetweenActivity _intentBetweenActivity;
@@ -304,8 +304,8 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
         setOnSaveFactorAndProductsClient(_factor, _listProducts,
                 new OnSaveFactorAndProductsClient() {
                     @Override
-                    public void onSaveFactor() {
-                        _intentBetweenActivity.goBackHomeFromInfoFactorActivityForResult(_activity);
+                    public void onSaveFactor(long factorId) {
+                        _intentBetweenActivity.goBackHomeFromInfoFactorActivityForResult(factorId , _activity);
                     }
 
                     @Override

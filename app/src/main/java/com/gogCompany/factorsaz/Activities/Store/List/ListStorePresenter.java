@@ -19,7 +19,6 @@ import Room.Models.UserStoreModel;
 
 public class ListStorePresenter extends ListStoreModel implements IListStoreContract.ListStorePresenter{
 
-    IListStoreContract.ListStoreView _view;
     DialogConfirmDelete _dialogConfirmDelete;
     IntentBetweenActivity _intentBetweenActivity;
     PopUpWindowMassage _popUpWindowMassage;

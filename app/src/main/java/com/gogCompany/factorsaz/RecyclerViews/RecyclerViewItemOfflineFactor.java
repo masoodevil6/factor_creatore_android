@@ -1,6 +1,7 @@
 package com.gogCompany.factorsaz.RecyclerViews;
 
 import android.content.Context;
+import android.os.Build;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -8,11 +9,23 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.github.mfathi91.time.PersianDate;
+import com.github.mfathi91.time.PersianDateTime;
 import com.gogCompany.factorsaz.R;
 
+import java.sql.Timestamp;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.TemporalAccessor;
+import java.util.Date;
 import java.util.List;
+import java.util.TimeZone;
 
 import Room.Models.FactorModel;
 import Room.Models.FactorProductModel;
@@ -36,6 +49,7 @@ public class RecyclerViewItemOfflineFactor extends RecyclerView.Adapter<Recycler
         return new ItemOfflineFactorViewHolder(view);
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     public void onBindViewHolder(@NonNull ItemOfflineFactorViewHolder holder, int position) {
         FactorModel factorModel = _listOfflineFactor.get(position);
@@ -43,6 +57,7 @@ public class RecyclerViewItemOfflineFactor extends RecyclerView.Adapter<Recycler
         holder._txtNameResNum.setText(factorModel.getFactorResNum());
         holder._txtCustomerName.setText(factorModel.getFactorCustomerName());
         holder._txtDateCreatedAt.setText(String.valueOf(factorModel.getFactorDateCreate()));
+        holder._txtDateCreatedAt.setText(factorModel.getFactorDateCreate());
 
         holder._btnDeleteFactor.setOnClickListener(new View.OnClickListener() {
             @Override

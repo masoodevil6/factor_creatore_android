@@ -15,10 +15,8 @@ import com.gogCompany.factorsaz.R;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 
-public class SplashPresenter extends SplashModel
-        implements ISplashContract.SplashPresenter {
+public class SplashPresenter extends SplashModel implements ISplashContract.SplashPresenter {
 
-    ISplashContract.SplashView _view;
     Context _context;
     BroadCastCheckInternet _broadCastCheckInternet;
     PopUpWindowMassage _popUpWindowMassage;

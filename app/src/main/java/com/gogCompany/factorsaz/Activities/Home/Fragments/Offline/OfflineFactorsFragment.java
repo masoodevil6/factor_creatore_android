@@ -104,6 +104,6 @@ public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsC
 
     //// =========================================
     public void getOfflineFactor(){
-        _offlineFactorPresenter.getOfflineFactor(_editTextSearchResNum.getText().toString());
+        _offlineFactorPresenter.getOfflineFactor(!(_editTextSearchResNum.getText().toString().equals("")) ? _editTextSearchResNum.getText().toString() : "");
     }
 }

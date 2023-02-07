@@ -18,12 +18,13 @@ import Room.Models.UserStoreModel;
 
 public class InfoFactorModel extends BaseModel {
 
+    IInfoFactorContract.InfoFactorView _view;
+
     IUserStoreRepository _userStoreRepository;
     IFactorRepository _iFactorRepository;
     OnGetFactorAndProductsClient _onGetFactorAndProductsClient;
     OnGetListStoresClient _onGetListStoresClient;
     OnSaveFactorAndProductsClient _onSaveFactorAndProductsClient;
-
 
     Context _context;
     public InfoFactorModel(Context context) {
@@ -33,7 +34,6 @@ public class InfoFactorModel extends BaseModel {
         _userStoreRepository = LocalContext.userStoreRepository(context);
         _iFactorRepository = LocalContext.factorRepository(context);
     }
-
 
     protected void setOnGetFactorAndProductsClient(long factorId , OnGetFactorAndProductsClient onGetFactorAndProductsClient){
         _onGetFactorAndProductsClient = onGetFactorAndProductsClient;
@@ -62,7 +62,7 @@ public class InfoFactorModel extends BaseModel {
         if (factor.getFactorId() > 0){
             try {
                 _iFactorRepository.updateInfoFactor(factor , products);
-                _onSaveFactorAndProductsClient.onSaveFactor();
+                _onSaveFactorAndProductsClient.onSaveFactor(factor.getFactorId());
             }
             catch (Exception e){
                 _onSaveFactorAndProductsClient.onError(Helpers.getPublicErrorResponse(_context));
@@ -70,8 +70,8 @@ public class InfoFactorModel extends BaseModel {
         }
         else {
             try {
-                _iFactorRepository.insertInfoFactor(factor , products);
-                _onSaveFactorAndProductsClient.onSaveFactor();
+                long factorId = _iFactorRepository.insertInfoFactor(factor , products);
+                _onSaveFactorAndProductsClient.onSaveFactor(factorId);
             }
             catch (Exception e){
                 _onSaveFactorAndProductsClient.onError(Helpers.getPublicErrorResponse(_context));
@@ -87,7 +87,7 @@ public class InfoFactorModel extends BaseModel {
     }
 
     public interface OnSaveFactorAndProductsClient {
-        void onSaveFactor();
+        void onSaveFactor(long factorId);
         void onError(String errorMsg);
     }
 

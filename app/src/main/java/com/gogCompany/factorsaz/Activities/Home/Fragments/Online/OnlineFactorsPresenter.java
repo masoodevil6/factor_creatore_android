@@ -4,7 +4,7 @@ import android.content.Context;
 
 public class OnlineFactorsPresenter extends OnlineFactorModel implements IOnlineFactorsContract.OnlineFactorPresenter {
 
-    IOnlineFactorsContract.OnlineFactorView _view;
+
 
     Context _context;
     public OnlineFactorsPresenter(Context context){

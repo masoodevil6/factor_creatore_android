@@ -15,6 +15,8 @@ import Room.Models.UserStoreModel;
 
 public class ListStoreModel extends BaseModel {
 
+    IListStoreContract.ListStoreView _view;
+
     IUserStoreRepository _userStoreRepository;
     OnGetListStoresClient _onGetListStoresClient;
     OnDeleteStoreClient _onDeleteStoreClient;

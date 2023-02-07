@@ -19,7 +19,6 @@ import Room.Models.FactorModel;
 
 public class OfflineFactorPresenter extends OfflineFactorsModel implements IOfflineFactorsContract.OfflineFactorPresenter {
 
-    IOfflineFactorsContract.OfflineFactorView _view;
     PopUpWindowMassage _popUpWindowMassage;
     IntentBetweenActivity _intentBetweenActivity;
     DialogConfirmDelete _dialogConfirmDelete;
@@ -96,6 +95,7 @@ public class OfflineFactorPresenter extends OfflineFactorsModel implements IOffl
                 new OnDeleteFactorClient() {
                     @Override
                     public void OnSuccess() {
+                        _dialogConfirmDelete.DismisDialog();
                         getOfflineFactor(_resNum);
                     }
 

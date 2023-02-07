@@ -64,8 +64,9 @@ public class IntentBetweenActivity {
         intent.putExtra("factorId" , factorId);
         goToActivityForResult(intent ,activity , Variables.REQUEST_CODE_ADD_FACTOR_ACTIVITY);
     }
-    public void goBackHomeFromInfoFactorActivityForResult(Activity activity){
+    public void goBackHomeFromInfoFactorActivityForResult(long factorId , Activity activity){
         Intent intent = new Intent(context , HomeActivity.class);
+        intent.putExtra("factorId" , factorId);
         activity.setResult(Activity.RESULT_OK , intent);
         activity.finish();
     }

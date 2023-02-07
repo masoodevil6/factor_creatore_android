@@ -13,6 +13,8 @@ import Room.Models.UserStoreModel;
 
 public class InfoStoreModel extends BaseModel {
 
+    IInfoStoreContract.InfoStoreView _view;
+
     IUserStoreRepository _userStoreRepository;
     OnGetInfoStore _onGetInfoStore;
     OnAddOrEditInfoStore _onAddOrEditInfoStore;

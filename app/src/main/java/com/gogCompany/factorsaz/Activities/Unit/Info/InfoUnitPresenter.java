@@ -16,7 +16,7 @@ import Room.Models.ProductUnitModel;
 
 public class InfoUnitPresenter extends InfoUnitModel implements IInfoUnitContract.InfoUnitPresenter{
 
-    IInfoUnitContract.InfoUnitView _view;
+
     ButtonSubmitData _buttonSubmitData;
     PopUpWindowMassage _popUpWindowMassage;
     IntentBetweenActivity _intentBetweenActivity;

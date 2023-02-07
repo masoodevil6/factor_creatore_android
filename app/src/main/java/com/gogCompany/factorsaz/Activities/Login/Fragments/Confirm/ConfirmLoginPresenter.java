@@ -20,7 +20,6 @@ import Retrofit.Models.Login.RegisterEmailOrPhoneClientModel;
 
 public class ConfirmLoginPresenter extends ConfirmLoginModel implements IConfirmLoginContract.ConfirmLoginPresenter {
 
-    IConfirmLoginContract.ConfirmLoginView _view;
     Context _context;
     ButtonSubmitData _buttonSubmitData;
     ButtonSubmitData _buttonResendOtpCodeData;

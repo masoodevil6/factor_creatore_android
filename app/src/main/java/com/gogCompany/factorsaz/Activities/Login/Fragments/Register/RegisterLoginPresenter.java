@@ -11,12 +11,11 @@ import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
 
 import Retrofit.Models.Login.RegisterEmailOrPhoneClientModel;
+import retrofit2.Call;
 
 public class RegisterLoginPresenter extends RegisterLoginModel
         implements IRegisterLoginContract.RegisterLoginPresenter {
 
-
-    IRegisterLoginContract.RegisterLoginView _view;
     Context _context;
     ButtonSubmitData _buttonSubmitData;
     PopUpWindowMassage _popUpWindowMassage;

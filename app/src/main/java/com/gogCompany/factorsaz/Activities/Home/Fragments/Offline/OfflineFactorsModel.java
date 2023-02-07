@@ -15,6 +15,8 @@ import Room.Models.FactorProductModel;
 
 public class OfflineFactorsModel extends BaseModel {
 
+    IOfflineFactorsContract.OfflineFactorView _view;
+
     IFactorRepository _iFactorRepository;
     OnGetListFactorClient _onGetListFactorClient;
     OnDeleteFactorClient _onDeleteFactorClient;

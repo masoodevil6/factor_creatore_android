@@ -18,10 +18,11 @@ import Room.Models.ProductUnitModel;
 
 public class ListUnitModel extends BaseModel {
 
+    IListUnitContract.ListUnitView _view;
+
     IProductUnitRepository _productUnitRepository;
     OnGetListProductUnitClient _onGetListProductUnitClient;
     OnDeleteProductUnitClient _onDeleteProductUnitClient;
-
 
     Context _context;
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)

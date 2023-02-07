@@ -19,7 +19,6 @@ import Room.Models.ProductUnitModel;
 
 public class ListUnitPresenter extends ListUnitModel implements IListUnitContract.ListUnitPresenter {
 
-    IListUnitContract.ListUnitView _view;
     DialogConfirmDelete _dialogConfirmDelete;
     IntentBetweenActivity _intentBetweenActivity;
     PopUpWindowMassage _popUpWindowMassage;

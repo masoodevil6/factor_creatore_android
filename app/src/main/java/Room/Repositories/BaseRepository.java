@@ -32,13 +32,12 @@ public class BaseRepository<TModel , T extends IBaseDao> implements IBaseReposit
     }
 
     @Override
-    public boolean InsertResult(TModel Result) {
+    public long InsertResult(TModel Result) {
         try{
-            _dao.InsertResult(Result);
-            return true;
+            return _dao.InsertResult(Result);
         }
         catch (Exception e){
-            return false;
+            return 0;
         }
     }
 

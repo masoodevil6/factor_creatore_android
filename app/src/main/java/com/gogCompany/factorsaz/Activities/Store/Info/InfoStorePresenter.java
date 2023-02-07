@@ -16,7 +16,6 @@ import Room.Models.UserStoreModel;
 
 public class InfoStorePresenter extends InfoStoreModel implements IInfoStoreContract.InfoStorePresenter {
 
-    IInfoStoreContract.InfoStoreView _view;
     ButtonSubmitData _buttonSubmitData;
     PopUpWindowMassage _popUpWindowMassage;
     IntentBetweenActivity _intentBetweenActivity;

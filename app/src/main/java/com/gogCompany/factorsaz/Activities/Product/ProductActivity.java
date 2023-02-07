@@ -121,7 +121,7 @@ public class ProductActivity extends AppCompatActivity
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 _productPresenter.OnChangeTextUnitProduct(
-                        !_numProduct.getText().toString().equals("") ?  Double.parseDouble(_numProduct.getText().toString()) : 0,
+                        getDoubleValueNumProduct(),
                         parent.getItemAtPosition(position).toString()
                 );
             }
@@ -196,7 +196,7 @@ public class ProductActivity extends AppCompatActivity
     public void OnRequestFinishDataProduct() {
         _productPresenter.OnFinishAllDataProduct(
                 _nameProduct.getText().toString() ,
-                !_numProduct.getText().toString().equals("")  ?  Double.parseDouble(_numProduct.getText().toString()) : 0,
+                getDoubleValueNumProduct(),
                 _spinnerSelectUnit.getSelectedItem().toString() ,
                 !_onePriceProduct.getText().toString().equals("")  ?  Long.parseLong(_onePriceProduct.getText().toString()) : 0,
                 !_offPriceProduct.getText().toString().equals("") ?  Long.parseLong(_offPriceProduct.getText().toString()) : 0
@@ -212,7 +212,7 @@ public class ProductActivity extends AppCompatActivity
     @Override
     public void onTextChanged(CharSequence s, int start, int before, int count) {
         _productPresenter.OnChangeTextNumOrOneOrOffOrTotalProduct(
-                !_numProduct.getText().toString().equals("")  ?  Double.parseDouble(_numProduct.getText().toString()) : 0,
+                getDoubleValueNumProduct(),
                 _spinnerSelectUnit.getSelectedItem().toString() ,
                 !_onePriceProduct.getText().toString().equals("")  ?  Long.parseLong(_onePriceProduct.getText().toString()) : 0,
                 !_offPriceProduct.getText().toString().equals("")  ?  Long.parseLong(_offPriceProduct.getText().toString()) : 0
@@ -229,5 +229,19 @@ public class ProductActivity extends AppCompatActivity
     protected void onDestroy() {
         _productPresenter.onDetach();
         super.onDestroy();
+    }
+
+
+    //// ========================
+    private double getDoubleValueNumProduct(){
+        String num = _numProduct.getText().toString();
+        Double numDouble = 0d;
+        if (num.equals(".")){
+            numDouble = 0.0d;
+        }
+        else{
+            numDouble = !num.equals("") ?  Double.parseDouble(num) : 0;
+        }
+        return numDouble;
     }
 }

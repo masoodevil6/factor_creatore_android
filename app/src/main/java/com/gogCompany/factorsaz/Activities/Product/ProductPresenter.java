@@ -23,7 +23,6 @@ import Room.Models.ProductUnitModel;
 
 public class ProductPresenter extends ProductModel implements IProductContract.ProductPresenter{
 
-    IProductContract.ProductView _view;
     ButtonSubmitData _buttonSubmitData;
     PopUpWindowMassage _popUpWindowMassage;
     IntentBetweenActivity _intentBetweenActivity;

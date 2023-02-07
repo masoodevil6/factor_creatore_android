@@ -13,12 +13,14 @@ import Room.Models.ProductUnitModel;
 
 public class InfoUnitModel extends BaseModel {
 
-    Context _context;
+    IInfoUnitContract.InfoUnitView _view;
+
     IProductUnitRepository _productUnitRepository;
 
     OnGetInfoProductUnit _onGetInfoProductUnit;
     OnAddOrEditInfoProductUnit _onAddOrEditInfoProductUnit;
 
+    Context _context;
     public InfoUnitModel(Context context) {
         super(context);
         _context = context;

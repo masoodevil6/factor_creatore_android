@@ -18,6 +18,8 @@ import retrofit2.Response;
 public class ConfirmLoginModel extends BaseModel {
 
     private IApiLoginRequest _apiLoginRequest;
+    IConfirmLoginContract.ConfirmLoginView _view;
+
     OnSendConfirmDataClient _onSendConfirmDataClient;
     OnReSendOtpCodeClient _onReSendOtpCodeClient;
     Context _context;
@@ -30,27 +32,42 @@ public class ConfirmLoginModel extends BaseModel {
     protected void setOnSendConfirmDataClient(String token , String otpCode , OnSendConfirmDataClient onSendConfirmDataClient){
         _onSendConfirmDataClient = onSendConfirmDataClient;
 
-        _apiLoginRequest.ConfirmLoginClient("Bearer " + token , otpCode).enqueue(new Callback<ConfirmLoginClientModel>() {
-            @Override
-            public void onResponse(Call<ConfirmLoginClientModel> call, Response<ConfirmLoginClientModel> response) {
-                ConfirmLoginClientModel result = response.body();
-                if (result!= null && result.isStatus() && result.isValid()){
-                    setupDataLogin(result.getInputLogin() , token);
-                    _onSendConfirmDataClient.onRegisterFinish();
-                }
-                else if (result!= null){
-                    _onSendConfirmDataClient.onError(result.getMsg());
-                }
-                else{
-                    _onSendConfirmDataClient.onError(Helpers.getPublicErrorResponse(_context));
-                }
-            }
+        if (Helpers.isInternetConnection(_context)){
 
-            @Override
-            public void onFailure(Call<ConfirmLoginClientModel> call, Throwable t) {
-                _onSendConfirmDataClient.onError(Helpers.getPublicErrorResponse(_context));
+            _apiLoginRequest.ConfirmLoginClient("Bearer " + token , otpCode).enqueue(new Callback<ConfirmLoginClientModel>() {
+                @Override
+                public void onResponse(Call<ConfirmLoginClientModel> call, Response<ConfirmLoginClientModel> response) {
+                    if (_view != null){
+                        ConfirmLoginClientModel result = response.body();
+                        if (result!= null && result.isStatus() && result.isValid()){
+                            setupDataLogin(result.getInputLogin() , token);
+                            _onSendConfirmDataClient.onRegisterFinish();
+                        }
+                        else if (result!= null){
+                            _onSendConfirmDataClient.onError(result.getMsg());
+                        }
+                        else{
+                            _onSendConfirmDataClient.onError(Helpers.getPublicErrorResponse(_context));
+                        }
+                    }
+
+                }
+
+                @Override
+                public void onFailure(Call<ConfirmLoginClientModel> call, Throwable t) {
+                    if (_view != null){
+                        _onSendConfirmDataClient.onError(Helpers.getPublicErrorResponse(_context));
+                    }
+                }
+            });
+
+        }
+        else {
+            if (_view != null){
+                _onSendConfirmDataClient.onError(Helpers.getPublicErrorNotExistInternet(_context));
             }
-        });
+        }
+
     }
 
     public interface OnSendConfirmDataClient{
@@ -64,26 +81,39 @@ public class ConfirmLoginModel extends BaseModel {
     public void setOnReSendOtpCodeClient(String token ,OnReSendOtpCodeClient onReSendOtpCodeClient){
         _onReSendOtpCodeClient = onReSendOtpCodeClient;
 
-        _apiLoginRequest.ResendMessageTokenClientModel("Bearer " + token ).enqueue(new Callback<RegisterEmailOrPhoneClientModel>() {
-            @Override
-            public void onResponse(Call<RegisterEmailOrPhoneClientModel> call, Response<RegisterEmailOrPhoneClientModel> response) {
-                RegisterEmailOrPhoneClientModel result = response.body();
-                if (result!= null && result.isValid() && !result.getToken().equals("")){
-                    _onReSendOtpCodeClient.onRegisterFinish(result);
-                }
-                else if (result!= null){
-                    _onReSendOtpCodeClient.onError(result.getMsg());
-                }
-                else{
-                    _onReSendOtpCodeClient.onError(Helpers.getPublicErrorResponse(_context));
-                }
-            }
+        if (Helpers.isInternetConnection(_context)){
 
-            @Override
-            public void onFailure(Call<RegisterEmailOrPhoneClientModel> call, Throwable t) {
-                _onReSendOtpCodeClient.onError(Helpers.getPublicErrorResponse(_context));
+            _apiLoginRequest.ResendMessageTokenClientModel("Bearer " + token ).enqueue(new Callback<RegisterEmailOrPhoneClientModel>() {
+                @Override
+                public void onResponse(Call<RegisterEmailOrPhoneClientModel> call, Response<RegisterEmailOrPhoneClientModel> response) {
+                    if (_view != null){
+                        RegisterEmailOrPhoneClientModel result = response.body();
+                        if (result!= null && result.isValid() && !result.getToken().equals("")){
+                            _onReSendOtpCodeClient.onRegisterFinish(result);
+                        }
+                        else if (result!= null){
+                            _onReSendOtpCodeClient.onError(result.getMsg());
+                        }
+                        else{
+                            _onReSendOtpCodeClient.onError(Helpers.getPublicErrorResponse(_context));
+                        }
+                    }
+                }
+
+                @Override
+                public void onFailure(Call<RegisterEmailOrPhoneClientModel> call, Throwable t) {
+                    if (_view != null){
+                        _onReSendOtpCodeClient.onError(Helpers.getPublicErrorResponse(_context));
+                    }
+                }
+            });
+
+        }
+        else {
+            if (_view != null){
+                _onReSendOtpCodeClient.onError(Helpers.getPublicErrorNotExistInternet(_context));
             }
-        });
+        }
     }
 
 

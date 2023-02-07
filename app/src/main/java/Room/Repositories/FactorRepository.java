@@ -1,6 +1,9 @@
 package Room.Repositories;
 
 import android.content.Context;
+import android.os.Build;
+
+import androidx.annotation.RequiresApi;
 
 import java.util.List;
 
@@ -36,6 +39,7 @@ public class FactorRepository extends BaseRepository<FactorModel , IFactorDao> i
     }
 
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     public long insertInfoFactor(FactorModel factor, List<FactorProductModel> products) {
         long id = 0;
@@ -47,6 +51,9 @@ public class FactorRepository extends BaseRepository<FactorModel , IFactorDao> i
                 factor.setFactorStorePhone(store.getStorePhone());
                 factor.setFactorStoreAddress(store.getStoreAddress());
             }
+
+            factor.setFactorDateCreate(Helpers.getPersianDateTimeNow());
+            factor.setFactorDateUpdate(Helpers.getPersianDateTimeNow());
 
             factor.setFactorResNum(String.valueOf(Helpers.GenerateRandomNum()));
             id = _dao.InsertResult(factor);
@@ -60,6 +67,7 @@ public class FactorRepository extends BaseRepository<FactorModel , IFactorDao> i
     }
 
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     public long updateInfoFactor(FactorModel factor, List<FactorProductModel> products) {
 
@@ -77,6 +85,8 @@ public class FactorRepository extends BaseRepository<FactorModel , IFactorDao> i
                     factor.setFactorStorePhone(store.getStorePhone());
                     factor.setFactorStoreAddress(store.getStoreAddress());
                 }
+
+                factor.setFactorDateUpdate(Helpers.getPersianDateTimeNow());
 
                 for (FactorProductModel product: ListProduct){
                     LocalContext.factorProductRepository(context).DeleteResult(product);

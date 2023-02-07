@@ -5,6 +5,7 @@ import android.util.Log;
 
 import com.gogCompany.factorsaz.Core.BaseModel;
 
+import Public.Helpers;
 import Public.Variables;
 import Retrofit.APIs.IApiFactorRequest;
 import Retrofit.APIs.IApiLoginRequest;
@@ -17,6 +18,8 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class SplashModel extends BaseModel {
+
+    ISplashContract.SplashView _view;
 
     private IApiLoginRequest _apiLoginRequest;
     OnGetStateLoginClient _onGetStateLoginClient;
@@ -33,15 +36,19 @@ public class SplashModel extends BaseModel {
         _apiLoginRequest.checkTokenAndEmail().enqueue(new Callback<CheckTokenAndEmailModel>() {
             @Override
             public void onResponse(Call<CheckTokenAndEmailModel> call, Response<CheckTokenAndEmailModel> response) {
-                CheckTokenAndEmailModel result = response.body();
-                if (result!= null && result.isStatus() && result.isValid()){
-                    setClientEmailConnected();
+                if (_view != null){
+                    CheckTokenAndEmailModel result = response.body();
+                    if (result!= null && result.isStatus() && result.isValid()){
+                        setClientEmailConnected();
+                    }
+                    onGetStateLoginClient.onCheckedFinish();
                 }
-                onGetStateLoginClient.onCheckedFinish();
             }
             @Override
             public void onFailure(Call<CheckTokenAndEmailModel> call, Throwable t) {
-                onGetStateLoginClient.onCheckedFinish();
+                if (_view != null){
+                    onGetStateLoginClient.onCheckedFinish();
+                }
             }
         });
     }

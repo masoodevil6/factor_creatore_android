@@ -243,7 +243,7 @@ public class HomeActivity extends AppCompatActivity
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         _homePresenter.getResultLoginActivity(requestCode , resultCode);
-        _homePresenter.getResultInfoFactorActivity(requestCode , resultCode);
+        _homePresenter.getResultInfoFactorActivity(requestCode , resultCode , data);
     }
 
     @Override

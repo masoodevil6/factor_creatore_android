@@ -2,6 +2,7 @@ package com.gogCompany.factorsaz.Activities.Home;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.os.Handler;
 
 import androidx.fragment.app.FragmentManager;
@@ -20,7 +21,7 @@ import static com.gogCompany.factorsaz.Core.G.ClientEmail;
 
 public class HomePresenter extends HomeModel implements IHomeContract.HomePresenter {
 
-    IHomeContract.HomeView _view;
+
     IntentBetweenActivity _intentBetweenActivity;
 
     HomeViewPagerAdapter _homeViewPagerAdapter;
@@ -135,9 +136,10 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
 
     @Override
-    public void getResultInfoFactorActivity(int requestCode, int resultCode) {
+    public void getResultInfoFactorActivity(int requestCode, int resultCode , Intent data) {
         if (requestCode == Variables.REQUEST_CODE_ADD_FACTOR_ACTIVITY && resultCode == Activity.RESULT_OK){
             _offlineFactorsFragment.getOfflineFactor();
+            _intentBetweenActivity.goToAddFactorActivityForResult(data.getExtras().getLong("factorId") , _activity);
         }
     }
 
