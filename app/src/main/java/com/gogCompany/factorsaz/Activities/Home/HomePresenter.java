@@ -137,7 +137,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     @Override
     public void getResultInfoFactorActivity(int requestCode, int resultCode) {
         if (requestCode == Variables.REQUEST_CODE_ADD_FACTOR_ACTIVITY && resultCode == Activity.RESULT_OK){
-
+            _offlineFactorsFragment.getOfflineFactor();
         }
     }
 

@@ -70,7 +70,24 @@ public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsC
     }
 
     private void actionPage() {
+        _btnSearchFactor.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                getOfflineFactor();
+            }
+        });
+    }
 
+    @Override
+    public void loadingGetData() {
+        _layoutOfflineFactors.setVisibility(View.GONE);
+        _layoutProgressSearch.setVisibility(View.VISIBLE);
+    }
+
+    @Override
+    public void finishLoadingData() {
+        _layoutOfflineFactors.setVisibility(View.VISIBLE);
+        _layoutProgressSearch.setVisibility(View.GONE);
     }
 
     @Override
@@ -85,5 +102,8 @@ public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsC
         super.onDestroyView();
     }
 
-
+    //// =========================================
+    public void getOfflineFactor(){
+        _offlineFactorPresenter.getOfflineFactor(_editTextSearchResNum.getText().toString());
+    }
 }

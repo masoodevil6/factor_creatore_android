@@ -10,10 +10,12 @@ import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemStores;
 public interface IOfflineFactorsContract {
 
     interface OfflineFactorView extends BaseView {
+        void loadingGetData();
+        void finishLoadingData();
         void onGetListOfflineFactors(RecyclerViewItemOfflineFactor recyclerViewItemOfflineFactor , LinearLayoutManager linearLayoutManager);
     }
 
     interface OfflineFactorPresenter extends BasePresenter<IOfflineFactorsContract.OfflineFactorView> {
-
+        void getOfflineFactor(String resNum);
     }
 }

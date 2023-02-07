@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -21,6 +22,7 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.Spinner;
@@ -32,7 +34,8 @@ import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemProductsInFactor;
 import Public.Variables;
 import Room.Models.UserStoreModel;
 
-public class InfoFactorActivity extends AppCompatActivity implements IInfoFactorContract.InfoFactorView{
+public class InfoFactorActivity extends AppCompatActivity implements IInfoFactorContract.InfoFactorView  , View.OnClickListener
+{
 
     IInfoFactorContract.InfoFactorPresenter _infoFactorPresenter;
     long _factorId =0;
@@ -42,7 +45,12 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
     RelativeLayout _btnAddProduct , _btnCancelAddFactor;
     CardView _btnAddStore;
     Button _btnExportFactor;
-    LinearLayout _layoutExportFactor;
+    LinearLayout _layoutExportFactor ,
+            _btnShowFormStore , _formStore ,
+            _btnShowFormCustomer , _formCustomer ,
+            _btnShowFormDescription , _formDescription ,
+            _btnShowFormProducts , _formProducts;
+    ImageView _iconOpenFormStore , _iconOpenFormCustomer , _iconOpenFormDescription , _iconOpenFormProduct;
     TextView _txtResNum , _nameStore , _phoneStore , _addressStore , _totalPriceProduct;
     Spinner _spinnerSelectStore;
     EditText _nameCustomer , _phoneCustomer , _addressCustomer , _description;
@@ -89,6 +97,22 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
         _btnAddProduct = (RelativeLayout) findViewById(R.id.relativeLayout_infoFactorActivity_btnAddProduct);
         _listProducts = (RecyclerView) findViewById(R.id.recyclerView_infoFactorActivity_listProducts);
         _totalPriceProduct = (TextView) findViewById(R.id.textView_footerCustomLayout_totalPriceProduct);
+
+        _btnShowFormStore = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_btnShowFormStore);
+        _iconOpenFormStore = (ImageView) findViewById(R.id.imageView_infoFactorActivity_iconOpenFormStore);
+        _formStore = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_formStore);
+
+        _btnShowFormCustomer = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_btnShowFormCustomer);
+        _iconOpenFormCustomer = (ImageView) findViewById(R.id.imageView_infoFactorActivity_iconOpenFormCustomer);
+        _formCustomer = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_formCustomer);
+
+        _btnShowFormDescription = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_btnShowFormDescription);
+        _iconOpenFormDescription = (ImageView) findViewById(R.id.imageView_infoFactorActivity_iconOpenFormDescription);
+        _formDescription = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_formDescription);
+
+        _btnShowFormProducts = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_btnShowFormProducts);
+        _iconOpenFormProduct = (ImageView) findViewById(R.id.imageView_infoFactorActivity_iconOpenFormProduct);
+        _formProducts = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_formProducts);
 
         _btnAddFactor = (View) findViewById(R.id.button_infoFactorActivity_btnAddFactor);
         _btnCancelAddFactor = (RelativeLayout) findViewById(R.id.relativeLayout_infoFactorActivity_btnCancelAddFactor);
@@ -141,30 +165,114 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
             }
         });
 
-        _btnAddStore.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                _infoFactorPresenter.onGoToAddStoreFroResult();
-            }
-        });
+        _btnShowFormStore.setOnClickListener(this);
+        _btnShowFormCustomer.setOnClickListener(this);
+        _btnShowFormDescription.setOnClickListener(this);
+        _btnShowFormProducts.setOnClickListener(this);
 
-        _btnAddProduct.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                _infoFactorPresenter.onGoToAddProductActivity();
-            }
-        });
+        _btnCancelAddFactor.setOnClickListener(this);
+        _btnAddProduct.setOnClickListener(this);
+        _btnAddStore.setOnClickListener(this);
+    }
 
-        _btnCancelAddFactor.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
+
+    @SuppressLint("NonConstantResourceId")
+    @Override
+    public void onClick(View v) {
+        int itemId = v.getId();
+        switch (itemId){
+            case R.id.linearLayout_infoFactorActivity_btnShowFormStore:
+                _infoFactorPresenter.onRequestOpenTabStore();
+                break;
+            case R.id.linearLayout_infoFactorActivity_btnShowFormCustomer:
+                _infoFactorPresenter.onRequestOpenTabCustomer();
+                break;
+            case R.id.linearLayout_infoFactorActivity_btnShowFormDescription:
+                _infoFactorPresenter.onRequestOpenTabDescription();
+                break;
+            case R.id.linearLayout_infoFactorActivity_btnShowFormProducts:
+                _infoFactorPresenter.onRequestOpenTabProducts();
+                break;
+
+            case R.id.relativeLayout_infoFactorActivity_btnCancelAddFactor:
                 onBackPressed();
-            }
-        });
+                break;
+            case R.id.relativeLayout_infoFactorActivity_btnAddProduct:
+                _infoFactorPresenter.onGoToAddProductActivity();
+                break;
+            case R.id.cardView_infoFactorActivity_btnAddStore:
+                _infoFactorPresenter.onGoToAddStoreFroResult();
+                break;
+        }
+    }
+
+    public void closeAllTabs(Drawable iconClose){
+        _formStore.setVisibility(View.GONE);
+        _iconOpenFormStore.setBackground(iconClose);
+        _formCustomer.setVisibility(View.GONE);
+        _iconOpenFormCustomer.setBackground(iconClose);
+        _formDescription.setVisibility(View.GONE);
+        _iconOpenFormDescription.setBackground(iconClose);
+        _formProducts.setVisibility(View.GONE);
+        _iconOpenFormProduct.setBackground(iconClose);
     }
 
     @Override
-    public void onGetInfoFactorSelected(String customerName, String customerPhone, String customerAddress, String description) {
+    public void onOpenTabStore(boolean opening, Drawable iconClose , Drawable iconOpen) {
+        closeAllTabs(iconClose);
+        _formStore.setVisibility(View.VISIBLE);
+        _iconOpenFormStore.setBackground(iconOpen);
+        /*if (opening){
+            _formStore.setVisibility(View.VISIBLE);
+        }
+        else{
+            _formStore.setVisibility(View.GONE);
+        }*/
+    }
+
+    @Override
+    public void onOpenTabCustomer(boolean opening, Drawable iconClose , Drawable iconOpen) {
+        closeAllTabs(iconClose);
+        _formCustomer.setVisibility(View.VISIBLE);
+        _iconOpenFormCustomer.setBackground(iconOpen);
+        /*if (opening){
+            _formCustomer.setVisibility(View.VISIBLE);
+        }
+        else{
+            _formCustomer.setVisibility(View.GONE);
+        }*/
+    }
+
+    @Override
+    public void onOpenTabDescription(boolean opening, Drawable iconClose , Drawable iconOpen) {
+        closeAllTabs(iconClose);
+        _formDescription.setVisibility(View.VISIBLE);
+        _iconOpenFormDescription.setBackground(iconOpen);
+        /*if (opening){
+            _formDescription.setVisibility(View.VISIBLE);
+        }
+        else{
+            _formDescription.setVisibility(View.GONE);
+        }*/
+    }
+
+    @Override
+    public void onOpenTabProducts(boolean opening, Drawable iconClose , Drawable iconOpen) {
+        closeAllTabs(iconClose);
+        _formProducts.setVisibility(View.VISIBLE);
+        _iconOpenFormProduct.setBackground(iconOpen);
+        /*if (opening){
+            _formProducts.setVisibility(View.VISIBLE);
+        }
+        else{
+            _formProducts.setVisibility(View.GONE);
+        }*/
+    }
+
+
+    @Override
+    public void onGetInfoFactorSelected(String resNum ,String customerName, String customerPhone, String customerAddress, String description) {
+        _txtResNum.setText(resNum);
         _nameCustomer.setText(customerName);
         _phoneCustomer.setText(customerPhone);
         _addressCustomer.setText(customerAddress);

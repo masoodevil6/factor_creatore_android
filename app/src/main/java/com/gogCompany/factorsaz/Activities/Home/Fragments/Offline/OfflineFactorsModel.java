@@ -4,6 +4,7 @@ import android.content.Context;
 
 import com.gogCompany.factorsaz.Core.BaseModel;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import Public.Helpers;
@@ -16,6 +17,7 @@ public class OfflineFactorsModel extends BaseModel {
 
     IFactorRepository _iFactorRepository;
     OnGetListFactorClient _onGetListFactorClient;
+    OnDeleteFactorClient _onDeleteFactorClient;
 
     Context _context;
     public OfflineFactorsModel(Context context) {
@@ -46,10 +48,25 @@ public class OfflineFactorsModel extends BaseModel {
         }
     }
 
+    protected void setOnDeleteFactorClient(long factorId, OnDeleteFactorClient onDeleteFactorClient){
+        _onDeleteFactorClient = onDeleteFactorClient;
+        try {
+            _iFactorRepository.DeleteResult(factorId);
+            _onDeleteFactorClient.OnSuccess();
+        }
+        catch (Exception e){
+            _onDeleteFactorClient.onError(Helpers.getPublicErrorResponse(_context));
+        }
+    }
 
 
     public interface OnGetListFactorClient {
         void onGetFactorAndProduct(List<FactorModel> factor);
+        void onError(String errorMsg);
+    }
+
+    public interface OnDeleteFactorClient {
+        void OnSuccess();
         void onError(String errorMsg);
     }
 

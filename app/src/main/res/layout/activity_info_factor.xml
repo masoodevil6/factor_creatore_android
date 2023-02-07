@@ -142,6 +142,7 @@
 
             </LinearLayout>
 
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -151,19 +152,42 @@
                 android:layoutDirection="rtl"
                 android:orientation="vertical">
 
-                <TextView
-                    style="@style/text_white_medium"
+                <LinearLayout
+                    android:id="@+id/linearLayout_infoFactorActivity_btnShowFormStore"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="@dimen/marginCenterStandard"
                     android:background="@color/grey_700"
-                    android:gravity="center_horizontal"
-                    android:text="@string/textView_infoFactorActivity_titleFormStore"
-                    android:textAlignment="center" />
+                    android:orientation="horizontal"
+                    android:padding="@dimen/marginCenterStandard">
+
+                    <TextView
+                        style="@style/text_white_medium"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:text="@string/textView_infoFactorActivity_titleFormStore"
+                        android:textAlignment="center" />
+
+                    <ImageView
+                        android:id="@+id/imageView_infoFactorActivity_iconOpenFormStore"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_marginLeft="@dimen/marginCenterStandard"
+                        android:layout_marginRight="@dimen/marginCenterStandard"
+                        android:background="@drawable/drawable_icon_arrow_close_white"
+                        android:layout_centerVertical="true"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentLeft="true"/>
+
+
+                </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/linearLayout_infoFactorActivity_formStore"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:visibility="gone"
                     android:layout_marginLeft="@dimen/marginCenterStandard"
                     android:layout_marginRight="@dimen/marginCenterStandard"
                     android:orientation="vertical">
@@ -266,6 +290,10 @@
 
             </LinearLayout>
 
+
+
+
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -275,21 +303,44 @@
                 android:layoutDirection="rtl"
                 android:orientation="vertical">
 
-                <TextView
-                    style="@style/text_white_medium"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="@dimen/marginCenterStandard"
-                    android:background="@color/grey_700"
-                    android:gravity="center_horizontal"
-                    android:text="@string/textView_infoFactorActivity_titleFormCustomer"
-                    android:textAlignment="center" />
 
                 <LinearLayout
+                    android:id="@+id/linearLayout_infoFactorActivity_btnShowFormCustomer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/grey_700"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/marginCenterStandard">
+
+                    <TextView
+                        style="@style/text_white_medium"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:text="@string/textView_infoFactorActivity_titleFormCustomer"
+                        android:textAlignment="center" />
+
+                    <ImageView
+                        android:id="@+id/imageView_infoFactorActivity_iconOpenFormCustomer"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_marginLeft="@dimen/marginCenterStandard"
+                        android:layout_marginRight="@dimen/marginCenterStandard"
+                        android:background="@drawable/drawable_icon_arrow_close_white"
+                        android:layout_centerVertical="true"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentLeft="true"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/linearLayout_infoFactorActivity_formCustomer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="@dimen/marginCenterStandard"
                     android:layout_marginRight="@dimen/marginCenterStandard"
+                    android:visibility="gone"
                     android:orientation="vertical">
 
                     <TextView
@@ -344,6 +395,10 @@
 
             </LinearLayout>
 
+
+
+
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -353,21 +408,43 @@
                 android:layoutDirection="rtl"
                 android:orientation="vertical">
 
-                <TextView
-                    style="@style/text_white_medium"
+                <LinearLayout
+                    android:id="@+id/linearLayout_infoFactorActivity_btnShowFormDescription"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="@dimen/marginCenterStandard"
                     android:background="@color/grey_700"
-                    android:gravity="center_horizontal"
-                    android:text="@string/textView_infoFactorActivity_titleFormDescription"
-                    android:textAlignment="center" />
+                    android:orientation="horizontal"
+                    android:padding="@dimen/marginCenterStandard">
+
+                    <TextView
+                        style="@style/text_white_medium"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:text="@string/textView_infoFactorActivity_titleFormDescription"
+                        android:textAlignment="center" />
+
+                    <ImageView
+                        android:id="@+id/imageView_infoFactorActivity_iconOpenFormDescription"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_marginLeft="@dimen/marginCenterStandard"
+                        android:layout_marginRight="@dimen/marginCenterStandard"
+                        android:background="@drawable/drawable_icon_arrow_close_white"
+                        android:layout_centerVertical="true"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentLeft="true"/>
+
+                </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/linearLayout_infoFactorActivity_formDescription"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="@dimen/marginCenterStandard"
                     android:layout_marginRight="@dimen/marginCenterStandard"
+                    android:visibility="gone"
                     android:orientation="vertical">
 
                     <EditText
@@ -380,6 +457,10 @@
 
             </LinearLayout>
 
+
+
+
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -389,17 +470,39 @@
                 android:layoutDirection="rtl"
                 android:orientation="vertical">
 
-                <TextView
-                    style="@style/text_white_medium"
+                <LinearLayout
+                    android:id="@+id/linearLayout_infoFactorActivity_btnShowFormProducts"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="@dimen/marginCenterStandard"
                     android:background="@color/grey_700"
-                    android:gravity="center_horizontal"
-                    android:text="@string/textView_infoFactorActivity_titleFormProducts"
-                    android:textAlignment="center" />
+                    android:orientation="horizontal"
+                    android:padding="@dimen/marginCenterStandard">
+
+                    <TextView
+                        style="@style/text_white_medium"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:text="@string/textView_infoFactorActivity_titleFormProducts"
+                        android:textAlignment="center" />
+
+                    <ImageView
+                        android:id="@+id/imageView_infoFactorActivity_iconOpenFormProduct"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_marginLeft="@dimen/marginCenterStandard"
+                        android:layout_marginRight="@dimen/marginCenterStandard"
+                        android:background="@drawable/icon_arrow_open_white"
+                        android:layout_centerVertical="true"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentLeft="true"/>
+
+                </LinearLayout>
+
 
                 <LinearLayout
+                    android:id="@+id/linearLayout_infoFactorActivity_formProducts"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="@dimen/marginCenterStandard"

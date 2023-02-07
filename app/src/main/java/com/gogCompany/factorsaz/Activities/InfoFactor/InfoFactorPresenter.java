@@ -3,6 +3,7 @@ package com.gogCompany.factorsaz.Activities.InfoFactor;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -38,6 +39,12 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
     List<FactorProductModel> _listProducts = new ArrayList<>();
     FactorModel _factor = new FactorModel();
 
+    Drawable _iconClose ,  _iconOpen;
+    boolean _isOpenStore = false;
+    boolean _isOpenCustomer = false;
+    boolean _isOpenDescription = false;
+    boolean _isOpenProducts = true;
+
     Context _context;
     Activity _activity;
     long _factorId =0;
@@ -47,6 +54,9 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
         _context = context;
         _activity = activity;
         _factorId = factorId;
+
+        _iconClose = (Drawable) _context.getDrawable(R.drawable.drawable_icon_arrow_close_white);
+        _iconOpen = (Drawable) _context.getDrawable(R.drawable.icon_arrow_open_white);
 
         _buttonSubmitData = new ButtonSubmitData(
                 btnAddFactor,
@@ -74,6 +84,59 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
         getListStoresClient();
     }
 
+    ////==============================================
+    //// open/close tabs
+    ////==============================================
+    @Override
+    public void onRequestOpenTabStore() {
+        if (_isOpenStore){
+            _view.onOpenTabStore(false , _iconClose , _iconOpen);
+            _isOpenStore = false;
+        }
+        else{
+            _view.onOpenTabStore(true, _iconClose , _iconOpen);
+            _isOpenStore = true;
+        }
+    }
+
+    @Override
+    public void onRequestOpenTabCustomer() {
+        if (_isOpenCustomer){
+            _view.onOpenTabCustomer(false, _iconClose , _iconOpen);
+            _isOpenCustomer = false;
+        }
+        else{
+            _view.onOpenTabCustomer(true, _iconClose , _iconOpen);
+            _isOpenCustomer = true;
+        }
+    }
+
+    @Override
+    public void onRequestOpenTabDescription() {
+        if (_isOpenDescription){
+            _view.onOpenTabDescription(false, _iconClose , _iconOpen);
+            _isOpenDescription = false;
+        }
+        else{
+            _view.onOpenTabDescription(true, _iconClose , _iconOpen);
+            _isOpenDescription = true;
+        }
+    }
+
+    @Override
+    public void onRequestOpenTabProducts() {
+        if (_isOpenProducts){
+            _view.onOpenTabProducts(false, _iconClose , _iconOpen);
+            _isOpenProducts = false;
+        }
+        else{
+            _view.onOpenTabProducts(true, _iconClose , _iconOpen);
+            _isOpenProducts = true;
+        }
+    }
+
+
+
 
     ////==============================================
     //// info factor and products
@@ -84,6 +147,7 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
             public void onGetFactorAndProduct(FactorModel factor, List<FactorProductModel> products) {
                 _factor = factor;
                 _view.onGetInfoFactorSelected(
+                        factor.getFactorResNum() ,
                         factor.getFactorCustomerName() ,
                         factor.getFactorCustomerPhone() ,
                         factor.getFactorCustomerAddress() ,
@@ -142,6 +206,8 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
         }
     }
 
+
+
     @Override
     public void onGetTitleStoreSelected(String titleStore) {
         UserStoreModel itemStore = getStoreSelected(titleStore);
@@ -161,9 +227,6 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
             getListStoresClient();
         }
     }
-
-
-
 
 
     ////==============================================

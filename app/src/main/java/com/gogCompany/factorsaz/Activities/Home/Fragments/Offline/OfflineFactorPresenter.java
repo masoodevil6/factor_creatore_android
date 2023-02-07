@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
+import com.gogCompany.factorsaz.Publics.Views.DialogConfirmDelete;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOfflineFactor;
 
@@ -21,6 +22,9 @@ public class OfflineFactorPresenter extends OfflineFactorsModel implements IOffl
     IOfflineFactorsContract.OfflineFactorView _view;
     PopUpWindowMassage _popUpWindowMassage;
     IntentBetweenActivity _intentBetweenActivity;
+    DialogConfirmDelete _dialogConfirmDelete;
+
+    String _resNum="";
 
     Context _context;
     Activity _activity;
@@ -32,6 +36,7 @@ public class OfflineFactorPresenter extends OfflineFactorsModel implements IOffl
 
         _popUpWindowMassage = new PopUpWindowMassage(_context);
         _intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
+        _dialogConfirmDelete = new DialogConfirmDelete(context);
     }
 
     @Override
@@ -40,8 +45,11 @@ public class OfflineFactorPresenter extends OfflineFactorsModel implements IOffl
 
         getOfflineFactor("");
     }
+    @Override
+    public void getOfflineFactor(String resNum) {
+        _resNum = resNum;
 
-    private void getOfflineFactor(String resNum) {
+        _view.loadingGetData();
         setOnGetListFactorClient(resNum,
                 new OnGetListFactorClient() {
                     @Override
@@ -52,6 +60,7 @@ public class OfflineFactorPresenter extends OfflineFactorsModel implements IOffl
                     @Override
                     public void onError(String errorMsg) {
                         _popUpWindowMassage.showMassage(errorMsg);
+                        _view.finishLoadingData();
                     }
                 });
     }
@@ -63,15 +72,38 @@ public class OfflineFactorPresenter extends OfflineFactorsModel implements IOffl
                         new RecyclerViewItemOfflineFactor.OnClickItemOfflineFactor() {
                             @Override
                             public void onClickEditIcon(long factorId) {
-
+                                _intentBetweenActivity.goToAddFactorActivityForResult(factorId , _activity);
                             }
 
                             @Override
                             public void onClickDeleteIcon(long factorId) {
-
+                                _dialogConfirmDelete.show(factorId,
+                                        new DialogConfirmDelete.OnGetResultDeleteConfirm() {
+                                            @Override
+                                            public void doDelete(long requestId) {
+                                                _dialogConfirmDelete.ShowLoadingDialog();
+                                                deleteFactorSelected(requestId);
+                                            }
+                                        });
                             }
                         });
+        _view.finishLoadingData();
         _view.onGetListOfflineFactors(recyclerViewItemOfflineFactor , linearLayoutManager);
+    }
+
+    private void deleteFactorSelected(long factorId) {
+        setOnDeleteFactorClient(factorId,
+                new OnDeleteFactorClient() {
+                    @Override
+                    public void OnSuccess() {
+                        getOfflineFactor(_resNum);
+                    }
+
+                    @Override
+                    public void onError(String errorMsg) {
+                        _popUpWindowMassage.showMassage(errorMsg);
+                    }
+                });
     }
 
     @Override

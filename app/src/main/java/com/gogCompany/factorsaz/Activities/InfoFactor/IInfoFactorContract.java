@@ -1,6 +1,7 @@
 package com.gogCompany.factorsaz.Activities.InfoFactor;
 
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
 import android.widget.ArrayAdapter;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -15,7 +16,12 @@ import Room.Models.UserStoreModel;
 public interface IInfoFactorContract {
 
     interface InfoFactorView extends BaseView {
-        void onGetInfoFactorSelected(String customerName, String customerPhone , String customerAddress , String description);
+        void onOpenTabStore(boolean opening , Drawable iconClose , Drawable iconOpen);
+        void onOpenTabCustomer(boolean opening  , Drawable iconClose , Drawable iconOpen);
+        void onOpenTabDescription(boolean opening  , Drawable iconClose , Drawable iconOpen);
+        void onOpenTabProducts(boolean opening  , Drawable iconClose , Drawable iconOpen);
+
+        void onGetInfoFactorSelected(String resNum , String customerName, String customerPhone , String customerAddress , String description);
         void onGetListStoreClient( ArrayAdapter<String> arrayAdapter);
         void onGetInfoStoreSelected(String storeName , String StorePhone , String StoreAddress);
         void onGetListStores(RecyclerViewItemProductsInFactor recyclerViewItemProductsInFactor , LinearLayoutManager linearLayoutManager);
@@ -24,6 +30,11 @@ public interface IInfoFactorContract {
     }
 
     interface InfoFactorPresenter extends BasePresenter<IInfoFactorContract.InfoFactorView> {
+        void onRequestOpenTabStore();
+        void onRequestOpenTabCustomer();
+        void onRequestOpenTabDescription();
+        void onRequestOpenTabProducts();
+
         void onGetTitleStoreSelected(String titleUnit);
 
         void onGoToAddStoreFroResult();
