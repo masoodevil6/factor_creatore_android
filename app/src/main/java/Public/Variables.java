@@ -1,5 +1,7 @@
 package Public;
 
+import android.Manifest;
+
 public class Variables {
 
     public static final String Web = "http://192.168.1.5:8000/";
@@ -8,6 +10,13 @@ public class Variables {
 
     public static final String WebApi = Web+"api/";
     public static final String WebDownloadApps = Web + "/download-apps";
+
+    ////-------------------------------------------------------
+    public static final int REQUEST_CODE_PERMISSION_STORAGE=2000;
+    public static final String[] PERMISSION_STORAGE  = new String[]{
+            Manifest.permission.READ_EXTERNAL_STORAGE ,
+            Manifest.permission.WRITE_EXTERNAL_STORAGE
+    };
 
     ////-------------------------------------------------------
     public static final String LOG  = "log";

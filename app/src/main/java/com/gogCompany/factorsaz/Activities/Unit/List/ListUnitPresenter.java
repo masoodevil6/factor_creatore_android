@@ -58,12 +58,11 @@ public class ListUnitPresenter extends ListUnitModel implements IListUnitContrac
 
                     @Override
                     public void onClickDeleteIcon(long unitId) {
-                        _dialogConfirmDelete.show(unitId,
-                                new DialogConfirmDelete.OnGetResultDeleteConfirm() {
+                        _dialogConfirmDelete.show(new DialogConfirmDelete.OnGetResultDeleteConfirm() {
                                     @Override
-                                    public void doDelete(long requestId) {
+                                    public void doDelete() {
                                         _dialogConfirmDelete.ShowLoadingDialog();
-                                        setOnDeleteUnitItem(requestId);
+                                        setOnDeleteUnitItem(unitId);
                                     }
                                 });
                     }
@@ -82,14 +81,15 @@ public class ListUnitPresenter extends ListUnitModel implements IListUnitContrac
                 new OnDeleteProductUnitClient() {
                     @Override
                     public void onSuccess() {
-                        getListUnits();
                         _dialogConfirmDelete.ShowButtonDialog();
                         _dialogConfirmDelete.DismisDialog();
+                        getListUnits();
                     }
 
                     @Override
                     public void onError(String errorMsg) {
                         _popUpWindowMassage.showMassage(errorMsg);
+                        _dialogConfirmDelete.ShowButtonDialog();
                     }
                 });
     }

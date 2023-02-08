@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     package="com.gogCompany.factorsaz">
 
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
@@ -16,16 +18,33 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FactorSaz"
         android:usesCleartextTraffic="true">
-        <activity android:name=".Activities.Product.ProductActivity"></activity>
-        <activity android:name=".Activities.Store.Info.InfoStoreActivity" />
-        <activity android:name=".Activities.Store.List.ListStoreActivity" />
-        <activity android:name=".Activities.Unit.Info.InfoUnitActivity" />
-        <activity android:name=".Activities.Unit.List.ListUnitActivity" />
-        <activity android:name=".Activities.InfoFactor.InfoFactorActivity" />
-        <activity android:name=".Activities.Login.LoginActivity" />
-        <activity
-            android:name=".Activities.Home.HomeActivity"
-            android:screenOrientation="portrait" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths" />
+        </provider>
+
+
+
+        <service
+            android:name=".Services.DownloadService"
+            android:enabled="true"
+            android:exported="false"
+            tools:ignore="Instantiatable" />
+
+        <activity android:name=".Activities.Product.ProductActivity"  android:screenOrientation="portrait" />
+        <activity android:name=".Activities.Store.Info.InfoStoreActivity"  android:screenOrientation="portrait" />
+        <activity android:name=".Activities.Store.List.ListStoreActivity"  android:screenOrientation="portrait" />
+        <activity android:name=".Activities.Unit.Info.InfoUnitActivity"  android:screenOrientation="portrait" />
+        <activity android:name=".Activities.Unit.List.ListUnitActivity"  android:screenOrientation="portrait" />
+        <activity android:name=".Activities.InfoFactor.InfoFactorActivity"  android:screenOrientation="portrait" />
+        <activity android:name=".Activities.Login.LoginActivity"  android:screenOrientation="portrait" />
+        <activity android:name=".Activities.Home.HomeActivity" android:screenOrientation="portrait" />
         <activity
             android:name=".Activities.Splash.SplashActivity"
             android:exported="true"

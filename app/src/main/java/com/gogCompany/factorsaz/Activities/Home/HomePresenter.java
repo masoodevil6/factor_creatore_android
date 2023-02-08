@@ -75,6 +75,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
         if (requestCode == Variables.REQUEST_CODE_LOGIN_ACTIVITY && resultCode == Activity.RESULT_OK){
             _view.readyItemMainMenu();
             _view.readyItemDrawerMenus();
+            _onlineFactorsFragment.onSelectFragment();
         }
     }
 
@@ -82,6 +83,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     public void logoutClient() {
         exitFromPanelClient();
         _view.readyItemMainMenu();
+        _onlineFactorsFragment.onSelectFragment();
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
@@ -98,7 +100,18 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
     private void readyFragmentsTab() {
         _offlineFactorsFragment = new OfflineFactorsFragment();
-        _onlineFactorsFragment = new OnlineFactorsFragment();
+        _onlineFactorsFragment = new OnlineFactorsFragment(new OnlineFactorsFragment.OnGetFunc() {
+            @Override
+            public void onUnauthenticated() {
+                _view.readyItemDrawerMenus();
+                _view.readyItemMainMenu();
+            }
+
+            @Override
+            public void gotoLogin() {
+                goToLoginActivity();
+            }
+        });
         _homeViewPagerAdapter.addFragmentInList(_offlineFactorsFragment);
         _homeViewPagerAdapter.addFragmentInList(_onlineFactorsFragment);
         _view.setupTabLayoutAndPagerAdapter(_homeViewPagerAdapter);
@@ -118,6 +131,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     public boolean goToOnlineFactorsFragment() {
         if (true){
             showTabSelected(1);
+            _onlineFactorsFragment.onSelectFragment();
             return true;
         }
         return false;

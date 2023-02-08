@@ -27,8 +27,8 @@ public class PopUpWindowMassage {
 
     int durationPopupWindow = 5000;
     private PopupWindow popupWindow;
-    @SuppressLint("StaticFieldLeak")
-    private static View view ;
+
+    private  View view ;
     @SuppressLint("StaticFieldLeak")
     private static PopUpWindowMassage popUpWindowMassage;
 
@@ -78,7 +78,7 @@ public class PopUpWindowMassage {
 
     public void preparePopUpWindowMassage(String massageId , String message , Boolean showBtn){
         boolean existId = checkExistMassageIdInList(massageId);
-        if (!existId){
+        if (!existId && !message.equals("")){
             new Handler().postDelayed(new Runnable() {
                 public void run() {
                     popupWindow.showAtLocation(view, Gravity.BOTTOM, 0, 200);

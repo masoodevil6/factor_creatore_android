@@ -4,12 +4,14 @@ import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Build;
+import android.os.Environment;
 
 import androidx.annotation.RequiresApi;
 
 import com.github.mfathi91.time.PersianDate;
 import com.gogCompany.factorsaz.R;
 
+import java.io.File;
 import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -25,6 +27,9 @@ public class Helpers {
     }
 
 
+    public static String getUnauthenticatedResponse(Context context){
+        return context.getString(R.string.Errors_notUnauthenticated);
+    }
     public static String getPublicErrorResponse(Context context){
         return context.getString(R.string.Errors_getErrorInResponse);
     }
@@ -56,4 +61,17 @@ public class Helpers {
         NetworkInfo activeNetworkInfo = connectivityManager.getActiveNetworkInfo();
         return activeNetworkInfo != null && activeNetworkInfo.isConnected();
     }
+
+    public static boolean checkExistFile(String fileName) {
+        File file = Helpers.getFileInDownloadDirection(fileName);
+        if(file.exists()){
+            return true;
+        }
+        return false;
+    }
+
+    public static File getFileInDownloadDirection(String fileName){
+        return new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), fileName);
+    }
+
 }

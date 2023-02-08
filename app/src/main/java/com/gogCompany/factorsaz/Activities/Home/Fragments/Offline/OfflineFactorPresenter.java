@@ -76,12 +76,12 @@ public class OfflineFactorPresenter extends OfflineFactorsModel implements IOffl
 
                             @Override
                             public void onClickDeleteIcon(long factorId) {
-                                _dialogConfirmDelete.show(factorId,
+                                _dialogConfirmDelete.show(
                                         new DialogConfirmDelete.OnGetResultDeleteConfirm() {
                                             @Override
-                                            public void doDelete(long requestId) {
+                                            public void doDelete() {
                                                 _dialogConfirmDelete.ShowLoadingDialog();
-                                                deleteFactorSelected(requestId);
+                                                deleteFactorSelected(factorId);
                                             }
                                         });
                             }
@@ -95,6 +95,7 @@ public class OfflineFactorPresenter extends OfflineFactorsModel implements IOffl
                 new OnDeleteFactorClient() {
                     @Override
                     public void OnSuccess() {
+                        _dialogConfirmDelete.ShowButtonDialog();
                         _dialogConfirmDelete.DismisDialog();
                         getOfflineFactor(_resNum);
                     }
@@ -102,6 +103,7 @@ public class OfflineFactorPresenter extends OfflineFactorsModel implements IOffl
                     @Override
                     public void onError(String errorMsg) {
                         _popUpWindowMassage.showMassage(errorMsg);
+                        _dialogConfirmDelete.ShowButtonDialog();
                     }
                 });
     }

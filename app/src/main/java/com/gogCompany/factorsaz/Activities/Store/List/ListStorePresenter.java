@@ -56,12 +56,12 @@ public class ListStorePresenter extends ListStoreModel implements IListStoreCont
 
                             @Override
                             public void onClickDeleteIcon(long storeId) {
-                                _dialogConfirmDelete.show(storeId,
+                                _dialogConfirmDelete.show(
                                         new DialogConfirmDelete.OnGetResultDeleteConfirm() {
                                             @Override
-                                            public void doDelete(long requestId) {
+                                            public void doDelete() {
                                                 _dialogConfirmDelete.ShowLoadingDialog();
-                                                set_onDeleteStoreClient(requestId);
+                                                set_onDeleteStoreClient(storeId);
                                             }
                                         });
                             }
@@ -81,14 +81,15 @@ public class ListStorePresenter extends ListStoreModel implements IListStoreCont
                 new OnDeleteStoreClient() {
                     @Override
                     public void onSuccess() {
-                        getListStores();
                         _dialogConfirmDelete.ShowButtonDialog();
                         _dialogConfirmDelete.DismisDialog();
+                        getListStores();
                     }
 
                     @Override
                     public void onError(String errorMsg) {
                         _popUpWindowMassage.showMassage(errorMsg);
+                        _dialogConfirmDelete.ShowButtonDialog();
                     }
                 });
     }

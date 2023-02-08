@@ -267,10 +267,10 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
 
                     @Override
                     public void onClickDeleteIcon(FactorProductModel productModel  ,int position) {
-                        _dialogConfirmDelete.show(position,
+                        _dialogConfirmDelete.show(
                                 new DialogConfirmDelete.OnGetResultDeleteConfirm() {
                                     @Override
-                                    public void doDelete(long requestId) {
+                                    public void doDelete() {
                                         _listProducts.remove(productModel);
                                         _dialogConfirmDelete.DismisDialog();
                                         readyRecyclerViewProduct();

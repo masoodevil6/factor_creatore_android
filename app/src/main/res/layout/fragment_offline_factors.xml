@@ -40,7 +40,6 @@
 
     </LinearLayout>
 
-
     <LinearLayout
         android:id="@+id/linearLayout_fragmentOfflineActivity_layoutOfflineFactors"
         android:layout_width="match_parent"

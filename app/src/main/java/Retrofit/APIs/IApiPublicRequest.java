@@ -13,13 +13,13 @@ import retrofit2.http.Path;
 
 public interface IApiPublicRequest {
 
-    @GET("/about-us")
+    @GET("about-us")
     Call<AboutUsModel> AboutUsInfo();
 
-    @GET("/subscribes?page={page}")
+    @GET("subscribes?page={page}")
     Call<ListResultRequestModel<SubscribesModel>> Subscribes(@Path("page") String page);
 
-    @GET("/forms/{subscribeSlug}?page={page}")
+    @GET("forms/{subscribeSlug}?page={page}")
     Call<ListResultRequestModel<FormModel>> Forms(@Field("subscribeSlug") String subscribeSlug ,@Path("page") String page);
 
 }

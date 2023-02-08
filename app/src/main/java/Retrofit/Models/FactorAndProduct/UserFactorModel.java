@@ -11,7 +11,7 @@ public class UserFactorModel {
     @SerializedName("form_id")
     private long formId;
     @SerializedName("status")
-    private boolean status;
+    private int status;
 
     @SerializedName("res_num")
     private String resNum;
@@ -62,11 +62,11 @@ public class UserFactorModel {
         this.formId = formId;
     }
 
-    public boolean isStatus() {
+    public int isStatus() {
         return status;
     }
 
-    public void setStatus(boolean status) {
+    public void setStatus(int status) {
         this.status = status;
     }
 

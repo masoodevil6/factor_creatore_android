@@ -32,7 +32,7 @@ public class SplashPresenter extends SplashModel implements ISplashContract.Spla
         _view = view;
 
         createAnimationLogo();
-        checkLoginClient();
+        checkStatusLoginClient();
     }
 
 
@@ -43,7 +43,7 @@ public class SplashPresenter extends SplashModel implements ISplashContract.Spla
         _view.getAnimationLogo(animationShowLogo);
     }
 
-    private void checkLoginClient() {
+    private void checkStatusLoginClient() {
         _broadCastCheckInternet = new BroadCastCheckInternet();
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.addAction("android.net.conn.CONNECTIVITY_CHANGE");

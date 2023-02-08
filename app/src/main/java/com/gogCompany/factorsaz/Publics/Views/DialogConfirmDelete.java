@@ -16,7 +16,7 @@ import androidx.annotation.RequiresApi;
 
 import com.gogCompany.factorsaz.R;
 
-public class DialogConfirmDelete {
+public class DialogConfirmDelete{
 
     OnGetResultDeleteConfirm _onGetResultDeleteConfirm;
     Dialog _dialog;
@@ -42,7 +42,7 @@ public class DialogConfirmDelete {
         _progress = (ProgressBar) _dialog.findViewById(R.id.progressBar_layoutDeleteConfirm_progress);
     }
 
-    public void show(long requestId, OnGetResultDeleteConfirm onGetResultDeleteConfirm){
+    public void show(OnGetResultDeleteConfirm onGetResultDeleteConfirm){
         _onGetResultDeleteConfirm = onGetResultDeleteConfirm;
         _dialog.show();
         Button doDelete = (Button) _dialog.findViewById(R.id.button_layoutDeleteConfirm_doRequest);
@@ -51,7 +51,7 @@ public class DialogConfirmDelete {
         doDelete.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                _onGetResultDeleteConfirm.doDelete(requestId);
+                _onGetResultDeleteConfirm.doDelete();
             }
         });
 
@@ -79,7 +79,7 @@ public class DialogConfirmDelete {
 
 
     public interface OnGetResultDeleteConfirm {
-        void doDelete(long requestId);
+        void doDelete();
     }
 
 }

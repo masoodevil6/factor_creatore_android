@@ -16,19 +16,19 @@ import retrofit2.http.Path;
 public interface IApiFormRequest {
 
     @FormUrlEncoded
-    @POST("/user/forms/list-category-and-forms")
+    @POST("user/forms/list-category-and-forms")
     Call<ListInfoFormsRequestModel> ListInfoForms(@Field("formId") long formId);
 
     @FormUrlEncoded
-    @POST("/user/forms/list-forms-in-category")
+    @POST("user/forms/list-forms-in-category")
     Call<ListFormsInCategoryRequestModel> ListFormsInCategory(@Field("FormCategoryId") long FormCategoryId);
 
     @FormUrlEncoded
-    @POST("/user/forms/info-form-selected")
+    @POST("user/forms/info-form-selected")
     Call<InfoFormRequestModel> InfoForm(@Field("formId") long formId);
 
     @FormUrlEncoded
-    @POST("/user/forms/check-form-for-create-factor")
+    @POST("user/forms/check-form-for-create-factor")
     Call<InfoCheckFormFoCreateFactorRequestModel> CheckFormFoCreateFactorRequestModel(@Field("formId") long formId);
 
 }

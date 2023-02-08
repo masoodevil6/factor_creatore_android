@@ -12,27 +12,26 @@ import retrofit2.http.Field;
 import retrofit2.http.FormUrlEncoded;
 import retrofit2.http.POST;
 import retrofit2.http.Path;
+import retrofit2.http.Query;
 import retrofit2.http.Streaming;
 
 public interface IApiFactorRequest {
 
-    @FormUrlEncoded
-    @POST("/user/factors/search?search={search}")
-    Call<List<UserFactorModel>> SearchUserFactors(@Path("search") String search);
+    @POST("user/factors/search")
+    Call<List<UserFactorModel>> SearchUserFactors(@Query("search") String search);
     //Call<List<UserFactorModel>> SearchUserFactors();
 
 
-
     @FormUrlEncoded
-    @POST("/user/factors/delete?search={search}")
-    Call<List<UserFactorModel>> DeleteUserFactor(@Field("resNum") String resNum , @Path("search") String search );
+    @POST("user/factors/delete")
+    Call<List<UserFactorModel>> DeleteUserFactor(@Field("resNum") String resNum , @Query("search") String search );
     //Call<List<UserFactorModel>> DeleteUserFactor(@Field("resNum") String resNum );
 
 
-
+    @FormUrlEncoded
     @Streaming
-    @POST("/user/factors/download")
-    Response<ResponseBody> DownloadUserFactor(@Field("resNum") String resNum );
+    @POST("user/factors/download")
+    Call<ResponseBody> DownloadUserFactor(@Field("resNum") String resNum );
     /*viewModelScope.launch {
         val responseBody=yourServiceInstance.downloadFile(url).body()
         saveFile(responseBody,pathWhereYouWantToSaveFile)
@@ -40,7 +39,7 @@ public interface IApiFactorRequest {
 
 
     @FormUrlEncoded
-    @POST("/user/factors/request-create-factor")
+    @POST("user/factors/request-create-factor")
     Call<String> Factor(@Body TemplateDataFactor resNum );
 
 

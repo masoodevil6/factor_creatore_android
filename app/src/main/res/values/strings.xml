@@ -32,11 +32,18 @@
 
 
     <!--==========================================================================================-->
-    <!-- errors -->
+    <!-- Errors -->
     <!--==========================================================================================-->
+    <string name="Errors_notUnauthenticated">کاربرگرامی شما به حساب خود متصل نمی باشید </string>
     <string name="Errors_notConnectedToInternet">کاربرگرامی شما به اینترنت متصل نمی باشید </string>
     <string name="Errors_getErrorInResponse">مشکلی در هنگام ارسال اطلاعات رخ داده است، لطفا دوباره تلاش نمایید </string>
     <string name="Errors_getErrorNotExistInternet"> کاربر گرامی شما به اینترنت متصل نمی باشید </string>
+
+    <!--==========================================================================================-->
+    <!-- Messages -->
+    <!--==========================================================================================-->
+    <string name="Messages_titleGetPermissionStorage"> کاربر گرامی، شما برای دریافت فایل ها نیاز به تایید مجوز حافظه برای ذخیره سازی هستید </string>
+
 
     <!--==========================================================================================-->
     <!-- delete Confirm Dialog -->
@@ -65,6 +72,8 @@
     <string name="textView_homeActivity_txtHeaderCustomerName"> خریدار </string>
     <string name="textView_homeActivity_txtHeaderDateCreated"> تاریخ </string>
     <string name="textView_homeActivity_txtHeaderOption"> تنظیمات </string>
+
+    <string name="textView_homeActivity_txtErrorUnauthenticated"> کاربر گرامی ، شما به حساب خود متصل نمی باشید </string>
 
 
     <!--==========================================================================================-->

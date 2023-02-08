@@ -1,25 +1,45 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Online;
 
+import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
+import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 
 import com.gogCompany.factorsaz.R;
+import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOnlineFactor;
 
 
 public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsContract.OnlineFactorView {
 
     IOnlineFactorsContract.OnlineFactorPresenter _onlineFactorPresenter;
 
+    EditText _editTextSearchResNum;
+    CardView _btnSearchFactor;
+    RecyclerView _listOnlineFactors;
+
+    LinearLayout _layoutOnlineFactors , _layoutActive;
+    FrameLayout _layoutProgressSearch , _layoutDeactivate;
+    Button _btnGoToLogin;
+
+    OnGetFunc _onGetFunc;
+
     View _view;
-    public OnlineFactorsFragment() {
-        // Required empty public constructor
+    public OnlineFactorsFragment(OnGetFunc onGetError) {
+        _onGetFunc = onGetError;
     }
 
     @Override
@@ -28,21 +48,104 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
         return _view;
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
         castViews();
         preparationMVP();
+        actionPage();
     }
 
     private void castViews() {
+        _layoutActive = (LinearLayout) _view.findViewById(R.id.linearLayout_fragmentOnlineFactors_layoutActive);
+        _layoutOnlineFactors = (LinearLayout) _view.findViewById(R.id.linearLayout_fragmentOnlineFactors_layoutOnlineFactors);
+        _editTextSearchResNum = (EditText) _view.findViewById(R.id.editText_fragmentOnlineFactors_editTextSearchResNum);
+        _btnSearchFactor = (CardView) _view.findViewById(R.id.cardView_fragmentOnlineFactors_btnSearchFactor);
+        _listOnlineFactors = (RecyclerView) _view.findViewById(R.id.recyclerView_fragmentOnlineFactors_listOnlineFactors);
+        _layoutProgressSearch = (FrameLayout) _view.findViewById(R.id.linearLayout_fragmentOnlineFactors_layoutProgressSearch);
 
+        _layoutDeactivate = (FrameLayout) _view.findViewById(R.id.frameLayout_fragmentOnlineFactors_layoutDeactivate);
+        _btnGoToLogin = (Button) _view.findViewById(R.id.button_fragmentOnlineFactors_btnGoToLogin);
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
-        _onlineFactorPresenter = new OnlineFactorsPresenter(getContext());
+        _onlineFactorPresenter = new OnlineFactorsPresenter(getContext() , getActivity());
         _onlineFactorPresenter.onAttach(this);
+    }
+
+    private void actionPage() {
+        _btnSearchFactor.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                getOnlineFactor();
+            }
+        });
+
+        _btnGoToLogin.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                _onGetFunc.gotoLogin();
+            }
+        });
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        onSelectFragment();
+    }
+
+    public void onSelectFragment(){
+        if (checkStatusLogin()){
+            getOnlineFactor();
+        }
+    }
+
+
+    public boolean checkStatusLogin(){
+        if (_onlineFactorPresenter.checkLoginClient()){
+            _layoutActive.setVisibility(View.VISIBLE);
+            _layoutDeactivate.setVisibility(View.GONE);
+            return true;
+        }
+        else {
+            _layoutActive.setVisibility(View.GONE);
+            _layoutDeactivate.setVisibility(View.VISIBLE);
+            return false;
+        }
+    }
+
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        _onlineFactorPresenter.onRequestPermissionsResult(requestCode , permissions , grantResults);
+    }
+
+    @Override
+    public void loadingGetData() {
+        _layoutOnlineFactors.setVisibility(View.GONE);
+        _layoutProgressSearch.setVisibility(View.VISIBLE);
+    }
+
+    @Override
+    public void finishLoadingData() {
+        _layoutOnlineFactors.setVisibility(View.VISIBLE);
+        _layoutProgressSearch.setVisibility(View.GONE);
+    }
+
+    @Override
+    public void onGetListOnlineFactors(RecyclerViewItemOnlineFactor recyclerViewItemOnlineFactor, LinearLayoutManager linearLayoutManager) {
+        _listOnlineFactors.setLayoutManager(linearLayoutManager);
+        _listOnlineFactors.setAdapter(recyclerViewItemOnlineFactor);
+    }
+
+    @Override
+    public void clientIsUnauthenticatedApp() {
+        _onGetFunc.onUnauthenticated();
+        checkStatusLogin();
     }
 
 
@@ -52,5 +155,13 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
         super.onDestroyView();
     }
 
+    //// =========================================
+    public void getOnlineFactor(){
+        _onlineFactorPresenter.getOnlineFactor(!(_editTextSearchResNum.getText().toString().equals("")) ? _editTextSearchResNum.getText().toString() : "");
+    }
 
+    public interface OnGetFunc {
+        void onUnauthenticated();
+        void gotoLogin();
+    }
 }

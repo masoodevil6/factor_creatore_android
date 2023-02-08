@@ -56,7 +56,6 @@ public class RecyclerViewItemOfflineFactor extends RecyclerView.Adapter<Recycler
 
         holder._txtNameResNum.setText(factorModel.getFactorResNum());
         holder._txtCustomerName.setText(factorModel.getFactorCustomerName());
-        holder._txtDateCreatedAt.setText(String.valueOf(factorModel.getFactorDateCreate()));
         holder._txtDateCreatedAt.setText(factorModel.getFactorDateCreate());
 
         holder._btnDeleteFactor.setOnClickListener(new View.OnClickListener() {
