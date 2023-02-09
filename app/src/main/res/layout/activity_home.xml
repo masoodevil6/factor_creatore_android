@@ -75,6 +75,11 @@
 
                     </LinearLayout>
 
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        style="@style/line_vertical_table_white_separately"/>
+
                     <LinearLayout
                         android:id="@+id/linearLayout_HomeActivity_itemTabOnlineFactor"
                         android:layout_width="0dp"
@@ -110,10 +115,10 @@
                 android:layout_marginLeft="@dimen/marginCenterStandard"
                 android:layout_marginRight="@dimen/marginCenterStandard"
                 android:layout_marginBottom="@dimen/marginSurroundingStandard"
-                android:backgroundTint="@color/lightBlue_600"
-                android:drawableLeft="@drawable/icon_add_white"
+                android:backgroundTint="@color/SecondaryColor"
+                android:drawableLeft="@drawable/icon_add_black"
                 android:text="@string/textView_homeActivity_btnGoToAddFactor"
-                android:textColor="@color/white"
+                android:textColor="@color/black"
                 app:layout_constraintBottom_toTopOf="@+id/cardView"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent" />

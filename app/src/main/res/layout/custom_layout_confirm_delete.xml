@@ -26,7 +26,7 @@
         android:gravity="center_horizontal|center_vertical"
         android:visibility="gone"
         style="?android:attr/progressBarStyleInverse"
-        android:indeterminateTint="@color/white"
+        android:indeterminateTint="@color/black"
         android:layout_gravity="center_vertical|center_horizontal"
         android:layout_width="wrap_content"
         android:layout_height="38dp" />
@@ -52,7 +52,7 @@
         <Button
             android:id="@+id/button_layoutDeleteConfirm_dismiss"
             android:clickable="true"
-            android:textColor="@color/SecondaryColor"
+            android:textColor="@color/white"
             android:text="@string/button_confirmDeleteRequestDialog_dismiss"
             android:layout_width="0dp"
             android:layout_weight="1"

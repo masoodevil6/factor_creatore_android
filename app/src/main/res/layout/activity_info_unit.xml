@@ -16,17 +16,69 @@
         android:layoutDirection="ltr"
         app:menu="@menu/menu_public_layout_with_back_and_title"/>
 
-    <include
-        android:id="@+id/button_infoUnitActivity_btnSubmitInfoUnit"
-        layout="@layout/custom_layout_button_submit"
+    <LinearLayout
+        android:id="@+id/linearLayout_infoUnitActivity_layoutButtons"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginLeft="@dimen/marginCenterStandard"
-        android:layout_marginRight="@dimen/marginCenterStandard"
-        android:layout_marginBottom="@dimen/marginSurroundingStandard"
-        android:layout_alignParentBottom="true"
+        android:layout_alignParentLeft="true"
         android:layout_alignParentRight="true"
-        android:layout_alignParentLeft="true"/>
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal">
+
+        <include
+            android:id="@+id/button_infoUnitActivity_btnSubmitInfoUnit"
+            layout="@layout/custom_layout_button_submit"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/marginCenterStandard"
+            android:layout_marginTop="@dimen/marginCenterStandard"
+            android:layout_marginRight="@dimen/marginCenterStandard"
+            android:layout_marginBottom="@dimen/marginCenterStandard"
+            android:layout_weight="1" />
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/marginCenterStandard"
+            android:layout_marginTop="@dimen/marginCenterStandard"
+            android:layout_marginRight="@dimen/marginCenterStandard"
+            android:layout_marginBottom="@dimen/marginCenterStandard"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:cardBackgroundColor="@color/PrimaryColor"
+            app:cardCornerRadius="@dimen/cardView_radiusLow">
+
+            <RelativeLayout
+                android:id="@+id/relativeLayout_infoUnitActivity_btnCancelAddUnit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true">
+
+                <TextView
+                    style="@style/text_white_large"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    android:gravity="center_horizontal|center_vertical"
+                    android:text="@string/button_infoFactorActivity_btnCancelAddFactor" />
+
+                <ImageView
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:layout_alignParentLeft="true"
+                    android:layout_alignParentTop="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginLeft="@dimen/marginCenterStandard"
+                    android:layout_marginRight="@dimen/marginCenterStandard"
+                    android:background="@drawable/icon_cancel_white" />
+
+            </RelativeLayout>
+
+        </androidx.cardview.widget.CardView>
+
+    </LinearLayout>
 
 
 
@@ -36,7 +88,7 @@
         android:layout_below="@+id/toolbar_infoUnitActivity"
         android:layout_alignParentRight="true"
         android:layout_alignParentLeft="true"
-        android:layout_above="@+id/button_infoUnitActivity_btnSubmitInfoUnit">
+        android:layout_above="@+id/linearLayout_infoUnitActivity_layoutButtons">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -63,6 +115,7 @@
 
                 <EditText
                     android:id="@+id/editText_infoUnitActivity_titleUnit"
+                    android:textColor="@color/black"
                     android:hint="@string/textView_unitActivity_titleUnit"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />

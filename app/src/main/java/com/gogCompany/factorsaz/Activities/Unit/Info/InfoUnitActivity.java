@@ -13,6 +13,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.RelativeLayout;
 
 import com.gogCompany.factorsaz.Activities.Unit.List.ListUnitActivity;
 import com.gogCompany.factorsaz.Activities.Unit.List.ListUnitPresenter;
@@ -26,6 +27,7 @@ public class InfoUnitActivity extends AppCompatActivity implements IInfoUnitCont
     Toolbar _toolbar;
     View _btnSubmitInfoUnit;
     EditText _titleUnit;
+    RelativeLayout _btnCancelAddUnit;
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
@@ -36,6 +38,7 @@ public class InfoUnitActivity extends AppCompatActivity implements IInfoUnitCont
         getIntents();
         castViews();
         preparationMVP();
+        pageAction();
     }
 
     private void getIntents() {
@@ -49,6 +52,8 @@ public class InfoUnitActivity extends AppCompatActivity implements IInfoUnitCont
 
         _btnSubmitInfoUnit = (View) findViewById(R.id.button_infoUnitActivity_btnSubmitInfoUnit);
         _titleUnit = (EditText) findViewById(R.id.editText_infoUnitActivity_titleUnit);
+
+        _btnCancelAddUnit = (RelativeLayout) findViewById(R.id.relativeLayout_infoUnitActivity_btnCancelAddUnit);
     }
 
     @Override
@@ -74,6 +79,16 @@ public class InfoUnitActivity extends AppCompatActivity implements IInfoUnitCont
         _infoUnitPresenter = new InfoUnitPresenter(InfoUnitActivity.this , this , _unitId , _btnSubmitInfoUnit);
         _infoUnitPresenter.onAttach(this);
     }
+
+    private void pageAction() {
+        _btnCancelAddUnit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                onBackPressed();
+            }
+        });
+    }
+
 
 
     @Override

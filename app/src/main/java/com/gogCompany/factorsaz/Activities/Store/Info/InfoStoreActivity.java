@@ -12,6 +12,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.RelativeLayout;
 
 import com.gogCompany.factorsaz.Activities.Unit.Info.InfoUnitActivity;
 import com.gogCompany.factorsaz.Activities.Unit.Info.InfoUnitPresenter;
@@ -25,6 +26,7 @@ public class InfoStoreActivity extends AppCompatActivity implements IInfoStoreCo
     Toolbar _toolbar;
     View _btnSubmitInfoStore;
     EditText _nameStore , _phoneStore , _addressStore;
+    RelativeLayout _btnCancelAddStore;
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
@@ -35,8 +37,9 @@ public class InfoStoreActivity extends AppCompatActivity implements IInfoStoreCo
         getIntents();
         castViews();
         preparationMVP();
-
+        pageAction();
     }
+
 
     private void getIntents() {
         _storeId = getIntent().getExtras().getLong("storeId" , 0);
@@ -51,6 +54,8 @@ public class InfoStoreActivity extends AppCompatActivity implements IInfoStoreCo
         _nameStore = (EditText) findViewById(R.id.editText_infoStoreActivity_nameStore);
         _phoneStore = (EditText) findViewById(R.id.editText_infoStoreActivity_phoneStore);
         _addressStore = (EditText) findViewById(R.id.editText_infoStoreActivity_addressStore);
+
+        _btnCancelAddStore = (RelativeLayout) findViewById(R.id.relativeLayout_infoStoreActivity_btnCancelAddStore);
     }
 
     @Override
@@ -78,6 +83,14 @@ public class InfoStoreActivity extends AppCompatActivity implements IInfoStoreCo
         _infoStorePresenter.onAttach(this);
     }
 
+    private void pageAction() {
+        _btnCancelAddStore.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                onBackPressed();
+            }
+        });
+    }
 
     @Override
     public void onGetInfoStoreSelected(String storeName, String storePhone, String storeAddress) {

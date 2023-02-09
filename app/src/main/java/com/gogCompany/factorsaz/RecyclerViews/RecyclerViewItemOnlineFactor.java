@@ -72,6 +72,15 @@ public class RecyclerViewItemOnlineFactor extends RecyclerView.Adapter<RecyclerV
             }
         });
 
+        holder._btnShareFactor.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (checkFileFactorExist(holder , userFactorModel.getResNum())){
+                    _onClickItemOnlineFactor.onClickShareIcon(userFactorModel.getResNum());
+                }
+            }
+        });
+
     }
 
     @Override
@@ -84,18 +93,20 @@ public class RecyclerViewItemOnlineFactor extends RecyclerView.Adapter<RecyclerV
         if (Helpers.checkExistFile(resNum+".pdf")){
             holder._btnDownloadFactor.setVisibility(View.GONE);
             holder._btnOpenFactor.setVisibility(View.VISIBLE);
+            holder._btnShareFactor.setVisibility(View.VISIBLE);
             return  true;
         }
         else {
             holder._btnDownloadFactor.setVisibility(View.VISIBLE);
             holder._btnOpenFactor.setVisibility(View.GONE);
+            holder._btnShareFactor.setVisibility(View.GONE);
             return  false;
         }
     }
 
     public class ItemOnlineFactorViewHolder extends RecyclerView.ViewHolder{
         TextView _txtNameResNum , _txtCustomerName , _txtDateCreatedAt;
-        ImageView _btnDownloadFactor , _btnDeleteFactor , _btnOpenFactor;
+        ImageView _btnDownloadFactor , _btnDeleteFactor , _btnOpenFactor , _btnShareFactor;
         public ItemOnlineFactorViewHolder(@NonNull View itemView) {
             super(itemView);
 
@@ -105,12 +116,14 @@ public class RecyclerViewItemOnlineFactor extends RecyclerView.Adapter<RecyclerV
             _btnDownloadFactor = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemOnlineFactor_btnDownloadFactor);
             _btnDeleteFactor = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemOnlineFactor_btnDeleteFactor);
             _btnOpenFactor = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemOnlineFactor_btnOpenFactor);
+            _btnShareFactor = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemOnlineFactor_btnShareFactor);
         }
     }
 
     public interface OnClickItemOnlineFactor{
         void onClickVisitIcon(String resNum);
         void onClickDownloadIcon(String resNum);
+        void onClickShareIcon(String resNum);
         void onClickDeleteIcon(String resNum);
     }
 

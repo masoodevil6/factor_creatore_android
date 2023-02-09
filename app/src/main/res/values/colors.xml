@@ -52,7 +52,9 @@
     <color name="backgroundColorSocialFacebook">#3F51B5</color>
 
 
-    <color name="PrimaryColor">#ffc107</color>
-    <color name="SecondaryColor">#212529</color>
+    <!--<color name="PrimaryColor">#ffc107</color>
+    <color name="SecondaryColor">#212529</color>-->
+    <color name="PrimaryColor">#212529</color>
+    <color name="SecondaryColor">#ffc107</color>
 
 </resources>

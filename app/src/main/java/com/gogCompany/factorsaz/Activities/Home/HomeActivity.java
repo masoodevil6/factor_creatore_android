@@ -2,6 +2,8 @@ package com.gogCompany.factorsaz.Activities.Home;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
+
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -10,6 +12,7 @@ import androidx.viewpager2.widget.ViewPager2;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.Menu;
@@ -155,7 +158,9 @@ public class HomeActivity extends AppCompatActivity
         return  false;
     }
 
+
     private void preparationDrawerLayout() {
+
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
                 HomeActivity.this ,
                 _drawerLayout ,

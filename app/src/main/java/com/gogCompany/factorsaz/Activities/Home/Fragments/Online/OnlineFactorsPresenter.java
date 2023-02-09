@@ -100,6 +100,11 @@ public class OnlineFactorsPresenter extends OnlineFactorModel implements IOnline
                     }
 
                     @Override
+                    public void onClickShareIcon(String resNum) {
+                        _intentBetweenActivity.shareFilePdfFactor(resNum);
+                    }
+
+                    @Override
                     public void onClickDeleteIcon(String resNum) {
                         _dialogConfirmDelete.show( new DialogConfirmDelete.OnGetResultDeleteConfirm() {
                             @Override

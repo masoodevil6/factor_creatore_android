@@ -56,7 +56,7 @@
                 android:clickable="true">
 
                 <TextView
-                    style="@style/text_grey_large"
+                    style="@style/text_white_large"
                     android:layout_width="match_parent"
                     android:layout_height="38dp"
                     android:layout_centerHorizontal="true"
@@ -72,7 +72,7 @@
                     android:layout_centerVertical="true"
                     android:layout_marginLeft="@dimen/marginCenterStandard"
                     android:layout_marginRight="@dimen/marginCenterStandard"
-                    android:background="@drawable/icon_cancel_black" />
+                    android:background="@drawable/icon_cancel_white" />
 
             </RelativeLayout>
 
@@ -156,7 +156,7 @@
                     android:id="@+id/linearLayout_infoFactorActivity_btnShowFormStore"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/grey_700"
+                    android:background="@color/PrimaryColor"
                     android:orientation="horizontal"
                     android:padding="@dimen/marginCenterStandard">
 
@@ -308,7 +308,7 @@
                     android:id="@+id/linearLayout_infoFactorActivity_btnShowFormCustomer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/grey_700"
+                    android:background="@color/PrimaryColor"
                     android:orientation="horizontal"
                     android:padding="@dimen/marginCenterStandard">
 
@@ -355,6 +355,7 @@
 
                     <EditText
                         android:id="@+id/editText_infoFactorActivity_nameCustomer"
+                        android:textColor="@color/black"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="@string/textView_infoFactorActivity_textNameCustomer" />
@@ -371,6 +372,7 @@
 
                     <EditText
                         android:id="@+id/editText_infoFactorActivity_phoneCustomer"
+                        android:textColor="@color/black"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="@string/textView_infoFactorActivity_textPhoneCustomer" />
@@ -387,6 +389,7 @@
 
                     <EditText
                         android:id="@+id/editText_infoFactorActivity_addressCustomer"
+                        android:textColor="@color/black"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="@string/textView_infoFactorActivity_textAddressCustomer" />
@@ -412,7 +415,7 @@
                     android:id="@+id/linearLayout_infoFactorActivity_btnShowFormDescription"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/grey_700"
+                    android:background="@color/PrimaryColor"
                     android:orientation="horizontal"
                     android:padding="@dimen/marginCenterStandard">
 
@@ -449,6 +452,7 @@
 
                     <EditText
                         android:id="@+id/editText_infoFactorActivity_description"
+                        android:textColor="@color/black"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="@string/textView_infoFactorActivity_titleFormDescription" />
@@ -474,7 +478,7 @@
                     android:id="@+id/linearLayout_infoFactorActivity_btnShowFormProducts"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/grey_700"
+                    android:background="@color/PrimaryColor"
                     android:orientation="horizontal"
                     android:padding="@dimen/marginCenterStandard">
 

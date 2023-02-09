@@ -5,12 +5,12 @@
 
     <item android:id="@+id/menu_toolbar_login"
         android:title="@string/btnLoginClient"
-        android:icon="@drawable/icon_login_black"
+        android:icon="@drawable/drawable_form_icon_login"
         app:showAsAction="always"/>
 
     <item android:id="@+id/menu_toolbar_panel"
         android:title="@string/btnPanelClient"
-        android:icon="@drawable/icon_person_black"
+        android:icon="@drawable/drawable_form_icon_panel"
         app:showAsAction="always"/>
 
 </menu>

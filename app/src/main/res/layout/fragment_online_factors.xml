@@ -12,55 +12,67 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <LinearLayout
+        <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layoutDirection="rtl">
+            app:cardBackgroundColor="@color/PrimaryColor"
+            app:cardCornerRadius="0dp">
 
-            <EditText
-                android:id="@+id/editText_fragmentOnlineFactors_editTextSearchResNum"
-                android:layout_width="0dp"
-                android:layout_weight="1"
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                style="@style/line_horizontal_table_white_separately"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="number"
-                android:hint="@string/textView_homeActivity_hintSearchFactor" />
+                android:orientation="horizontal"
+                android:layoutDirection="rtl">
 
-            <androidx.cardview.widget.CardView
-                android:id="@+id/cardView_fragmentOnlineFactors_btnSearchFactor"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_margin="@dimen/marginCenterStandard"
-                app:cardBackgroundColor="@color/SecondaryColor"
-                app:cardCornerRadius="5px">
+                <EditText
+                    android:id="@+id/editText_fragmentOnlineFactors_editTextSearchResNum"
+                    style="@style/editText_email_gray_large"
+                    android:layout_gravity="center"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:hint="@string/textView_homeActivity_hintSearchFactor" />
 
-                <ImageView
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
-                    android:layout_margin="5dp"
-                    app:srcCompat="@drawable/icon_search_white"
-                    tools:ignore="VectorDrawableCompat" />
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardView_fragmentOnlineFactors_btnSearchFactor"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_margin="@dimen/marginCenterStandard"
+                    app:cardCornerRadius="5px">
 
-            </androidx.cardview.widget.CardView>
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        app:srcCompat="@drawable/drawable_form_icon_search"
+                        tools:ignore="VectorDrawableCompat" />
 
-        </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+
 
         <LinearLayout
             android:id="@+id/linearLayout_fragmentOnlineFactors_layoutOnlineFactors"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
             android:visibility="visible"
             android:layout_marginVertical="@dimen/marginSurroundingStandard"
             android:layout_marginHorizontal="@dimen/marginCenterStandard"
             android:orientation="vertical">
 
-            <include layout="@layout/custom_layout_header_factors_table" />
-
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerView_fragmentOnlineFactors_listOnlineFactors"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@color/grey_200" />
+                android:layout_height="match_parent" />
 
         </LinearLayout>
 
@@ -68,7 +80,8 @@
             android:id="@+id/linearLayout_fragmentOnlineFactors_layoutProgressSearch"
             android:visibility="gone"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="0dp"
+            android:layout_weight="1">
 
             <ProgressBar
                 android:layout_centerVertical="true"
@@ -80,6 +93,11 @@
                 android:layout_height="wrap_content" />
 
         </FrameLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            style="@style/line_separately"/>
 
     </LinearLayout>
 

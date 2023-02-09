@@ -106,16 +106,19 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
 
 
     public boolean checkStatusLogin(){
-        if (_onlineFactorPresenter.checkLoginClient()){
-            _layoutActive.setVisibility(View.VISIBLE);
-            _layoutDeactivate.setVisibility(View.GONE);
-            return true;
+        if (_onlineFactorPresenter != null){
+            if (_onlineFactorPresenter.checkLoginClient()){
+                _layoutActive.setVisibility(View.VISIBLE);
+                _layoutDeactivate.setVisibility(View.GONE);
+                return true;
+            }
+            else {
+                _layoutActive.setVisibility(View.GONE);
+                _layoutDeactivate.setVisibility(View.VISIBLE);
+                return false;
+            }
         }
-        else {
-            _layoutActive.setVisibility(View.GONE);
-            _layoutDeactivate.setVisibility(View.VISIBLE);
-            return false;
-        }
+        return  false;
     }
 
 

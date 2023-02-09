@@ -9,6 +9,7 @@ import android.net.Uri;
 import android.os.Parcelable;
 import android.widget.Toast;
 
+import androidx.core.app.ShareCompat;
 import androidx.core.content.FileProvider;
 
 import com.gogCompany.factorsaz.Activities.Home.HomeActivity;
@@ -172,11 +173,19 @@ public class IntentBetweenActivity {
                 Toast.makeText(context,"فایل یافت نشد",Toast.LENGTH_LONG).show();
             }
         }
+    }
 
 
-
-
-
+    public void shareFilePdfFactor(String resNum){
+        String fileName = resNum+".pdf";
+        if (Helpers.checkExistFile(fileName)){
+            File file = Helpers.getFileInDownloadDirection(fileName);
+            Uri uriPdfPath = FileProvider.getUriForFile(context, BuildConfig.APPLICATION_ID + ".provider",file);
+            Intent intent = new Intent(Intent.ACTION_SEND);
+            intent.setType("application/pdf");
+            intent.putExtra(Intent.EXTRA_STREAM, uriPdfPath);
+            context.startActivity(intent);
+        }
     }
 
 
