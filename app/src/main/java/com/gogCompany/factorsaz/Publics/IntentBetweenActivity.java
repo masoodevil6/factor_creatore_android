@@ -147,13 +147,24 @@ public class IntentBetweenActivity {
 
 
 
+    public void goToGalleryForSelectImageFactorForResult(boolean selectLogoImage , Activity activity){
+        Intent intent = new Intent(Intent.ACTION_PICK , android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        intent.setType("image/*");
+        goToActivityForResult(
+                intent ,
+                activity ,
+                (selectLogoImage) ? Variables.REQUEST_CODE_CHOOSE_LOGO_FACTOR_FILE : Variables.REQUEST_CODE_CHOOSE_MOHR_FACTOR_FILE
+        );
+    }
+
+
+
     public void startServiceDownloadFactor(String resNum){
         Intent intent = new Intent(context , DownloadService.class);
         DownloadModel downloadModel = new DownloadModel();
         downloadModel.setResNum(resNum);
         intent.putExtra("downloadModel" , downloadModel);
         context.startService(intent);
-
     }
 
 

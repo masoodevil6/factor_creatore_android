@@ -1,5 +1,8 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Image;
 
+import android.annotation.SuppressLint;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 
@@ -11,14 +14,25 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.TextView;
 
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Online.OnlineFactorsPresenter;
 import com.gogCompany.factorsaz.R;
+import com.squareup.picasso.Picasso;
+
+import java.io.File;
 
 
-public class ImageFactorFragment extends Fragment implements IImageFactorContract.ImageFactorFactorView{
+public class ImageFactorFragment extends Fragment implements IImageFactorContract.ImageFactorFactorView, View.OnClickListener {
 
     IImageFactorContract.ImageFactorPresenter _imageFactorPresenter;
+
+    ImageView _imageLogoImage , _imageMohrImage;
+    TextView _textImageLogoImage , _textImageMohrImage;
+    Button _chooseLogoImage , _chooseMohrImage;
+    View _layoutBtnSaveLogo , _layoutBtnSaveMohr;
 
     View _view;
     public ImageFactorFragment() {
@@ -32,6 +46,7 @@ public class ImageFactorFragment extends Fragment implements IImageFactorContrac
         return _view;
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -42,21 +57,64 @@ public class ImageFactorFragment extends Fragment implements IImageFactorContrac
     }
 
     private void castViews() {
+        _imageLogoImage = (ImageView) _view.findViewById(R.id.imageView_imageFragmentHome_imageLogoImage);
+        _textImageLogoImage = (TextView) _view.findViewById(R.id.textView_imageFragmentHome_textImageLogoImage);
+        _chooseLogoImage = (Button) _view.findViewById(R.id.button_imageFragmentHome_chooseLogoImage);
+        _layoutBtnSaveLogo = (View) _view.findViewById(R.id.layout_imageFragmentHome_layoutBtnSaveLogo);
 
+        _imageMohrImage = (ImageView) _view.findViewById(R.id.imageView_imageFragmentHome_imageMohrImage);
+        _textImageMohrImage = (TextView) _view.findViewById(R.id.textView_imageFragmentHome_textImageMohrImage);
+        _chooseMohrImage = (Button) _view.findViewById(R.id.button_imageFragmentHome_chooseMohrImage);
+        _layoutBtnSaveMohr = (View) _view.findViewById(R.id.layout_imageFragmentHome_layoutBtnSaveMohr);
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
-        _imageFactorPresenter = new ImageFactorPresenter(getContext() , getActivity());
+        _imageFactorPresenter = new ImageFactorPresenter(getContext() , getActivity() , _layoutBtnSaveLogo , _layoutBtnSaveMohr);
         _imageFactorPresenter.onAttach(this);
     }
 
     private void actionPage() {
-
+        _chooseLogoImage.setOnClickListener(this);
+        _chooseMohrImage.setOnClickListener(this);
     }
+
+    public void getResultSelectedImageFactor(int requestCode, int resultCode, @Nullable Intent data){
+        _imageFactorPresenter.getResultSelectedImageFactor(requestCode , resultCode , data);
+    }
+
+    @SuppressLint("NonConstantResourceId")
+    @Override
+    public void onClick(View v) {
+        int itemId = v.getId();
+        switch (itemId){
+            case R.id.button_imageFragmentHome_chooseLogoImage:
+                _imageFactorPresenter.gotoChooseFileImageLogo();
+                break;
+            case R.id.button_imageFragmentHome_chooseMohrImage:
+                _imageFactorPresenter.gotoChooseFileImageMohr();
+                break;
+        }
+    }
+
+    @Override
+    public void showImageSelectedForLogo(Uri logoFile , String fileName) {
+        Picasso.with(getContext()).load(logoFile).into(_imageLogoImage);
+        _textImageLogoImage.setText(fileName);
+    }
+
+    @Override
+    public void showImageSelectedForMohr(Uri mohrFile , String fileName) {
+        Picasso.with(getContext()).load(mohrFile).into(_imageMohrImage);
+        _textImageMohrImage.setText(fileName);
+    }
+
 
     @Override
     public void onDestroyView() {
         _imageFactorPresenter.onDetach();
         super.onDestroyView();
     }
+
+
 }

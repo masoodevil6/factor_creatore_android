@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.os.Handler;
 import android.view.View;
 
+import androidx.annotation.Nullable;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.Lifecycle;
@@ -195,6 +196,13 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
         if (requestCode == Variables.REQUEST_CODE_ADD_FACTOR_ACTIVITY && resultCode == Activity.RESULT_OK){
             _offlineFactorsFragment.getOfflineFactor();
             _intentBetweenActivity.goToAddFactorActivityForResult(data.getExtras().getLong("factorId") , _activity);
+        }
+    }
+
+    @Override
+    public void getResultSelectedImageFactor(int requestCode, int resultCode, @Nullable Intent data) {
+        if ((requestCode == Variables.REQUEST_CODE_CHOOSE_LOGO_FACTOR_FILE || requestCode == Variables.REQUEST_CODE_CHOOSE_MOHR_FACTOR_FILE) && resultCode == Activity.RESULT_OK){
+            imageFactorFragment.getResultSelectedImageFactor(requestCode , resultCode , data);
         }
     }
 

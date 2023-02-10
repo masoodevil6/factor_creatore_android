@@ -1,14 +1,136 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".Activities.Home.Fragments.Image.ImageFactorFragment">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_margin="@dimen/marginCenterStandard"
+        android:layout_gravity="center"
+        app:strokeWidth="2dp"
+        app:strokeColor="@color/grey_400"
+        app:cardCornerRadius="5dp">
 
-</FrameLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/imageView_imageFragmentHome_imageLogoImage"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_margin="@dimen/marginCenterStandard"
+                android:src="@drawable/icon_not_exist_image_gray"/>
+
+            <TextView
+                android:id="@+id/textView_imageFragmentHome_textImageLogoImage"
+                tools:text="عنوان فایل لوگو"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginHorizontal="@dimen/marginCenterStandard">
+
+                <Button
+                    android:id="@+id/button_imageFragmentHome_chooseLogoImage"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="@string/textView_homeActivity_btnChooseImageLogoFactor"/>
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_weight="0.5"
+                    android:layout_height="match_parent"/>
+
+                <include
+                    android:id="@+id/layout_imageFragmentHome_layoutBtnSaveLogo"
+                    layout="@layout/custom_layout_button_submit"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="@dimen/marginCenterStandard"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_margin="@dimen/marginCenterStandard"
+        android:layout_gravity="center"
+        app:strokeWidth="2dp"
+        app:strokeColor="@color/grey_400"
+        app:cardCornerRadius="5dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/imageView_imageFragmentHome_imageMohrImage"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_margin="@dimen/marginCenterStandard"
+                android:src="@drawable/icon_not_exist_image_gray"/>
+
+            <TextView
+                android:id="@+id/textView_imageFragmentHome_textImageMohrImage"
+                tools:text="عنوان فایل مهر"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginHorizontal="@dimen/marginCenterStandard">
+
+                <Button
+                    android:id="@+id/button_imageFragmentHome_chooseMohrImage"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="@string/textView_homeActivity_btnChooseImageMohrFactor"/>
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_weight="0.5"
+                    android:layout_height="match_parent"/>
+
+                <include
+                    android:id="@+id/layout_imageFragmentHome_layoutBtnSaveMohr"
+                    layout="@layout/custom_layout_button_submit"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="@dimen/marginCenterStandard"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+
+    </com.google.android.material.card.MaterialCardView>
+
+</LinearLayout>

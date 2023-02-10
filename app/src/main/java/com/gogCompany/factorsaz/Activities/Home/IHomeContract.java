@@ -3,6 +3,8 @@ package com.gogCompany.factorsaz.Activities.Home;
 import android.content.Intent;
 import android.view.animation.Animation;
 
+import androidx.annotation.Nullable;
+
 import com.gogCompany.factorsaz.Activities.Splash.ISplashContract;
 import com.gogCompany.factorsaz.Adapters.HomeViewPagerAdapter;
 import com.gogCompany.factorsaz.Core.BasePresenter;
@@ -37,7 +39,8 @@ public interface IHomeContract {
         boolean goToProfileFragment();
         void showTabSelected(int tabNum);
 
-        void getResultInfoFactorActivity(int requestCode , int resultCode , Intent intent);
+        void getResultInfoFactorActivity(int requestCode , int resultCode , @Nullable Intent intent);
+        void getResultSelectedImageFactor(int requestCode, int resultCode, @Nullable Intent data);
     }
 
 }

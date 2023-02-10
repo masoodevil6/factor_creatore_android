@@ -1,17 +1,34 @@
 package Public;
 
+import android.annotation.SuppressLint;
+import android.content.ContentProvider;
 import android.content.Context;
+import android.database.Cursor;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
+import android.provider.MediaStore;
+import android.provider.OpenableColumns;
 
 import androidx.annotation.RequiresApi;
+import androidx.core.content.FileProvider;
 
 import com.github.mfathi91.time.PersianDate;
+import com.gogCompany.factorsaz.BuildConfig;
 import com.gogCompany.factorsaz.R;
 
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URI;
+import java.nio.channels.FileChannel;
 import java.text.NumberFormat;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
@@ -65,6 +82,94 @@ public class Helpers {
 
 
 
+    @SuppressLint("Range")
+    public static String getFileName(Context context, Uri uri) {
+        String result = null;
+        if (uri.getScheme().equals("content")) {
+            Cursor cursor = context.getContentResolver().query(uri, null, null, null, null);
+            try {
+                if (cursor != null && cursor.moveToFirst()) {
+                    result = cursor.getString(cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME));
+                }
+            } finally {
+                cursor.close();
+            }
+        }
+        if (result == null) {
+            result = uri.getPath();
+            int cut = result.lastIndexOf('/');
+            if (cut != -1) {
+                result = result.substring(cut + 1);
+            }
+        }
+        return result;
+    }
+
+    public static String getFilePath(Context context, Uri uri){
+        String result = null;
+        String[] filePathColumn = {MediaStore.Images.Media.DATA};
+        Cursor cursor = context.getContentResolver().query(uri, filePathColumn, null, null, null);
+        try {
+            if (cursor != null && cursor.moveToFirst()) {
+                int columnIndex = cursor.getColumnIndex(filePathColumn[0]);
+                result = cursor.getString(columnIndex);
+            }
+        } finally {
+            cursor.close();
+        }
+        return result;
+    }
+
+
+    public static void saveFile(
+            Context context ,Uri  sourceUri ,
+            String destinationDir  , String fileName , String LastFileName , String mimeFile ,
+            OnCopySaveFile onCopySaveFile)
+    {
+        String fileSource = Helpers.getFilePath(context , sourceUri);
+        if (fileName == null){
+            fileName = String.valueOf(System.currentTimeMillis());
+        }
+        String fileLocation = destinationDir+"/"+ fileName + mimeFile;
+
+        if (!LastFileName.equals("")){
+            String lastFileLocation = destinationDir+"/"+ LastFileName + mimeFile;
+            File lastFile = new File(lastFileLocation);
+            if (lastFile.exists()){
+                lastFile.delete();
+            }
+        }
+
+
+        File destination = new File(fileLocation);
+
+        try {
+            destination.createNewFile();
+            FileChannel src = new FileInputStream(fileSource).getChannel();
+            FileChannel dst = new FileOutputStream(destination).getChannel();
+            dst.transferFrom(src, 0, src.size());
+            src.close();
+            dst.close();
+            onCopySaveFile.onSaveSuccess(fileName);
+        } catch (IOException e) {
+            e.printStackTrace();
+            onCopySaveFile.onError();
+        }
+    }
+
+
+
+    public interface OnCopySaveFile {
+        void onSaveSuccess(String fileName);
+        void onError();
+    }
+
+
+
+
+
+
+
     @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     public static File getFileInAppFactorsDirectory(String fileName){
         String factorDirectoryPath = Helpers.getFactorsAppDirectory();
@@ -80,23 +185,41 @@ public class Helpers {
         return false;
     }
 
-
     @RequiresApi(api = Build.VERSION_CODES.KITKAT)
-    public static File getFileLogoInAppImagesDirectory(){
-        Helpers.getImagesAppDirectory();
-        String ImagesDirectoryPath = Helpers.getImagesAppDirectory();
-        return new File(ImagesDirectoryPath , "logo.png");
+    public static Uri getPathFileLogoInAppImagesDirectory(Context context , String logoName){
+        String directoryPath = Helpers.getImagesAppDirectory();
+        String location = directoryPath + "/" +logoName + ".png";
+
+        if (!logoName.equals("")){
+            File fileLogo = new File(location);
+            if (fileLogo.exists()){
+                Uri fileLogoUri = FileProvider.getUriForFile(context, BuildConfig.APPLICATION_ID + ".provider",fileLogo);
+
+                return fileLogoUri;
+            }
+        }
+        return  null;
+
+        /*File file2 = new File(Environment.getExternalStorageDirectory() + "/Pictures/Factor Saz/logo.png");
+        File file = new File(directoryPath , "logo.png");
+        return FileProvider.getUriForFile(context, BuildConfig.APPLICATION_ID + ".provider",file);*/
     }
 
     @RequiresApi(api = Build.VERSION_CODES.KITKAT)
-    public static File getFileMohrInAppImagesDirectory(){
-        Helpers.getImagesAppDirectory();
-        String ImagesDirectoryPath = Helpers.getImagesAppDirectory();
-        return new File(ImagesDirectoryPath , "mohr.png");
+    public static Uri getPathFileMohrInAppImagesDirectory(Context context ,String mohrName){
+        String directoryPath = Helpers.getImagesAppDirectory();
+        String location = directoryPath + "/" +mohrName + ".png";
+
+        if (!mohrName.equals("")){
+            File fileLogo = new File(location);
+            if (fileLogo.exists()){
+                Uri fileLogoUri = FileProvider.getUriForFile(context, BuildConfig.APPLICATION_ID + ".provider",fileLogo);
+
+                return fileLogoUri;
+            }
+        }
+        return  null;
     }
-
-
-
 
     @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     public static String getDirectoryDownloadStorage(){

@@ -36,8 +36,9 @@
     <!--==========================================================================================-->
     <string name="Errors_notUnauthenticated">کاربرگرامی شما به حساب خود متصل نمی باشید </string>
     <string name="Errors_notConnectedToInternet">کاربرگرامی شما به اینترنت متصل نمی باشید </string>
-    <string name="Errors_getErrorInResponse">مشکلی در هنگام ارسال اطلاعات رخ داده است، لطفا دوباره تلاش نمایید </string>
+    <string name="Errors_getErrorInResponse">مشکلی در هنگام پردازش اطلاعات رخ داده است، لطفا دوباره تلاش نمایید </string>
     <string name="Errors_getErrorNotExistInternet"> کاربر گرامی شما به اینترنت متصل نمی باشید </string>
+    <string name="Errors_getErrorNotSelectedFileImage"> کاربری گرامی، برای ذخیره سازی فایلی انتخاب نشده است </string>
 
     <!--==========================================================================================-->
     <!-- Messages -->
@@ -67,6 +68,9 @@
     <string name="textView_homeActivity_tabOffline"> افلاین </string>
     <string name="textView_homeActivity_txtErrorEmptyOfflineFactors"> کاربر گرامی ، شما هنوز فاکتوری نساخته اید </string>
     <string name="textView_homeActivity_btnGoToAddFactor"> فاکتور جدید </string>
+    <string name="textView_homeActivity_btnChooseImageLogoFactor"> انتخاب تصویر لوگو </string>
+    <string name="textView_homeActivity_btnChooseImageMohrFactor"> انتخاب تصویر مهر </string>
+    <string name="textView_homeActivity_btnSaveImageFactor"> ذخیره </string>
 
     <string name="textView_homeActivity_tabOnline"> انلاین </string>
     <string name="textView_homeActivity_hintSearchFactor"> جستجو شماره رزرو </string>

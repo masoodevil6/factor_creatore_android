@@ -1,17 +1,29 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Image;
 
+import android.content.Intent;
+import android.net.Uri;
+
+import androidx.annotation.Nullable;
+
 import com.gogCompany.factorsaz.Core.BasePresenter;
 import com.gogCompany.factorsaz.Core.BaseView;
+
+import java.io.File;
 
 public interface IImageFactorContract {
 
 
     interface ImageFactorFactorView extends BaseView {
+        void showImageSelectedForLogo(Uri logoFile , String fileName);
+        void showImageSelectedForMohr(Uri mohrFile , String fileName);
 
     }
 
     interface ImageFactorPresenter extends BasePresenter<IImageFactorContract.ImageFactorFactorView> {
+        void gotoChooseFileImageLogo();
+        void gotoChooseFileImageMohr();
 
+        void getResultSelectedImageFactor(int requestCode, int resultCode, @Nullable Intent data);
     }
 
 }

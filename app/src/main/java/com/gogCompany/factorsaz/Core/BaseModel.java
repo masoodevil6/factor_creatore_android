@@ -53,8 +53,39 @@ public class BaseModel {
 
     ////// ================================================================
 
+    protected String getLogoNameSaved(){
+        SharedPreferences sharedPreferences = getSharedPreferencesSetting();
+        return sharedPreferences.getString("logoName" , "");
+    }
+
+    protected void setNewLogoFileName(String logoName){
+        SharedPreferences sharedPreferences = getSharedPreferencesSetting();
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        editor.putString("logoName" , logoName)
+                .apply();
+    }
+
+    protected String getMohrNameSaved(){
+        SharedPreferences sharedPreferences = getSharedPreferencesSetting();
+        return sharedPreferences.getString("MohrName" , "");
+    }
+
+    protected void setNewMohrFileName(String mohrName){
+        SharedPreferences sharedPreferences = getSharedPreferencesSetting();
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        editor.putString("MohrName" , mohrName)
+                .apply();
+    }
+
+
+    ////// ================================================================
+
     private SharedPreferences getSharedPreferencesLogin(){
         return context.getSharedPreferences("userDataLogin" , Context.MODE_PRIVATE);
+    }
+
+    private SharedPreferences getSharedPreferencesSetting(){
+        return context.getSharedPreferences("Setting" , Context.MODE_PRIVATE);
     }
 
 }

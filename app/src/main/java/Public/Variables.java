@@ -16,7 +16,8 @@ public class Variables {
     public static final String WebDownloadApps = Web + "/download-apps";
 
     ////-------------------------------------------------------
-    public static final int REQUEST_CODE_CHOOSE_FACTOR_FILE =3000;
+    public static final int REQUEST_CODE_CHOOSE_LOGO_FACTOR_FILE =3000;
+    public static final int REQUEST_CODE_CHOOSE_MOHR_FACTOR_FILE =3001;
 
     ////-------------------------------------------------------
     public static final int REQUEST_CODE_PERMISSION_STORAGE=2000;

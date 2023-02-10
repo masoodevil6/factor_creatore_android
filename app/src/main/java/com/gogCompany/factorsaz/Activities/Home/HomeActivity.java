@@ -266,6 +266,7 @@ public class HomeActivity extends AppCompatActivity
         super.onActivityResult(requestCode, resultCode, data);
         _homePresenter.getResultLoginActivity(requestCode , resultCode);
         _homePresenter.getResultInfoFactorActivity(requestCode , resultCode , data);
+        _homePresenter.getResultSelectedImageFactor(requestCode , resultCode , data);
     }
 
     @Override
