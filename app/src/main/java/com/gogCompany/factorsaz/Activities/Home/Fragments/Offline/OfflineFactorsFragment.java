@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
@@ -23,7 +24,7 @@ import com.gogCompany.factorsaz.R;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOfflineFactor;
 
 
-public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsContract.OfflineFactorView {
+public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsContract.OfflineFactorView , View.OnClickListener  {
 
     IOfflineFactorsContract.OfflineFactorPresenter _offlineFactorPresenter;
     View _view;
@@ -31,11 +32,13 @@ public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsC
     RecyclerView _listOfflineFactors;
     EditText _editTextSearchResNum;
     CardView _btnSearchFactor;
-    LinearLayout _layoutOfflineFactors;
-    FrameLayout _layoutProgressSearch;
+    LinearLayout _layoutOfflineFactors ;
+    FrameLayout _layoutProgressSearch, _layoutNotExistFactor;
+    Button _btnGoToAddFactor;
 
-    public OfflineFactorsFragment() {
-        // Required empty public constructor
+    OnGetFunc _onGetFunc;
+    public OfflineFactorsFragment(OnGetFunc onGetFunc) {
+        _onGetFunc = onGetFunc;
     }
 
     @Override
@@ -61,6 +64,8 @@ public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsC
         _btnSearchFactor = (CardView) _view.findViewById(R.id.cardView_fragmentOfflineFactor_btnSearchFactor);
         _layoutOfflineFactors = (LinearLayout) _view.findViewById(R.id.linearLayout_fragmentOfflineActivity_layoutOfflineFactors);
         _layoutProgressSearch = (FrameLayout) _view.findViewById(R.id.linearLayout_fragmentOfflineActivity_layoutProgressSearch);
+        _layoutNotExistFactor = (FrameLayout) _view.findViewById(R.id.frameLayout_fragmentOfflineFactors_layoutNotExistFactor);
+        _btnGoToAddFactor = (Button) _view.findViewById(R.id.button_fragmentOfflineFactors_btnGoToAddFactor);
     }
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
@@ -70,12 +75,8 @@ public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsC
     }
 
     private void actionPage() {
-        _btnSearchFactor.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                getOfflineFactor();
-            }
-        });
+        _btnSearchFactor.setOnClickListener(this);
+        _btnGoToAddFactor.setOnClickListener(this);
     }
 
     @Override
@@ -91,10 +92,34 @@ public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsC
     }
 
     @Override
-    public void onGetListOfflineFactors(RecyclerViewItemOfflineFactor recyclerViewItemOfflineFactor, LinearLayoutManager linearLayoutManager) {
+    public void onGetListOfflineFactors(RecyclerViewItemOfflineFactor recyclerViewItemOfflineFactor, LinearLayoutManager linearLayoutManager, boolean existFactor) {
+        if (existFactor){
+            _layoutOfflineFactors.setVisibility(View.VISIBLE);
+            _layoutNotExistFactor.setVisibility(View.GONE);
+        }
+        else {
+            _layoutOfflineFactors.setVisibility(View.GONE);
+            _layoutNotExistFactor.setVisibility(View.VISIBLE);
+        }
+
         _listOfflineFactors.setLayoutManager(linearLayoutManager);
         _listOfflineFactors.setAdapter(recyclerViewItemOfflineFactor);
     }
+
+
+    @Override
+    public void onClick(View v) {
+        int itemId = v.getId();
+        switch (itemId){
+            case R.id.cardView_fragmentOfflineFactor_btnSearchFactor:
+                getOfflineFactor();
+                break;
+            case R.id.button_fragmentOfflineFactors_btnGoToAddFactor:
+                _onGetFunc.gotoAddFactor();
+                break;
+        }
+    }
+
 
     @Override
     public void onDestroyView() {
@@ -105,5 +130,10 @@ public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsC
     //// =========================================
     public void getOfflineFactor(){
         _offlineFactorPresenter.getOfflineFactor(!(_editTextSearchResNum.getText().toString().equals("")) ? _editTextSearchResNum.getText().toString() : "");
+    }
+
+
+    public interface OnGetFunc {
+        void gotoAddFactor();
     }
 }

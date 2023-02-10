@@ -14,7 +14,7 @@
         android:layout_marginRight="4dp"
         android:layout_marginTop="25dp"
         android:layout_marginBottom="25dp"
-        app:srcCompat="@drawable/icon_dote_loading_blue"
+        app:srcCompat="@drawable/icon_dote_loading_white"
         tools:ignore="VectorDrawableCompat" />
 
     <ImageView
@@ -25,7 +25,7 @@
         android:layout_marginRight="4dp"
         android:layout_marginTop="25dp"
         android:layout_marginBottom="25dp"
-        app:srcCompat="@drawable/icon_dote_loading_blue"
+        app:srcCompat="@drawable/icon_dote_loading_white"
         tools:ignore="VectorDrawableCompat"
         app:tint="@color/SecondaryColor" />
 
@@ -37,7 +37,7 @@
         android:layout_marginRight="4dp"
         android:layout_marginTop="25dp"
         android:layout_marginBottom="25dp"
-        app:srcCompat="@drawable/icon_dote_loading_blue"
+        app:srcCompat="@drawable/icon_dote_loading_white"
         tools:ignore="VectorDrawableCompat" />
 
     <ImageView
@@ -48,7 +48,7 @@
         android:layout_marginRight="4dp"
         android:layout_marginTop="25dp"
         android:layout_marginBottom="25dp"
-        app:srcCompat="@drawable/icon_dote_loading_blue"
+        app:srcCompat="@drawable/icon_dote_loading_white"
         tools:ignore="VectorDrawableCompat"
         app:tint="@color/SecondaryColor" />
 
@@ -60,7 +60,7 @@
         android:layout_marginRight="4dp"
         android:layout_marginTop="25dp"
         android:layout_marginBottom="25dp"
-        app:srcCompat="@drawable/icon_dote_loading_blue"
+        app:srcCompat="@drawable/icon_dote_loading_white"
         tools:ignore="VectorDrawableCompat" />
 
 

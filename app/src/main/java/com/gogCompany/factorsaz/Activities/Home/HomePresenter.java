@@ -4,13 +4,16 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Handler;
+import android.view.View;
 
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.Lifecycle;
 
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Image.ImageFactorFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Online.OnlineFactorsFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Offline.OfflineFactorsFragment;
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.ProfileFragment;
 import com.gogCompany.factorsaz.Adapters.HomeViewPagerAdapter;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.R;
@@ -19,7 +22,7 @@ import Public.Variables;
 
 import static com.gogCompany.factorsaz.Core.G.ClientEmail;
 
-public class HomePresenter extends HomeModel implements IHomeContract.HomePresenter {
+public class HomePresenter extends HomeModel implements IHomeContract.HomePresenter  {
 
 
     IntentBetweenActivity _intentBetweenActivity;
@@ -27,6 +30,8 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     HomeViewPagerAdapter _homeViewPagerAdapter;
     OfflineFactorsFragment _offlineFactorsFragment;
     OnlineFactorsFragment _onlineFactorsFragment;
+    ImageFactorFragment imageFactorFragment;
+    ProfileFragment profileFragment;
 
     Context _context;
     Activity _activity;
@@ -99,7 +104,13 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
 
     private void readyFragmentsTab() {
-        _offlineFactorsFragment = new OfflineFactorsFragment();
+        ///fragments
+        _offlineFactorsFragment = new OfflineFactorsFragment(new OfflineFactorsFragment.OnGetFunc() {
+            @Override
+            public void gotoAddFactor() {
+                goToAddNewFactor();
+            }
+        });
         _onlineFactorsFragment = new OnlineFactorsFragment(new OnlineFactorsFragment.OnGetFunc() {
             @Override
             public void onUnauthenticated() {
@@ -111,9 +122,20 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
             public void gotoLogin() {
                 goToLoginActivity();
             }
+
+            @Override
+            public void gotoAddFactor() {
+                goToAddNewFactor();
+            }
         });
+        imageFactorFragment = new ImageFactorFragment();
+        profileFragment = new ProfileFragment();
+        ///pager
         _homeViewPagerAdapter.addFragmentInList(_offlineFactorsFragment);
         _homeViewPagerAdapter.addFragmentInList(_onlineFactorsFragment);
+        _homeViewPagerAdapter.addFragmentInList(imageFactorFragment);
+        _homeViewPagerAdapter.addFragmentInList(profileFragment);
+        ///view
         _view.setupTabLayoutAndPagerAdapter(_homeViewPagerAdapter);
     }
 
@@ -136,6 +158,25 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
         }
         return false;
     }
+
+    @Override
+    public boolean goToImageFactorsFragment() {
+        if (true){
+            showTabSelected(2);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean goToProfileFragment() {
+        if (true){
+            showTabSelected(3);
+            return true;
+        }
+        return false;
+    }
+
 
     @Override
     public void showTabSelected(int tabNum) {
@@ -162,6 +203,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     public void onDetach() {
         _view= null;
     }
+
 
 
 }

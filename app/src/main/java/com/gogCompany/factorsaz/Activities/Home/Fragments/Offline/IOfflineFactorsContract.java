@@ -12,7 +12,7 @@ public interface IOfflineFactorsContract {
     interface OfflineFactorView extends BaseView {
         void loadingGetData();
         void finishLoadingData();
-        void onGetListOfflineFactors(RecyclerViewItemOfflineFactor recyclerViewItemOfflineFactor , LinearLayoutManager linearLayoutManager);
+        void onGetListOfflineFactors(RecyclerViewItemOfflineFactor recyclerViewItemOfflineFactor , LinearLayoutManager linearLayoutManager , boolean existFactor);
     }
 
     interface OfflineFactorPresenter extends BasePresenter<IOfflineFactorsContract.OfflineFactorView> {

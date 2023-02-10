@@ -65,6 +65,10 @@ public class OfflineFactorPresenter extends OfflineFactorsModel implements IOffl
     }
 
     private void readyRecyclerViewItemOfflineFactors(List<FactorModel> factor) {
+        boolean existFactor = false;
+        if (factor.size() > 0){
+            existFactor = true;
+        }
         LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
         RecyclerViewItemOfflineFactor recyclerViewItemOfflineFactor =
                 new RecyclerViewItemOfflineFactor(_context, factor,
@@ -87,7 +91,7 @@ public class OfflineFactorPresenter extends OfflineFactorsModel implements IOffl
                             }
                         });
         _view.finishLoadingData();
-        _view.onGetListOfflineFactors(recyclerViewItemOfflineFactor , linearLayoutManager);
+        _view.onGetListOfflineFactors(recyclerViewItemOfflineFactor , linearLayoutManager , existFactor);
     }
 
     private void deleteFactorSelected(long factorId) {

@@ -16,10 +16,8 @@ import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOnlineFactor;
 
 import java.util.List;
 
-import Public.Helpers;
 import Public.Variables;
 import Retrofit.Models.FactorAndProduct.UserFactorModel;
-import okhttp3.ResponseBody;
 
 
 public class OnlineFactorsPresenter extends OnlineFactorModel implements IOnlineFactorsContract.OnlineFactorPresenter {
@@ -85,10 +83,15 @@ public class OnlineFactorsPresenter extends OnlineFactorModel implements IOnline
     }
 
     private void readyRecyclerViewItemOnlineFactors(List<UserFactorModel> factor) {
+        boolean existFactor = false;
+        if (factor.size() > 0){
+            existFactor = true;
+        }
         LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
 
         RecyclerViewItemOnlineFactor recyclerViewItemOnlineFactor = new RecyclerViewItemOnlineFactor(_context, factor,
                 new RecyclerViewItemOnlineFactor.OnClickItemOnlineFactor() {
+                    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
                     @Override
                     public void onClickVisitIcon(String resNum) {
                         _intentBetweenActivity.openFilePdfFactor(resNum);
@@ -99,9 +102,16 @@ public class OnlineFactorsPresenter extends OnlineFactorModel implements IOnline
                         onCheckExistPermissionStorage(resNum);
                     }
 
+                    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
                     @Override
                     public void onClickShareIcon(String resNum) {
                         _intentBetweenActivity.shareFilePdfFactor(resNum);
+                    }
+
+                    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+                    @Override
+                    public void onClickFolderIcon() {
+                        _intentBetweenActivity.openFolderStorageDownload();
                     }
 
                     @Override
@@ -116,7 +126,7 @@ public class OnlineFactorsPresenter extends OnlineFactorModel implements IOnline
                     }
                 });
         _view.finishLoadingData();
-        _view.onGetListOnlineFactors(recyclerViewItemOnlineFactor , linearLayoutManager);
+        _view.onGetListOnlineFactors(recyclerViewItemOnlineFactor , linearLayoutManager , existFactor);
     }
 
     private void setOnDeleteItemOnlineFactor(String resNum) {

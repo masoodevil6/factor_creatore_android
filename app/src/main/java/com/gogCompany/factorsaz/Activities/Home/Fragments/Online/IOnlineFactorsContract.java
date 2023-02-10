@@ -13,7 +13,7 @@ public interface IOnlineFactorsContract {
     interface OnlineFactorView extends BaseView {
         void loadingGetData();
         void finishLoadingData();
-        void onGetListOnlineFactors(RecyclerViewItemOnlineFactor recyclerViewItemOnlineFactor , LinearLayoutManager linearLayoutManager);
+        void onGetListOnlineFactors(RecyclerViewItemOnlineFactor recyclerViewItemOnlineFactor , LinearLayoutManager linearLayoutManager, boolean existFactor);
 
         void clientIsUnauthenticatedApp();
     }

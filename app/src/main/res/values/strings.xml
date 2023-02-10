@@ -62,18 +62,26 @@
     <!--==========================================================================================-->
     <!-- home activity -->
     <!--==========================================================================================-->
+
+
     <string name="textView_homeActivity_tabOffline"> افلاین </string>
-    <string name="textView_homeActivity_tabOnline"> انلاین </string>
+    <string name="textView_homeActivity_txtErrorEmptyOfflineFactors"> کاربر گرامی ، شما هنوز فاکتوری نساخته اید </string>
     <string name="textView_homeActivity_btnGoToAddFactor"> فاکتور جدید </string>
 
+    <string name="textView_homeActivity_tabOnline"> انلاین </string>
     <string name="textView_homeActivity_hintSearchFactor"> جستجو شماره رزرو </string>
-
     <string name="textView_homeActivity_txtHeaderResNum"> شماره رزرو </string>
     <string name="textView_homeActivity_txtHeaderCustomerName"> خریدار </string>
     <string name="textView_homeActivity_txtHeaderDateCreated"> تاریخ </string>
     <string name="textView_homeActivity_txtHeaderOption"> تنظیمات </string>
-
     <string name="textView_homeActivity_txtErrorUnauthenticated"> کاربر گرامی ، شما به حساب خود متصل نمی باشید </string>
+
+
+
+    <string name="textView_homeActivity_tabImage"> تصاویر </string>
+
+    <string name="textView_homeActivity_tabProfile"> پروفایل </string>
+
 
 
     <!--==========================================================================================-->
@@ -215,5 +223,7 @@
     <string name="textView_productActivity_textOnePriceProduct"> قیمت واحد </string>
     <string name="textView_productActivity_textOffPriceProduct"> تخفیف </string>
     <string name="textView_productActivity_textTotalPriceProduct"> جمع کل </string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 
 </resources>

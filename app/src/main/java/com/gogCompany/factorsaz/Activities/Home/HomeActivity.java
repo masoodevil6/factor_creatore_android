@@ -27,6 +27,7 @@ import static com.gogCompany.factorsaz.Core.G.ClientEmail;
 
 import com.gogCompany.factorsaz.Adapters.HomeViewPagerAdapter;
 import com.gogCompany.factorsaz.R;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
 
 public class HomeActivity extends AppCompatActivity
@@ -38,10 +39,10 @@ public class HomeActivity extends AppCompatActivity
     private NavigationView _navigationView;
     Menu _menuMain , _menuNav;
     ViewPager2 _viewPager;
-    LinearLayout _itemTabOnlineFactor, _itemTabOfflineFactor;
-    ImageView _imageTabOnlineFactor, _imageTabOfflineFactor;
-    TextView _textTabOnlineFactor, _textTabOfflineFactor;
-    Button _btnGoToAddFactor;
+    LinearLayout _itemTabOnlineFactor, _itemTabOfflineFactor, _itemTabImageFactor , _itemTabProfile;
+    ImageView _imageTabOnlineFactor, _imageTabOfflineFactor , _imageTabImageFactor , _imageTabOProfile;
+    TextView _textTabOnlineFactor, _textTabOfflineFactor , _textTabOImageFactor , _textTabProfile;
+    FloatingActionButton _btnAddFactor;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -73,17 +74,27 @@ public class HomeActivity extends AppCompatActivity
         _itemTabOfflineFactor = (LinearLayout) findViewById(R.id.linearLayout_HomeActivity_itemTabOfflineFactor);
         _imageTabOfflineFactor = (ImageView) findViewById(R.id.imageView_HomeActivity_itemTabOfflineFactor);
         _textTabOfflineFactor = (TextView) findViewById(R.id.textView_HomeActivity_itemTabOfflineFactor);
+        _itemTabImageFactor = (LinearLayout) findViewById(R.id.linearLayout_HomeActivity_itemTabImageFactor);
+        _imageTabImageFactor = (ImageView) findViewById(R.id.imageView_HomeActivity_itemTabOImageFactor);
+        _textTabOImageFactor = (TextView) findViewById(R.id.textView_HomeActivity_itemTabImageFactor);
+        _itemTabProfile = (LinearLayout) findViewById(R.id.linearLayout_HomeActivity_itemTabProfile);
+        _imageTabOProfile = (ImageView) findViewById(R.id.imageView_HomeActivity_itemTabOProfile);
+        _textTabProfile = (TextView) findViewById(R.id.textView_HomeActivity_itemTabProfile);
 
-        _btnGoToAddFactor = (Button) findViewById(R.id.button_homeActivity_btnGoToAddFactor);
+        _btnAddFactor = (FloatingActionButton) findViewById(R.id.floatActionButton_homeActivity_btnAddFactor);
     }
+
+
 
     private void actionPage() {
         _navigationView.setNavigationItemSelectedListener(this);
 
         _itemTabOnlineFactor.setOnClickListener(this);
         _itemTabOfflineFactor.setOnClickListener(this);
+        _itemTabImageFactor.setOnClickListener(this);
+        _itemTabProfile.setOnClickListener(this);
 
-        _btnGoToAddFactor.setOnClickListener(this);
+        _btnAddFactor.setOnClickListener(this);
     }
 
     private void preparationMVP() {
@@ -237,8 +248,14 @@ public class HomeActivity extends AppCompatActivity
             case R.id.linearLayout_HomeActivity_itemTabOnlineFactor:
                 selectedTab(1);
                 break;
+            case R.id.linearLayout_HomeActivity_itemTabImageFactor:
+                selectedTab(2);
+                break;
+            case R.id.linearLayout_HomeActivity_itemTabProfile:
+                selectedTab(3);
+                break;
 
-            case R.id.button_homeActivity_btnGoToAddFactor:
+            case R.id.floatActionButton_homeActivity_btnAddFactor:
                 _homePresenter.goToAddNewFactor();
                 break;
         }
@@ -274,6 +291,12 @@ public class HomeActivity extends AppCompatActivity
         else if (_homePresenter.goToOnlineFactorsFragment()){
             selectedTab(1);
         }
+        else if (_homePresenter.goToImageFactorsFragment()){
+            selectedTab(2);
+        }
+        else if (_homePresenter.goToProfileFragment()){
+            selectedTab(3);
+        }
     }
 
     private void selectedTab(int itemId){
@@ -285,8 +308,13 @@ public class HomeActivity extends AppCompatActivity
     public void getDataItemTabFragment(int tabNum, int ColorItemNotSelected, int ColorItemSelected) {
         _imageTabOnlineFactor.setColorFilter(ColorItemNotSelected);
         _imageTabOfflineFactor.setColorFilter(ColorItemNotSelected);
+        _imageTabImageFactor.setColorFilter(ColorItemNotSelected);
+        _imageTabOProfile.setColorFilter(ColorItemNotSelected);
         _textTabOnlineFactor.setTextColor(ColorItemNotSelected);
         _textTabOfflineFactor.setTextColor(ColorItemNotSelected);
+        _textTabOImageFactor.setTextColor(ColorItemNotSelected);
+        _textTabProfile.setTextColor(ColorItemNotSelected);
+
         switch (tabNum){
             case 0:
                 _textTabOfflineFactor.setTextColor(ColorItemSelected);
@@ -296,11 +324,16 @@ public class HomeActivity extends AppCompatActivity
                 _textTabOnlineFactor.setTextColor(ColorItemSelected);
                 _imageTabOnlineFactor.setColorFilter(ColorItemSelected);
                 break;
+            case 2:
+                _textTabOImageFactor.setTextColor(ColorItemSelected);
+                _imageTabImageFactor.setColorFilter(ColorItemSelected);
+                break;
+            case 3:
+                _textTabProfile.setTextColor(ColorItemSelected);
+                _imageTabOProfile.setColorFilter(ColorItemSelected);
+                break;
         }
     }
-
-
-
 
 
     @Override

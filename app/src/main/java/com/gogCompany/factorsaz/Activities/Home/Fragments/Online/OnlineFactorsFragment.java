@@ -1,5 +1,6 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Online;
 
+import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 
@@ -23,7 +24,7 @@ import com.gogCompany.factorsaz.R;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOnlineFactor;
 
 
-public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsContract.OnlineFactorView {
+public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsContract.OnlineFactorView  , View.OnClickListener  {
 
     IOnlineFactorsContract.OnlineFactorPresenter _onlineFactorPresenter;
 
@@ -32,8 +33,8 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
     RecyclerView _listOnlineFactors;
 
     LinearLayout _layoutOnlineFactors , _layoutActive;
-    FrameLayout _layoutProgressSearch , _layoutDeactivate;
-    Button _btnGoToLogin;
+    FrameLayout _layoutProgressSearch , _layoutDeactivate , _layoutNotExistFactor;
+    Button _btnGoToLogin , _btnGoToAddFactor;
 
     OnGetFunc _onGetFunc;
 
@@ -68,6 +69,9 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
 
         _layoutDeactivate = (FrameLayout) _view.findViewById(R.id.frameLayout_fragmentOnlineFactors_layoutDeactivate);
         _btnGoToLogin = (Button) _view.findViewById(R.id.button_fragmentOnlineFactors_btnGoToLogin);
+
+        _layoutNotExistFactor = (FrameLayout) _view.findViewById(R.id.frameLayout_fragmentOnlineFactors_layoutNotExistFactor);
+        _btnGoToAddFactor = (Button) _view.findViewById(R.id.button_fragmentOnlineFactors_btnGoToAddFactor);
     }
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
@@ -77,19 +81,9 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
     }
 
     private void actionPage() {
-        _btnSearchFactor.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                getOnlineFactor();
-            }
-        });
-
-        _btnGoToLogin.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                _onGetFunc.gotoLogin();
-            }
-        });
+        _btnSearchFactor.setOnClickListener(this);
+        _btnGoToLogin.setOnClickListener(this);
+        _btnGoToAddFactor.setOnClickListener(this);
     }
 
     @Override
@@ -122,10 +116,6 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
     }
 
 
-    @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        _onlineFactorPresenter.onRequestPermissionsResult(requestCode , permissions , grantResults);
-    }
 
     @Override
     public void loadingGetData() {
@@ -140,7 +130,15 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
     }
 
     @Override
-    public void onGetListOnlineFactors(RecyclerViewItemOnlineFactor recyclerViewItemOnlineFactor, LinearLayoutManager linearLayoutManager) {
+    public void onGetListOnlineFactors(RecyclerViewItemOnlineFactor recyclerViewItemOnlineFactor, LinearLayoutManager linearLayoutManager, boolean existFactor) {
+        if (existFactor){
+            _layoutOnlineFactors.setVisibility(View.VISIBLE);
+            _layoutNotExistFactor.setVisibility(View.GONE);
+        }
+        else {
+            _layoutOnlineFactors.setVisibility(View.GONE);
+            _layoutNotExistFactor.setVisibility(View.VISIBLE);
+        }
         _listOnlineFactors.setLayoutManager(linearLayoutManager);
         _listOnlineFactors.setAdapter(recyclerViewItemOnlineFactor);
     }
@@ -150,6 +148,24 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
         _onGetFunc.onUnauthenticated();
         checkStatusLogin();
     }
+
+
+    @Override
+    public void onClick(View v) {
+        int itemId = v.getId();
+        switch (itemId){
+            case R.id.cardView_fragmentOnlineFactors_btnSearchFactor:
+                getOnlineFactor();
+                break;
+            case R.id.button_fragmentOnlineFactors_btnGoToLogin:
+                _onGetFunc.gotoLogin();
+                break;
+            case R.id.button_fragmentOnlineFactors_btnGoToAddFactor:
+                _onGetFunc.gotoAddFactor();
+                break;
+        }
+    }
+
 
 
     @Override
@@ -163,8 +179,11 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
         _onlineFactorPresenter.getOnlineFactor(!(_editTextSearchResNum.getText().toString().equals("")) ? _editTextSearchResNum.getText().toString() : "");
     }
 
+
+
     public interface OnGetFunc {
         void onUnauthenticated();
         void gotoLogin();
+        void gotoAddFactor();
     }
 }

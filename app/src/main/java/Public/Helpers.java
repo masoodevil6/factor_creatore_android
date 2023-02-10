@@ -13,7 +13,6 @@ import com.gogCompany.factorsaz.R;
 
 import java.io.File;
 import java.text.NumberFormat;
-import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
@@ -55,23 +54,76 @@ public class Helpers {
 
 
 
-
     public static boolean isInternetConnection(Context context) {
         ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
         NetworkInfo activeNetworkInfo = connectivityManager.getActiveNetworkInfo();
         return activeNetworkInfo != null && activeNetworkInfo.isConnected();
     }
 
-    public static boolean checkExistFile(String fileName) {
-        File file = Helpers.getFileInDownloadDirection(fileName);
-        if(file.exists()){
+
+
+
+
+
+    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+    public static File getFileInAppFactorsDirectory(String fileName){
+        String factorDirectoryPath = Helpers.getFactorsAppDirectory();
+        return new File(factorDirectoryPath , fileName);
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+    public static boolean checkExistFileFactorInDirectory(String fileName){
+        File fileFactor = Helpers.getFileInAppFactorsDirectory(fileName);
+        if(fileFactor.exists()){
             return true;
         }
         return false;
     }
 
-    public static File getFileInDownloadDirection(String fileName){
-        return new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), fileName);
+
+    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+    public static File getFileLogoInAppImagesDirectory(){
+        Helpers.getImagesAppDirectory();
+        String ImagesDirectoryPath = Helpers.getImagesAppDirectory();
+        return new File(ImagesDirectoryPath , "logo.png");
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+    public static File getFileMohrInAppImagesDirectory(){
+        Helpers.getImagesAppDirectory();
+        String ImagesDirectoryPath = Helpers.getImagesAppDirectory();
+        return new File(ImagesDirectoryPath , "mohr.png");
+    }
+
+
+
+
+    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+    public static String getDirectoryDownloadStorage(){
+        return Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).getPath();
+    }
+    public static String getDirectoryPictureStorage(){
+        return Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES).getPath();
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+    public static String getFactorsAppDirectory(){
+        return Helpers.getDirectoryDownloadStorage();
+    }
+    public static String getImagesAppDirectory(){
+        String parentPath = Helpers.getDirectoryPictureStorage();
+        String childPath = Variables.APP_NAME;
+        String ImagesDirectoryPath = parentPath + "/" + childPath;
+        Helpers.createDirectory(parentPath , childPath);
+        return ImagesDirectoryPath;
+    }
+
+    public static boolean createDirectory(String mainPath , String dirName){
+        File FPath = new File(mainPath , dirName);
+        if (!FPath.exists()) {
+            return FPath.mkdir();
+        }
+        return false;
     }
 
 }

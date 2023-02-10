@@ -33,6 +33,8 @@ public interface IHomeContract {
 
         boolean goToOnlineFactorsFragment();
         boolean goToOfflineFactorsFragment();
+        boolean goToImageFactorsFragment();
+        boolean goToProfileFragment();
         void showTabSelected(int tabNum);
 
         void getResultInfoFactorActivity(int requestCode , int resultCode , Intent intent);

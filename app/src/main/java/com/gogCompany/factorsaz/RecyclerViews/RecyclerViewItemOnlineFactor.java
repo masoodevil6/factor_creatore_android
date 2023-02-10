@@ -1,6 +1,7 @@
 package com.gogCompany.factorsaz.RecyclerViews;
 
 import android.content.Context;
+import android.os.Build;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -8,6 +9,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.gogCompany.factorsaz.R;
@@ -36,6 +38,7 @@ public class RecyclerViewItemOnlineFactor extends RecyclerView.Adapter<RecyclerV
         return new ItemOnlineFactorViewHolder(view);
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     @Override
     public void onBindViewHolder(@NonNull ItemOnlineFactorViewHolder holder, int position) {
         UserFactorModel userFactorModel = _listUserFactorModels.get(position);
@@ -55,6 +58,7 @@ public class RecyclerViewItemOnlineFactor extends RecyclerView.Adapter<RecyclerV
 
 
         holder._btnDownloadFactor.setOnClickListener(new View.OnClickListener() {
+            @RequiresApi(api = Build.VERSION_CODES.KITKAT)
             @Override
             public void onClick(View v) {
                 if (!checkFileFactorExist(holder , userFactorModel.getResNum())){
@@ -64,6 +68,7 @@ public class RecyclerViewItemOnlineFactor extends RecyclerView.Adapter<RecyclerV
         });
 
         holder._btnOpenFactor.setOnClickListener(new View.OnClickListener() {
+            @RequiresApi(api = Build.VERSION_CODES.KITKAT)
             @Override
             public void onClick(View v) {
                 if (checkFileFactorExist(holder , userFactorModel.getResNum())){
@@ -73,10 +78,21 @@ public class RecyclerViewItemOnlineFactor extends RecyclerView.Adapter<RecyclerV
         });
 
         holder._btnShareFactor.setOnClickListener(new View.OnClickListener() {
+            @RequiresApi(api = Build.VERSION_CODES.KITKAT)
             @Override
             public void onClick(View v) {
                 if (checkFileFactorExist(holder , userFactorModel.getResNum())){
                     _onClickItemOnlineFactor.onClickShareIcon(userFactorModel.getResNum());
+                }
+            }
+        });
+
+        holder._btnFolderFactor.setOnClickListener(new View.OnClickListener() {
+            @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+            @Override
+            public void onClick(View v) {
+                if (checkFileFactorExist(holder , userFactorModel.getResNum())){
+                    _onClickItemOnlineFactor.onClickFolderIcon();
                 }
             }
         });
@@ -89,24 +105,27 @@ public class RecyclerViewItemOnlineFactor extends RecyclerView.Adapter<RecyclerV
     }
 
 
+    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     private boolean checkFileFactorExist(ItemOnlineFactorViewHolder holder , String resNum){
-        if (Helpers.checkExistFile(resNum+".pdf")){
+        if (Helpers.checkExistFileFactorInDirectory(resNum+".pdf")){
             holder._btnDownloadFactor.setVisibility(View.GONE);
             holder._btnOpenFactor.setVisibility(View.VISIBLE);
             holder._btnShareFactor.setVisibility(View.VISIBLE);
+            holder._btnFolderFactor.setVisibility(View.VISIBLE);
             return  true;
         }
         else {
             holder._btnDownloadFactor.setVisibility(View.VISIBLE);
             holder._btnOpenFactor.setVisibility(View.GONE);
             holder._btnShareFactor.setVisibility(View.GONE);
+            holder._btnFolderFactor.setVisibility(View.GONE);
             return  false;
         }
     }
 
     public class ItemOnlineFactorViewHolder extends RecyclerView.ViewHolder{
         TextView _txtNameResNum , _txtCustomerName , _txtDateCreatedAt;
-        ImageView _btnDownloadFactor , _btnDeleteFactor , _btnOpenFactor , _btnShareFactor;
+        ImageView _btnDownloadFactor , _btnDeleteFactor , _btnOpenFactor , _btnShareFactor , _btnFolderFactor;
         public ItemOnlineFactorViewHolder(@NonNull View itemView) {
             super(itemView);
 
@@ -117,6 +136,7 @@ public class RecyclerViewItemOnlineFactor extends RecyclerView.Adapter<RecyclerV
             _btnDeleteFactor = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemOnlineFactor_btnDeleteFactor);
             _btnOpenFactor = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemOnlineFactor_btnOpenFactor);
             _btnShareFactor = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemOnlineFactor_btnShareFactor);
+            _btnFolderFactor = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemOnlineFactor_btnFolderFactor);
         }
     }
 
@@ -124,6 +144,7 @@ public class RecyclerViewItemOnlineFactor extends RecyclerView.Adapter<RecyclerV
         void onClickVisitIcon(String resNum);
         void onClickDownloadIcon(String resNum);
         void onClickShareIcon(String resNum);
+        void onClickFolderIcon();
         void onClickDeleteIcon(String resNum);
     }
 

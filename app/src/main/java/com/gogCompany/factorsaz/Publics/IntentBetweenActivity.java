@@ -1,15 +1,16 @@
 package com.gogCompany.factorsaz.Publics;
 
 import android.app.Activity;
+import android.app.DownloadManager;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
-import android.os.Parcelable;
+import android.os.Build;
 import android.widget.Toast;
 
-import androidx.core.app.ShareCompat;
+import androidx.annotation.RequiresApi;
 import androidx.core.content.FileProvider;
 
 import com.gogCompany.factorsaz.Activities.Home.HomeActivity;
@@ -19,19 +20,16 @@ import com.gogCompany.factorsaz.Activities.Product.ProductActivity;
 import com.gogCompany.factorsaz.Activities.Store.Info.InfoStoreActivity;
 import com.gogCompany.factorsaz.Activities.Store.List.ListStoreActivity;
 import com.gogCompany.factorsaz.Activities.Unit.Info.InfoUnitActivity;
-import com.gogCompany.factorsaz.Activities.Unit.Info.InfoUnitModel;
 import com.gogCompany.factorsaz.Activities.Unit.List.ListUnitActivity;
 import com.gogCompany.factorsaz.BuildConfig;
 import com.gogCompany.factorsaz.Services.DownloadService;
 
 import java.io.File;
-import java.util.ArrayList;
 
 import Public.Helpers;
 import Public.Variables;
 import Retrofit.Models.DownloadModel;
 import Room.Models.FactorProductModel;
-import okhttp3.ResponseBody;
 
 public class IntentBetweenActivity {
 
@@ -155,12 +153,16 @@ public class IntentBetweenActivity {
         downloadModel.setResNum(resNum);
         intent.putExtra("downloadModel" , downloadModel);
         context.startService(intent);
+
     }
 
+
+
+    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     public void openFilePdfFactor(String resNum){
         String fileName = resNum+".pdf";
-        if (Helpers.checkExistFile(fileName)){
-            File file = Helpers.getFileInDownloadDirection(fileName);
+        if (Helpers.checkExistFileFactorInDirectory(fileName)){
+            File file = Helpers.getFileInAppFactorsDirectory(fileName);
             Uri uriPdfPath = FileProvider.getUriForFile(context, BuildConfig.APPLICATION_ID + ".provider",file);
             Intent pdfOpenIntent = new Intent(Intent.ACTION_VIEW);
             pdfOpenIntent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -175,11 +177,27 @@ public class IntentBetweenActivity {
         }
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+    public void openFolderStorageDownload(){
+        Intent intent=new Intent(DownloadManager.ACTION_VIEW_DOWNLOADS);
+        context.startActivity(intent);
+        /*File file = new File(Helpers.getDirectoryDownloadStorage() );
+        Uri uriPdfPath = FileProvider.getUriForFile(context, BuildConfig.APPLICATION_ID + ".provider",file);
 
+        Intent pdfOpenIntent = new Intent(Intent.ACTION_GET_CONTENT);
+        pdfOpenIntent.setDataAndType(uriPdfPath , "application/pdf");
+        //context.startActivity(pdfOpenIntent);
+        //pdfOpenIntent.putExtra(Intent.EXTRA_INITIAL_INTENTS , uriPdfPath);
+
+        goToActivityForResult(pdfOpenIntent , activity , Variables.REQUEST_CODE_CHOOSE_FACTOR_FILE);*/
+    }
+
+
+    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     public void shareFilePdfFactor(String resNum){
         String fileName = resNum+".pdf";
-        if (Helpers.checkExistFile(fileName)){
-            File file = Helpers.getFileInDownloadDirection(fileName);
+        if (Helpers.checkExistFileFactorInDirectory(fileName)){
+            File file = Helpers.getFileInAppFactorsDirectory(fileName);
             Uri uriPdfPath = FileProvider.getUriForFile(context, BuildConfig.APPLICATION_ID + ".provider",file);
             Intent intent = new Intent(Intent.ACTION_SEND);
             intent.setType("application/pdf");

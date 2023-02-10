@@ -8,8 +8,10 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Service;
 import android.app.TaskStackBuilder;
+import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
 import android.os.IBinder;
@@ -17,10 +19,13 @@ import android.util.Log;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 import androidx.core.app.NotificationCompat;
+import androidx.core.content.FileProvider;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import com.gogCompany.factorsaz.Activities.Home.HomeActivity;
+import com.gogCompany.factorsaz.BuildConfig;
 import com.gogCompany.factorsaz.R;
 
 import java.io.BufferedInputStream;
@@ -77,6 +82,7 @@ public class DownloadService extends Service {
 
 
 
+    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         _download = (DownloadModel) intent.getExtras().getSerializable("downloadModel");
@@ -103,13 +109,15 @@ public class DownloadService extends Service {
 
     public void DownloadFile(){
         Thread thread = new Thread(new Runnable() {
+            @RequiresApi(api = Build.VERSION_CODES.KITKAT)
             @Override
             public void run() {
                 int count;
                 byte data[] = new byte[1024 * 4];
                 long fileSize = _body.contentLength();
                 InputStream bis = new BufferedInputStream(_body.byteStream(), 1024 * 8);
-                File outputFile = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), _fileName);
+                File outputFile = Helpers.getFileInAppFactorsDirectory(_fileName);
+                //File outputFile = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), _fileName);
                 long total = 0;
                 long startTime = System.currentTimeMillis();
                 int timeCount = 1;
@@ -157,33 +165,56 @@ public class DownloadService extends Service {
 
 
 
+    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     private void startNotification(){
-        Notification notification = getNotification(" دانلود" , "در حال شروع دانلود فایل");
+        Notification notification = getNotification(" دانلود" , "در حال شروع دانلود فایل" , false);
         startForeground( _requestDownloadId, notification);
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     private void setProgressDownloadNotification(){
-        Notification notification = getNotification(" دانلود" , "در حال دانلود "+ _download.getCurrentFileSize() + " از " + _download.getTotalFileSize() +" MB");
+        Notification notification = getNotification(" دانلود" , "در حال دانلود "+ _download.getCurrentFileSize() + " از " + _download.getTotalFileSize() +" MB" , false);
         updateNotificationManager(notification);
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     private void onDownloadComplete(){
-        Notification notification = getNotification(" اتمام دانلود" , "دانلود فایل تمام شد");
+        Notification notification = getNotification(" اتمام دانلود" , "دانلود فایل تمام شد" , true);
         updateNotificationManager(notification);
     }
 
-    private Notification getNotification(String title , String text){
 
-        Intent intent=new Intent(DownloadManager.ACTION_VIEW_DOWNLOADS);
-        PendingIntent pendingIntent = PendingIntent.getActivity(this, (int) _requestDownloadId, intent, PendingIntent.FLAG_MUTABLE);
+    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+    private Notification getNotification(String title , String text , boolean finished){
+
+        //Intent intent=new Intent(DownloadManager.ACTION_VIEW_DOWNLOADS);
+
+        if (finished){
+            File file = Helpers.getFileInAppFactorsDirectory(_fileName);
+            Uri uriPdfPath = FileProvider.getUriForFile(this, BuildConfig.APPLICATION_ID + ".provider",file);
+            Intent pdfOpenIntent = new Intent(Intent.ACTION_VIEW);
+            pdfOpenIntent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            pdfOpenIntent.setClipData(ClipData.newRawUri("", uriPdfPath));
+            pdfOpenIntent.setDataAndType(uriPdfPath, "application/pdf");
+            pdfOpenIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION |  Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+            PendingIntent pendingIntent = PendingIntent.getActivity(this, (int) _requestDownloadId, pdfOpenIntent, PendingIntent.FLAG_MUTABLE);
+
+            return new NotificationCompat.Builder(this , NOTIFICATION_CHANNEL_ID)
+                    .setSmallIcon(R.drawable.icon_download_black)
+                    .setContentTitle(title)
+                    .setContentText(text)
+                    .setContentIntent(pendingIntent)
+                    .setProgress(100 , _download.getProgress() , false)
+                    .build();
+        }
 
         return new NotificationCompat.Builder(this , NOTIFICATION_CHANNEL_ID)
                 .setSmallIcon(R.drawable.icon_download_black)
                 .setContentTitle(title)
                 .setContentText(text)
-                .setContentIntent(pendingIntent)
                 .setProgress(100 , _download.getProgress() , false)
                 .build();
+
     }
 
     private void updateNotificationManager(Notification notification){
