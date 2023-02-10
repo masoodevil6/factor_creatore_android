@@ -24,6 +24,7 @@ public interface IImageFactorContract {
         void gotoChooseFileImageMohr();
 
         void getResultSelectedImageFactor(int requestCode, int resultCode, @Nullable Intent data);
+        void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults);
     }
 
 }

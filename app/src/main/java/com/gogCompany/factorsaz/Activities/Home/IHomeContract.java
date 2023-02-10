@@ -40,7 +40,11 @@ public interface IHomeContract {
         void showTabSelected(int tabNum);
 
         void getResultInfoFactorActivity(int requestCode , int resultCode , @Nullable Intent intent);
+        public void onRequestPermissionsResultInFragmentOnlineFactor(int requestCode, String[] permissions, int[] grantResults);
+
+
         void getResultSelectedImageFactor(int requestCode, int resultCode, @Nullable Intent data);
+        public void onRequestPermissionsResultInFragmentImageFactor(int requestCode, String[] permissions, int[] grantResults);
     }
 
 }

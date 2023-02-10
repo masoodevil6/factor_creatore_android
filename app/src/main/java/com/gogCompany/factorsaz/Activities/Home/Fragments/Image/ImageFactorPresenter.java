@@ -15,6 +15,7 @@ import androidx.annotation.RequiresApi;
 import androidx.fragment.app.FragmentActivity;
 
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
+import com.gogCompany.factorsaz.Publics.RequestRunTimePermission;
 import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
@@ -26,6 +27,7 @@ import Public.Variables;
 
 public class ImageFactorPresenter extends ImageFactorModel  implements IImageFactorContract.ImageFactorPresenter {
 
+    RequestRunTimePermission _requestRunTimePermissionForLogoChoose , _requestRunTimePermissionForMohrChoose;
     IImageFactorContract.ImageFactorFactorView _view;
     ButtonSubmitData _buttonSaveLogoImage , _buttonSaveMohrImage;
     PopUpWindowMassage _popUpWindowMassage;
@@ -63,13 +65,26 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
         _popUpWindowMassage = new PopUpWindowMassage(_context);
         _intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
 
+        _requestRunTimePermissionForLogoChoose = new RequestRunTimePermission(
+                Variables.PERMISSION_STORAGE ,
+                Variables.REQUEST_CODE_PERMISSION_STORAGE_FROM_IMAGE_FRAGMENT_LOGO,
+                _context ,
+                _activity ,
+                _context.getString(R.string.Messages_titleGetPermissionStorage)
+        );
+
+        _requestRunTimePermissionForMohrChoose = new RequestRunTimePermission(
+                Variables.PERMISSION_STORAGE ,
+                Variables.REQUEST_CODE_PERMISSION_STORAGE_FROM_IMAGE_FRAGMENT_MOHR,
+                _context ,
+                _activity ,
+                _context.getString(R.string.Messages_titleGetPermissionStorage)
+        );
     }
 
 
 
 
-
-    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     @Override
     public void onAttach(IImageFactorContract.ImageFactorFactorView view) {
         _view = view;
@@ -78,7 +93,7 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
         getDefaultImageMohr();
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+
     private void getDefaultImageLogo(){
         String logoName = getLogoNameSaved();
         Uri logoUri = Helpers.getPathFileMohrInAppImagesDirectory(_context , logoName);
@@ -87,7 +102,7 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
         }
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+
     private void getDefaultImageMohr(){
         String mohrName = getMohrNameSaved();
         Uri mohrUri = Helpers.getPathFileMohrInAppImagesDirectory(_context , mohrName);
@@ -96,64 +111,67 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
         }
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+
     private void SaveImageLogoFile() {
-        //File destination = Helpers.getUriFileLogoInAppImagesDirectory(_context);
-        if (fileLogo != null){
-            _buttonSaveLogoImage.showProgress();
-            String destinationDir = Helpers.getImagesAppDirectory();
+        if (_requestRunTimePermissionForLogoChoose.checkRequestExist()){
+            if (fileLogo != null && _requestRunTimePermissionForLogoChoose.checkRequestExist()){
+                _buttonSaveLogoImage.showProgress();
+                String destinationDir = Helpers.getImagesAppDirectory();
 
-            Helpers.saveFile(
-                    _context , fileLogo,
-                    destinationDir, null  , getLogoNameSaved() , ".png" ,
-                    new Helpers.OnCopySaveFile() {
-                        @Override
-                        public void onSaveSuccess(String fileName) {
-                            setNewLogoFileName(fileName);
-                            _buttonSaveLogoImage.showButton();
-                            fileLogo=null;
-                            getDefaultImageLogo();
-                        }
+                Helpers.saveFile(
+                        _context , fileLogo,
+                        destinationDir, null  , getLogoNameSaved() , ".png" ,
+                        new Helpers.OnCopySaveFile() {
+                            @Override
+                            public void onSaveSuccess(String fileName) {
+                                setNewLogoFileName(fileName);
+                                _buttonSaveLogoImage.showButton();
+                                fileLogo=null;
+                                getDefaultImageLogo();
+                            }
 
-                        @Override
-                        public void onError() {
-                            _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorInResponse));
-                            _buttonSaveLogoImage.showButton();
-                        }
-                    });
-        }
-        else {
-            _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorNotSelectedFileImage));
+                            @Override
+                            public void onError() {
+                                _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorInResponse));
+                                _buttonSaveLogoImage.showButton();
+                            }
+                        });
+            }
+            else {
+                _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorNotSelectedFileImage));
+            }
         }
     }
 
     private void SaveImageMohrFile() {
-        if (fileMohr != null){
-            _buttonSaveMohrImage.showProgress();
-            String destinationDir = Helpers.getImagesAppDirectory();
+        if (_requestRunTimePermissionForMohrChoose.checkRequestExist()){
+            if (fileMohr != null  ){
+                _buttonSaveMohrImage.showProgress();
+                String destinationDir = Helpers.getImagesAppDirectory();
 
-            Helpers.saveFile(
-                    _context , fileMohr,
-                    destinationDir, null , getMohrNameSaved() , ".png" ,
-                    new Helpers.OnCopySaveFile() {
-                        @RequiresApi(api = Build.VERSION_CODES.KITKAT)
-                        @Override
-                        public void onSaveSuccess(String fileName) {
-                            setNewMohrFileName(fileName);
-                            _buttonSaveMohrImage.showButton();
-                            fileMohr = null;
-                            getDefaultImageMohr();
-                        }
+                Helpers.saveFile(
+                        _context , fileMohr,
+                        destinationDir, null , getMohrNameSaved() , ".png" ,
+                        new Helpers.OnCopySaveFile() {
+                            @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+                            @Override
+                            public void onSaveSuccess(String fileName) {
+                                setNewMohrFileName(fileName);
+                                _buttonSaveMohrImage.showButton();
+                                fileMohr = null;
+                                getDefaultImageMohr();
+                            }
 
-                        @Override
-                        public void onError() {
-                            _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorInResponse));
-                            _buttonSaveMohrImage.showButton();
-                        }
-                    });
-        }
-        else {
-            _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorNotSelectedFileImage));
+                            @Override
+                            public void onError() {
+                                _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorInResponse));
+                                _buttonSaveMohrImage.showButton();
+                            }
+                        });
+            }
+            else {
+                _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorNotSelectedFileImage));
+            }
         }
     }
 
@@ -181,6 +199,21 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
                 String fileName = Helpers.getFileName(_context , fileMohr);
                 _view.showImageSelectedForMohr(fileMohr , fileName);
             }
+
+
+        }
+
+
+    }
+
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        if (_requestRunTimePermissionForLogoChoose.onRequestPermissionsResult(requestCode , permissions , grantResults )){
+            SaveImageLogoFile();
+        }
+        else if (_requestRunTimePermissionForMohrChoose.onRequestPermissionsResult(requestCode , permissions , grantResults )){
+            SaveImageMohrFile();
         }
     }
 

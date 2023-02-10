@@ -110,6 +110,10 @@ public class ImageFactorFragment extends Fragment implements IImageFactorContrac
     }
 
 
+    public void onRequestPermissionsResultInFragment(int requestCode, String[] permissions, int[] grantResults) {
+        _imageFactorPresenter.onRequestPermissionsResult(requestCode , permissions , grantResults);
+    }
+
     @Override
     public void onDestroyView() {
         _imageFactorPresenter.onDetach();

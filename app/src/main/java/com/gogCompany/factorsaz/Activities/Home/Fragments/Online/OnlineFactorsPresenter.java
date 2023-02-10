@@ -44,7 +44,7 @@ public class OnlineFactorsPresenter extends OnlineFactorModel implements IOnline
 
         _requestRunTimePermission = new RequestRunTimePermission(
                 Variables.PERMISSION_STORAGE ,
-                Variables.REQUEST_CODE_PERMISSION_STORAGE ,
+                Variables.REQUEST_CODE_PERMISSION_STORAGE_FROM_FACTOR_FRAGMENT,
                 context ,
                 activity ,
                 context.getString(R.string.Messages_titleGetPermissionStorage)

@@ -20,7 +20,9 @@ public class Variables {
     public static final int REQUEST_CODE_CHOOSE_MOHR_FACTOR_FILE =3001;
 
     ////-------------------------------------------------------
-    public static final int REQUEST_CODE_PERMISSION_STORAGE=2000;
+    public static final int REQUEST_CODE_PERMISSION_STORAGE_FROM_FACTOR_FRAGMENT =2000;
+    public static final int REQUEST_CODE_PERMISSION_STORAGE_FROM_IMAGE_FRAGMENT_LOGO =2001;
+    public static final int REQUEST_CODE_PERMISSION_STORAGE_FROM_IMAGE_FRAGMENT_MOHR =2002;
     public static final String[] PERMISSION_STORAGE  = new String[]{
             Manifest.permission.READ_EXTERNAL_STORAGE ,
             Manifest.permission.WRITE_EXTERNAL_STORAGE ,

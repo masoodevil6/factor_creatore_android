@@ -200,9 +200,23 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     }
 
     @Override
+    public void onRequestPermissionsResultInFragmentOnlineFactor(int requestCode, String[] permissions, int[] grantResults) {
+        if ((requestCode == Variables.REQUEST_CODE_PERMISSION_STORAGE_FROM_FACTOR_FRAGMENT)){
+            _onlineFactorsFragment.onRequestPermissionsResultInFragment(requestCode , permissions , grantResults);
+        }
+    }
+
+    @Override
     public void getResultSelectedImageFactor(int requestCode, int resultCode, @Nullable Intent data) {
         if ((requestCode == Variables.REQUEST_CODE_CHOOSE_LOGO_FACTOR_FILE || requestCode == Variables.REQUEST_CODE_CHOOSE_MOHR_FACTOR_FILE) && resultCode == Activity.RESULT_OK){
             imageFactorFragment.getResultSelectedImageFactor(requestCode , resultCode , data);
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResultInFragmentImageFactor(int requestCode, String[] permissions, int[] grantResults) {
+        if ((requestCode == Variables.REQUEST_CODE_PERMISSION_STORAGE_FROM_IMAGE_FRAGMENT_LOGO || requestCode == Variables.REQUEST_CODE_PERMISSION_STORAGE_FROM_IMAGE_FRAGMENT_MOHR)){
+            imageFactorFragment.onRequestPermissionsResultInFragment(requestCode , permissions , grantResults);
         }
     }
 

@@ -170,13 +170,12 @@ public class Helpers {
 
 
 
-    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+
     public static File getFileInAppFactorsDirectory(String fileName){
         String factorDirectoryPath = Helpers.getFactorsAppDirectory();
         return new File(factorDirectoryPath , fileName);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     public static boolean checkExistFileFactorInDirectory(String fileName){
         File fileFactor = Helpers.getFileInAppFactorsDirectory(fileName);
         if(fileFactor.exists()){
@@ -185,7 +184,7 @@ public class Helpers {
         return false;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+
     public static Uri getPathFileLogoInAppImagesDirectory(Context context , String logoName){
         String directoryPath = Helpers.getImagesAppDirectory();
         String location = directoryPath + "/" +logoName + ".png";
@@ -199,13 +198,9 @@ public class Helpers {
             }
         }
         return  null;
-
-        /*File file2 = new File(Environment.getExternalStorageDirectory() + "/Pictures/Factor Saz/logo.png");
-        File file = new File(directoryPath , "logo.png");
-        return FileProvider.getUriForFile(context, BuildConfig.APPLICATION_ID + ".provider",file);*/
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+
     public static Uri getPathFileMohrInAppImagesDirectory(Context context ,String mohrName){
         String directoryPath = Helpers.getImagesAppDirectory();
         String location = directoryPath + "/" +mohrName + ".png";
@@ -221,7 +216,7 @@ public class Helpers {
         return  null;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+
     public static String getDirectoryDownloadStorage(){
         return Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).getPath();
     }
@@ -229,7 +224,7 @@ public class Helpers {
         return Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES).getPath();
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+
     public static String getFactorsAppDirectory(){
         return Helpers.getDirectoryDownloadStorage();
     }

@@ -166,6 +166,9 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
         }
     }
 
+    public void onRequestPermissionsResultInFragment(int requestCode, String[] permissions, int[] grantResults) {
+        _onlineFactorPresenter.onRequestPermissionsResult(requestCode , permissions , grantResults);
+    }
 
 
     @Override

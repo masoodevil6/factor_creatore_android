@@ -270,6 +270,13 @@ public class HomeActivity extends AppCompatActivity
     }
 
     @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        _homePresenter.onRequestPermissionsResultInFragmentOnlineFactor(requestCode , permissions , grantResults);
+        _homePresenter.onRequestPermissionsResultInFragmentImageFactor(requestCode , permissions , grantResults);
+    }
+
+    @Override
     public void readyItemMainMenu() {
         ReadyItemsHeaderMenu();
     }
