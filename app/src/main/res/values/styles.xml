@@ -44,6 +44,24 @@
     </style>
 
 
+    <style name="text_black_low">
+        <item name="android:textSize"> @dimen/textSizeLow </item>
+        <item name="android:textColor">@color/black</item>
+    </style>
+    <style name="text_black_medium">
+        <item name="android:textSize"> @dimen/textSizeMedium </item>
+        <item name="android:textColor">@color/black</item>
+    </style>
+    <style name="text_black_large">
+        <item name="android:textSize"> @dimen/textSizeLarge </item>
+        <item name="android:textColor">@color/black</item>
+    </style>
+    <style name="text_black_x_large">
+        <item name="android:textSize"> @dimen/textSizeXLarge </item>
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+
 
     <style name="text_secondary_low">
         <item name="android:textSize"> @dimen/textSizeLow </item>

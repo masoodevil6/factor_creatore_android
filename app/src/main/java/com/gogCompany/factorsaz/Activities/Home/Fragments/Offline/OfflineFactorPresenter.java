@@ -89,6 +89,11 @@ public class OfflineFactorPresenter extends OfflineFactorsModel implements IOffl
                                             }
                                         });
                             }
+
+                            @Override
+                            public void onClickPrintIcon(long factorId) {
+                                _intentBetweenActivity.goToExportActivity(factorId);
+                            }
                         });
         _view.finishLoadingData();
         _view.onGetListOfflineFactors(recyclerViewItemOfflineFactor , linearLayoutManager , existFactor);

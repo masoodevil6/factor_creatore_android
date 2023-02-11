@@ -36,6 +36,8 @@ public class Variables {
     ////-------------------------------------------------------
     public static final String BACK_STACK_CONFIRM_FRAGMENT="BACK_STACK_CONFIRM_FRAGMENT";
 
+    public static final String BACK_STACK_CHOOSE_FORM_FACTOR="BACK_STACK_CHOOSE_FORM_FACTOR";
+
     ////-------------------------------------------------------
     public static final int REQUEST_CODE_LOGIN_ACTIVITY=1000;
     public static final int REQUEST_CODE_ADD_UNIT_ACTIVITY=1001;

@@ -140,6 +140,16 @@
 
 
             <ImageView
+                android:id="@+id/imageView_recyclerViewItemOfflineFactor_btnPrintFactor"
+                app:srcCompat="@drawable/icon_print_black"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+                android:layout_marginVertical="@dimen/marginCenterStandard"
+                tools:ignore="VectorDrawableCompat"
+                android:layout_gravity="center"/>
+
+            <ImageView
                 android:id="@+id/imageView_recyclerViewItemOfflineFactor_btnEditFactor"
                 app:srcCompat="@drawable/icon_edit_black"
                 android:layout_width="wrap_content"

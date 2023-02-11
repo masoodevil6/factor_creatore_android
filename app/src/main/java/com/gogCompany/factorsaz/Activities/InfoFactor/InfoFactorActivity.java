@@ -173,6 +173,7 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
         _btnCancelAddFactor.setOnClickListener(this);
         _btnAddProduct.setOnClickListener(this);
         _btnAddStore.setOnClickListener(this);
+        _btnExportFactor.setOnClickListener(this);
     }
 
 
@@ -202,6 +203,9 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
                 break;
             case R.id.cardView_infoFactorActivity_btnAddStore:
                 _infoFactorPresenter.onGoToAddStoreFroResult();
+                break;
+            case R.id.button_infoFactorActivity_btnExportFactor:
+                _infoFactorPresenter.gotoExportFactorActivity();
                 break;
         }
     }

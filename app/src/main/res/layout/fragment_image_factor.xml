@@ -23,6 +23,15 @@
             android:layout_height="match_parent"
             android:orientation="vertical">
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/textView_homeActivity_titleChooseImageLogoFactor"
+                android:gravity="center"
+                android:background="@color/grey_400"
+                style="@style/text_grey_large"
+                android:paddingVertical="@dimen/marginCenterStandard"/>
+
             <ImageView
                 android:id="@+id/imageView_imageFragmentHome_imageLogoImage"
                 android:layout_width="match_parent"
@@ -84,6 +93,15 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/textView_homeActivity_titleChooseImageMohrFactor"
+                android:gravity="center"
+                android:background="@color/grey_400"
+                style="@style/text_grey_large"
+                android:paddingVertical="@dimen/marginCenterStandard"/>
 
             <ImageView
                 android:id="@+id/imageView_imageFragmentHome_imageMohrImage"

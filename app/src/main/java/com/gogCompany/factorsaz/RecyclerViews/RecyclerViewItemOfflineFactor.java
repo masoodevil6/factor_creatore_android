@@ -71,6 +71,13 @@ public class RecyclerViewItemOfflineFactor extends RecyclerView.Adapter<Recycler
                 _onClickItemOfflineFactor.onClickEditIcon(factorModel.getFactorId());
             }
         });
+
+        holder._btnPrintFactor.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                _onClickItemOfflineFactor.onClickPrintIcon(factorModel.getFactorId());
+            }
+        });
     }
 
     @Override
@@ -81,7 +88,7 @@ public class RecyclerViewItemOfflineFactor extends RecyclerView.Adapter<Recycler
     public class ItemOfflineFactorViewHolder extends RecyclerView.ViewHolder{
 
         TextView _txtNameResNum , _txtCustomerName , _txtDateCreatedAt;
-        ImageView _btnEditFactor , _btnDeleteFactor;
+        ImageView _btnEditFactor , _btnDeleteFactor , _btnPrintFactor;
         public ItemOfflineFactorViewHolder(@NonNull View itemView) {
             super(itemView);
 
@@ -90,11 +97,13 @@ public class RecyclerViewItemOfflineFactor extends RecyclerView.Adapter<Recycler
             _txtDateCreatedAt = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemOfflineFactor_txtDateCreatedAt);
             _btnEditFactor = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemOfflineFactor_btnEditFactor);
             _btnDeleteFactor = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemOfflineFactor_btnDeleteFactor);
+            _btnPrintFactor = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemOfflineFactor_btnPrintFactor);
         }
     }
 
     public interface OnClickItemOfflineFactor{
         void onClickEditIcon(long factorId);
         void onClickDeleteIcon(long factorId);
+        void onClickPrintIcon(long factorId);
     }
 }

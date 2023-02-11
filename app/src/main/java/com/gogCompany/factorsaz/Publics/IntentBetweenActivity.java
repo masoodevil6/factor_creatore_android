@@ -13,6 +13,7 @@ import android.widget.Toast;
 import androidx.annotation.RequiresApi;
 import androidx.core.content.FileProvider;
 
+import com.gogCompany.factorsaz.Activities.Export.ExportActivity;
 import com.gogCompany.factorsaz.Activities.Home.HomeActivity;
 import com.gogCompany.factorsaz.Activities.InfoFactor.InfoFactorActivity;
 import com.gogCompany.factorsaz.Activities.Login.LoginActivity;
@@ -143,6 +144,18 @@ public class IntentBetweenActivity {
         activity.setResult(Activity.RESULT_OK , intent);
         activity.finish();
     }
+
+
+
+
+
+    public void goToExportActivity(long factorId){
+        Intent intent = new Intent(context , ExportActivity.class);
+        intent.putExtra("factorId" ,  factorId);
+        goToActivity(intent);
+    }
+
+
 
 
 

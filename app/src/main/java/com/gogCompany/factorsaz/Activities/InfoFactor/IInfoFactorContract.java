@@ -44,6 +44,8 @@ public interface IInfoFactorContract {
         void getResultInfoProductActivity(int requestCode , int resultCode , Intent data);
 
         void onInsertFactorAndProducts(String storeName , String customerName , String customerPhone , String customerAddress , String description);
+
+        void gotoExportFactorActivity();
     }
 
 }

@@ -13,7 +13,7 @@
     <string name="btnOpenDrawer"> باز </string>
     <string name="btnCloseDrawer"> بسته </string>
     <string name="btnPanelClient"> پنل </string>
-    <string name="btnLoginClient"> ورود </string>
+    <string name="btnLoginClient"> ورود/ثبت نام </string>
     <string name="btnLogoutClient"> خروج </string>
 
     <string name="btnSubscribeClient"> خرید اشتراک </string>
@@ -68,8 +68,6 @@
     <string name="textView_homeActivity_tabOffline"> افلاین </string>
     <string name="textView_homeActivity_txtErrorEmptyOfflineFactors"> کاربر گرامی ، شما هنوز فاکتوری نساخته اید </string>
     <string name="textView_homeActivity_btnGoToAddFactor"> فاکتور جدید </string>
-    <string name="textView_homeActivity_btnChooseImageLogoFactor"> انتخاب تصویر لوگو </string>
-    <string name="textView_homeActivity_btnChooseImageMohrFactor"> انتخاب تصویر مهر </string>
     <string name="textView_homeActivity_btnSaveImageFactor"> ذخیره </string>
 
     <string name="textView_homeActivity_tabOnline"> انلاین </string>
@@ -81,11 +79,14 @@
     <string name="textView_homeActivity_txtErrorUnauthenticated"> کاربر گرامی ، شما به حساب خود متصل نمی باشید </string>
 
 
-
     <string name="textView_homeActivity_tabImage"> تصاویر </string>
+    <string name="textView_homeActivity_titleChooseImageLogoFactor"> تصویر لوگو </string>
+    <string name="textView_homeActivity_btnChooseImageLogoFactor"> انتخاب تصویر لوگو </string>
+    <string name="textView_homeActivity_titleChooseImageMohrFactor"> تصویر مهر </string>
+    <string name="textView_homeActivity_btnChooseImageMohrFactor"> انتخاب تصویر مهر </string>
+
 
     <string name="textView_homeActivity_tabProfile"> پروفایل </string>
-
 
 
     <!--==========================================================================================-->
@@ -206,7 +207,7 @@
     <string name="textView_infoFactorActivity_headerNumRow"> # </string>
     <string name="textView_infoFactorActivity_headerNameProduct"> کالا </string>
     <string name="textView_infoFactorActivity_headerNumProduct"> تعداد </string>
-    <string name="textView_infoFactorActivity_headerPriceTotalProduct"> کل </string>
+    <string name="textView_infoFactorActivity_headerPriceTotalProduct"> قیمت </string>
     <string name="textView_infoFactorActivity_headerOptionProduct"> تنظیمات </string>
     <string name="textView_infoFactorActivity_footerTotalPriceProducts"> جمع کل </string>
 
@@ -227,7 +228,29 @@
     <string name="textView_productActivity_textOnePriceProduct"> قیمت واحد </string>
     <string name="textView_productActivity_textOffPriceProduct"> تخفیف </string>
     <string name="textView_productActivity_textTotalPriceProduct"> جمع کل </string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+
+    <!--==========================================================================================-->
+    <!-- Export activity -->
+    <!--==========================================================================================-->
+    <string name="textView_exportActivity_titlePage"> استخراج فایل </string>
+    <string name="textView_exportActivity_titleInfoFactorStepOne"> فاکتور </string>
+    <string name="textView_exportActivity_titleChooseFormStepTwo"> انتخاب فرم </string>
+    <string name="textView_exportActivity_titleCreateFactorStepThree"> ایجاد فاکتور </string>
+    <string name="textView_exportActivity_titleCompleteCreateStepFour"> نتیجه </string>
+
+    <string name="textView_exportActivity_titleStoreFactor"> فروشگاه </string>
+    <string name="textView_exportActivity_titleCustomerFactor"> مشتری </string>
+    <string name="textView_exportActivity_titleProductsFactor"> کالاها </string>
+    <string name="textView_exportActivity_textName"> نام  </string>
+    <string name="textView_exportActivity_textPhone"> شماره  </string>
+    <string name="textView_exportActivity_textAddress"> آدرس  </string>
+    <string name="textView_exportActivity_textDescription"> توضیحات  </string>
+
+
+    <string name="button_exportActivity_titleBtnNext"> بعدی </string>
+    <string name="button_exportActivity_titleBtnCancel"> لغو </string>
+
+
 
 </resources>
