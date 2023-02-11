@@ -61,12 +61,12 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
                 new InfoFactorFragment.onClickButtons() {
                     @Override
                     public void onClickGoNext() {
-                        _view.cancelExportFactor();
+                        preparationFormFactorFragment();
                     }
 
                     @Override
                     public void onClickCancel() {
-                        preparationFormFactorFragment();
+                        _view.cancelExportFactor();
                     }
                 });
         _publicCodeFragmentManager.commitFragment(_infoFactorFragment);
@@ -75,7 +75,20 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
     }
 
     private void preparationFormFactorFragment() {
-        _formFactorFragment = new FormFactorFragment();
+        _formFactorFragment = new FormFactorFragment(
+                _factorId ,
+                new FormFactorFragment.onClickButtons() {
+                    @Override
+                    public void onClickGoNext() {
+
+                    }
+
+                    @Override
+                    public void onClickGoBack() {
+                        onBackPressed();
+                        _publicCodeFragmentManager.deleteBackStackFragment(Variables.BACK_STACK_CHOOSE_FORM_FACTOR);
+                    }
+                });
         _publicCodeFragmentManager.commitFragment(_formFactorFragment , Variables.BACK_STACK_CHOOSE_FORM_FACTOR);
         _step = 2;
         showTabSelected();

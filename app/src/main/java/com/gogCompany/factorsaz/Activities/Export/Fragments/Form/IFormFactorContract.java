@@ -6,6 +6,9 @@ import com.gogCompany.factorsaz.Core.BaseView;
 public interface IFormFactorContract {
 
     interface FormFactorView extends BaseView {
+        void loadingGetData();
+        void finishLoadingData();
+
 
     }
 

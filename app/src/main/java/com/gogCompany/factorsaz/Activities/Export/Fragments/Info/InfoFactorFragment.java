@@ -73,7 +73,6 @@ public class InfoFactorFragment extends Fragment implements IInfoFactorContract.
         _layoutInfoFactor = (RelativeLayout) _view.findViewById(R.id.relativeLayout_infoFactorFragment_layoutInfoFactor);
         _layoutProgress = (FrameLayout) _view.findViewById(R.id.linearLayout_infoFactorFragment_layoutProgress);
 
-
         _imageLogo = (ImageView) _view.findViewById(R.id.imageView_infoFactorFragment_imageLogo);
         _txtResNum = (TextView) _view.findViewById(R.id.textView_infoFactorFragment_txtResNum);
         _txtDateCreated = (TextView) _view.findViewById(R.id.textView_infoFactorFragment_txtDateCreated);
@@ -97,7 +96,6 @@ public class InfoFactorFragment extends Fragment implements IInfoFactorContract.
     private void actionPage() {
         _btnCancel.setOnClickListener(this);
         _btnNext.setOnClickListener(this);
-
     }
 
     @Override
