@@ -14,6 +14,7 @@ import androidx.annotation.RequiresApi;
 import androidx.core.content.FileProvider;
 
 import com.gogCompany.factorsaz.Activities.Export.ExportActivity;
+import com.gogCompany.factorsaz.Activities.Form.Info.InfoFormActivity;
 import com.gogCompany.factorsaz.Activities.Home.HomeActivity;
 import com.gogCompany.factorsaz.Activities.InfoFactor.InfoFactorActivity;
 import com.gogCompany.factorsaz.Activities.Login.LoginActivity;
@@ -29,6 +30,7 @@ import java.io.File;
 
 import Public.Helpers;
 import Public.Variables;
+import Retrofit.Models.CategoryAndForm.InfoForm.InfoFormModel;
 import Retrofit.Models.DownloadModel;
 import Room.Models.FactorProductModel;
 
@@ -55,8 +57,11 @@ public class IntentBetweenActivity {
     }
 
 
-
-
+    public void goToLoginActivity(){
+        Intent intent = new Intent(context , LoginActivity.class);
+        goToActivity(intent);
+        finishActivity();
+    }
     public void goToLoginActivityForResult(Activity activity){
         Intent intent = new Intent(context , LoginActivity.class);
         goToActivityForResult(intent , activity , Variables.REQUEST_CODE_LOGIN_ACTIVITY);
@@ -157,6 +162,14 @@ public class IntentBetweenActivity {
 
 
 
+    public void goToInfoFormActivity(long formId){
+        Intent intent = new Intent(context , InfoFormActivity.class);
+        intent.putExtra("formId" ,  formId);
+        goToActivity(intent);
+        finishActivity();
+    }
+
+
 
 
 
@@ -251,7 +264,7 @@ public class IntentBetweenActivity {
     ///// ====================================================================
     private void goToActivity(Intent intent){
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        context.startActivity(intent);
+        startActivity(intent);
     }
 
     private void goToActivityForResult(Intent intent , Activity activity , int requestCode){
@@ -260,6 +273,10 @@ public class IntentBetweenActivity {
 
     private void finishActivity(){
         ((Activity) context).finish();
+    }
+
+    private void startActivity(Intent intent){
+        context.startActivity(intent);
     }
 
 }

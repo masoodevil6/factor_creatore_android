@@ -2,19 +2,21 @@ package Retrofit.Models.CategoryAndForm.InfoForm;
 
 import com.google.gson.annotations.SerializedName;
 
+import java.util.List;
+
 public class InfoFormModel {
 
     @SerializedName("page")
-    private InfoFormPageModel page;
+    private List<InfoFormPageModel> page;
 
     @SerializedName("description")
     private String description;
 
-    public InfoFormPageModel getPage() {
+    public List<InfoFormPageModel> getPage() {
         return page;
     }
 
-    public void setPage(InfoFormPageModel page) {
+    public void setPage(List<InfoFormPageModel> page) {
         this.page = page;
     }
 

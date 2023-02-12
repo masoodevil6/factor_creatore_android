@@ -19,7 +19,7 @@ public interface IFactorRepository extends IBaseRepository<FactorModel> {
 
     long updateInfoFactor(FactorModel factor , List<FactorProductModel> products);
 
-    long GetFormFactor(int factorId);
+    long GetFormFactor(long factorId);
 
-    boolean SetFormFactor(int factorId, int formId);
+    boolean SetFormFactor(long factorId, long formId);
 }

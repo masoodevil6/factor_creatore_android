@@ -18,11 +18,12 @@
         android:layout_height="wrap_content"
         android:background="@color/grey_300"
         android:orientation="horizontal"
+        android:layoutDirection="rtl"
         android:baselineAligned="false">
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_weight="2"
+            android:layout_weight="1"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 

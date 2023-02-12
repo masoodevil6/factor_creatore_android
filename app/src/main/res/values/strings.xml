@@ -39,6 +39,8 @@
     <string name="Errors_getErrorInResponse">مشکلی در هنگام پردازش اطلاعات رخ داده است، لطفا دوباره تلاش نمایید </string>
     <string name="Errors_getErrorNotExistInternet"> کاربر گرامی شما به اینترنت متصل نمی باشید </string>
     <string name="Errors_getErrorNotSelectedFileImage"> کاربری گرامی، برای ذخیره سازی فایلی انتخاب نشده است </string>
+    <string name="Errors_getErrorNotSelectedActiveForm"> کاربری گرامی، شما اشتراک مربوط به فرم انتخاب شده را ندارید </string>
+    <string name="Errors_getErrorNotSelectedForm"> کاربری گرامی، برای ادامه باید فرم فاکتور خود را انتخاب نمایید </string>
 
     <!--==========================================================================================-->
     <!-- Messages -->
@@ -255,6 +257,10 @@
     <string name="textView_exportActivity_textHeaderNumSize"> سایز  </string>
     <string name="textView_exportActivity_textHeaderNumInPage"> هر صفحه  </string>
     <string name="textView_exportActivity_textSelectSize"> سایز صفحه  </string>
+    <string name="button_exportActivity_textSelectForm"> انتخاب  </string>
+    <string name="text_exportActivity_textErrorNotSelectedForm"> ابتدا فرم نهایی فاکتور مورد نظر خود را انتخاب نمایید  </string>
+
+    <string name="text_exportActivity_passPercentProgress"> درصد  </string>
 
 
     <string name="button_exportActivity_titleBtnNext"> بعدی </string>

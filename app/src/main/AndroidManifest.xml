@@ -18,7 +18,8 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FactorSaz"
         android:usesCleartextTraffic="true">
-        <activity android:name=".Activities.Export.ExportActivity"></activity>
+        <activity android:name=".Activities.Form.Info.InfoFormActivity"></activity>
+        <activity android:name=".Activities.Export.ExportActivity" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

@@ -6,7 +6,7 @@ import com.gogCompany.factorsaz.Core.BaseView;
 public interface ICreateFactorContract {
 
     interface CreateFactorView extends BaseView {
-
+        void onGetValueProgress(int percent , String percentText , String msg);
     }
 
     interface CreateFactorPresenter extends BasePresenter<ICreateFactorContract.CreateFactorView> {

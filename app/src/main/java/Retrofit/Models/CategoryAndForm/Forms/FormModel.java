@@ -10,7 +10,7 @@ public class FormModel {
     @SerializedName("name")
     private String name;
 
-    @SerializedName("Images")
+    @SerializedName("image")
     private FormImageModel images;
 
     @SerializedName("form_category_id")

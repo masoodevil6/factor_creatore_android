@@ -11,6 +11,9 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.ProgressBar;
+import android.widget.TextView;
 
 import com.gogCompany.factorsaz.Activities.Export.Fragments.Form.FormFactorPresenter;
 import com.gogCompany.factorsaz.Activities.Export.Fragments.Form.IFormFactorContract;
@@ -21,10 +24,20 @@ public class CreateFactorFragment extends Fragment implements ICreateFactorContr
 
     ICreateFactorContract.CreateFactorPresenter _createFactorPresenter;
 
-
     View _view;
-    public CreateFactorFragment() {
-        // Required empty public constructor
+    Button _btnCancel;
+    ProgressBar _progressBar;
+    TextView _titleStatusProgress , _textNumProgress;
+
+    long _factorId;
+    long _formId;
+    String _pageSize;
+    onClickButtons _onClickButtons;
+    public CreateFactorFragment(long factorId , long formId ,  String pageSize , onClickButtons onClickButtons) {
+        _factorId = factorId;
+        _formId = formId;
+        _pageSize = pageSize;
+        _onClickButtons = onClickButtons;
     }
 
 
@@ -46,27 +59,52 @@ public class CreateFactorFragment extends Fragment implements ICreateFactorContr
     }
 
     private void castViews() {
-
+        _btnCancel = (Button) _view.findViewById(R.id.button_createFactorFragment_btnCancel);
+        _progressBar = (ProgressBar) _view.findViewById(R.id.progressBar_formFactorFragment);
+        _titleStatusProgress = (TextView) _view.findViewById(R.id.textView_formFactorFragment_titleStatusProgress);
+        _textNumProgress = (TextView) _view.findViewById(R.id.textView_formFactorFragment_textNumProgress);
     }
 
     private void preparationMVP() {
-        _createFactorPresenter = new CreateFactorPresenter(getContext() , getActivity());
+        _createFactorPresenter = new CreateFactorPresenter(getContext() , getActivity() , _factorId , _formId , _pageSize);
         _createFactorPresenter.onAttach(this);
     }
 
     private void actionPage() {
-
+        _btnCancel.setOnClickListener(this);
     }
 
 
     @Override
     public void onClick(View v) {
-
+        int itemId = v.getId();
+        switch (itemId){
+            case R.id.button_createFactorFragment_btnCancel:
+                _onClickButtons.onClickCancel();
+                break;
+        }
     }
+
+    @Override
+    public void onGetValueProgress(int percent , String percentText , String msg) {
+        _progressBar.setProgress(percent);
+        _titleStatusProgress.setText(percentText);
+        _titleStatusProgress.setText(msg);
+    }
+
+
 
     @Override
     public void onDestroyView() {
         _createFactorPresenter.onDetach();
         super.onDestroyView();
+    }
+
+
+
+    //// ============================================================
+    public interface onClickButtons{
+        void onFinishFactorCreator(String ResNum , String msg);
+        void onClickCancel();
     }
 }

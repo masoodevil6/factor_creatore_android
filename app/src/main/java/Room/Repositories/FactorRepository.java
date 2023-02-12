@@ -110,7 +110,7 @@ public class FactorRepository extends BaseRepository<FactorModel , IFactorDao> i
 
 
 
-    public long GetFormFactor(int factorId)
+    public long GetFormFactor(long factorId)
     {
         FactorModel factor = GetResult(factorId);
         if (factor != null)
@@ -120,7 +120,7 @@ public class FactorRepository extends BaseRepository<FactorModel , IFactorDao> i
         return 0;
     }
 
-    public boolean SetFormFactor(int factorId , int formId)
+    public boolean SetFormFactor(long factorId , long formId)
     {
         FactorModel factor = GetResult(factorId);
         if (factor != null)

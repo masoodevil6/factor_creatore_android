@@ -42,4 +42,8 @@ public class InfoFormPageModel {
     {
         return getNumInPage() + " عدد";
     }
+
+    public String getTitleItemPage(){
+        return getSize().getName() + " - [ "+ getSize().getSize() + " ] ";
+    }
 }

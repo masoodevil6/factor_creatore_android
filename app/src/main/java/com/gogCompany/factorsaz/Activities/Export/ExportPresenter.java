@@ -3,6 +3,7 @@ package com.gogCompany.factorsaz.Activities.Export;
 import android.app.Activity;
 import android.content.Context;
 import android.os.Build;
+import android.util.Log;
 
 import androidx.annotation.RequiresApi;
 import androidx.fragment.app.FragmentManager;
@@ -79,14 +80,24 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
                 _factorId ,
                 new FormFactorFragment.onClickButtons() {
                     @Override
-                    public void onClickGoNext() {
-
+                    public void onGetNotActiveForm(long formId) {
+                        _intentBetweenActivity.goToInfoFormActivity(formId);
                     }
 
                     @Override
-                    public void onClickGoBack() {
-                        onBackPressed();
-                        _publicCodeFragmentManager.deleteBackStackFragment(Variables.BACK_STACK_CHOOSE_FORM_FACTOR);
+                    public void onClickGoNext(String pageTitle , long formId) {
+                        preparationCreateFactorFragment(pageTitle , formId);
+                    }
+
+                    @Override
+                    public void onClickGoBack(boolean unauthenticated) {
+                        if (unauthenticated){
+                            onBackPressed();
+                            _publicCodeFragmentManager.deleteBackStackFragment(Variables.BACK_STACK_CHOOSE_FORM_FACTOR);
+                        }
+                        else {
+                            _intentBetweenActivity.goToLoginActivity();
+                        }
                     }
                 });
         _publicCodeFragmentManager.commitFragment(_formFactorFragment , Variables.BACK_STACK_CHOOSE_FORM_FACTOR);
@@ -94,8 +105,18 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
         showTabSelected();
     }
 
-    private void preparationCreateFactorFragment() {
-        _createFactorFragment = new CreateFactorFragment();
+    private void preparationCreateFactorFragment(String pageTitle , long formId) {
+        _createFactorFragment = new CreateFactorFragment(_factorId, formId, pageTitle, new CreateFactorFragment.onClickButtons() {
+            @Override
+            public void onFinishFactorCreator(String ResNum , String msg) {
+
+            }
+
+            @Override
+            public void onClickCancel() {
+
+            }
+        });
         _publicCodeFragmentManager.commitFragment(_createFactorFragment);
         _step = 3;
         showTabSelected();
