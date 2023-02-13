@@ -38,9 +38,8 @@ public interface IApiFactorRequest {
     }*/
 
 
-    @FormUrlEncoded
     @POST("user/factors/request-create-factor")
-    Call<String> Factor(@Body TemplateDataFactor resNum );
+    Call<String> RequestCreateFactor(@Body TemplateDataFactor templateDataFactor );
 
 
 

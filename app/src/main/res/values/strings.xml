@@ -261,10 +261,26 @@
     <string name="text_exportActivity_textErrorNotSelectedForm"> ابتدا فرم نهایی فاکتور مورد نظر خود را انتخاب نمایید  </string>
 
     <string name="text_exportActivity_passPercentProgress"> درصد  </string>
+    <string name="text_exportActivity_textStatusInternet"> در حال بررسی اتصال به اینترنت  </string>
+    <string name="text_exportActivity_textErrorStatusInternet"> شبکه اینترنت یافت نشد. لطفا اتصال را بررسی و دوباره تلاش نمایید  </string>
+    <string name="text_exportActivity_textStatusLogin"> در حال بررسی اتصال به حساب کاربری  </string>
+    <string name="text_exportActivity_textErrorStatusLogin"> در بررسی لاگین بودن شما به حساب کاربری، مشکلی رخ داده است … لطفا دوباره تلاش نمایید  </string>
+    <string name="text_exportActivity_textStatusFactor"> در حال دریافت اطلاعات فاکتور  </string>
+    <string name="text_exportActivity_textErrorStatusFactor"> در یافتن اطلاعات مربوط به فاکتور شما، مشکلی رخ داده است … لطفا دوباره تلاش نمایید  </string>
+    <string name="text_exportActivity_textStatusImageFactor"> در حال دریافت تصاویر مهر و لوگو فاکتور  </string>
+    <string name="text_exportActivity_textErrorStatusImageFactor"> در هنگام پردازش تصاویر لوگو و مهر فاکتور ، مشکلی رخ داده است … لطفا دوباره تلاش نمایید  </string>
+    <string name="text_exportActivity_textStatusForm"> در حال بررسی فرم انتخابی  </string>
+    <string name="text_exportActivity_textErrorStatusForm"> در پردازش فرم انتخاب شده با مشکل موجه شده ایم … لطفا دوباره تلاش نمایید  </string>
+    <string name="text_exportActivity_textStatusRequestCreate"> در حال درخواست ساخت فاکتور  </string>
+    <string name="text_exportActivity_textStatusSuccessRequestCreate"> فاکتور ساخته شد  </string>
+
+    <string name="text_exportActivity_titleTextResult"> نتیجه </string>
+    <string name="text_exportActivity_titleTextResNumResult"> شماره رزرو </string>
 
 
     <string name="button_exportActivity_titleBtnNext"> بعدی </string>
     <string name="button_exportActivity_titleBtnCancel"> لغو </string>
     <string name="button_exportActivity_titleBtnBack"> قبلی </string>
+    <string name="button_exportActivity_titleBtnDownload"> دانلود </string>
 
 </resources>

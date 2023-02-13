@@ -1,5 +1,7 @@
 package com.gogCompany.factorsaz.Activities.Export;
 
+import androidx.annotation.NonNull;
+
 import com.gogCompany.factorsaz.Core.BasePresenter;
 import com.gogCompany.factorsaz.Core.BaseView;
 
@@ -12,6 +14,7 @@ public interface IExportContract {
 
     interface ExportPresenter extends BasePresenter<IExportContract.ExportView> {
         void onBackPressed();
+        void onRequestPermissionsResultInFragmentCompleteFactor(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) ;
     }
 
 }

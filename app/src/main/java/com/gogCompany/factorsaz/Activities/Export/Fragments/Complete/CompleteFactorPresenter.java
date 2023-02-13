@@ -5,16 +5,34 @@ import android.content.Context;
 
 import androidx.fragment.app.FragmentActivity;
 
+import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
+import com.gogCompany.factorsaz.Publics.RequestRunTimePermission;
+import com.gogCompany.factorsaz.R;
+
+import Public.Variables;
+
 public class CompleteFactorPresenter extends CompleteFactorModel implements ICompleteFactorContract.CompleteFactorPresenter {
 
-    ICompleteFactorContract.CompleteFactorView _view;
+    IntentBetweenActivity _intentBetweenActivity;
+    RequestRunTimePermission _requestRunTimePermission;
 
     Context _context;
     Activity _activity;
-    public CompleteFactorPresenter(Context context, Activity activity) {
+    String _resNum;
+    public CompleteFactorPresenter(Context context, Activity activity , String resNum) {
         super(context);
         _context = context;
         _activity = activity;
+        _resNum = resNum;
+
+        _intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
+        _requestRunTimePermission = new RequestRunTimePermission(
+                Variables.PERMISSION_STORAGE ,
+                Variables.REQUEST_CODE_PERMISSION_STORAGE_FROM_FACTOR_FRAGMENT,
+                context ,
+                activity ,
+                context.getString(R.string.Messages_titleGetPermissionStorage)
+        );
     }
 
     @Override
@@ -23,7 +41,32 @@ public class CompleteFactorPresenter extends CompleteFactorModel implements ICom
     }
 
     @Override
+    public void onRequestDownloadFactorCreated() {
+        onCheckExistPermissionStorage();
+    }
+
+    public void onCheckExistPermissionStorage() {
+        if (_requestRunTimePermission.checkRequestExist()){
+            doDownloadFactorFromResNum();
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        if (_requestRunTimePermission.onRequestPermissionsResult(requestCode , permissions , grantResults )){
+            doDownloadFactorFromResNum();
+        }
+    }
+
+    private void doDownloadFactorFromResNum(){
+        _intentBetweenActivity.startServiceDownloadFactor(_resNum);
+    }
+
+
+    @Override
     public void onDetach() {
         _view = null;
     }
+
+
 }

@@ -5,6 +5,7 @@ import android.content.Context;
 import android.os.Build;
 import android.util.Log;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.fragment.app.FragmentManager;
 
@@ -34,7 +35,7 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
     int _step = 0;
 
     Context _context;
-    Context _activity;
+    Activity _activity;
     long _factorId;
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public ExportPresenter(Context context , Activity activity, FragmentManager fragmentManager , long factorId) {
@@ -96,7 +97,7 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
                             _publicCodeFragmentManager.deleteBackStackFragment(Variables.BACK_STACK_CHOOSE_FORM_FACTOR);
                         }
                         else {
-                            _intentBetweenActivity.goToLoginActivity();
+                            _intentBetweenActivity.goToLoginActivityForResult(_activity);
                         }
                     }
                 });
@@ -106,15 +107,20 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
     }
 
     private void preparationCreateFactorFragment(String pageTitle , long formId) {
-        _createFactorFragment = new CreateFactorFragment(_factorId, formId, pageTitle, new CreateFactorFragment.onClickButtons() {
+        _createFactorFragment = new CreateFactorFragment(_factorId, pageTitle, new CreateFactorFragment.onClickButtons() {
             @Override
-            public void onFinishFactorCreator(String ResNum , String msg) {
+            public void onFinishSuccessCreate(String ResNum) {
+                preparationCompleteFactorFragment("" , ResNum);
+            }
 
+            @Override
+            public void onFinishFailedCreator(String msg) {
+                preparationCompleteFactorFragment(msg , "");
             }
 
             @Override
             public void onClickCancel() {
-
+                closeActivity(true);
             }
         });
         _publicCodeFragmentManager.commitFragment(_createFactorFragment);
@@ -122,8 +128,13 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
         showTabSelected();
     }
 
-    private void preparationCompleteFactorFragment() {
-        _completeFactorFragment = new CompleteFactorFragment();
+    private void preparationCompleteFactorFragment(String msgError , String resNum) {
+        _completeFactorFragment = new CompleteFactorFragment(msgError, resNum, new CompleteFactorFragment.onClickButtons() {
+            @Override
+            public void onClickCancel() {
+                closeActivity(false);
+            }
+        });
         _publicCodeFragmentManager.commitFragment(_completeFactorFragment);
         _step = 4;
         showTabSelected();
@@ -135,6 +146,18 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
             _step--;
             showTabSelected();
         }
+    }
+
+    @Override
+    public void onRequestPermissionsResultInFragmentCompleteFactor(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        if (_completeFactorFragment != null){
+            _completeFactorFragment.onRequestPermissionsResultFroStorageDownload(requestCode , permissions , grantResults);
+        }
+    }
+
+
+    private void closeActivity(boolean withError){
+        _intentBetweenActivity.goBackFromExportActivityForResult(_activity , withError);
     }
 
 

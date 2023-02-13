@@ -10,6 +10,7 @@ public interface ICompleteFactorContract {
     }
 
     interface CompleteFactorPresenter extends BasePresenter<ICompleteFactorContract.CompleteFactorView> {
-
+        void onRequestDownloadFactorCreated();
+        void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults);
     }
 }

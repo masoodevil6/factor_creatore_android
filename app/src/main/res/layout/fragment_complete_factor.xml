@@ -1,9 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".Activities.Export.Fragments.Complete.CompleteFactorFragment">
 
+    <LinearLayout
+        android:id="@+id/linearLayout_completeFactorFragment_layoutButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginHorizontal="@dimen/marginCenterStandard"
+        android:orientation="horizontal">
 
-</FrameLayout>
+        <Button
+            android:id="@+id/button_completeFactorFragment_btnCancel"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:drawableLeft="@drawable/icon_cancel_white"
+            android:text="@string/button_exportActivity_titleBtnCancel" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="match_parent"/>
+
+        <Button
+            android:id="@+id/button_completeFactorFragment_btnDownload"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/lightBlue_500"
+            android:drawableLeft="@drawable/icon_download_white"
+            android:text="@string/button_exportActivity_titleBtnDownload" />
+
+
+    </LinearLayout>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:strokeColor="@color/black"
+        app:strokeWidth="2dp"
+        android:layout_margin="@dimen/marginCenterStandard"
+        android:layout_above="@+id/linearLayout_completeFactorFragment_layoutButtons"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentRight="true">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_gravity="center"
+                android:layout_marginHorizontal="@dimen/marginSurroundingStandard">
+
+                <TextView
+                    style="@style/text_grey_medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="right"
+                    android:text="@string/text_exportActivity_titleTextResult" />
+
+                <TextView
+                    android:id="@+id/textView_completeFactorFragment_textResNum"
+                    style="@style/text_green_medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="right"
+                    android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+                    android:text="@string/text_exportActivity_titleTextResNumResult" />
+
+                <TextView
+                    android:id="@+id/textView_completeFactorFragment_textMsgError"
+                    style="@style/text_red_medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lines="3"
+                    android:ellipsize="end"
+                    android:gravity="right"
+                    android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+                    tools:text="پیام خطا" />
+
+            </LinearLayout>
+
+
+        </FrameLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</RelativeLayout>

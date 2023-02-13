@@ -4,6 +4,8 @@ import android.annotation.SuppressLint;
 import android.content.ContentProvider;
 import android.content.Context;
 import android.database.Cursor;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.Uri;
@@ -11,6 +13,7 @@ import android.os.Build;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.provider.OpenableColumns;
+import android.util.Base64;
 
 import androidx.annotation.RequiresApi;
 import androidx.core.content.FileProvider;
@@ -21,6 +24,7 @@ import com.gogCompany.factorsaz.R;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -157,13 +161,27 @@ public class Helpers {
         }
     }
 
-
-
     public interface OnCopySaveFile {
         void onSaveSuccess(String fileName);
         void onError();
     }
 
+
+    public static String convertImageToString(Context context , Uri uri){
+        try {
+            Bitmap bitmap = MediaStore.Images.Media.getBitmap(context.getContentResolver(), uri);
+            if (bitmap != null){
+                ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+                bitmap.compress(Bitmap.CompressFormat.PNG , 100 , outputStream);
+                byte[] imageByte = outputStream.toByteArray();
+                return Base64.encodeToString(imageByte , Base64.DEFAULT);
+            }
+        }
+        catch (Exception exception){
+            return null;
+        }
+        return null;
+    }
 
 
 

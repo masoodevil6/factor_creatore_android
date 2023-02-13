@@ -154,11 +154,22 @@ public class IntentBetweenActivity {
 
 
 
-    public void goToExportActivity(long factorId){
+    public void goToExportActivityForResult(long factorId , Activity activity){
         Intent intent = new Intent(context , ExportActivity.class);
         intent.putExtra("factorId" ,  factorId);
-        goToActivity(intent);
+        goToActivityForResult(intent , activity , Variables.REQUEST_CODE_EXPORT_FACTOR_ACTIVITY);
     }
+    public void goBackFromExportActivityForResult(Activity activity , boolean withError){
+        Intent intent = new Intent();
+        if (withError){
+            activity.setResult(Activity.RESULT_CANCELED , intent);
+        }
+        else {
+            activity.setResult(Activity.RESULT_OK , intent);
+        }
+        activity.finish();
+    }
+
 
 
 
@@ -262,6 +273,11 @@ public class IntentBetweenActivity {
 
 
     ///// ====================================================================
+
+    public void finishActivity(){
+        ((Activity) context).finish();
+    }
+
     private void goToActivity(Intent intent){
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(intent);
@@ -271,9 +287,6 @@ public class IntentBetweenActivity {
         activity.startActivityForResult(intent , requestCode);
     }
 
-    private void finishActivity(){
-        ((Activity) context).finish();
-    }
 
     private void startActivity(Intent intent){
         context.startActivity(intent);

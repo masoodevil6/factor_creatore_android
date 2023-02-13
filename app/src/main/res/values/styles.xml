@@ -111,10 +111,23 @@
         <item name="android:textColor">@color/red_400</item>
     </style>
 
-
     <style name="text_red_x_large">
         <item name="android:textSize"> @dimen/textSizeXLarge </item>
         <item name="android:textColor">@color/red_400</item>
+    </style>
+
+
+    <style name="text_green_medium">
+        <item name="android:textSize"> @dimen/textSizeMedium </item>
+        <item name="android:textColor">@color/green_400</item>
+    </style>
+    <style name="text_green_large">
+        <item name="android:textSize"> @dimen/textSizeLarge </item>
+        <item name="android:textColor">@color/green_400</item>
+    </style>
+    <style name="text_green_x_largee">
+        <item name="android:textSize"> @dimen/textSizeXLarge </item>
+        <item name="android:textColor">@color/green_400</item>
     </style>
 
 

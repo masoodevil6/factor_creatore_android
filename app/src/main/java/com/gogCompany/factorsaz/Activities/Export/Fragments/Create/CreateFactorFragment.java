@@ -30,12 +30,10 @@ public class CreateFactorFragment extends Fragment implements ICreateFactorContr
     TextView _titleStatusProgress , _textNumProgress;
 
     long _factorId;
-    long _formId;
     String _pageSize;
     onClickButtons _onClickButtons;
-    public CreateFactorFragment(long factorId , long formId ,  String pageSize , onClickButtons onClickButtons) {
+    public CreateFactorFragment(long factorId  ,  String pageSize , onClickButtons onClickButtons) {
         _factorId = factorId;
-        _formId = formId;
         _pageSize = pageSize;
         _onClickButtons = onClickButtons;
     }
@@ -66,7 +64,7 @@ public class CreateFactorFragment extends Fragment implements ICreateFactorContr
     }
 
     private void preparationMVP() {
-        _createFactorPresenter = new CreateFactorPresenter(getContext() , getActivity() , _factorId , _formId , _pageSize);
+        _createFactorPresenter = new CreateFactorPresenter(getContext() , getActivity() , _factorId  , _pageSize);
         _createFactorPresenter.onAttach(this);
     }
 
@@ -92,6 +90,15 @@ public class CreateFactorFragment extends Fragment implements ICreateFactorContr
         _titleStatusProgress.setText(msg);
     }
 
+    @Override
+    public void onFinishGetErrorProgress(String msgError) {
+        _onClickButtons.onFinishFailedCreator(msgError);
+    }
+
+    @Override
+    public void onFinishGetSuccessProgress(String resNum) {
+        _onClickButtons.onFinishSuccessCreate(resNum);
+    }
 
 
     @Override
@@ -104,7 +111,8 @@ public class CreateFactorFragment extends Fragment implements ICreateFactorContr
 
     //// ============================================================
     public interface onClickButtons{
-        void onFinishFactorCreator(String ResNum , String msg);
+        void onFinishSuccessCreate(String ResNum);
+        void onFinishFailedCreator(String msg);
         void onClickCancel();
     }
 }

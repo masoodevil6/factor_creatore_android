@@ -44,6 +44,7 @@ public class Variables {
     public static final int REQUEST_CODE_ADD_STORE_ACTIVITY=1002;
     public static final int REQUEST_CODE_ADD_FACTOR_ACTIVITY=1003;
     public static final int REQUEST_CODE_ADD_PRODUCT_ACTIVITY=1004;
+    public static final int REQUEST_CODE_EXPORT_FACTOR_ACTIVITY=1005;
 
 
 }

@@ -192,6 +192,12 @@ public class ExportActivity extends AppCompatActivity implements IExportContract
     }
 
     @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        _exportPresenter.onRequestPermissionsResultInFragmentCompleteFactor(requestCode , permissions , grantResults);
+    }
+
+    @Override
     public void onBackPressed() {
         super.onBackPressed();
         _exportPresenter.onBackPressed();

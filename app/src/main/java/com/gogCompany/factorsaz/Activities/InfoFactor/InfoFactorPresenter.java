@@ -318,7 +318,7 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
     @Override
     public void gotoExportFactorActivity() {
         if (_factor.getFactorId() > 0){
-            _intentBetweenActivity.goToExportActivity(_factor.getFactorId());
+            _intentBetweenActivity.goToExportActivityForResult(_factor.getFactorId() , _activity);
         }
     }
 
