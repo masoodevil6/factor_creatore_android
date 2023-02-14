@@ -27,22 +27,28 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:layout_height="85dp"
+            android:layoutDirection="rtl"
+            android:orientation="horizontal">
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
+                android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:layoutDirection="rtl"
-                android:layout_marginHorizontal="@dimen/marginDoubleSurroundingStandard"
-                android:layout_marginTop="@dimen/marginCenterStandard"
-                android:orientation="horizontal">
+                android:orientation="vertical">
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:orientation="vertical">
+                    android:layout_marginTop="@dimen/marginCenterStandard"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="4dp"
+                        android:layout_gravity="center"/>
 
                     <androidx.cardview.widget.CardView
                         android:id="@+id/cardView__exportActivity_cycleStepOne"
@@ -53,29 +59,28 @@
                         app:cardCornerRadius="100dp"/>
 
                     <View
-                        android:id="@+id/view_exportActivity_lineVerticalStepTow"
-                        android:layout_width="4dp"
-                        android:layout_height="20dp"
-                        android:layout_marginTop="-2dp"
+                        android:id="@+id/view_exportActivity_lineHorizontalAStepTow"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="4dp"
                         android:layout_gravity="center"
                         android:background="@color/black" />
 
                 </LinearLayout>
 
                 <View
-                    android:id="@+id/view_exportActivity_lineHorizontalStepOne"
-                    android:layout_width="0dp"
+                    android:id="@+id/view_exportActivity_lineVerticalStepOne"
+                    android:layout_width="4dp"
+                    android:layout_height="0dp"
                     android:layout_weight="0.5"
-                    android:layout_height="4dp"
-                    android:background="@color/black"
-                    android:layout_marginRight="-2dp"
-                    android:layout_marginTop="16dp" />
+                    android:layout_gravity="center"
+                    android:background="@color/black" />
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardView_exportActivity_formIconStepOne"
                     android:layout_width="30dp"
                     android:layout_height="30dp"
-                    android:layout_marginTop="2dp"
+                    android:layout_gravity="center"
                     app:strokeWidth="2dp"
                     app:strokeColor="@color/black">
 
@@ -83,8 +88,6 @@
                         android:id="@+id/imageView_exportActivity_iconStepOne"
                         android:layout_width="25dp"
                         android:layout_height="25dp"
-                        android:layout_marginLeft="@dimen/marginCenterStandard"
-                        android:layout_marginRight="@dimen/marginCenterStandard"
                         android:background="@drawable/icon_info_black"
                         android:layout_gravity="center"
                         android:layout_centerVertical="true"/>
@@ -94,30 +97,36 @@
                 <TextView
                     android:id="@+id/textView_exportActivity_titleStepOne"
                     android:textStyle="bold"
-                    android:layout_marginRight="@dimen/marginSurroundingStandard"
-                    android:layout_marginTop="4dp"
-                    android:gravity="right"
+                    android:gravity="center"
+                    android:layout_gravity="center"
                     style="@style/text_grey_medium"
                     android:text="@string/textView_exportActivity_titleInfoFactorStepOne"
-                    android:layout_width="0dp"
-                    android:layout_weight="1.5"
-                    android:layout_height="wrap_content" />
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"/>
 
             </LinearLayout>
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
+                android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:layoutDirection="rtl"
-                android:layout_marginTop="-12dp"
-                android:layout_marginHorizontal="@dimen/marginDoubleSurroundingStandard"
-                android:orientation="horizontal">
+                android:orientation="vertical">
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:orientation="vertical">
+                    android:layout_marginTop="@dimen/marginCenterStandard"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:id="@+id/view_exportActivity_lineHorizontalBStepTwo"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="4dp"
+                        android:layout_gravity="center"
+                        android:background="@color/black"/>
 
                     <androidx.cardview.widget.CardView
                         android:id="@+id/cardView__exportActivity_cycleStepTwo"
@@ -128,30 +137,28 @@
                         app:cardCornerRadius="100dp"/>
 
                     <View
-                        android:id="@+id/view_exportActivity_lineVerticalStepThree"
-                        android:layout_width="4dp"
-                        android:layout_height="22.5dp"
-                        android:layout_marginTop="-2dp"
+                        android:id="@+id/view_exportActivity_lineHorizontalAStepThree"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="4dp"
                         android:layout_gravity="center"
                         android:background="@color/black" />
 
                 </LinearLayout>
 
-
                 <View
-                    android:id="@+id/view_exportActivity_lineHorizontalStepTwo"
-                    android:layout_width="0dp"
-                    android:layout_weight=".5"
-                    android:layout_height="4dp"
-                    android:background="@color/black"
-                    android:layout_marginRight="-2dp"
-                    android:layout_marginTop="16dp" />
+                    android:id="@+id/view_exportActivity_lineVerticalStepTwo"
+                    android:layout_width="4dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="0.5"
+                    android:layout_gravity="center"
+                    android:background="@color/black"  />
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardView_exportActivity_formIconStepTwo"
                     android:layout_width="30dp"
                     android:layout_height="30dp"
-                    android:layout_marginTop="2dp"
+                    android:layout_gravity="center"
                     app:strokeWidth="2dp"
                     app:strokeColor="@color/black">
 
@@ -159,8 +166,6 @@
                         android:id="@+id/imageView_exportActivity_iconStepTwo"
                         android:layout_width="25dp"
                         android:layout_height="25dp"
-                        android:layout_marginLeft="@dimen/marginCenterStandard"
-                        android:layout_marginRight="@dimen/marginCenterStandard"
                         android:background="@drawable/icon_file_black"
                         android:layout_gravity="center"
                         android:layout_centerVertical="true"/>
@@ -170,30 +175,36 @@
                 <TextView
                     android:id="@+id/textView_exportActivity_titleStepTwo"
                     android:textStyle="bold"
-                    android:layout_marginRight="@dimen/marginSurroundingStandard"
-                    android:layout_marginTop="4dp"
-                    android:gravity="right"
+                    android:gravity="center"
+                    android:layout_gravity="center"
                     style="@style/text_grey_medium"
                     android:text="@string/textView_exportActivity_titleChooseFormStepTwo"
-                    android:layout_width="0dp"
-                    android:layout_weight="1.5"
-                    android:layout_height="wrap_content" />
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"/>
 
             </LinearLayout>
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
+                android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:layoutDirection="rtl"
-                android:layout_marginTop="-12dp"
-                android:layout_marginHorizontal="@dimen/marginDoubleSurroundingStandard"
-                android:orientation="horizontal">
+                android:orientation="vertical">
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:orientation="vertical">
+                    android:layout_marginTop="@dimen/marginCenterStandard"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:id="@+id/view_exportActivity_lineHorizontalBStepThree"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="4dp"
+                        android:layout_gravity="center"
+                        android:background="@color/black"/>
 
                     <androidx.cardview.widget.CardView
                         android:id="@+id/cardView__exportActivity_cycleStepThree"
@@ -204,29 +215,28 @@
                         app:cardCornerRadius="100dp"/>
 
                     <View
-                        android:id="@+id/view_exportActivity_lineVerticalStepFour"
-                        android:layout_width="4dp"
-                        android:layout_height="22.5dp"
-                        android:layout_marginTop="-2dp"
+                        android:id="@+id/view_exportActivity_lineHorizontalAStepFour"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="4dp"
                         android:layout_gravity="center"
                         android:background="@color/black" />
 
                 </LinearLayout>
 
                 <View
-                    android:id="@+id/view_exportActivity_lineHorizontalStepThree"
-                    android:layout_width="0dp"
-                    android:layout_weight=".5"
-                    android:layout_height="4dp"
-                    android:background="@color/black"
-                    android:layout_marginRight="-2dp"
-                    android:layout_marginTop="16dp" />
+                    android:id="@+id/view_exportActivity_lineVerticalStepThree"
+                    android:layout_width="4dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="0.5"
+                    android:layout_gravity="center"
+                    android:background="@color/black" />
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardView_exportActivity_formIconStepThree"
                     android:layout_width="30dp"
                     android:layout_height="30dp"
-                    android:layout_marginTop="2dp"
+                    android:layout_gravity="center"
                     app:strokeWidth="2dp"
                     app:strokeColor="@color/black">
 
@@ -234,8 +244,6 @@
                         android:id="@+id/imageView_exportActivity_iconStepThree"
                         android:layout_width="25dp"
                         android:layout_height="25dp"
-                        android:layout_marginLeft="@dimen/marginCenterStandard"
-                        android:layout_marginRight="@dimen/marginCenterStandard"
                         android:background="@drawable/icon_print_black"
                         android:layout_gravity="center"
                         android:layout_centerVertical="true"/>
@@ -245,31 +253,36 @@
                 <TextView
                     android:id="@+id/textView_exportActivity_titleStepThree"
                     android:textStyle="bold"
-                    android:layout_marginRight="@dimen/marginSurroundingStandard"
-                    android:layout_marginTop="4dp"
-                    android:gravity="right"
+                    android:gravity="center"
+                    android:layout_gravity="center"
                     style="@style/text_grey_medium"
                     android:text="@string/textView_exportActivity_titleCreateFactorStepThree"
-                    android:layout_width="0dp"
-                    android:layout_weight="1.5"
-                    android:layout_height="wrap_content" />
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"/>
 
             </LinearLayout>
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
+                android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:layoutDirection="rtl"
-                android:layout_marginTop="-12dp"
-                android:layout_marginHorizontal="@dimen/marginDoubleSurroundingStandard"
-                android:layout_marginBottom="@dimen/marginCenterStandard"
-                android:orientation="horizontal">
+                android:orientation="vertical">
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:orientation="vertical">
+                    android:layout_marginTop="@dimen/marginCenterStandard"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:id="@+id/view_exportActivity_lineHorizontalBStepFour"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="4dp"
+                        android:layout_gravity="center"
+                        android:background="@color/black"/>
 
                     <androidx.cardview.widget.CardView
                         android:id="@+id/cardView__exportActivity_cycleStepFour"
@@ -279,23 +292,28 @@
                         app:cardBackgroundColor="@color/black"
                         app:cardCornerRadius="100dp"/>
 
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="4dp"
+                        android:layout_gravity="center"/>
+
                 </LinearLayout>
 
 
                 <View
-                    android:id="@+id/view_exportActivity_lineHorizontalStepFour"
-                    android:layout_width="0dp"
-                    android:layout_weight=".5"
-                    android:layout_height="4dp"
-                    android:background="@color/black"
-                    android:layout_marginRight="-2dp"
-                    android:layout_marginTop="16dp" />
+                    android:id="@+id/view_exportActivity_lineVerticalStepFour"
+                    android:layout_width="4dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="0.5"
+                    android:layout_gravity="center"
+                    android:background="@color/black"  />
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardView_exportActivity_formIconStepFour"
                     android:layout_width="30dp"
                     android:layout_height="30dp"
-                    android:layout_marginTop="2dp"
+                    android:layout_gravity="center"
                     app:strokeWidth="2dp"
                     app:strokeColor="@color/black">
 
@@ -303,8 +321,6 @@
                         android:id="@+id/imageView_exportActivity_iconStepFour"
                         android:layout_width="25dp"
                         android:layout_height="25dp"
-                        android:layout_marginLeft="@dimen/marginCenterStandard"
-                        android:layout_marginRight="@dimen/marginCenterStandard"
                         android:background="@drawable/icon_tik_black"
                         android:layout_gravity="center"
                         android:layout_centerVertical="true"/>
@@ -314,14 +330,13 @@
                 <TextView
                     android:id="@+id/textView_exportActivity_titleStepFour"
                     android:textStyle="bold"
-                    android:layout_marginRight="@dimen/marginSurroundingStandard"
-                    android:layout_marginTop="4dp"
-                    android:gravity="right"
+                    android:gravity="center"
+                    android:layout_gravity="center"
                     style="@style/text_grey_medium"
                     android:text="@string/textView_exportActivity_titleCompleteCreateStepFour"
-                    android:layout_width="0dp"
-                    android:layout_weight="1.5"
-                    android:layout_height="wrap_content" />
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"/>
 
             </LinearLayout>
 

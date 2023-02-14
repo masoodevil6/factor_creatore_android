@@ -141,10 +141,15 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
     }
 
     @Override
-    public void onBackPressed() {
+    public boolean onBackPressed() {
         if (_step == 2){
             _step--;
             showTabSelected();
+            return true;
+        }
+        else {
+            closeActivity(true);
+            return false;
         }
     }
 

@@ -277,10 +277,18 @@
     <string name="text_exportActivity_titleTextResult"> نتیجه </string>
     <string name="text_exportActivity_titleTextResNumResult"> شماره رزرو </string>
 
-
     <string name="button_exportActivity_titleBtnNext"> بعدی </string>
     <string name="button_exportActivity_titleBtnCancel"> لغو </string>
     <string name="button_exportActivity_titleBtnBack"> قبلی </string>
     <string name="button_exportActivity_titleBtnDownload"> دانلود </string>
+
+
+    <!--==========================================================================================-->
+    <!-- list subscribes activity -->
+    <!--==========================================================================================-->
+    <string name="textView_listSubscribeActivity_titlePage"> لیست اشتراک ها </string>
+
+    <string name="button_recyclerViewItemSubscribe_btnPaymentSubscribe">  خرید اشتراک </string>
+    <string name="button_recyclerViewItemSubscribe_btnFormsSubscribe"> فرم ها </string>
 
 </resources>

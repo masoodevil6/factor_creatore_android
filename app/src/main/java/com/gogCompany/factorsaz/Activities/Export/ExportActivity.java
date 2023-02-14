@@ -16,7 +16,7 @@ import android.widget.TextView;
 
 import com.gogCompany.factorsaz.R;
 
-public class ExportActivity extends AppCompatActivity implements IExportContract.ExportView , View.OnClickListener {
+public class ExportActivity extends AppCompatActivity implements IExportContract.ExportView {
 
     IExportContract.ExportPresenter _exportPresenter;
 
@@ -26,10 +26,10 @@ public class ExportActivity extends AppCompatActivity implements IExportContract
             _cycleStepTwo , _formIconStepTwo ,
             _cycleStepThree , _formIconStepThree ,
             _cycleStepFour , _formIconStepFour;
-    View _lineHorizontalStepOne ,
-            _lineHorizontalStepTwo ,_lineVerticalStepTow ,
-            _lineHorizontalStepThree , _lineVerticalStepThree ,
-            _lineHorizontalStepFour ,_lineVerticalStepFour;
+    View _lineVerticalStepOne,
+            _lineVerticalStepTwo, _lineHorizontalAStepTow , _lineHorizontalBStepTow,
+             _lineVerticalStepThree , _lineHorizontalAStepThree , _lineHorizontalBStepThree ,
+            _lineHorizontalAStepFour,_lineVerticalStepFour , _lineHorizontalBStepFour;
     TextView _titleStepOne ,
             _titleStepTwo ,
             _titleStepThree ,
@@ -61,24 +61,27 @@ public class ExportActivity extends AppCompatActivity implements IExportContract
 
         _cycleStepOne = (CardView) findViewById(R.id.cardView__exportActivity_cycleStepOne);
         _formIconStepOne = (CardView) findViewById(R.id.cardView_exportActivity_formIconStepOne);
-        _lineHorizontalStepOne = (View) findViewById(R.id.view_exportActivity_lineHorizontalStepOne);
+        _lineVerticalStepOne = (View) findViewById(R.id.view_exportActivity_lineVerticalStepOne);
         _titleStepOne = (TextView) findViewById(R.id.textView_exportActivity_titleStepOne);
 
         _cycleStepTwo = (CardView) findViewById(R.id.cardView__exportActivity_cycleStepTwo);
         _formIconStepTwo = (CardView) findViewById(R.id.cardView_exportActivity_formIconStepTwo);
-        _lineHorizontalStepTwo = (View) findViewById(R.id.view_exportActivity_lineHorizontalStepTwo);
-        _lineVerticalStepTow = (View) findViewById(R.id.view_exportActivity_lineVerticalStepTow);
+        _lineHorizontalAStepTow = (View) findViewById(R.id.view_exportActivity_lineHorizontalAStepTow);
+        _lineHorizontalBStepTow = (View) findViewById(R.id.view_exportActivity_lineHorizontalBStepTwo);
+        _lineVerticalStepTwo = (View) findViewById(R.id.view_exportActivity_lineVerticalStepTwo);
         _titleStepTwo = (TextView) findViewById(R.id.textView_exportActivity_titleStepTwo);
 
         _cycleStepThree = (CardView) findViewById(R.id.cardView__exportActivity_cycleStepThree);
         _formIconStepThree = (CardView) findViewById(R.id.cardView_exportActivity_formIconStepThree);
-        _lineHorizontalStepThree = (View) findViewById(R.id.view_exportActivity_lineHorizontalStepThree);
+        _lineHorizontalAStepThree = (View) findViewById(R.id.view_exportActivity_lineHorizontalAStepThree);
+        _lineHorizontalBStepThree = (View) findViewById(R.id.view_exportActivity_lineHorizontalBStepThree);
         _lineVerticalStepThree = (View) findViewById(R.id.view_exportActivity_lineVerticalStepThree);
         _titleStepThree = (TextView) findViewById(R.id.textView_exportActivity_titleStepThree);
 
         _cycleStepFour = (CardView) findViewById(R.id.cardView__exportActivity_cycleStepFour);
         _formIconStepFour = (CardView) findViewById(R.id.cardView_exportActivity_formIconStepFour);
-        _lineHorizontalStepFour = (View) findViewById(R.id.view_exportActivity_lineHorizontalStepFour);
+        _lineHorizontalAStepFour = (View) findViewById(R.id.view_exportActivity_lineHorizontalAStepFour);
+        _lineHorizontalBStepFour = (View) findViewById(R.id.view_exportActivity_lineHorizontalBStepFour);
         _lineVerticalStepFour = (View) findViewById(R.id.view_exportActivity_lineVerticalStepFour);
         _titleStepFour = (TextView) findViewById(R.id.textView_exportActivity_titleStepFour);
 
@@ -115,16 +118,6 @@ public class ExportActivity extends AppCompatActivity implements IExportContract
 
 
     @Override
-    public void onClick(View v) {
-        int itemId = v.getId();
-        switch (itemId){
-            /*case R.id.linearLayout_HomeActivity_itemTabOfflineFactor:
-
-                break;*/
-        }
-    }
-
-    @Override
     public void cancelExportFactor() {
         onBackPressed();
     }
@@ -134,27 +127,30 @@ public class ExportActivity extends AppCompatActivity implements IExportContract
         //unSelect step 1
         _cycleStepOne.setCardBackgroundColor(ColorItemNotSelected);
         _formIconStepOne.setCardBackgroundColor(ColorWhite);
-        _lineHorizontalStepOne.setBackgroundColor(ColorItemNotSelected);
+        _lineVerticalStepOne.setBackgroundColor(ColorItemNotSelected);
         _titleStepOne.setTextColor(ColorItemNotSelected);
 
         //unSelect step 2
         _cycleStepTwo.setCardBackgroundColor(ColorItemNotSelected);
         _formIconStepTwo.setCardBackgroundColor(ColorWhite);
-        _lineHorizontalStepTwo.setBackgroundColor(ColorItemNotSelected);
-        _lineVerticalStepTow.setBackgroundColor(ColorItemNotSelected);
+        _lineVerticalStepTwo.setBackgroundColor(ColorItemNotSelected);
+        _lineHorizontalAStepTow.setBackgroundColor(ColorItemNotSelected);
+        _lineHorizontalBStepTow.setBackgroundColor(ColorItemNotSelected);
         _titleStepTwo.setTextColor(ColorItemNotSelected);
 
         //unSelect step 3
         _cycleStepThree.setCardBackgroundColor(ColorItemNotSelected);
         _formIconStepThree.setCardBackgroundColor(ColorWhite);
-        _lineHorizontalStepThree.setBackgroundColor(ColorItemNotSelected);
+        _lineHorizontalAStepThree.setBackgroundColor(ColorItemNotSelected);
+        _lineHorizontalBStepThree.setBackgroundColor(ColorItemNotSelected);
         _lineVerticalStepThree.setBackgroundColor(ColorItemNotSelected);
         _titleStepThree.setTextColor(ColorItemNotSelected);
 
         //unSelect step 4
         _cycleStepFour.setCardBackgroundColor(ColorItemNotSelected);
         _formIconStepFour.setCardBackgroundColor(ColorWhite);
-        _lineHorizontalStepFour.setBackgroundColor(ColorItemNotSelected);
+        _lineHorizontalAStepFour.setBackgroundColor(ColorItemNotSelected);
+        _lineHorizontalBStepFour.setBackgroundColor(ColorItemNotSelected);
         _lineVerticalStepFour.setBackgroundColor(ColorItemNotSelected);
         _titleStepFour.setTextColor(ColorItemNotSelected);
 
@@ -162,22 +158,24 @@ public class ExportActivity extends AppCompatActivity implements IExportContract
         if (step >= 1){
             _cycleStepOne.setCardBackgroundColor(ColorItemSelected);
             _formIconStepOne.setCardBackgroundColor(ColorItemSelected);
-            _lineHorizontalStepOne.setBackgroundColor(ColorItemSelected);
+            _lineVerticalStepOne.setBackgroundColor(ColorItemSelected);
             _titleStepOne.setTextColor(ColorItemSelected);
         }
         //Select step 2
         if (step >= 2){
             _cycleStepTwo.setCardBackgroundColor(ColorItemSelected);
             _formIconStepTwo.setCardBackgroundColor(ColorItemSelected);
-            _lineHorizontalStepTwo.setBackgroundColor(ColorItemSelected);
-            _lineVerticalStepTow.setBackgroundColor(ColorItemSelected);
+            _lineVerticalStepTwo.setBackgroundColor(ColorItemSelected);
+            _lineHorizontalAStepTow.setBackgroundColor(ColorItemSelected);
+            _lineHorizontalBStepTow.setBackgroundColor(ColorItemSelected);
             _titleStepTwo.setTextColor(ColorItemSelected);
         }
         //Select step 3
         if (step >= 3){
             _cycleStepThree.setCardBackgroundColor(ColorItemSelected);
             _formIconStepThree.setCardBackgroundColor(ColorItemSelected);
-            _lineHorizontalStepThree.setBackgroundColor(ColorItemSelected);
+            _lineHorizontalAStepThree.setBackgroundColor(ColorItemSelected);
+            _lineHorizontalBStepThree.setBackgroundColor(ColorItemSelected);
             _lineVerticalStepThree.setBackgroundColor(ColorItemSelected);
             _titleStepThree.setTextColor(ColorItemSelected);
         }
@@ -185,7 +183,8 @@ public class ExportActivity extends AppCompatActivity implements IExportContract
         if (step >= 4){
             _cycleStepFour.setCardBackgroundColor(ColorItemSelected);
             _formIconStepFour.setCardBackgroundColor(ColorItemSelected);
-            _lineHorizontalStepFour.setBackgroundColor(ColorItemSelected);
+            _lineHorizontalAStepFour.setBackgroundColor(ColorItemSelected);
+            _lineHorizontalBStepFour.setBackgroundColor(ColorItemSelected);
             _lineVerticalStepFour.setBackgroundColor(ColorItemSelected);
             _titleStepFour.setTextColor(ColorItemSelected);
         }
@@ -199,8 +198,9 @@ public class ExportActivity extends AppCompatActivity implements IExportContract
 
     @Override
     public void onBackPressed() {
-        super.onBackPressed();
-        _exportPresenter.onBackPressed();
+        if (_exportPresenter.onBackPressed()){
+            super.onBackPressed();
+        }
     }
 
     @Override

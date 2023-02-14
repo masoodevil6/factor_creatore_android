@@ -18,6 +18,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FactorSaz"
         android:usesCleartextTraffic="true">
+        <activity android:name=".Activities.Form.List.ListFormActivity"></activity>
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -35,11 +36,10 @@
             android:exported="false"
             tools:ignore="Instantiatable" />
 
-        <activity
-            android:name=".Activities.Form.Info.InfoFormActivity" />
+        <activity android:name=".Activities.Form.Info.InfoFormActivity" />
         <activity
             android:name=".Activities.Export.ExportActivity"
-            android:noHistory = "true" />
+            android:noHistory="true" />
         <activity
             android:name=".Activities.Product.ProductActivity"
             android:screenOrientation="portrait" />

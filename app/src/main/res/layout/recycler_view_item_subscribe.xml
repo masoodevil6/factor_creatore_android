@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    app:strokeColor="@color/black"
+    app:strokeWidth="2dp"
+    android:layout_margin="@dimen/marginCenterStandard">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/textView_recyclerViewItemSubscribe_titleSubscribe"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/textView_homeActivity_titleChooseImageLogoFactor"
+            android:gravity="center"
+            android:background="@color/black"
+            style="@style/text_white_medium"
+            android:paddingVertical="@dimen/marginCenterStandard"/>
+
+        <WebView
+            android:id="@+id/webView_recyclerViewItemSubscribe_describeSubscribe"
+            style="@style/text_grey_medium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="100dp"
+            android:gravity="center_horizontal"
+            android:text="@string/textView_exportActivity_textFormCategory"
+            android:textAlignment="center"
+            android:layout_margin="@dimen/marginCenterStandard"
+            tools:ignore="WebViewLayout" />
+
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="30dp"
+            app:strokeColor="@color/black"
+            app:strokeWidth="1dp"
+            app:cardBackgroundColor="@color/red_400"
+            app:cardCornerRadius="5dp"
+            android:layout_marginHorizontal="@dimen/marginCenterStandard">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:layoutDirection="rtl">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="0.75"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/textView_recyclerViewItemSubscribe_durationSubscribe"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="match_parent"
+                        tools:text="12 ماه"
+                        android:gravity="center"
+                        style="@style/text_white_Low"
+                        android:paddingVertical="@dimen/marginCenterStandard"/>
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:background="@color/white"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="0.5"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:background="@color/black">
+
+                    <ImageView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="match_parent"
+                        android:src="@drawable/icon_pay_white"
+                        android:gravity="center"
+                        style="@style/text_white_medium"
+                        android:paddingVertical="@dimen/marginCenterStandard"/>
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:background="@color/white"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="2"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:background="@color/green_400">
+
+                    <LinearLayout
+                        android:id="@+id/linearLayout_recyclerViewItemSubscribe_formRealPriceSubscribe"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal"
+                        android:background="@color/black">
+
+                        <TextView
+                            android:id="@+id/textView_recyclerViewItemSubscribe_realPriceSubscribe"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="match_parent"
+                            tools:text="12.000.000 تومان"
+                            android:foreground="@drawable/drawable_line_through_price"
+                            android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+                            android:gravity="center"
+                            style="@style/text_white_Low"
+                            android:paddingVertical="@dimen/marginCenterStandard"/>
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:background="@color/white"/>
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/textView_recyclerViewItemSubscribe_totalPriceSubscribe"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="match_parent"
+                        tools:text="رایگان"
+                        android:gravity="center"
+                        style="@style/text_white_medium"
+                        android:paddingVertical="@dimen/marginCenterStandard"/>
+
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <LinearLayout
+            android:id="@+id/linearLayout_infoFactorActivity_layoutButtons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/marginCenterStandard"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/button_recyclerViewItemSubscribe_btnPaymentSubscribe"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                android:backgroundTint="@color/lightBlue_600"
+                android:drawableLeft="@drawable/icon_payment_white"
+                android:text="@string/button_recyclerViewItemSubscribe_btnPaymentSubscribe"
+                android:textColor="@color/white" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_weight="0.5"
+                android:layout_height="match_parent"/>
+
+            <Button
+                android:id="@+id/button_recyclerViewItemSubscribe_btnFormsSubscribe"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                android:drawableRight="@drawable/icon_file_white"
+                android:text="@string/button_recyclerViewItemSubscribe_btnFormsSubscribe"
+                android:textColor="@color/white" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>
