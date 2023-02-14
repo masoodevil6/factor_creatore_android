@@ -191,7 +191,7 @@ public class HomeActivity extends AppCompatActivity
         int id = item.getItemId();
         switch (id){
             case R.id.menu_drawer_buySubscribe:
-                ////// ==============
+                _homePresenter.goToListSubscribeActivity();
                 break;
 
             case R.id.menu_drawer_createFactor:
@@ -215,7 +215,7 @@ public class HomeActivity extends AppCompatActivity
                 break;
 
             case R.id.menu_drawer_goToListForms:
-                ////// ==============
+                _homePresenter.goToListFormsActivity();
                 break;
 
             case R.id.menu_drawer_goToLoginClient:

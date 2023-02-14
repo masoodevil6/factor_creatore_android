@@ -10,6 +10,8 @@
     <!--==========================================================================================-->
     <!-- public -->
     <!--==========================================================================================-->
+    <string name="btnRetry"> تلاش دوباره </string>
+
     <string name="btnOpenDrawer"> باز </string>
     <string name="btnCloseDrawer"> بسته </string>
     <string name="btnPanelClient"> پنل </string>
@@ -34,6 +36,8 @@
     <!--==========================================================================================-->
     <!-- Errors -->
     <!--==========================================================================================-->
+    <string name="Errors_notExistConnected"> خطا در برقراری ارتباط  </string>
+
     <string name="Errors_notUnauthenticated">کاربرگرامی شما به حساب خود متصل نمی باشید </string>
     <string name="Errors_notConnectedToInternet">کاربرگرامی شما به اینترنت متصل نمی باشید </string>
     <string name="Errors_getErrorInResponse">مشکلی در هنگام پردازش اطلاعات رخ داده است، لطفا دوباره تلاش نمایید </string>

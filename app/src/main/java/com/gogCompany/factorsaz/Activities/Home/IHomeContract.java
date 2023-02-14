@@ -24,8 +24,11 @@ public interface IHomeContract {
         void goToLoginActivity();
         void getResultLoginActivity(int requestCode , int resultCode);
 
+
+        void goToListSubscribeActivity();
         void goToListUnitsActivity();
         void goToListStoresActivity();
+        void goToListFormsActivity();
 
         void goToSite();
 

@@ -10,16 +10,17 @@ import retrofit2.Call;
 import retrofit2.http.Field;
 import retrofit2.http.GET;
 import retrofit2.http.Path;
+import retrofit2.http.Query;
 
 public interface IApiPublicRequest {
 
     @GET("about-us")
     Call<AboutUsModel> AboutUsInfo();
 
-    @GET("subscribes?page={page}")
-    Call<ListResultRequestModel<SubscribesModel>> Subscribes(@Path("page") String page);
+    @GET("subscribes")
+    Call<ListResultRequestModel<SubscribesModel>> Subscribes(@Query("page") int page);
 
-    @GET("forms/{subscribeSlug}?page={page}")
-    Call<ListResultRequestModel<FormModel>> Forms(@Field("subscribeSlug") String subscribeSlug ,@Path("page") String page);
+    @GET("forms/{subscribeSlug}")
+    Call<ListResultRequestModel<FormModel>> Forms(@Field("subscribeSlug") String subscribeSlug ,@Query("page") int page);
 
 }

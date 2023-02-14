@@ -65,6 +65,11 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     }
 
     @Override
+    public void goToListFormsActivity() {
+        _intentBetweenActivity.goToListFormsActivity();
+    }
+
+    @Override
     public void goToSite() {
         _intentBetweenActivity.goToUrl(Variables.Web);
     }
@@ -83,6 +88,11 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
             _view.readyItemDrawerMenus();
             _onlineFactorsFragment.onSelectFragment();
         }
+    }
+
+    @Override
+    public void goToListSubscribeActivity() {
+        _intentBetweenActivity.goToListSubscribesActivity();
     }
 
     @Override

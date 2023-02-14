@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/relativeLayout_layoutLoadingData_parent"
+    android:visibility="gone"
+    android:elevation="10dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+
+    <FrameLayout
+        android:id="@+id/LinearLayout_layoutLoadingData_loadingData"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true">
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/PrimaryColor"
+            app:cardCornerRadius="10dp">
+
+            <include layout="@layout/custom_layout_loading"/>
+
+        </androidx.cardview.widget.CardView>
+
+
+    </FrameLayout>
+
+
+    <LinearLayout
+        android:id="@+id/LinearLayout_layoutLoadingData_errorLoading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true"
+        android:orientation="vertical"
+        android:paddingTop="40dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="75dp"
+            android:layout_height="75dp"
+            android:layout_gravity="center"
+            android:layout_margin="@dimen/marginSurroundingStandard"
+            app:srcCompat="@drawable/icon_error_red"
+            tools:ignore="VectorDrawableCompat" />
+
+        <TextView
+            style="@style/text_grey_large"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/Errors_notExistConnected" />
+
+        <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+            xmlns:app="http://schemas.android.com/apk/res-auto"
+            xmlns:tools="http://schemas.android.com/tools"
+            android:id="@+id/cardView_layoutLoadingData_btnCheck"
+            android:clickable="true"
+            android:foreground="?android:selectableItemBackground"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="@dimen/marginSurroundingStandard"
+            android:padding="@dimen/marginSurroundingStandard"
+            app:cardBackgroundColor="@color/lightBlue_500"
+            app:cardCornerRadius="5dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layoutDirection="rtl"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/marginSurroundingStandard"
+                    app:srcCompat="@drawable/icon_refresh_white"
+                    tools:ignore="VectorDrawableCompat" />
+
+                <TextView
+                    style="@style/text_white_medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    android:layout_gravity="center"
+                    android:paddingLeft="@dimen/marginSurroundingStandard"
+                    android:paddingRight="8dp"
+                    android:layout_margin="@dimen/marginSurroundingStandard"
+                    android:gravity="center_horizontal|center_vertical"
+                    android:text="@string/btnRetry" />
+
+
+            </LinearLayout>
+
+
+        </androidx.cardview.widget.CardView>
+
+    </LinearLayout>
+
+</RelativeLayout>

@@ -18,7 +18,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FactorSaz"
         android:usesCleartextTraffic="true">
-        <activity android:name=".Activities.Form.List.ListFormActivity"></activity>
+        <activity android:name=".Activities.Subscribe.payment.PaymentSubscribeActivity"></activity>
+        <activity android:name=".Activities.Subscribe.InfoAndForms.InfoSubscribeActivity" />
+        <activity android:name=".Activities.Subscribe.List.ListSubscribeActivity" />
+        <activity android:name=".Activities.Form.List.ListFormActivity" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

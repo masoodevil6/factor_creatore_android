@@ -63,10 +63,10 @@ public class RecyclerViewItemSubscribe extends RecyclerView.Adapter<RecyclerView
         holder._durationSubscribe.setText(itemSubscribe.getDurationText());
 
         if (itemSubscribe.getOffPrice() > 0){
-            holder._titleSubscribe.setVisibility(View.VISIBLE);
+            holder._formRealPriceSubscribe.setVisibility(View.VISIBLE);
         }
         else {
-            holder._titleSubscribe.setVisibility(View.GONE);
+            holder._formRealPriceSubscribe.setVisibility(View.GONE);
         }
 
         holder._realPriceSubscribe.setText(itemSubscribe.getRealPriceText());
@@ -75,13 +75,13 @@ public class RecyclerViewItemSubscribe extends RecyclerView.Adapter<RecyclerView
         holder._btnPaymentSubscribe.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                _onClickItemSubscribe.onClickPayment(itemSubscribe.getId());
+                _onClickItemSubscribe.onClickPayment(itemSubscribe.getSlug());
             }
         });
         holder._btnFormsSubscribe.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                _onClickItemSubscribe.onClickShowForms(itemSubscribe.getId());
+                _onClickItemSubscribe.onClickShowForms(itemSubscribe.getSlug());
             }
         });
     }
@@ -133,7 +133,6 @@ public class RecyclerViewItemSubscribe extends RecyclerView.Adapter<RecyclerView
     }
 
     public class ItemProgressViewHolder extends RecyclerView.ViewHolder{
-
         public ItemProgressViewHolder(@NonNull View itemView) {
             super(itemView);
         }
@@ -141,7 +140,7 @@ public class RecyclerViewItemSubscribe extends RecyclerView.Adapter<RecyclerView
 
 
     public interface OnClickItemSubscribe {
-        void onClickShowForms(long subscribeId);
-        void onClickPayment(long subscribeId);
+        void onClickShowForms(String subscribeSlug);
+        void onClickPayment(String subscribeSlug);
     }
 }

@@ -3,7 +3,6 @@ package com.gogCompany.factorsaz.Activities.Export;
 import android.app.Activity;
 import android.content.Context;
 import android.os.Build;
-import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
@@ -82,7 +81,7 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
                 new FormFactorFragment.onClickButtons() {
                     @Override
                     public void onGetNotActiveForm(long formId) {
-                        _intentBetweenActivity.goToInfoFormActivity(formId);
+                        _intentBetweenActivity.goToInfoSubscribeActivity(formId);
                     }
 
                     @Override
