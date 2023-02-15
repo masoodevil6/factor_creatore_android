@@ -10,6 +10,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.Lifecycle;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Image.ImageFactorFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Online.OnlineFactorsFragment;
@@ -18,8 +19,13 @@ import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.ProfileFragmen
 import com.gogCompany.factorsaz.Adapters.HomeViewPagerAdapter;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.R;
+import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFromSelected;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import Public.Variables;
+import Retrofit.Models.CategoryAndForm.Forms.FormModel;
 
 import static com.gogCompany.factorsaz.Core.G.ClientEmail;
 
@@ -33,6 +39,8 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     OnlineFactorsFragment _onlineFactorsFragment;
     ImageFactorFragment imageFactorFragment;
     ProfileFragment profileFragment;
+
+    List<FormModel> _listForms = new ArrayList<>();
 
     Context _context;
     Activity _activity;
@@ -51,8 +59,39 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     public void onAttach(IHomeContract.HomeView view) {
         _view = view;
 
+        _view.hideFormSelected();
         readyFragmentsTab();
+        getDataFormsSelected();
     }
+
+    private void getDataFormsSelected() {
+        setOnGetFormsSelected(new OnGetFormsSelected() {
+            @Override
+            public void onGetInfoAboutUs(List<FormModel> listForms) {
+                _listForms = listForms;
+
+                readyRecyclerViewItemFormSelected();
+            }
+
+            @Override
+            public void onError(String errorMsg) {
+                _view.hideFormSelected();
+            }
+        });
+    }
+
+    private void readyRecyclerViewItemFormSelected() {
+        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.HORIZONTAL , false);
+        RecyclerViewItemFromSelected recyclerViewItemFromSelected = new RecyclerViewItemFromSelected(_context, _listForms, new RecyclerViewItemFromSelected.OnClickItemForm() {
+            @Override
+            public void onClickNewFactor(long formId) {
+                _intentBetweenActivity.goToAddFactorActivityForResult(0 , formId , _activity);
+            }
+        });
+        _view.onGetListFormsSelected(recyclerViewItemFromSelected , linearLayoutManager);
+        _view.showFormSelected();
+    }
+
 
     @Override
     public void goToListUnitsActivity() {
@@ -201,6 +240,16 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
         FragmentTransaction fragmentTransaction = _fragmentManager.beginTransaction();
         fragmentTransaction.commit();
+
+        if (tabNum > 1){
+            _view.hideFormSelected();
+        }
+        else {
+            if (_listForms.size() > 0){
+                _view.showFormSelected();
+            }
+        }
+
 
         _view.getDataItemTabFragment(tabNum , grey , blue);
     }

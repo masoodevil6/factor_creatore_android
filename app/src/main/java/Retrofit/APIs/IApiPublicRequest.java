@@ -27,4 +27,7 @@ public interface IApiPublicRequest {
     @GET("forms/{subscribeSlug}")
     Call<ListResultRequestModel<FormModel>> Forms(@Path("subscribeSlug") String subscribeSlug ,@Query("page") int page);
 
+    @GET("forms-selected")
+    Call<List<FormModel>> FormsSelected();
+
 }

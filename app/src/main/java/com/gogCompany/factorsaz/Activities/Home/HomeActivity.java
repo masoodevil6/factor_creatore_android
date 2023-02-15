@@ -7,7 +7,10 @@ import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.cardview.widget.CardView;
 import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
 
 import android.annotation.SuppressLint;
@@ -27,6 +30,7 @@ import static com.gogCompany.factorsaz.Core.G.ClientEmail;
 
 import com.gogCompany.factorsaz.Adapters.HomeViewPagerAdapter;
 import com.gogCompany.factorsaz.R;
+import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFromSelected;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
 
@@ -43,6 +47,8 @@ public class HomeActivity extends AppCompatActivity
     ImageView _imageTabOnlineFactor, _imageTabOfflineFactor , _imageTabImageFactor , _imageTabOProfile;
     TextView _textTabOnlineFactor, _textTabOfflineFactor , _textTabOImageFactor , _textTabProfile;
     FloatingActionButton _btnAddFactor;
+    CardView _FormListFormSelected;
+    RecyclerView _listFormSelected;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -82,6 +88,9 @@ public class HomeActivity extends AppCompatActivity
         _textTabProfile = (TextView) findViewById(R.id.textView_HomeActivity_itemTabProfile);
 
         _btnAddFactor = (FloatingActionButton) findViewById(R.id.floatActionButton_homeActivity_btnAddFactor);
+
+        _FormListFormSelected = (CardView) findViewById(R.id.cardView_honeActivity_FormListFormSelected);
+        _listFormSelected = (RecyclerView) findViewById(R.id.recyclerView_homeActivity_listFormSelected);
     }
 
 
@@ -341,6 +350,22 @@ public class HomeActivity extends AppCompatActivity
                 _imageTabOProfile.setColorFilter(ColorItemSelected);
                 break;
         }
+    }
+
+    @Override
+    public void hideFormSelected() {
+        _FormListFormSelected.setVisibility(View.GONE);
+    }
+
+    @Override
+    public void showFormSelected() {
+        _FormListFormSelected.setVisibility(View.VISIBLE);
+    }
+
+    @Override
+    public void onGetListFormsSelected(RecyclerViewItemFromSelected recyclerViewItemFromSelected, LinearLayoutManager linearLayoutManager) {
+        _listFormSelected.setLayoutManager(linearLayoutManager);
+        _listFormSelected.setAdapter(recyclerViewItemFromSelected);
     }
 
 

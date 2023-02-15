@@ -4,11 +4,14 @@ import android.content.Intent;
 import android.view.animation.Animation;
 
 import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Activities.Splash.ISplashContract;
 import com.gogCompany.factorsaz.Adapters.HomeViewPagerAdapter;
 import com.gogCompany.factorsaz.Core.BasePresenter;
 import com.gogCompany.factorsaz.Core.BaseView;
+import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFromSelected;
+import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemSocial;
 
 public interface IHomeContract {
 
@@ -18,6 +21,10 @@ public interface IHomeContract {
 
         void setupTabLayoutAndPagerAdapter(HomeViewPagerAdapter homeViewPagerAdapter);
         void getDataItemTabFragment(int tabNum , int ColorItemNotSelected , int ColorItemSelected);
+
+        void hideFormSelected();
+        void showFormSelected();
+        void onGetListFormsSelected(RecyclerViewItemFromSelected recyclerViewItemFromSelected , LinearLayoutManager linearLayoutManager);
     }
 
     interface HomePresenter extends BasePresenter<IHomeContract.HomeView> {
@@ -44,11 +51,11 @@ public interface IHomeContract {
         void showTabSelected(int tabNum);
 
         void getResultInfoFactorActivity(int requestCode , int resultCode , @Nullable Intent intent);
-        public void onRequestPermissionsResultInFragmentOnlineFactor(int requestCode, String[] permissions, int[] grantResults);
+        void onRequestPermissionsResultInFragmentOnlineFactor(int requestCode, String[] permissions, int[] grantResults);
 
 
         void getResultSelectedImageFactor(int requestCode, int resultCode, @Nullable Intent data);
-        public void onRequestPermissionsResultInFragmentImageFactor(int requestCode, String[] permissions, int[] grantResults);
+        void onRequestPermissionsResultInFragmentImageFactor(int requestCode, String[] permissions, int[] grantResults);
     }
 
 }

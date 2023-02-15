@@ -52,6 +52,7 @@ public class FormFactorPresenter extends FormFactorModel implements IFormFactorC
 
         _view.loadingGetData();
         readyData();
+
     }
 
 
@@ -79,8 +80,6 @@ public class FormFactorPresenter extends FormFactorModel implements IFormFactorC
         });
     }
 
-
-
     private void readyArrayAdapterFormCategories(){
         int keyCategoryDefaultSelected = 0;
         if (_formCategoryIdSelected > 0){
@@ -101,6 +100,10 @@ public class FormFactorPresenter extends FormFactorModel implements IFormFactorC
         arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         _view.onGetArrayAdapterFormCategories(arrayAdapter , keyCategoryDefaultSelected);
     }
+
+
+
+
 
 
 
