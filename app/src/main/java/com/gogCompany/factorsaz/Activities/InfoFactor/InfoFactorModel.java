@@ -56,8 +56,9 @@ public class InfoFactorModel extends BaseModel {
         }
     }
 
-    protected void setOnSaveFactorAndProductsClient(FactorModel factor, List<FactorProductModel> products ,OnSaveFactorAndProductsClient onSaveFactorAndProductsClient ){
+    protected void setOnSaveFactorAndProductsClient(FactorModel factor, List<FactorProductModel> products , long formId,OnSaveFactorAndProductsClient onSaveFactorAndProductsClient ){
         _onSaveFactorAndProductsClient = onSaveFactorAndProductsClient;
+        factor.setFormId(formId);
 
         if (factor.getFactorId() > 0){
             try {

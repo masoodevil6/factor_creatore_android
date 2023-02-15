@@ -80,6 +80,13 @@ public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsC
     }
 
     @Override
+    public void onResume() {
+        super.onResume();
+        getOfflineFactor();
+    }
+
+
+    @Override
     public void loadingGetData() {
         _layoutOfflineFactors.setVisibility(View.GONE);
         _layoutProgressSearch.setVisibility(View.VISIBLE);

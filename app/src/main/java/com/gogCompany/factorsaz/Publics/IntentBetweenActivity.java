@@ -14,7 +14,6 @@ import androidx.annotation.RequiresApi;
 import androidx.core.content.FileProvider;
 
 import com.gogCompany.factorsaz.Activities.Export.ExportActivity;
-import com.gogCompany.factorsaz.Activities.Form.Info.InfoFormActivity;
 import com.gogCompany.factorsaz.Activities.Home.HomeActivity;
 import com.gogCompany.factorsaz.Activities.InfoFactor.InfoFactorActivity;
 import com.gogCompany.factorsaz.Activities.Login.LoginActivity;
@@ -78,8 +77,9 @@ public class IntentBetweenActivity {
 
 
 
-    public void goToAddFactorActivityForResult(long factorId, Activity activity){
+    public void goToAddFactorActivityForResult(long factorId, long formId, Activity activity){
         Intent intent = new Intent(context , InfoFactorActivity.class);
+        intent.putExtra("formId" , formId);
         intent.putExtra("factorId" , factorId);
         goToActivityForResult(intent ,activity , Variables.REQUEST_CODE_ADD_FACTOR_ACTIVITY);
     }
@@ -198,13 +198,6 @@ public class IntentBetweenActivity {
         goToActivity(intent);
     }
 
-
-    public void goToInfoSubscribeActivity(long formId){
-        /*Intent intent = new Intent(context , InfoFormActivity.class);
-        intent.putExtra("formId" ,  formId);
-        goToActivity(intent);
-        finishActivity();*/
-    }
 
 
 

@@ -78,11 +78,16 @@ public class ListSubscribePresenter extends ListSubscribeModel implements IListS
         });
     }
 
+    @Override
+    public void goToHome() {
+        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+    }
 
     @Override
     public void onDetach() {
         _view = null;
     }
+
 
 }
 

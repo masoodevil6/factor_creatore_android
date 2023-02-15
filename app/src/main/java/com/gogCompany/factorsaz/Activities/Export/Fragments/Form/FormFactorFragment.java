@@ -228,13 +228,13 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
 
 
     @Override
-    public void onSuccessFinishSelectedForm(long formId , String pageTitle, boolean success) {
-        if (success){
-            _onClickButtons.onClickGoNext(pageTitle , formId);
-        }
-        else {
-            _onClickButtons.onGetNotActiveForm(formId);
-        }
+    public void onSuccessFinishSelectedForm(long formId ,String pageTitle) {
+        _onClickButtons.onClickGoNext(pageTitle , formId);
+    }
+
+    @Override
+    public void onFailedFinishSelectedForm(String slug) {
+        _onClickButtons.onGetNotActiveForm(slug);
     }
 
 
@@ -247,7 +247,7 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
 
     //// ============================================================
     public interface onClickButtons{
-        void onGetNotActiveForm(long formId);
+        void onGetNotActiveForm(String subscribeSlug);
         void onClickGoNext(String pageTitle ,long formId);
         void onClickGoBack(boolean unauthenticated);
     }

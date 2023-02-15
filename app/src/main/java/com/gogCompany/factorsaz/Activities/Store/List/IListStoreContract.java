@@ -14,6 +14,7 @@ public interface IListStoreContract {
 
     interface ListStorePresenter extends BasePresenter<IListStoreContract.ListStoreView> {
         void goToInfoStore();
+        void goToHome();
         void getResultInfoStoreActivity(int requestCode , int resultCode);
     }
 

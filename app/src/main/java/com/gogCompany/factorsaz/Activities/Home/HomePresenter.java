@@ -110,7 +110,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
     @Override
     public void goToAddNewFactor() {
-        _intentBetweenActivity.goToAddFactorActivityForResult(0 , _activity);
+        _intentBetweenActivity.goToAddFactorActivityForResult(0  , 0 , _activity);
     }
 
 
@@ -205,7 +205,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     public void getResultInfoFactorActivity(int requestCode, int resultCode , Intent data) {
         if (requestCode == Variables.REQUEST_CODE_ADD_FACTOR_ACTIVITY && resultCode == Activity.RESULT_OK){
             _offlineFactorsFragment.getOfflineFactor();
-            _intentBetweenActivity.goToAddFactorActivityForResult(data.getExtras().getLong("factorId") , _activity);
+            _intentBetweenActivity.goToAddFactorActivityForResult(data.getExtras().getLong("factorId") , 0 , _activity);
         }
     }
 

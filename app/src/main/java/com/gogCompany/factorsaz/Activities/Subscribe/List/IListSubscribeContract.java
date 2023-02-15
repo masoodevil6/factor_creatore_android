@@ -9,6 +9,6 @@ public interface IListSubscribeContract {
     }
 
     interface ListSubscribePresenter extends BasePresenter<IListSubscribeContract.ListSubscribeView> {
-
+        void goToHome();
     }
 }

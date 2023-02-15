@@ -111,6 +111,10 @@ public class ListUnitPresenter extends ListUnitModel implements IListUnitContrac
         }
     }
 
+    @Override
+    public void goToHome() {
+        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+    }
 
 
     @Override

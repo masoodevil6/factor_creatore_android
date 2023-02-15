@@ -39,6 +39,7 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
 
     IInfoFactorContract.InfoFactorPresenter _infoFactorPresenter;
     long _factorId =0;
+    long _formId =0;
 
     Toolbar _toolbar;
     View _btnAddFactor;
@@ -70,7 +71,13 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
 
 
     private void getIntents() {
-        _factorId = getIntent().getExtras().getLong("factorId" , 0);
+        Bundle extras = getIntent().getExtras();
+        if (extras != null){
+            if (extras.containsKey("formId")){
+                _formId = extras.getLong("formId" , 0);
+            }
+            _factorId = extras.getLong("factorId" , 0);
+        }
     }
 
     private void castViews() {
@@ -133,6 +140,9 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
         switch (id){
+            case R.id.menu_public_btnHome:
+                _infoFactorPresenter.goToHome();
+                return  true;
             case R.id.menu_public_btnBack:
                 onBackPressed();
                 return  true;
@@ -144,7 +154,7 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
-        _infoFactorPresenter = new InfoFactorPresenter(InfoFactorActivity.this , this , _factorId , _btnAddFactor);
+        _infoFactorPresenter = new InfoFactorPresenter(InfoFactorActivity.this , this , _factorId  , _formId, _btnAddFactor);
         _infoFactorPresenter.onAttach(this);
     }
 

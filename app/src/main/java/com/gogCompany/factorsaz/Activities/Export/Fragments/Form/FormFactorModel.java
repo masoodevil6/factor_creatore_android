@@ -169,7 +169,7 @@ public class FormFactorModel extends BaseModel {
                             if (route.equals("") && formModel != null){
                                 _factorRepository.SetFormFactor(factorId , formModel.getId());
                             }
-                            _onFinishSelectFormCategoryData.onGetData(route , formModel);
+                            _onFinishSelectFormCategoryData.onGetData(route  , data.getSlug() , formModel);
                         }
                         else if (response.code() == 401){
                             exitFromPanelClient();
@@ -212,7 +212,7 @@ public class FormFactorModel extends BaseModel {
     }
 
     public interface OnFinishSelectFormCategoryData{
-        void onGetData(String route , FormModel formSelected);
+        void onGetData(String route , String slug , FormModel formSelected);
         void onError(String errorMsg , boolean  Unauthenticated);
     }
 }

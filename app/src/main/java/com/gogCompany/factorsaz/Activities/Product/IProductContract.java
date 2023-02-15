@@ -26,6 +26,6 @@ public interface IProductContract {
         void OnChangeTextNumOrOneOrOffOrTotalProduct(double Num , String Unit , long onePrice , long offPrice);
 
         void OnFinishAllDataProduct(String productName , double Num , String Unit , long onePrice , long offPrice);
-
+        void goToHome();
     }
 }

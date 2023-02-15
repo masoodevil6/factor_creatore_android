@@ -16,6 +16,7 @@ public interface IInfoUnitContract {
 
     interface InfoUnitPresenter extends BasePresenter<IInfoUnitContract.InfoUnitView> {
         void submitInfoUnit(String unitTitle);
+        void goToHome();
     }
 
 }

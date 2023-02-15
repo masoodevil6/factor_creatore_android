@@ -15,6 +15,7 @@ public interface IListUnitContract {
     interface ListUnitPresenter extends BasePresenter<IListUnitContract.ListUnitView> {
         void goToInfoUnit();
         void getResultInfoUnitActivity(int requestCode , int resultCode);
+        void goToHome();
     }
 
 

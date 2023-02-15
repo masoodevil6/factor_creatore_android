@@ -30,7 +30,8 @@ public interface IFormFactorContract {
         void onGetListPagesInForm(RecyclerViewItemPageForm recyclerViewItemPageForm , LinearLayoutManager linearLayoutManager);
         void onGetArrayAdapterPagesInForm( ArrayAdapter<String> arrayAdapter);
 
-        void onSuccessFinishSelectedForm(long formId , String pageTitle , boolean success);
+        void onSuccessFinishSelectedForm(long formId , String pageTitle);
+        void onFailedFinishSelectedForm(String slug);
 
     }
 

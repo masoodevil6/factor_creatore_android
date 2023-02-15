@@ -98,6 +98,7 @@ public class CrazyLoading<T extends RecyclerView.Adapter<RecyclerView.ViewHolder
             @Override
             public void onGetError(String msgError) {
                 _onGetStatusLoading.onGetError(msgError);
+                loadingDataLayout.showErrorLayout();
             }
         };
         _onGetStatusLoading.onGetDataResponse(_page , publicCallBackResponse);

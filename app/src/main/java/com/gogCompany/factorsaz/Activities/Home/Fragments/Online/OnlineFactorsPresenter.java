@@ -3,11 +3,13 @@ package com.gogCompany.factorsaz.Activities.Home.Fragments.Online;
 import android.app.Activity;
 import android.content.Context;
 import android.os.Build;
+import android.view.View;
 
 import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
+import com.gogCompany.factorsaz.Publics.LoadingDataLayout;
 import com.gogCompany.factorsaz.Publics.RequestRunTimePermission;
 import com.gogCompany.factorsaz.Publics.Views.DialogConfirmDelete;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
@@ -26,17 +28,20 @@ public class OnlineFactorsPresenter extends OnlineFactorModel implements IOnline
     PopUpWindowMassage _popUpWindowMassage;
     IntentBetweenActivity _intentBetweenActivity;
     DialogConfirmDelete _dialogConfirmDelete;
+    LoadingDataLayout loadingDataLayout;
 
     String _resNum="";
     String _downloadResNum = "";
 
     Context _context;
     Activity _activity;
+    View _checkNet;
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
-    public OnlineFactorsPresenter(Context context , Activity activity){
+    public OnlineFactorsPresenter(Context context , Activity activity , View checkNet){
         super(context);
         _context = context;
         _activity = activity;
+        _checkNet = checkNet;
 
         _popUpWindowMassage = new PopUpWindowMassage(_context);
         _intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
@@ -50,7 +55,7 @@ public class OnlineFactorsPresenter extends OnlineFactorModel implements IOnline
                 context.getString(R.string.Messages_titleGetPermissionStorage)
         );
 
-
+        loadingDataLayout=new LoadingDataLayout(context , _checkNet);
     }
 
     @Override
@@ -64,22 +69,28 @@ public class OnlineFactorsPresenter extends OnlineFactorModel implements IOnline
         _resNum = resNum;
 
         _view.loadingGetData();
-        setOnGetListFactorClient(resNum,
-                new OnGetListFactorClient() {
-                    @Override
-                    public void onGetFactor(List<UserFactorModel> factor) {
-                        readyRecyclerViewItemOnlineFactors(factor);
-                    }
-
-                    @Override
-                    public void onError(String errorMsg, boolean Unauthenticated) {
-                        _popUpWindowMassage.showMassage(errorMsg);
-                        _view.finishLoadingData();
-                        if (Unauthenticated){
-                            _view.clientIsUnauthenticatedApp();
-                        }
-                    }
-                });
+        loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
+            @Override
+            public void onFinish() {
+                setOnGetListFactorClient(resNum,
+                        new OnGetListFactorClient() {
+                            @Override
+                            public void onGetFactor(List<UserFactorModel> factor) {
+                                readyRecyclerViewItemOnlineFactors(factor);
+                                loadingDataLayout.finishLoadingData();
+                            }
+                            @Override
+                            public void onError(String errorMsg, boolean Unauthenticated) {
+                                _popUpWindowMassage.showMassage(errorMsg);
+                                _view.finishLoadingData();
+                                if (Unauthenticated){
+                                    _view.clientIsUnauthenticatedApp();
+                                }
+                                loadingDataLayout.showErrorLayout();
+                            }
+                        });
+            }
+        });
     }
 
     private void readyRecyclerViewItemOnlineFactors(List<UserFactorModel> factor) {

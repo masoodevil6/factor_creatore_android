@@ -74,7 +74,7 @@ public class OfflineFactorPresenter extends OfflineFactorsModel implements IOffl
                         new RecyclerViewItemOfflineFactor.OnClickItemOfflineFactor() {
                             @Override
                             public void onClickEditIcon(long factorId) {
-                                _intentBetweenActivity.goToAddFactorActivityForResult(factorId , _activity);
+                                _intentBetweenActivity.goToAddFactorActivityForResult(factorId  , 0 , _activity);
                             }
 
                             @Override

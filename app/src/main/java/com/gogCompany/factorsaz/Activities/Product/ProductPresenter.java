@@ -142,6 +142,11 @@ public class ProductPresenter extends ProductModel implements IProductContract.P
         _intentBetweenActivity.goBackInfoFactorFromProductActivityForResultSuccess(_productModel , _productKey , _activity);
     }
 
+    @Override
+    public void goToHome() {
+        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+    }
+
 
     @Override
     public void onDetach() {

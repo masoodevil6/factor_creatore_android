@@ -226,7 +226,7 @@ public class FormFactorPresenter extends FormFactorModel implements IFormFactorC
         if (_formSelected != null && _formSelected.getId() > 0){
             setOnFinishSelectFormCategoryData(_factorId, formId , new OnFinishSelectFormCategoryData() {
                 @Override
-                public void onGetData(String route, FormModel formSelected) {
+                public void onGetData(String route , String slug, FormModel formSelected) {
                     if (route.equals("")){
                         String pageSelectedTitle = "";
                         for (InfoFormPageModel itemPage: _infoFormSelected.getPage()) {
@@ -236,13 +236,13 @@ public class FormFactorPresenter extends FormFactorModel implements IFormFactorC
                             }
                         }
                         _view.finishLoadingData(true , true);
-                        _view.onSuccessFinishSelectedForm(formSelected.getId() , pageSelectedTitle, true);
+                        _view.onSuccessFinishSelectedForm(formSelected.getId()  , pageSelectedTitle);
                     }
                     else {
                         //// goto form info category
                         _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorNotSelectedForm));
                         _view.finishLoadingData(true , true);
-                        _view.onSuccessFinishSelectedForm(formId , null , false);
+                        _view.onFailedFinishSelectedForm( slug );
                     }
                 }
 

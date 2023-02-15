@@ -2,15 +2,14 @@
 
     <string name="app_name">فاکتور ساز</string>
     <string name="dismissToastMassage">باشه</string>
-    <string name="toastExitFromApp">برای خروج دوباره دکمه برگشت را بزنید</string>
-    <string name="leftEditTextSearch"> جستجو در </string>
-    <string name="rightEditTextSearch"> تــــک تــــاز خــــریـد </string>
+    <string name="rightEditTextSearch"> فـاکـتور سـاز </string>
 
 
     <!--==========================================================================================-->
     <!-- public -->
     <!--==========================================================================================-->
     <string name="btnRetry"> تلاش دوباره </string>
+    <string name="btnHome"> خانه </string>
 
     <string name="btnOpenDrawer"> باز </string>
     <string name="btnCloseDrawer"> بسته </string>
@@ -294,5 +293,17 @@
 
     <string name="button_recyclerViewItemSubscribe_btnPaymentSubscribe">  خرید اشتراک </string>
     <string name="button_recyclerViewItemSubscribe_btnFormsSubscribe"> فرم ها </string>
+    <string name="textView_recyclerViewItemSubscribe_titleActiveSubscribe"> فعال </string>
+
+    <!--==========================================================================================-->
+    <!-- info subscribes activity -->
+    <!--==========================================================================================-->
+    <string name="textView_infoSubscribeActivity_titlePageWithForms"> اشتراک و فرم ها </string>
+    <string name="textView_infoSubscribeActivity_titlePage"> فرم ها </string>
+
+    <string name="textView_infoSubscribeActivity_textActiveForm"> در حال حاضر، اشتراک فوق برای شما فعال می باشد </string>
+
+    <string name="button_infoSubscribeActivity_btnPaymentSubscribe">  خرید و فعال سازی </string>
+    <string name="button_infoSubscribeActivity_btnGoToNewFactor"> فاکتور جدید </string>
 
 </resources>

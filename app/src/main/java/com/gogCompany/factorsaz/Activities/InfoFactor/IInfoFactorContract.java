@@ -46,6 +46,7 @@ public interface IInfoFactorContract {
         void onInsertFactorAndProducts(String storeName , String customerName , String customerPhone , String customerAddress , String description);
 
         void gotoExportFactorActivity();
+        void goToHome();
     }
 
 }

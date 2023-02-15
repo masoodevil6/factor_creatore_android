@@ -10,6 +10,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.gogCompany.factorsaz.R;
@@ -69,6 +70,15 @@ public class RecyclerViewItemSubscribe extends RecyclerView.Adapter<RecyclerView
             holder._formRealPriceSubscribe.setVisibility(View.GONE);
         }
 
+        if (itemSubscribe.getActive()){
+            holder._titleActive.setVisibility(View.VISIBLE);
+            holder._btnPaymentSubscribe.setVisibility(View.GONE);
+        }
+        else{
+            holder._titleActive.setVisibility(View.GONE);
+            holder._btnPaymentSubscribe.setVisibility(View.VISIBLE);
+        }
+
         holder._realPriceSubscribe.setText(itemSubscribe.getRealPriceText());
         holder._totalPriceSubscribe.setText(itemSubscribe.getTotalPriceText());
 
@@ -118,17 +128,19 @@ public class RecyclerViewItemSubscribe extends RecyclerView.Adapter<RecyclerView
         WebView _describeSubscribe;
         LinearLayout _formRealPriceSubscribe;
         Button _btnPaymentSubscribe , _btnFormsSubscribe;
+        CardView _titleActive;
 
         public ItemSubscribeViewHolder(@NonNull View itemView) {
             super(itemView);
             _titleSubscribe = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemSubscribe_titleSubscribe);
             _describeSubscribe = (WebView) itemView.findViewById(R.id.webView_recyclerViewItemSubscribe_describeSubscribe);
-            _durationSubscribe = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemSubscribe_durationSubscribe);
-            _formRealPriceSubscribe = (LinearLayout) itemView.findViewById(R.id.linearLayout_recyclerViewItemSubscribe_formRealPriceSubscribe);
-            _realPriceSubscribe = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemSubscribe_realPriceSubscribe);
-            _totalPriceSubscribe = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemSubscribe_totalPriceSubscribe);
+            _durationSubscribe = (TextView) itemView.findViewById(R.id.textView_customFormPriceSubscribe_durationSubscribe);
+            _formRealPriceSubscribe = (LinearLayout) itemView.findViewById(R.id.linearLayout_customFormPriceSubscribe_formRealPriceSubscribe);
+            _realPriceSubscribe = (TextView) itemView.findViewById(R.id.textView_customFormPriceSubscribe_realPriceSubscribe);
+            _totalPriceSubscribe = (TextView) itemView.findViewById(R.id.textView_customFormPriceSubscribe_totalPriceSubscribe);
             _btnPaymentSubscribe = (Button) itemView.findViewById(R.id.button_recyclerViewItemSubscribe_btnPaymentSubscribe);
             _btnFormsSubscribe = (Button) itemView.findViewById(R.id.button_recyclerViewItemSubscribe_btnFormsSubscribe);
+            _titleActive = (CardView) itemView.findViewById(R.id.cardView__recyclerViewItemSubscribe_titleActive);
         }
     }
 

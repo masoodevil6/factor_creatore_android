@@ -13,6 +13,7 @@ public interface IInfoStoreContract {
 
     interface InfoStorePresenter extends BasePresenter<IInfoStoreContract.InfoStoreView> {
         void submitInfoStore(String storeName, String storePhone ,String storeAddress);
+        void goToHome();
     }
 
 }

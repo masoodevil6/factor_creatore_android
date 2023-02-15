@@ -100,6 +100,11 @@ public class ListStorePresenter extends ListStoreModel implements IListStoreCont
         goToInfoStoreActivity(0);
     }
 
+    @Override
+    public void goToHome() {
+        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+    }
+
     private void goToInfoStoreActivity(long storeId) {
         _intentBetweenActivity.goToInfoStoreActivityForResult(storeId , _activity);
     }

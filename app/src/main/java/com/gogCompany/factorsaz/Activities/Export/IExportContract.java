@@ -14,7 +14,8 @@ public interface IExportContract {
 
     interface ExportPresenter extends BasePresenter<IExportContract.ExportView> {
         boolean onBackPressed();
-        void onRequestPermissionsResultInFragmentCompleteFactor(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) ;
+        void onRequestPermissionsResultInFragmentCompleteFactor(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults);
+        void goToHome();
     }
 
 }

@@ -18,10 +18,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FactorSaz"
         android:usesCleartextTraffic="true">
-        <activity android:name=".Activities.Subscribe.payment.PaymentSubscribeActivity"></activity>
-        <activity android:name=".Activities.Subscribe.InfoAndForms.InfoSubscribeActivity" />
-        <activity android:name=".Activities.Subscribe.List.ListSubscribeActivity" />
-        <activity android:name=".Activities.Form.List.ListFormActivity" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -39,7 +35,15 @@
             android:exported="false"
             tools:ignore="Instantiatable" />
 
-        <activity android:name=".Activities.Form.Info.InfoFormActivity" />
+        <activity
+            android:name=".Activities.Subscribe.payment.PaymentSubscribeActivity"
+            android:noHistory="true"/>
+        <activity
+            android:name=".Activities.Subscribe.InfoAndForms.InfoSubscribeActivity"
+            android:noHistory="true"/>
+        <activity
+            android:name=".Activities.Subscribe.List.ListSubscribeActivity"
+            android:noHistory="true" />
         <activity
             android:name=".Activities.Export.ExportActivity"
             android:noHistory="true" />

@@ -80,8 +80,8 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
                 _factorId ,
                 new FormFactorFragment.onClickButtons() {
                     @Override
-                    public void onGetNotActiveForm(long formId) {
-                        _intentBetweenActivity.goToInfoSubscribeActivity(formId);
+                    public void onGetNotActiveForm(String subscribeSlug) {
+                        _intentBetweenActivity.goToInfoSubscribeActivity(subscribeSlug);
                     }
 
                     @Override
@@ -157,6 +157,11 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
         if (_completeFactorFragment != null){
             _completeFactorFragment.onRequestPermissionsResultFroStorageDownload(requestCode , permissions , grantResults);
         }
+    }
+
+    @Override
+    public void goToHome() {
+        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
     }
 
 

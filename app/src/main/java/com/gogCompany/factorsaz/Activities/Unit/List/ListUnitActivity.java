@@ -68,6 +68,9 @@ public class ListUnitActivity extends AppCompatActivity implements IListUnitCont
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
         switch (id){
+            case R.id.menu_public_btnHome:
+                _listUnitPresenter.goToHome();
+                return  true;
             case R.id.menu_public_btnBack:
                 onBackPressed();
                 return  true;

@@ -13,6 +13,9 @@ public class InfoCheckFormFoCreateFactorRequestModel {
     @SerializedName("route")
     private String route;
 
+    @SerializedName("slug")
+    private String slug;
+
     public FormModel getForm() {
         return form;
     }
@@ -27,5 +30,13 @@ public class InfoCheckFormFoCreateFactorRequestModel {
 
     public void setRoute(String route) {
         this.route = route;
+    }
+
+    public String getSlug() {
+        return slug;
+    }
+
+    public void setSlug(String slug) {
+        this.slug = slug;
     }
 }

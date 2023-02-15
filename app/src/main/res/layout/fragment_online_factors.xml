@@ -131,23 +131,13 @@
 
         </LinearLayout>
 
-        <FrameLayout
-            android:id="@+id/linearLayout_fragmentOnlineFactors_layoutProgressSearch"
-            android:visibility="gone"
+        <include
+            android:id="@+id/layout_fragmentOnlineFactors_layoutProgressSearch"
+            layout="@layout/custom_layout_loading_data"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1">
-
-            <ProgressBar
-                android:layout_centerVertical="true"
-                android:layout_centerHorizontal="true"
-                android:gravity="center_horizontal|center_vertical"
-                style="?android:attr/progressBarStyleInverse"
-                android:layout_gravity="center_vertical|center_horizontal"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
-
-        </FrameLayout>
+            android:layout_weight="1"
+            android:translationZ="2dp"/>
 
     </LinearLayout>
 

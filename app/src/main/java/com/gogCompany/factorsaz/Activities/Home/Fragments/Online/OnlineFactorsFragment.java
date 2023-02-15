@@ -33,9 +33,9 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
     RecyclerView _listOnlineFactors;
 
     LinearLayout _layoutOnlineFactors , _layoutActive;
-    FrameLayout _layoutProgressSearch , _layoutDeactivate , _layoutNotExistFactor;
+    FrameLayout _layoutDeactivate , _layoutNotExistFactor;
     Button _btnGoToLogin , _btnGoToAddFactor;
-
+    View _checkNet;
     OnGetFunc _onGetFunc;
 
     View _view;
@@ -65,7 +65,7 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
         _editTextSearchResNum = (EditText) _view.findViewById(R.id.editText_fragmentOnlineFactors_editTextSearchResNum);
         _btnSearchFactor = (CardView) _view.findViewById(R.id.cardView_fragmentOnlineFactors_btnSearchFactor);
         _listOnlineFactors = (RecyclerView) _view.findViewById(R.id.recyclerView_fragmentOnlineFactors_listOnlineFactors);
-        _layoutProgressSearch = (FrameLayout) _view.findViewById(R.id.linearLayout_fragmentOnlineFactors_layoutProgressSearch);
+        _checkNet = (View) _view.findViewById(R.id.layout_fragmentOnlineFactors_layoutProgressSearch);
 
         _layoutDeactivate = (FrameLayout) _view.findViewById(R.id.frameLayout_fragmentOnlineFactors_layoutDeactivate);
         _btnGoToLogin = (Button) _view.findViewById(R.id.button_fragmentOnlineFactors_btnGoToLogin);
@@ -76,7 +76,7 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
-        _onlineFactorPresenter = new OnlineFactorsPresenter(getContext() , getActivity());
+        _onlineFactorPresenter = new OnlineFactorsPresenter(getContext() , getActivity() , _checkNet);
         _onlineFactorPresenter.onAttach(this);
     }
 
@@ -120,13 +120,11 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
     @Override
     public void loadingGetData() {
         _layoutOnlineFactors.setVisibility(View.GONE);
-        _layoutProgressSearch.setVisibility(View.VISIBLE);
     }
 
     @Override
     public void finishLoadingData() {
         _layoutOnlineFactors.setVisibility(View.VISIBLE);
-        _layoutProgressSearch.setVisibility(View.GONE);
     }
 
     @Override

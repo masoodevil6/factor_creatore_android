@@ -86,6 +86,10 @@ public class InfoUnitPresenter extends InfoUnitModel implements IInfoUnitContrac
                 });
     }
 
+    @Override
+    public void goToHome() {
+        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+    }
 
 
     @Override

@@ -48,12 +48,14 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
     Context _context;
     Activity _activity;
     long _factorId =0;
+    long _formId =0;
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
-    public InfoFactorPresenter(Context context , Activity activity, long factorId, View btnAddFactor) {
+    public InfoFactorPresenter(Context context , Activity activity, long factorId , long formId, View btnAddFactor) {
         super(context);
         _context = context;
         _activity = activity;
         _factorId = factorId;
+        _formId = formId;
 
         _iconClose = (Drawable) _context.getDrawable(R.drawable.drawable_icon_arrow_close_white);
         _iconOpen = (Drawable) _context.getDrawable(R.drawable.icon_arrow_open_white);
@@ -301,7 +303,7 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
         _factor.setFactorCustomerAddress(customerAddress);
         _factor.setFactorDescription(description);
 
-        setOnSaveFactorAndProductsClient(_factor, _listProducts,
+        setOnSaveFactorAndProductsClient(_factor, _listProducts, _formId ,
                 new OnSaveFactorAndProductsClient() {
                     @Override
                     public void onSaveFactor(long factorId) {
@@ -320,6 +322,11 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
         if (_factor.getFactorId() > 0){
             _intentBetweenActivity.goToExportActivityForResult(_factor.getFactorId() , _activity);
         }
+    }
+
+    @Override
+    public void goToHome() {
+        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
     }
 
 

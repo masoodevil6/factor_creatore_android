@@ -84,6 +84,10 @@ public class InfoStorePresenter extends InfoStoreModel implements IInfoStoreCont
                 });
     }
 
+    @Override
+    public void goToHome() {
+        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+    }
 
 
     @Override

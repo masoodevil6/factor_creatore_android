@@ -101,6 +101,9 @@ public class ProductActivity extends AppCompatActivity
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
         switch (id){
+            case R.id.menu_public_btnHome:
+                _productPresenter.goToHome();
+                return  true;
             case R.id.menu_public_btnBack:
                 onBackPressed();
                 return  true;

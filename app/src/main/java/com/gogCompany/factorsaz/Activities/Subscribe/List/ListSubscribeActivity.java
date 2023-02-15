@@ -14,11 +14,8 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 
-import com.gogCompany.factorsaz.Activities.Form.List.ListFormActivity;
-import com.gogCompany.factorsaz.Activities.Form.List.ListFormPresenter;
-import com.gogCompany.factorsaz.Activities.Unit.Info.InfoUnitActivity;
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemSubscribe;
+
 
 public class ListSubscribeActivity extends AppCompatActivity implements IListSubscribeContract.ListSubscribeView{
 
@@ -65,6 +62,9 @@ public class ListSubscribeActivity extends AppCompatActivity implements IListSub
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
         switch (id){
+            case R.id.menu_public_btnHome:
+                _listSubscribePresenter.goToHome();
+                return  true;
             case R.id.menu_public_btnBack:
                 onBackPressed();
                 return  true;

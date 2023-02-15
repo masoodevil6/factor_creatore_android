@@ -109,6 +109,9 @@ public class ExportActivity extends AppCompatActivity implements IExportContract
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
         switch (id){
+            case R.id.menu_public_btnHome:
+                _exportPresenter.goToHome();
+                return  true;
             case R.id.menu_public_btnBack:
                 onBackPressed();
                 return  true;

@@ -56,6 +56,9 @@ public class SubscribesModel {
     @SerializedName("start_to_end")
     private long StartToEnd;
 
+    @SerializedName("active")
+    private boolean active;
+
     public long getId() {
         return id;
     }
@@ -216,8 +219,13 @@ public class SubscribesModel {
         StartToEnd = startToEnd;
     }
 
+    public boolean getActive() {
+        return active;
+    }
 
-
+    public void setActive(boolean active) {
+        this.active = active;
+    }
 
     public String getStartToNowText()
     {
