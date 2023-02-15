@@ -14,15 +14,25 @@ import com.gogCompany.factorsaz.R;
 public class LoginActivity extends AppCompatActivity implements ILoginContract.LoginView{
 
     private ILoginContract.LoginPresenter _loginPresenter;
-    FragmentManager _fragmentManager;
 
+    String _textErrorMsg = "";
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
+        getIntents();
         castViews();
         preparationMVP();
+    }
+
+    private void getIntents() {
+        Bundle extras = getIntent().getExtras();
+        if (extras != null){
+            if (extras.containsKey("errorMsg")){
+                _textErrorMsg = extras.getString("errorMsg" , "");
+            }
+        }
     }
 
     private void castViews() {
@@ -30,7 +40,7 @@ public class LoginActivity extends AppCompatActivity implements ILoginContract.L
     }
 
     private void preparationMVP() {
-        _loginPresenter = new LoginPresenter(LoginActivity.this , this ,getSupportFragmentManager() , R.id.frameLayout_loginActivity_formFragment);
+        _loginPresenter = new LoginPresenter(LoginActivity.this , this ,getSupportFragmentManager() , _textErrorMsg);
         _loginPresenter.onAttach(this);
     }
 

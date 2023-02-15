@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.DialogConfirmDelete;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
+import com.gogCompany.factorsaz.R;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOfflineFactor;
 
 import java.util.List;
@@ -91,7 +92,15 @@ public class OfflineFactorPresenter extends OfflineFactorsModel implements IOffl
 
                             @Override
                             public void onClickPrintIcon(long factorId) {
-                                _intentBetweenActivity.goToExportActivityForResult(factorId , _activity);
+                                if (checkLoginClient()){
+                                    _intentBetweenActivity.goToExportActivityForResult(factorId , _activity);
+                                }
+                                else {
+                                    _intentBetweenActivity.goToLoginActivityForResult(
+                                            _context.getString(R.string.Errors_notNotLoginForCreateFactor) ,
+                                            _activity
+                                    );
+                                }
                             }
                         });
         _view.finishLoadingData();

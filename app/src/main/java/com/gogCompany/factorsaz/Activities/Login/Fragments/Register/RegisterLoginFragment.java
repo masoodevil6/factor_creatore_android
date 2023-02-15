@@ -6,6 +6,7 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 
 import android.view.LayoutInflater;
@@ -13,6 +14,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import com.gogCompany.factorsaz.R;
 
@@ -26,9 +28,13 @@ public class RegisterLoginFragment extends Fragment implements IRegisterLoginCon
     View _layoutBtnSubmit;
     EditText _inputLogin;
     private ImageView _btnBack;
+    CardView _formErrorMsg;
+    TextView _ErrorMsg;
 
+    String _textErrorMsg = "";
     OnSendRegisterDataClient _onSendRegisterDataClient;
-    public RegisterLoginFragment(OnSendRegisterDataClient onSendRegisterDataClient) {
+    public RegisterLoginFragment(String textErrorMsg , OnSendRegisterDataClient onSendRegisterDataClient) {
+        _textErrorMsg = textErrorMsg;
         _onSendRegisterDataClient = onSendRegisterDataClient;
     }
 
@@ -53,6 +59,17 @@ public class RegisterLoginFragment extends Fragment implements IRegisterLoginCon
         _btnBack = (ImageView)_view.findViewById(R.id.imageView_registerLoginFragment_btnBack);
         _layoutBtnSubmit = (View) _view.findViewById(R.id.layout_registerLoginFragment_layoutBtnSubmit);
         _inputLogin = (EditText) _view.findViewById(R.id.editText_registerLoginFragment_inputLogin);
+
+        _formErrorMsg = (CardView) _view.findViewById(R.id.cardView_registerLoginFragment_formErrorMsg);
+        _ErrorMsg = (TextView) _view.findViewById(R.id.textView_registerLoginFragment_ErrorMsg);
+
+        if (_textErrorMsg == null || _textErrorMsg.equals("")){
+            _formErrorMsg.setVisibility(View.GONE);
+        }
+        else {
+            _formErrorMsg.setVisibility(View.VISIBLE);
+            _ErrorMsg.setText(_textErrorMsg);
+        }
     }
 
     private void actionPage() {

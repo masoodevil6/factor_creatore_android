@@ -17,8 +17,6 @@
         android:layout_width="150dp"
         android:layout_height="150dp"/>
 
-
-
     <LinearLayout
         android:layout_alignParentLeft="true"
         android:layout_alignParentRight="true"
@@ -87,5 +85,30 @@
             android:gravity="center_horizontal" />
 
     </LinearLayout>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardView_registerLoginFragment_formErrorMsg"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:strokeWidth="1dp"
+        app:strokeColor="@color/white"
+        app:cardBackgroundColor="@color/SecondaryColor"
+        android:layout_margin="@dimen/marginSurroundingStandard"
+        android:layout_below="@+id/imageView_registerLoginFragment_logo"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentRight="true">
+
+        <TextView
+            android:id="@+id/textView_registerLoginFragment_ErrorMsg"
+            style="@style/text_black_large"
+            android:gravity="center"
+            tools:text="متن خطا"
+            android:justificationMode="inter_word"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/marginCenterStandard"
+            android:drawableRight="@drawable/icon_error_red"/>
+
+    </com.google.android.material.card.MaterialCardView>
 
 </RelativeLayout>

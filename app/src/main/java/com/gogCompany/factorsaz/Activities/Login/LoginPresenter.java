@@ -23,11 +23,11 @@ public class LoginPresenter implements ILoginContract.LoginPresenter {
 
     Context _context;
     Activity _activity;
-    int _frameLayoutFragmentId;
-    public LoginPresenter(Context context , Activity activity, FragmentManager fragmentManager , int frameLayoutFragmentId){
+    String _textErrorMsg;
+    public LoginPresenter(Context context , Activity activity, FragmentManager fragmentManager , String textErrorMsg){
         _context = context;
         _activity = activity;
-        _frameLayoutFragmentId = frameLayoutFragmentId;
+        _textErrorMsg = textErrorMsg;
 
         _publicCodeFragmentManager = new PublicCodeFragmentManager(fragmentManager , R.id.frameLayout_loginActivity_formFragment);
     }
@@ -39,7 +39,8 @@ public class LoginPresenter implements ILoginContract.LoginPresenter {
     }
 
     private void preparationRegisterFragment() {
-        RegisterLoginFragment registerLoginFragment = new RegisterLoginFragment(new RegisterLoginFragment.OnSendRegisterDataClient() {
+        RegisterLoginFragment registerLoginFragment = new RegisterLoginFragment(_textErrorMsg ,
+                new RegisterLoginFragment.OnSendRegisterDataClient() {
             @Override
             public void onRegisterFinish(RegisterEmailOrPhoneClientModel dataRegister) {
                 preparationConfirmFragment(dataRegister);

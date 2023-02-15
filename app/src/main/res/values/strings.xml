@@ -36,7 +36,6 @@
     <!-- Errors -->
     <!--==========================================================================================-->
     <string name="Errors_notExistConnected"> خطا در برقراری ارتباط  </string>
-
     <string name="Errors_notUnauthenticated">کاربرگرامی شما به حساب خود متصل نمی باشید </string>
     <string name="Errors_notConnectedToInternet">کاربرگرامی شما به اینترنت متصل نمی باشید </string>
     <string name="Errors_getErrorInResponse">مشکلی در هنگام پردازش اطلاعات رخ داده است، لطفا دوباره تلاش نمایید </string>
@@ -44,6 +43,7 @@
     <string name="Errors_getErrorNotSelectedFileImage"> کاربری گرامی، برای ذخیره سازی فایلی انتخاب نشده است </string>
     <string name="Errors_getErrorNotSelectedActiveForm"> کاربری گرامی، شما اشتراک مربوط به فرم انتخاب شده را ندارید </string>
     <string name="Errors_getErrorNotSelectedForm"> کاربری گرامی، برای ادامه باید فرم فاکتور خود را انتخاب نمایید </string>
+    <string name="Errors_notNotLoginForCreateFactor"> کاربری گرامی، برای استخراج فاکتور،  باید وارد حساب کاربری خود را شوید  </string>
 
     <!--==========================================================================================-->
     <!-- Messages -->

@@ -59,10 +59,10 @@ public class IntentBetweenActivity {
     }
 
 
-    public void goToLoginActivity(){
+    public void goToLoginActivityForResult(String errorMsg , Activity activity){
         Intent intent = new Intent(context , LoginActivity.class);
-        goToActivity(intent);
-        finishActivity();
+        intent.putExtra("errorMsg" , errorMsg);
+        goToActivityForResult(intent , activity , Variables.REQUEST_CODE_LOGIN_ACTIVITY);
     }
     public void goToLoginActivityForResult(Activity activity){
         Intent intent = new Intent(context , LoginActivity.class);
