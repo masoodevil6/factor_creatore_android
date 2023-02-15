@@ -70,6 +70,11 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     }
 
     @Override
+    public void goToAboutUs() {
+        _intentBetweenActivity.goToAboutUsActivity();
+    }
+
+    @Override
     public void goToSite() {
         _intentBetweenActivity.goToUrl(Variables.Web);
     }

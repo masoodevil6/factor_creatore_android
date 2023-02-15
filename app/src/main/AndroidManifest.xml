@@ -19,6 +19,7 @@
         android:theme="@style/Theme.FactorSaz"
         android:usesCleartextTraffic="true">
 
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.provider"
@@ -35,12 +36,14 @@
             android:exported="false"
             tools:ignore="Instantiatable" />
 
+        <activity android:name=".Activities.AboutUs.AboutUsActivity"
+            android:noHistory="true"/>
         <activity
             android:name=".Activities.Subscribe.payment.PaymentSubscribeActivity"
-            android:noHistory="true"/>
+            android:noHistory="true" />
         <activity
             android:name=".Activities.Subscribe.InfoAndForms.InfoSubscribeActivity"
-            android:noHistory="true"/>
+            android:noHistory="true" />
         <activity
             android:name=".Activities.Subscribe.List.ListSubscribeActivity"
             android:noHistory="true" />

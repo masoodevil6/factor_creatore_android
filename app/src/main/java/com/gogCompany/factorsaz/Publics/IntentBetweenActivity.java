@@ -13,6 +13,7 @@ import android.widget.Toast;
 import androidx.annotation.RequiresApi;
 import androidx.core.content.FileProvider;
 
+import com.gogCompany.factorsaz.Activities.AboutUs.AboutUsActivity;
 import com.gogCompany.factorsaz.Activities.Export.ExportActivity;
 import com.gogCompany.factorsaz.Activities.Home.HomeActivity;
 import com.gogCompany.factorsaz.Activities.InfoFactor.InfoFactorActivity;
@@ -56,6 +57,11 @@ public class IntentBetweenActivity {
         Intent intent = new Intent(context , HomeActivity.class);
         goToActivity(intent);
         finishActivity();
+    }
+
+    public void goToAboutUsActivity(){
+        Intent intent = new Intent(context , AboutUsActivity.class);
+        goToActivity(intent);
     }
 
 

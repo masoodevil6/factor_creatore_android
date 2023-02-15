@@ -5,23 +5,23 @@ import com.google.gson.annotations.SerializedName;
 public class SiteNameModel {
 
     @SerializedName("site_name_fa")
-    private int AppNameFa;
+    private String AppNameFa;
     @SerializedName("site_name_en")
-    private int AppNameEn;
+    private String AppNameEn;
 
-    public int getAppNameFa() {
+    public String getAppNameFa() {
         return AppNameFa;
     }
 
-    public void setAppNameFa(int appNameFa) {
+    public void setAppNameFa(String appNameFa) {
         AppNameFa = appNameFa;
     }
 
-    public int getAppNameEn() {
+    public String getAppNameEn() {
         return AppNameEn;
     }
 
-    public void setAppNameEn(int appNameEn) {
+    public void setAppNameEn(String appNameEn) {
         AppNameEn = appNameEn;
     }
 }

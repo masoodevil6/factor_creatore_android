@@ -199,11 +199,7 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
                 String fileName = Helpers.getFileName(_context , fileMohr);
                 _view.showImageSelectedForMohr(fileMohr , fileName);
             }
-
-
         }
-
-
     }
 
 

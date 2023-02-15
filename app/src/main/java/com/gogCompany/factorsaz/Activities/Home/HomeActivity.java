@@ -199,7 +199,7 @@ public class HomeActivity extends AppCompatActivity
                 break;
 
             case R.id.menu_drawer_aboutUs:
-                ////// ==============
+                _homePresenter.goToAboutUs();
                 break;
 
             case R.id.menu_drawer_site:

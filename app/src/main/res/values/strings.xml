@@ -295,6 +295,7 @@
     <string name="button_recyclerViewItemSubscribe_btnFormsSubscribe"> فرم ها </string>
     <string name="textView_recyclerViewItemSubscribe_titleActiveSubscribe"> فعال </string>
 
+
     <!--==========================================================================================-->
     <!-- info subscribes activity -->
     <!--==========================================================================================-->
@@ -305,5 +306,16 @@
 
     <string name="button_infoSubscribeActivity_btnPaymentSubscribe">  خرید و فعال سازی </string>
     <string name="button_infoSubscribeActivity_btnGoToNewFactor"> فاکتور جدید </string>
+
+
+    <!--==========================================================================================-->
+    <!-- about Us activity -->
+    <!--==========================================================================================-->
+    <string name="textView_aboutUsActivity_titlePage"> درباره ما </string>
+    <string name="textView_aboutUsActivity_titleAddress"> آدرس </string>
+    <string name="textView_aboutUsActivity_titleEmail"> ایمیل </string>
+    <string name="textView_aboutUsActivity_titlePhone"> تلفن </string>
+    <string name="textView_aboutUsActivity_titleSocial"> شبکه اجتماعی </string>
+    <string name="textView_aboutUsActivity_titleVersion"> نسخه </string>
 
 </resources>

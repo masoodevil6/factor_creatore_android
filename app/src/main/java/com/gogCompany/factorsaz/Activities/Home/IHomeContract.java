@@ -30,6 +30,7 @@ public interface IHomeContract {
         void goToListStoresActivity();
         void goToListFormsActivity();
 
+        void goToAboutUs();
         void goToSite();
 
         void logoutClient();
