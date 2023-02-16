@@ -1,14 +1,12 @@
-package com.gogCompany.factorsaz.Activities.Login.Fragments.Confirm;
+package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Login.Confirm;
 
 import android.app.Activity;
 import android.content.Context;
 import android.os.Build;
-import android.os.Handler;
 import android.view.View;
 
 import androidx.annotation.RequiresApi;
 
-import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
@@ -112,7 +110,9 @@ public class ConfirmLoginPresenter extends ConfirmLoginModel implements IConfirm
                     ((Activity) _context).runOnUiThread(new TimerTask() {
                         @Override
                         public void run() {
-                            _view.onGetTimerConfirm(finalOtpTimer);
+                            if (_view != null){
+                                _view.onGetTimerConfirm(finalOtpTimer);
+                            }
                         }
                     });
 
@@ -123,7 +123,9 @@ public class ConfirmLoginPresenter extends ConfirmLoginModel implements IConfirm
                     ((Activity) _context).runOnUiThread(new TimerTask() {
                         @Override
                         public void run() {
-                            _view.onFinishTimerConfirm();
+                            if (_view != null){
+                                _view.onFinishTimerConfirm();
+                            }
                         }
                     });
                     _timer.cancel();

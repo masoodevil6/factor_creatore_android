@@ -36,8 +36,8 @@
     <!-- Errors -->
     <!--==========================================================================================-->
     <string name="Errors_notExistConnected"> خطا در برقراری ارتباط  </string>
-    <string name="Errors_notUnauthenticated">کاربرگرامی شما به حساب خود متصل نمی باشید </string>
-    <string name="Errors_notConnectedToInternet">کاربرگرامی شما به اینترنت متصل نمی باشید </string>
+    <string name="Errors_notUnauthenticated">کاربر گرامی شما به حساب خود متصل نمی باشید </string>
+    <string name="Errors_notConnectedToInternet">کاربر گرامی شما به اینترنت متصل نمی باشید </string>
     <string name="Errors_getErrorInResponse">مشکلی در هنگام پردازش اطلاعات رخ داده است، لطفا دوباره تلاش نمایید </string>
     <string name="Errors_getErrorNotExistInternet"> کاربر گرامی شما به اینترنت متصل نمی باشید </string>
     <string name="Errors_getErrorNotSelectedFileImage"> کاربری گرامی، برای ذخیره سازی فایلی انتخاب نشده است </string>

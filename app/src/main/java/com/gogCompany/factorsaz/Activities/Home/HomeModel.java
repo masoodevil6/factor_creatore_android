@@ -21,46 +21,12 @@ public class HomeModel extends BaseModel {
 
     IHomeContract.HomeView _view;
 
-    IApiPublicRequest _apiPublicRequest;
-    OnGetFormsSelected _onGetFormsSelected;
-
     Context _context;
     public HomeModel(Context context) {
         super(context);
         _context = context;
 
-        _apiPublicRequest = NetworkContext.ApiPublicRequest(context);
     }
 
-    protected void setOnGetFormsSelected(OnGetFormsSelected onGetFormsSelected) {
-        _onGetFormsSelected = onGetFormsSelected;
 
-        if (Helpers.isInternetConnection(_context)){
-            _apiPublicRequest.FormsSelected().enqueue(new Callback<List<FormModel>>() {
-                @Override
-                public void onResponse(Call<List<FormModel>> call, Response<List<FormModel>> response) {
-                    if (_view != null){
-                        _onGetFormsSelected.onGetInfoAboutUs(response.body());
-                    }
-                }
-
-                @Override
-                public void onFailure(Call<List<FormModel>> call, Throwable t) {
-                    if (_view != null){
-                        _onGetFormsSelected.onError(Helpers.getPublicErrorResponse(_context));
-                    }
-                }
-            });
-        }
-        else {
-            if (_view != null){
-                _onGetFormsSelected.onError(Helpers.getPublicErrorNotExistInternet(_context));
-            }
-        }
-    }
-
-    public interface OnGetFormsSelected {
-        void onGetInfoAboutUs(List<FormModel> listForms);
-        void onError(String errorMsg);
-    }
 }

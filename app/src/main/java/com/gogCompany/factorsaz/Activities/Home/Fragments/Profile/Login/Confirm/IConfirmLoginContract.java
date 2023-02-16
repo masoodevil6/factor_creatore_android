@@ -1,6 +1,5 @@
-package com.gogCompany.factorsaz.Activities.Login.Fragments.Confirm;
+package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Login.Confirm;
 
-import com.gogCompany.factorsaz.Activities.Login.Fragments.Register.IRegisterLoginContract;
 import com.gogCompany.factorsaz.Core.BasePresenter;
 import com.gogCompany.factorsaz.Core.BaseView;
 

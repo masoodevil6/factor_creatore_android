@@ -47,14 +47,17 @@ public class HomeActivity extends AppCompatActivity
     ImageView _imageTabOnlineFactor, _imageTabOfflineFactor , _imageTabImageFactor , _imageTabOProfile;
     TextView _textTabOnlineFactor, _textTabOfflineFactor , _textTabOImageFactor , _textTabProfile;
     FloatingActionButton _btnAddFactor;
-    CardView _FormListFormSelected;
-    RecyclerView _listFormSelected;
+
+    String _tabDefault= "offline";
+    String _textErrorMsg;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
 
+        getIntents();
         castViews();
         preparationTooBar();
         preparationDrawerLayout();
@@ -65,6 +68,18 @@ public class HomeActivity extends AppCompatActivity
     }
 
 
+    private void getIntents() {
+        Bundle extras = getIntent().getExtras();
+        if (extras != null){
+            if (extras.containsKey("tab")){
+                _tabDefault = extras.getString("tab" , "");
+            }
+
+            if (extras.containsKey("errorMsg")){
+                _textErrorMsg = extras.getString("errorMsg" , "");
+            }
+        }
+    }
 
     private void castViews() {
         _drawerLayout =(DrawerLayout) findViewById(R.id.drawerLayout_homeActivity);
@@ -89,10 +104,7 @@ public class HomeActivity extends AppCompatActivity
 
         _btnAddFactor = (FloatingActionButton) findViewById(R.id.floatActionButton_homeActivity_btnAddFactor);
 
-        _FormListFormSelected = (CardView) findViewById(R.id.cardView_honeActivity_FormListFormSelected);
-        _listFormSelected = (RecyclerView) findViewById(R.id.recyclerView_homeActivity_listFormSelected);
     }
-
 
 
     private void actionPage() {
@@ -107,7 +119,7 @@ public class HomeActivity extends AppCompatActivity
     }
 
     private void preparationMVP() {
-        _homePresenter = new HomePresenter(HomeActivity.this , this , getSupportFragmentManager() ,  getLifecycle());
+        _homePresenter = new HomePresenter(HomeActivity.this , this , getSupportFragmentManager() ,  getLifecycle() , _tabDefault , _textErrorMsg);
         _homePresenter.onAttach(this);
     }
 
@@ -273,7 +285,6 @@ public class HomeActivity extends AppCompatActivity
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        _homePresenter.getResultLoginActivity(requestCode , resultCode);
         _homePresenter.getResultInfoFactorActivity(requestCode , resultCode , data);
         _homePresenter.getResultSelectedImageFactor(requestCode , resultCode , data);
     }
@@ -316,7 +327,8 @@ public class HomeActivity extends AppCompatActivity
         }
     }
 
-    private void selectedTab(int itemId){
+    @Override
+    public void selectedTab(int itemId){
         _viewPager.setCurrentItem(itemId);
         _homePresenter.showTabSelected(itemId);
     }
@@ -350,22 +362,6 @@ public class HomeActivity extends AppCompatActivity
                 _imageTabOProfile.setColorFilter(ColorItemSelected);
                 break;
         }
-    }
-
-    @Override
-    public void hideFormSelected() {
-        _FormListFormSelected.setVisibility(View.GONE);
-    }
-
-    @Override
-    public void showFormSelected() {
-        _FormListFormSelected.setVisibility(View.VISIBLE);
-    }
-
-    @Override
-    public void onGetListFormsSelected(RecyclerViewItemFromSelected recyclerViewItemFromSelected, LinearLayoutManager linearLayoutManager) {
-        _listFormSelected.setLayoutManager(linearLayoutManager);
-        _listFormSelected.setAdapter(recyclerViewItemFromSelected);
     }
 
 

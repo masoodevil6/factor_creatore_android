@@ -21,12 +21,15 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 
 import com.gogCompany.factorsaz.R;
+import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFromSelected;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOfflineFactor;
 
 
 public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsContract.OfflineFactorView , View.OnClickListener  {
 
     IOfflineFactorsContract.OfflineFactorPresenter _offlineFactorPresenter;
+    boolean _viewCreated = false;
+    boolean _attachedRecycler = false;
     View _view;
 
     RecyclerView _listOfflineFactors;
@@ -35,6 +38,9 @@ public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsC
     LinearLayout _layoutOfflineFactors ;
     FrameLayout _layoutProgressSearch, _layoutNotExistFactor;
     Button _btnGoToAddFactor;
+    CardView _FormListFormSelected;
+    RecyclerView _listFormSelected;
+
 
     OnGetFunc _onGetFunc;
     public OfflineFactorsFragment(OnGetFunc onGetFunc) {
@@ -55,6 +61,7 @@ public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsC
         castViews();
         preparationMVP();
         actionPage();
+        _viewCreated = true;
     }
 
 
@@ -66,6 +73,9 @@ public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsC
         _layoutProgressSearch = (FrameLayout) _view.findViewById(R.id.linearLayout_fragmentOfflineActivity_layoutProgressSearch);
         _layoutNotExistFactor = (FrameLayout) _view.findViewById(R.id.frameLayout_fragmentOfflineFactors_layoutNotExistFactor);
         _btnGoToAddFactor = (Button) _view.findViewById(R.id.button_fragmentOfflineFactors_btnGoToAddFactor);
+
+        _FormListFormSelected = (CardView) _view.findViewById(R.id.view_offlineFactorFragment_formListFormsSelected);
+        _listFormSelected = (RecyclerView) _view.findViewById(R.id.recyclerView_offlineFactorFragment_listFormSelected);
     }
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
@@ -129,6 +139,28 @@ public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsC
 
 
     @Override
+    public void hideFormSelected() {
+        _FormListFormSelected.setVisibility(View.GONE);
+    }
+
+    @Override
+    public void showFormSelected() {
+        _FormListFormSelected.setVisibility(View.VISIBLE);
+    }
+
+    @Override
+    public void onGetListFormsSelected(RecyclerViewItemFromSelected recyclerViewItemFromSelected, LinearLayoutManager linearLayoutManager) {
+        _listFormSelected.setLayoutManager(linearLayoutManager);
+        _listFormSelected.setAdapter(recyclerViewItemFromSelected);
+    }
+
+    @Override
+    public void getErrorAndGoToLoginFragment(String msgError) {
+        _onGetFunc.getErrorAndGoToLoginFragment(msgError);
+    }
+
+
+    @Override
     public void onDestroyView() {
         _offlineFactorPresenter.onDetach();
         super.onDestroyView();
@@ -142,5 +174,6 @@ public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsC
 
     public interface OnGetFunc {
         void gotoAddFactor();
+        void getErrorAndGoToLoginFragment(String msgError);
     }
 }

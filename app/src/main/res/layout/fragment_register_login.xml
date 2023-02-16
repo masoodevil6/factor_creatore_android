@@ -5,19 +5,71 @@
     android:background="@color/PrimaryColor"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".Activities.Login.Fragments.Register.RegisterLoginFragment">
+    tools:context=".Activities.Home.Fragments.Profile.Login.Register.RegisterLoginFragment">
 
-    <ImageView
-        android:id="@+id/imageView_registerLoginFragment_logo"
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/white"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentRight="true"/>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         android:layout_alignParentLeft="true"
         android:layout_alignParentRight="true"
         android:layout_alignParentTop="true"
-        android:layout_marginTop="150dp"
-        android:src="@drawable/logo"
-        android:layout_width="150dp"
-        android:layout_height="150dp"/>
+        android:layout_above="@+id/linearLayout_registerLoginFragment_layoutFormData">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_gravity="center">
+
+            <ImageView
+                android:layout_gravity="center"
+                android:src="@drawable/logo"
+                android:layout_width="150dp"
+                android:layout_height="150dp"/>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardView_registerLoginFragment_formErrorMsg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/white"
+                app:cardBackgroundColor="@color/SecondaryColor"
+                android:layout_margin="@dimen/marginSurroundingStandard"
+                android:layout_below="@+id/imageView_registerLoginFragment_logo"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentRight="true">
+
+                <TextView
+                    android:id="@+id/textView_registerLoginFragment_ErrorMsg"
+                    style="@style/text_black_large"
+                    android:gravity="center"
+                    tools:text="متن خطا"
+                    android:justificationMode="inter_word"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/marginCenterStandard"
+                    android:drawableRight="@drawable/icon_error_red"/>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+
+    </FrameLayout>
+
+
+
 
     <LinearLayout
+        android:id="@+id/linearLayout_registerLoginFragment_layoutFormData"
         android:layout_alignParentLeft="true"
         android:layout_alignParentRight="true"
         android:layout_alignParentBottom="true"
@@ -27,16 +79,6 @@
         android:layout_marginLeft="16dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
-
-        <ImageView
-            android:id="@+id/imageView_registerLoginFragment_btnBack"
-            android:layout_gravity="right"
-            app:srcCompat="@drawable/icon_back_white"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            android:layout_margin="16dp"
-            tools:ignore="VectorDrawableCompat" />
-
 
         <TextView
             style="@style/text_white_x_large"
@@ -86,29 +128,15 @@
 
     </LinearLayout>
 
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardView_registerLoginFragment_formErrorMsg"
+
+
+
+    <View
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:strokeWidth="1dp"
-        app:strokeColor="@color/white"
-        app:cardBackgroundColor="@color/SecondaryColor"
-        android:layout_margin="@dimen/marginSurroundingStandard"
-        android:layout_below="@+id/imageView_registerLoginFragment_logo"
+        android:layout_height="1dp"
+        android:background="@color/white"
+        android:layout_alignParentBottom="true"
         android:layout_alignParentLeft="true"
-        android:layout_alignParentRight="true">
-
-        <TextView
-            android:id="@+id/textView_registerLoginFragment_ErrorMsg"
-            style="@style/text_black_large"
-            android:gravity="center"
-            tools:text="متن خطا"
-            android:justificationMode="inter_word"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="@dimen/marginCenterStandard"
-            android:drawableRight="@drawable/icon_error_red"/>
-
-    </com.google.android.material.card.MaterialCardView>
+        android:layout_alignParentRight="true"/>
 
 </RelativeLayout>

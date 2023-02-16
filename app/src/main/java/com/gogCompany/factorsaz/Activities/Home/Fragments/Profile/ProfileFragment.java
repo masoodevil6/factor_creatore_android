@@ -1,29 +1,31 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile;
 
-import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import com.gogCompany.factorsaz.Activities.Home.Fragments.Online.OnlineFactorsPresenter;
 import com.gogCompany.factorsaz.R;
 
 
-public class ProfileFragment extends Fragment implements IProfileFragment.ProfileView{
+public class ProfileFragment extends Fragment implements IProfileContract.ProfileView{
 
-    IProfileFragment.ProfilePresenter _profilePresenter;
-
+    IProfileContract.ProfilePresenter _profilePresenter;
     View _view;
-    public ProfileFragment() {
-        // Required empty public constructor
+
+    String _textErrorMsg="";
+    OnGetFunc _onGetFunc;
+    public ProfileFragment(String textErrorMsg , OnGetFunc onGetFunc) {
+        _textErrorMsg = textErrorMsg;
+        _onGetFunc = onGetFunc;
     }
+
 
 
     @Override
@@ -43,19 +45,56 @@ public class ProfileFragment extends Fragment implements IProfileFragment.Profil
     }
 
     private void castViews() {
+
     }
 
     private void preparationMVP() {
-        _profilePresenter = new ProfileContract(getContext() , getActivity());
+        _profilePresenter = new ProfilePresenter(getContext() , getActivity() , getParentFragmentManager() , _textErrorMsg);
         _profilePresenter.onAttach(this);
     }
 
     private void actionPage() {
+
     }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        checkAttachFragment();
+    }
+
+    public void checkAttachFragment(){
+        _textErrorMsg = "";
+        if (_view != null){
+            _profilePresenter.checkAttachFragment(_textErrorMsg);
+        }
+    }
+
+    public void resetLoginFragment(String textErrorMsg){
+        _textErrorMsg = textErrorMsg;
+        if (_view != null){
+            _profilePresenter.resetLoginFragment(textErrorMsg);
+        }
+    }
+
+
+    @Override
+    public void loginSuccessClient() {
+        _onGetFunc.loginSuccessClient();
+    }
+
 
     @Override
     public void onDestroyView() {
         _profilePresenter.onDetach();
         super.onDestroyView();
     }
+
+
+    ///// ================================
+
+    public interface OnGetFunc {
+        void loginSuccessClient();
+    }
+
 }

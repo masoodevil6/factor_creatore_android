@@ -4,6 +4,9 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class PublicCodeFragmentManager {
 
     FragmentManager fragmentManager;
@@ -47,6 +50,7 @@ public class PublicCodeFragmentManager {
             String tag = backEntry.getName();
             if (tag.equals(titleBackStack)){
                 fragmentManager.popBackStack();
+                //fragmentManager.beginTransaction().remove(fragmentManager.getFragments().get(i));
             }
         }
     }
@@ -58,4 +62,13 @@ public class PublicCodeFragmentManager {
         }
     }
 
+
+
+
+    public void deleteAllFragments(){
+        List<Fragment> list = fragmentManager.getFragments();
+        for(int i = 0; i < list.size(); ++i) {
+            fragmentManager.beginTransaction().remove(list.get(i)).commit();
+        }
+    }
 }

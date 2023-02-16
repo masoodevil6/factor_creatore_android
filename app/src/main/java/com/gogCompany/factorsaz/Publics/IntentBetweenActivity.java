@@ -17,7 +17,6 @@ import com.gogCompany.factorsaz.Activities.AboutUs.AboutUsActivity;
 import com.gogCompany.factorsaz.Activities.Export.ExportActivity;
 import com.gogCompany.factorsaz.Activities.Home.HomeActivity;
 import com.gogCompany.factorsaz.Activities.InfoFactor.InfoFactorActivity;
-import com.gogCompany.factorsaz.Activities.Login.LoginActivity;
 import com.gogCompany.factorsaz.Activities.Product.ProductActivity;
 import com.gogCompany.factorsaz.Activities.Store.Info.InfoStoreActivity;
 import com.gogCompany.factorsaz.Activities.Store.List.ListStoreActivity;
@@ -53,11 +52,29 @@ public class IntentBetweenActivity {
     }
 
 
+
     public void goToHomeActivityWithFinishActivity(){
         Intent intent = new Intent(context , HomeActivity.class);
         goToActivity(intent);
         finishActivity();
     }
+
+    //* =========================
+    //* Activity = Home
+    //* Fragment = tab profile [register fragment]
+    //* extra = error [string]
+    //* =========================
+    public void goToHomeActivityInLoginFragment(String msgError){
+        Intent intent = new Intent(context , HomeActivity.class);
+        intent.putExtra("tab" , "profile");
+        intent.putExtra("errorMsg" , msgError);
+        goToActivity(intent);
+        finishActivity();
+    }
+
+
+
+
 
     public void goToAboutUsActivity(){
         Intent intent = new Intent(context , AboutUsActivity.class);
@@ -66,18 +83,18 @@ public class IntentBetweenActivity {
 
 
     public void goToLoginActivityForResult(String errorMsg , Activity activity){
-        Intent intent = new Intent(context , LoginActivity.class);
-        intent.putExtra("errorMsg" , errorMsg);
-        goToActivityForResult(intent , activity , Variables.REQUEST_CODE_LOGIN_ACTIVITY);
+        //Intent intent = new Intent(context , LoginActivity.class);
+        //intent.putExtra("errorMsg" , errorMsg);
+        //goToActivityForResult(intent , activity , Variables.REQUEST_CODE_LOGIN_ACTIVITY);
     }
     public void goToLoginActivityForResult(Activity activity){
-        Intent intent = new Intent(context , LoginActivity.class);
-        goToActivityForResult(intent , activity , Variables.REQUEST_CODE_LOGIN_ACTIVITY);
+        //Intent intent = new Intent(context , LoginActivity.class);
+        //goToActivityForResult(intent , activity , Variables.REQUEST_CODE_LOGIN_ACTIVITY);
     }
     public void goBackHomeFromLoginActivityForResult(Activity activity){
-        Intent intent = new Intent(context , HomeActivity.class);
-        activity.setResult(Activity.RESULT_OK , intent);
-        activity.finish();
+        //Intent intent = new Intent(context , HomeActivity.class);
+        //activity.setResult(Activity.RESULT_OK , intent);
+        //activity.finish();
     }
 
 

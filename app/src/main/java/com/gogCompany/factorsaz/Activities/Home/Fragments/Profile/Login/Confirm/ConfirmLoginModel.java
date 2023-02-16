@@ -1,14 +1,12 @@
-package com.gogCompany.factorsaz.Activities.Login.Fragments.Confirm;
+package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Login.Confirm;
 
 import android.content.Context;
 
 import com.gogCompany.factorsaz.Core.BaseModel;
-import com.gogCompany.factorsaz.R;
 
 import Public.Helpers;
 import Retrofit.APIs.IApiLoginRequest;
 import Retrofit.Context.NetworkContext;
-import Retrofit.Models.Login.CheckTokenAndEmailModel;
 import Retrofit.Models.Login.ConfirmLoginClientModel;
 import Retrofit.Models.Login.RegisterEmailOrPhoneClientModel;
 import retrofit2.Call;

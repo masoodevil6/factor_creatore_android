@@ -69,9 +69,6 @@
             android:name=".Activities.InfoFactor.InfoFactorActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".Activities.Login.LoginActivity"
-            android:screenOrientation="portrait" />
-        <activity
             android:name=".Activities.Home.HomeActivity"
             android:screenOrientation="portrait" />
         <activity

@@ -40,16 +40,21 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     ImageFactorFragment imageFactorFragment;
     ProfileFragment profileFragment;
 
-    List<FormModel> _listForms = new ArrayList<>();
+
+
 
     Context _context;
     Activity _activity;
     FragmentManager _fragmentManager;
-    public HomePresenter(Context context , Activity activity, FragmentManager fragmentManager , Lifecycle lifecycle){
+    String _tabDefault;
+    String _textErrorMsg;
+    public HomePresenter(Context context , Activity activity, FragmentManager fragmentManager , Lifecycle lifecycle ,  String tabDefault ,  String textErrorMsg){
         super(context);
         _context = context;
         _activity = activity;
         _fragmentManager = fragmentManager;
+        _tabDefault = tabDefault;
+        _textErrorMsg = textErrorMsg;
 
         _intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
         _homeViewPagerAdapter = new HomeViewPagerAdapter(_fragmentManager , lifecycle);
@@ -59,38 +64,12 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     public void onAttach(IHomeContract.HomeView view) {
         _view = view;
 
-        _view.hideFormSelected();
+        //_view.hideFormSelected();
         readyFragmentsTab();
-        getDataFormsSelected();
     }
 
-    private void getDataFormsSelected() {
-        setOnGetFormsSelected(new OnGetFormsSelected() {
-            @Override
-            public void onGetInfoAboutUs(List<FormModel> listForms) {
-                _listForms = listForms;
 
-                readyRecyclerViewItemFormSelected();
-            }
 
-            @Override
-            public void onError(String errorMsg) {
-                _view.hideFormSelected();
-            }
-        });
-    }
-
-    private void readyRecyclerViewItemFormSelected() {
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.HORIZONTAL , false);
-        RecyclerViewItemFromSelected recyclerViewItemFromSelected = new RecyclerViewItemFromSelected(_context, _listForms, new RecyclerViewItemFromSelected.OnClickItemForm() {
-            @Override
-            public void onClickNewFactor(long formId) {
-                _intentBetweenActivity.goToAddFactorActivityForResult(0 , formId , _activity);
-            }
-        });
-        _view.onGetListFormsSelected(recyclerViewItemFromSelected , linearLayoutManager);
-        _view.showFormSelected();
-    }
 
 
     @Override
@@ -120,18 +99,17 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
     @Override
     public void goToLoginActivity() {
-        if (ClientEmail.equals("")){
-            _intentBetweenActivity.goToLoginActivityForResult(_activity);
+        if (!checkLoginClient()){
+            goToLoginFragmentWithError("");
+            //_intentBetweenActivity.goToLoginActivityForResult(_activity);
         }
     }
 
     @Override
-    public void getResultLoginActivity(int requestCode, int resultCode) {
-        if (requestCode == Variables.REQUEST_CODE_LOGIN_ACTIVITY && resultCode == Activity.RESULT_OK){
-            _view.readyItemMainMenu();
-            _view.readyItemDrawerMenus();
-            _onlineFactorsFragment.onSelectFragment();
-        }
+    public void getResultLoginActivity() {
+        _view.readyItemMainMenu();
+        _view.readyItemDrawerMenus();
+        //_onlineFactorsFragment.onSelectFragment();
     }
 
     @Override
@@ -143,7 +121,8 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     public void logoutClient() {
         exitFromPanelClient();
         _view.readyItemMainMenu();
-        _onlineFactorsFragment.onSelectFragment();
+        checkAttachFragment();
+        //_onlineFactorsFragment.onSelectFragment();
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
@@ -165,6 +144,11 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
             public void gotoAddFactor() {
                 goToAddNewFactor();
             }
+
+            @Override
+            public void getErrorAndGoToLoginFragment(String msgError) {
+                goToLoginFragmentWithError(msgError);
+            }
         });
         _onlineFactorsFragment = new OnlineFactorsFragment(new OnlineFactorsFragment.OnGetFunc() {
             @Override
@@ -184,7 +168,13 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
             }
         });
         imageFactorFragment = new ImageFactorFragment();
-        profileFragment = new ProfileFragment();
+        profileFragment = new ProfileFragment(_textErrorMsg, new ProfileFragment.OnGetFunc() {
+            @Override
+            public void loginSuccessClient() {
+                getResultLoginActivity();
+            }
+        });
+
         ///pager
         _homeViewPagerAdapter.addFragmentInList(_offlineFactorsFragment);
         _homeViewPagerAdapter.addFragmentInList(_onlineFactorsFragment);
@@ -197,7 +187,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
     @Override
     public boolean goToOfflineFactorsFragment() {
-        if (true){
+        if (_tabDefault.equals("offline")){
             showTabSelected(0);
             return true;
         }
@@ -206,9 +196,8 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
     @Override
     public boolean goToOnlineFactorsFragment() {
-        if (true){
+        if (_tabDefault.equals("online")){
             showTabSelected(1);
-            _onlineFactorsFragment.onSelectFragment();
             return true;
         }
         return false;
@@ -216,7 +205,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
     @Override
     public boolean goToImageFactorsFragment() {
-        if (true){
+        if (_tabDefault.equals("image")){
             showTabSelected(2);
             return true;
         }
@@ -225,12 +214,25 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
     @Override
     public boolean goToProfileFragment() {
-        if (true){
+        if (_tabDefault.equals("profile")){
             showTabSelected(3);
             return true;
         }
         return false;
     }
+
+
+    private void checkAttachFragment(){
+        _view.selectedTab(3);
+        profileFragment.checkAttachFragment();
+    }
+    private void goToLoginFragmentWithError(String msgError){
+        profileFragment.resetLoginFragment(msgError);
+        _view.selectedTab(3);
+    }
+
+
+
 
 
     @Override
@@ -241,18 +243,17 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
         FragmentTransaction fragmentTransaction = _fragmentManager.beginTransaction();
         fragmentTransaction.commit();
 
-        if (tabNum > 1){
-            _view.hideFormSelected();
-        }
-        else {
-            if (_listForms.size() > 0){
-                _view.showFormSelected();
-            }
-        }
-
-
         _view.getDataItemTabFragment(tabNum , grey , blue);
     }
+
+
+
+
+
+
+
+
+
 
 
     @Override

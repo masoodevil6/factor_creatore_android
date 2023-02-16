@@ -1,4 +1,4 @@
-package com.gogCompany.factorsaz.Activities.Login.Fragments.Register;
+package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Login.Register;
 
 import android.content.Context;
 import android.os.Build;
@@ -11,7 +11,6 @@ import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
 
 import Retrofit.Models.Login.RegisterEmailOrPhoneClientModel;
-import retrofit2.Call;
 
 public class RegisterLoginPresenter extends RegisterLoginModel
         implements IRegisterLoginContract.RegisterLoginPresenter {

@@ -1,20 +1,18 @@
-package com.gogCompany.factorsaz.Activities.Login.Fragments.Register;
+package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Login.Register;
 
 import android.os.Build;
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.EditText;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
-
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.EditText;
-import android.widget.ImageView;
-import android.widget.TextView;
 
 import com.gogCompany.factorsaz.R;
 
@@ -23,18 +21,17 @@ import Retrofit.Models.Login.RegisterEmailOrPhoneClientModel;
 public class RegisterLoginFragment extends Fragment implements IRegisterLoginContract.RegisterLoginView{
 
     private RegisterLoginPresenter _registerLoginPresenter;
+    String _textErrorMsg = "";
 
     View _view;
     View _layoutBtnSubmit;
     EditText _inputLogin;
-    private ImageView _btnBack;
     CardView _formErrorMsg;
     TextView _ErrorMsg;
 
-    String _textErrorMsg = "";
     OnSendRegisterDataClient _onSendRegisterDataClient;
     public RegisterLoginFragment(String textErrorMsg , OnSendRegisterDataClient onSendRegisterDataClient) {
-        _textErrorMsg = textErrorMsg;
+        setTextErrorMsg(textErrorMsg);
         _onSendRegisterDataClient = onSendRegisterDataClient;
     }
 
@@ -55,14 +52,25 @@ public class RegisterLoginFragment extends Fragment implements IRegisterLoginCon
     }
 
 
+
     private void castViews() {
-        _btnBack = (ImageView)_view.findViewById(R.id.imageView_registerLoginFragment_btnBack);
         _layoutBtnSubmit = (View) _view.findViewById(R.id.layout_registerLoginFragment_layoutBtnSubmit);
         _inputLogin = (EditText) _view.findViewById(R.id.editText_registerLoginFragment_inputLogin);
 
         _formErrorMsg = (CardView) _view.findViewById(R.id.cardView_registerLoginFragment_formErrorMsg);
         _ErrorMsg = (TextView) _view.findViewById(R.id.textView_registerLoginFragment_ErrorMsg);
 
+        showOrHideMsgError();
+    }
+
+    public void setTextErrorMsg(String textErrorMsg){
+        _textErrorMsg = textErrorMsg;
+        if (_view != null){
+            showOrHideMsgError();
+        }
+    }
+
+    private void showOrHideMsgError(){
         if (_textErrorMsg == null || _textErrorMsg.equals("")){
             _formErrorMsg.setVisibility(View.GONE);
         }
@@ -73,12 +81,7 @@ public class RegisterLoginFragment extends Fragment implements IRegisterLoginCon
     }
 
     private void actionPage() {
-        _btnBack.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                getActivity().onBackPressed();
-            }
-        });
+
     }
 
 

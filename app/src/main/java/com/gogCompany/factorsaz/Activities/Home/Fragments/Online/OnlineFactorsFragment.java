@@ -21,12 +21,15 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 
 import com.gogCompany.factorsaz.R;
+import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFromSelected;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOnlineFactor;
 
 
 public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsContract.OnlineFactorView  , View.OnClickListener  {
 
     IOnlineFactorsContract.OnlineFactorPresenter _onlineFactorPresenter;
+    View _view;
+
 
     EditText _editTextSearchResNum;
     CardView _btnSearchFactor;
@@ -38,7 +41,6 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
     View _checkNet;
     OnGetFunc _onGetFunc;
 
-    View _view;
     public OnlineFactorsFragment(OnGetFunc onGetError) {
         _onGetFunc = onGetError;
     }
@@ -72,6 +74,7 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
 
         _layoutNotExistFactor = (FrameLayout) _view.findViewById(R.id.frameLayout_fragmentOnlineFactors_layoutNotExistFactor);
         _btnGoToAddFactor = (Button) _view.findViewById(R.id.button_fragmentOnlineFactors_btnGoToAddFactor);
+
     }
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
@@ -167,6 +170,7 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
     public void onRequestPermissionsResultInFragment(int requestCode, String[] permissions, int[] grantResults) {
         _onlineFactorPresenter.onRequestPermissionsResult(requestCode , permissions , grantResults);
     }
+
 
 
     @Override

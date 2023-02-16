@@ -19,17 +19,15 @@ public interface IHomeContract {
         void readyItemMainMenu();
         void readyItemDrawerMenus();
 
+        void selectedTab(int itemId);
         void setupTabLayoutAndPagerAdapter(HomeViewPagerAdapter homeViewPagerAdapter);
         void getDataItemTabFragment(int tabNum , int ColorItemNotSelected , int ColorItemSelected);
 
-        void hideFormSelected();
-        void showFormSelected();
-        void onGetListFormsSelected(RecyclerViewItemFromSelected recyclerViewItemFromSelected , LinearLayoutManager linearLayoutManager);
     }
 
     interface HomePresenter extends BasePresenter<IHomeContract.HomeView> {
         void goToLoginActivity();
-        void getResultLoginActivity(int requestCode , int resultCode);
+        void getResultLoginActivity();
 
 
         void goToListSubscribeActivity();
@@ -43,6 +41,7 @@ public interface IHomeContract {
         void logoutClient();
 
         void goToAddNewFactor();
+
 
         boolean goToOnlineFactorsFragment();
         boolean goToOfflineFactorsFragment();

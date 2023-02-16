@@ -1,4 +1,4 @@
-package com.gogCompany.factorsaz.Activities.Login.Fragments.Register;
+package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Login.Register;
 
 import com.gogCompany.factorsaz.Core.BasePresenter;
 import com.gogCompany.factorsaz.Core.BaseView;

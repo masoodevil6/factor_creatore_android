@@ -5,19 +5,37 @@
     android:background="@color/PrimaryColor"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".Activities.Login.Fragments.Confirm.ConfirmLoginFragment">
+    tools:context=".Activities.Home.Fragments.Profile.Login.Confirm.ConfirmLoginFragment">
 
-    <ImageView
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/white"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentRight="true"/>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         android:layout_alignParentLeft="true"
         android:layout_alignParentRight="true"
         android:layout_alignParentTop="true"
-        android:layout_marginTop="150dp"
-        android:src="@drawable/logo"
-        android:layout_width="150dp"
-        android:layout_height="150dp"/>
+        android:layout_above="@+id/linearLayout_confirmLoginFragment_layoutFormData">
+
+        <ImageView
+            android:layout_gravity="center"
+            android:src="@drawable/logo"
+            android:layout_width="150dp"
+            android:layout_height="150dp"/>
+
+    </FrameLayout>
+
+
 
 
     <LinearLayout
+        android:id="@+id/linearLayout_confirmLoginFragment_layoutFormData"
         android:layout_alignParentLeft="true"
         android:layout_alignParentRight="true"
         android:layout_alignParentBottom="true"
@@ -32,7 +50,7 @@
         <ImageView
             android:id="@+id/imageView_confirmLoginFragment_btnBack"
             android:layout_gravity="right"
-            app:srcCompat="@drawable/drawable_rotate_btn_back_white"
+            app:srcCompat="@drawable/icon_back_white"
             android:layout_width="30dp"
             android:layout_height="30dp"
             android:layout_margin="16dp"
@@ -140,5 +158,14 @@
 
 
     </LinearLayout>
+
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/white"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentRight="true"/>
 
 </RelativeLayout>

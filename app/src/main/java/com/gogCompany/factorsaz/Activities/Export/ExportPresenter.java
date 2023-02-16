@@ -96,7 +96,7 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
                             _publicCodeFragmentManager.deleteBackStackFragment(Variables.BACK_STACK_CHOOSE_FORM_FACTOR);
                         }
                         else {
-                            _intentBetweenActivity.goToLoginActivityForResult(_activity);
+                            _intentBetweenActivity.goToHomeActivityInLoginFragment(_context.getString(R.string.Errors_notNotLoginForCreateFactor));
                         }
                     }
                 });

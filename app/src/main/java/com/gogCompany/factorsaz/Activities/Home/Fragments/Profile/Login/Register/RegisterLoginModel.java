@@ -1,15 +1,12 @@
-package com.gogCompany.factorsaz.Activities.Login.Fragments.Register;
+package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Login.Register;
 
 import android.content.Context;
 
-import com.gogCompany.factorsaz.Activities.Splash.SplashModel;
 import com.gogCompany.factorsaz.Core.BaseModel;
-import com.gogCompany.factorsaz.R;
 
 import Public.Helpers;
 import Retrofit.APIs.IApiLoginRequest;
 import Retrofit.Context.NetworkContext;
-import Retrofit.Models.Login.CheckTokenAndEmailModel;
 import Retrofit.Models.Login.RegisterEmailOrPhoneClientModel;
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -17,7 +14,7 @@ import retrofit2.Response;
 
 public class RegisterLoginModel extends BaseModel {
 
-    private IApiLoginRequest _apiLoginRequest;
+    IApiLoginRequest _apiLoginRequest;
     IRegisterLoginContract.RegisterLoginView _view;
 
     OnSendRegisterDataClient _onSendRegisterDataClient;

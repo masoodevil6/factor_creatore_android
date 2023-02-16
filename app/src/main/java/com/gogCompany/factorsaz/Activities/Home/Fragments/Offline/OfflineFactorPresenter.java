@@ -11,10 +11,12 @@ import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.DialogConfirmDelete;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
+import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFromSelected;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOfflineFactor;
 
 import java.util.List;
 
+import Retrofit.Models.CategoryAndForm.Forms.FormModel;
 import Room.Models.FactorModel;
 
 public class OfflineFactorPresenter extends OfflineFactorsModel implements IOfflineFactorsContract.OfflineFactorPresenter {
@@ -42,8 +44,38 @@ public class OfflineFactorPresenter extends OfflineFactorsModel implements IOffl
     public void onAttach(IOfflineFactorsContract.OfflineFactorView view) {
         _view = view;
 
+        _view.hideFormSelected();
+        getDataFormsSelected();
         getOfflineFactor("");
     }
+
+    private void getDataFormsSelected() {
+        setOnGetFormsSelected(new OnGetFormsSelected() {
+            @Override
+            public void onGetInfoAboutUs(List<FormModel> listForms) {
+                readyRecyclerViewItemFormSelected(listForms);
+            }
+
+            @Override
+            public void onError(String errorMsg) {
+                _view.hideFormSelected();
+            }
+        });
+    }
+
+    private void readyRecyclerViewItemFormSelected(List<FormModel> listForms) {
+        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.HORIZONTAL , false);
+        RecyclerViewItemFromSelected recyclerViewItemFromSelected = new RecyclerViewItemFromSelected(_context, listForms, new RecyclerViewItemFromSelected.OnClickItemForm() {
+            @Override
+            public void onClickNewFactor(long formId) {
+                _intentBetweenActivity.goToAddFactorActivityForResult(0 , formId , _activity);
+            }
+        });
+        _view.onGetListFormsSelected(recyclerViewItemFromSelected , linearLayoutManager);
+        _view.showFormSelected();
+    }
+
+
     @Override
     public void getOfflineFactor(String resNum) {
         _resNum = resNum;
@@ -96,10 +128,14 @@ public class OfflineFactorPresenter extends OfflineFactorsModel implements IOffl
                                     _intentBetweenActivity.goToExportActivityForResult(factorId , _activity);
                                 }
                                 else {
-                                    _intentBetweenActivity.goToLoginActivityForResult(
+                                    /*_intentBetweenActivity.goToLoginActivityForResult(
                                             _context.getString(R.string.Errors_notNotLoginForCreateFactor) ,
                                             _activity
-                                    );
+                                    );*/
+                                    /*_intentBetweenActivity.goToHomeActivityInLoginFragment(
+                                            _context.getString(R.string.Errors_notNotLoginForCreateFactor)
+                                    );*/
+                                    _view.getErrorAndGoToLoginFragment(_context.getString(R.string.Errors_notNotLoginForCreateFactor));
                                 }
                             }
                         });
