@@ -101,7 +101,6 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     public void goToLoginActivity() {
         if (!checkLoginClient()){
             goToLoginFragmentWithError("");
-            //_intentBetweenActivity.goToLoginActivityForResult(_activity);
         }
     }
 

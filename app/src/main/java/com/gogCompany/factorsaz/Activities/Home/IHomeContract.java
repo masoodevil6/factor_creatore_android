@@ -2,6 +2,7 @@ package com.gogCompany.factorsaz.Activities.Home;
 
 import android.content.Intent;
 import android.view.animation.Animation;
+import android.widget.ArrayAdapter;
 
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;

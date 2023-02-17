@@ -17,13 +17,18 @@ import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Gravity;
+import android.view.LayoutInflater;
 import android.view.Menu;
+import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.PopupMenu;
+import android.widget.PopupWindow;
 import android.widget.TextView;
 
 import static com.gogCompany.factorsaz.Core.G.ClientEmail;
@@ -33,6 +38,8 @@ import com.gogCompany.factorsaz.R;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFromSelected;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
+
+import Public.Variables;
 
 public class HomeActivity extends AppCompatActivity
         implements IHomeContract.HomeView , NavigationView.OnNavigationItemSelectedListener  , View.OnClickListener  {
@@ -47,6 +54,7 @@ public class HomeActivity extends AppCompatActivity
     ImageView _imageTabOnlineFactor, _imageTabOfflineFactor , _imageTabImageFactor , _imageTabOProfile;
     TextView _textTabOnlineFactor, _textTabOfflineFactor , _textTabOImageFactor , _textTabProfile;
     FloatingActionButton _btnAddFactor;
+    PopupWindow _mypopupWindow;
 
     String _tabDefault= "offline";
     String _textErrorMsg;
@@ -169,7 +177,8 @@ public class HomeActivity extends AppCompatActivity
         }
     }
 
-    @SuppressLint("NonConstantResourceId")
+    @RequiresApi(api = Build.VERSION_CODES.M)
+    @SuppressLint({"NonConstantResourceId", "ResourceType"})
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
@@ -183,12 +192,32 @@ public class HomeActivity extends AppCompatActivity
                     _homePresenter.goToLoginActivity();
                 }
                 else {
-
+                    readyPopupWindowProfile();
                 }
                 return  true;
         }
         return  false;
     }
+
+
+    private void readyPopupWindowProfile(){
+        LayoutInflater inflater = (LayoutInflater) getApplicationContext().getSystemService(LAYOUT_INFLATER_SERVICE);
+        View view = inflater.inflate(R.layout.custom_popup_menu_profile, null);
+
+        _mypopupWindow= new PopupWindow(view, CardView.LayoutParams.WRAP_CONTENT , CardView.LayoutParams.WRAP_CONTENT, true);
+        _mypopupWindow.showAsDropDown((View)findViewById(R.id.menu_toolbar_panel));
+        _mypopupWindow.getContentView().setOnClickListener(this);
+
+
+        view.findViewById(R.id.linearLayout_customPopupMenuProfile_personProfile).setOnClickListener(this);
+        view.findViewById(R.id.linearLayout_customPopupMenuProfile_subscribeProfile).setOnClickListener(this);
+        view.findViewById(R.id.linearLayout_customPopupMenuProfile_ticketProfile).setOnClickListener(this);
+        view.findViewById(R.id.linearLayout_customPopupMenuProfile_commentProfile).setOnClickListener(this);
+        view.findViewById(R.id.linearLayout_customPopupMenuProfile_logoutProfile).setOnClickListener(this);
+
+    }
+
+
 
 
     private void preparationDrawerLayout() {
@@ -254,6 +283,8 @@ public class HomeActivity extends AppCompatActivity
             case R.id.menu_drawer_logoutClient:
                 _homePresenter.logoutClient();
                 break;
+
+
         }
         return true;
     }
@@ -278,6 +309,28 @@ public class HomeActivity extends AppCompatActivity
 
             case R.id.floatActionButton_homeActivity_btnAddFactor:
                 _homePresenter.goToAddNewFactor();
+                break;
+
+
+            case R.id.linearLayout_customPopupMenuProfile_personProfile:
+
+                _mypopupWindow.dismiss();
+                break;
+            case R.id.linearLayout_customPopupMenuProfile_subscribeProfile:
+
+                _mypopupWindow.dismiss();
+                break;
+            case R.id.linearLayout_customPopupMenuProfile_ticketProfile:
+
+                _mypopupWindow.dismiss();
+                break;
+            case R.id.linearLayout_customPopupMenuProfile_commentProfile:
+
+                _mypopupWindow.dismiss();
+                break;
+            case R.id.linearLayout_customPopupMenuProfile_logoutProfile:
+                _homePresenter.logoutClient();
+                _mypopupWindow.dismiss();
                 break;
         }
     }

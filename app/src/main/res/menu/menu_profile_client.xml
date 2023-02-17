@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item  android:id="@+id/menu_profile_btnPersonProfile"
+        android:title="@string/btnPersonPanel"
+        android:icon="@drawable/icon_person_black"/>
+
+    <item  android:id="@+id/menu_profile_btnSubscribeProfile"
+        android:title="@string/btnSubscribePanel"
+        android:icon="@drawable/icon_payment_black"/>
+
+    <item  android:id="@+id/menu_profile_btnTicketProfile"
+        android:title="@string/btnTicketPanel"
+        android:icon="@drawable/icon_ticket_black"/>
+
+    <item  android:id="@+id/menu_profile_btnCommandProfile"
+        android:title="@string/btnCommandPanel"
+        android:icon="@drawable/icon_command_black"/>
+
+    <item  android:id="@+id/menu_profile_btnLogoutProfile"
+        android:title="@string/btnCommandPanel"
+        android:icon="@drawable/icon_logout_black"/>
+
+</menu>

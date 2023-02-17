@@ -8,6 +8,11 @@
     <!--==========================================================================================-->
     <!-- public -->
     <!--==========================================================================================-->
+    <string name="btnPersonPanel"> حساب کاربر </string>
+    <string name="btnSubscribePanel"> اشتراک ها </string>
+    <string name="btnTicketPanel"> تیکت ها </string>
+    <string name="btnCommandPanel"> نظرات </string>
+
     <string name="btnRetry"> تلاش دوباره </string>
     <string name="btnHome"> خانه </string>
 
