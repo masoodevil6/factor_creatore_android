@@ -4,13 +4,11 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Handler;
-import android.view.View;
 
 import androidx.annotation.Nullable;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.Lifecycle;
-import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Image.ImageFactorFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Online.OnlineFactorsFragment;
@@ -19,15 +17,8 @@ import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.ProfileFragmen
 import com.gogCompany.factorsaz.Adapters.HomeViewPagerAdapter;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFromSelected;
-
-import java.util.ArrayList;
-import java.util.List;
 
 import Public.Variables;
-import Retrofit.Models.CategoryAndForm.Forms.FormModel;
-
-import static com.gogCompany.factorsaz.Core.G.ClientEmail;
 
 public class HomePresenter extends HomeModel implements IHomeContract.HomePresenter  {
 
@@ -186,8 +177,9 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
     @Override
     public boolean goToOfflineFactorsFragment() {
-        if (_tabDefault.equals("offline")){
-            showTabSelected(0);
+        String tabOffline = Variables.tabOneOfflineFragment;
+        if (_tabDefault.equals(tabOffline)){
+            showTabSelected(tabOffline);
             return true;
         }
         return false;
@@ -195,8 +187,9 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
     @Override
     public boolean goToOnlineFactorsFragment() {
-        if (_tabDefault.equals("online")){
-            showTabSelected(1);
+        String tabOnline = Variables.tabTwoOnlineFragment;
+        if (_tabDefault.equals(tabOnline)){
+            showTabSelected(tabOnline);
             return true;
         }
         return false;
@@ -204,8 +197,9 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
     @Override
     public boolean goToImageFactorsFragment() {
-        if (_tabDefault.equals("image")){
-            showTabSelected(2);
+        String tabImage = Variables.tabThreeImageFragment;
+        if (_tabDefault.equals(tabImage)){
+            showTabSelected(tabImage);
             return true;
         }
         return false;
@@ -213,8 +207,9 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
     @Override
     public boolean goToProfileFragment() {
-        if (_tabDefault.equals("profile")){
-            showTabSelected(3);
+        String tabProfile = Variables.tabFourProfileFragment;
+        if (_tabDefault.equals(tabProfile)){
+            showTabSelected(tabProfile);
             return true;
         }
         return false;
@@ -222,12 +217,12 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
 
     private void checkAttachFragment(){
-        _view.selectedTab(3);
+        _view.selectedTab(Variables.tabFourProfileFragment);
         profileFragment.checkAttachFragment();
     }
     private void goToLoginFragmentWithError(String msgError){
         profileFragment.resetLoginFragment(msgError);
-        _view.selectedTab(3);
+        _view.selectedTab(Variables.tabFourProfileFragment);
     }
 
 
@@ -235,14 +230,14 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
 
     @Override
-    public void showTabSelected(int tabNum) {
+    public void showTabSelected(String tabName) {
         int grey = _context.getResources().getColor(R.color.white);
         int blue = _context.getResources().getColor(R.color.SecondaryColor);
 
         FragmentTransaction fragmentTransaction = _fragmentManager.beginTransaction();
         fragmentTransaction.commit();
 
-        _view.getDataItemTabFragment(tabNum , grey , blue);
+        _view.getDataItemTabFragment(tabName , grey , blue);
     }
 
 

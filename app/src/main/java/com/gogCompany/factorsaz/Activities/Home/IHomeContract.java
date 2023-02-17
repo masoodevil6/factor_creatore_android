@@ -20,9 +20,9 @@ public interface IHomeContract {
         void readyItemMainMenu();
         void readyItemDrawerMenus();
 
-        void selectedTab(int itemId);
+        void selectedTab(String tabName);
         void setupTabLayoutAndPagerAdapter(HomeViewPagerAdapter homeViewPagerAdapter);
-        void getDataItemTabFragment(int tabNum , int ColorItemNotSelected , int ColorItemSelected);
+        void getDataItemTabFragment(String tabName , int ColorItemNotSelected , int ColorItemSelected);
 
     }
 
@@ -48,7 +48,7 @@ public interface IHomeContract {
         boolean goToOfflineFactorsFragment();
         boolean goToImageFactorsFragment();
         boolean goToProfileFragment();
-        void showTabSelected(int tabNum);
+        void showTabSelected(String tabName);
 
         void getResultInfoFactorActivity(int requestCode , int resultCode , @Nullable Intent intent);
         void onRequestPermissionsResultInFragmentOnlineFactor(int requestCode, String[] permissions, int[] grantResults);

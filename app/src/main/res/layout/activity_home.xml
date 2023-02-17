@@ -62,7 +62,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
-                            android:src="@drawable/icon_local_black" />
+                            android:src="@drawable/icon_file_black" />
 
                         <TextView
                             android:id="@+id/textView_HomeActivity_itemTabOfflineFactor"
@@ -93,7 +93,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
-                            android:src="@drawable/icon_wifi_black" />
+                            android:src="@drawable/icon_print_black" />
 
                         <TextView
                             android:id="@+id/textView_HomeActivity_itemTabOnlineFactor"

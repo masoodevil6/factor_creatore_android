@@ -56,7 +56,7 @@ public class HomeActivity extends AppCompatActivity
     FloatingActionButton _btnAddFactor;
     PopupWindow _mypopupWindow;
 
-    String _tabDefault= "offline";
+    String _tabDefault= Variables.tabOneOfflineFragment;
     String _textErrorMsg;
 
 
@@ -211,10 +211,12 @@ public class HomeActivity extends AppCompatActivity
 
         view.findViewById(R.id.linearLayout_customPopupMenuProfile_personProfile).setOnClickListener(this);
         view.findViewById(R.id.linearLayout_customPopupMenuProfile_subscribeProfile).setOnClickListener(this);
+        view.findViewById(R.id.linearLayout_customPopupMenuProfile_imagesProfile).setOnClickListener(this);
+        view.findViewById(R.id.linearLayout_customPopupMenuProfile_factorsProfile).setOnClickListener(this);
+        view.findViewById(R.id.linearLayout_customPopupMenuProfile_storsProfile).setOnClickListener(this);
         view.findViewById(R.id.linearLayout_customPopupMenuProfile_ticketProfile).setOnClickListener(this);
         view.findViewById(R.id.linearLayout_customPopupMenuProfile_commentProfile).setOnClickListener(this);
         view.findViewById(R.id.linearLayout_customPopupMenuProfile_logoutProfile).setOnClickListener(this);
-
     }
 
 
@@ -277,7 +279,7 @@ public class HomeActivity extends AppCompatActivity
                 break;
 
             case R.id.menu_drawer_goFactorsClient:
-                ////// ==============
+                selectedTab(Variables.tabTwoOnlineFragment);
                 break;
 
             case R.id.menu_drawer_logoutClient:
@@ -295,16 +297,16 @@ public class HomeActivity extends AppCompatActivity
         int itemId = v.getId();
         switch (itemId){
             case R.id.linearLayout_HomeActivity_itemTabOfflineFactor:
-                selectedTab(0);
+                selectedTab(Variables.tabOneOfflineFragment);
                 break;
             case R.id.linearLayout_HomeActivity_itemTabOnlineFactor:
-                selectedTab(1);
+                selectedTab(Variables.tabTwoOnlineFragment);
                 break;
             case R.id.linearLayout_HomeActivity_itemTabImageFactor:
-                selectedTab(2);
+                selectedTab(Variables.tabThreeImageFragment);
                 break;
             case R.id.linearLayout_HomeActivity_itemTabProfile:
-                selectedTab(3);
+                selectedTab(Variables.tabFourProfileFragment);
                 break;
 
             case R.id.floatActionButton_homeActivity_btnAddFactor:
@@ -320,6 +322,18 @@ public class HomeActivity extends AppCompatActivity
 
                 _mypopupWindow.dismiss();
                 break;
+            case R.id.linearLayout_customPopupMenuProfile_imagesProfile:
+                selectedTab(Variables.tabThreeImageFragment);
+                _mypopupWindow.dismiss();
+                break;
+            case R.id.linearLayout_customPopupMenuProfile_factorsProfile:
+                selectedTab(Variables.tabTwoOnlineFragment);
+                _mypopupWindow.dismiss();
+                break;
+            case R.id.linearLayout_customPopupMenuProfile_storsProfile:
+                _homePresenter.goToListStoresActivity();
+                _mypopupWindow.dismiss();
+                break;
             case R.id.linearLayout_customPopupMenuProfile_ticketProfile:
 
                 _mypopupWindow.dismiss();
@@ -333,6 +347,7 @@ public class HomeActivity extends AppCompatActivity
                 _mypopupWindow.dismiss();
                 break;
         }
+
     }
 
     @Override
@@ -367,27 +382,45 @@ public class HomeActivity extends AppCompatActivity
         _viewPager.setAdapter(homeViewPagerAdapter);
         _viewPager.setUserInputEnabled(false);
         if (_homePresenter.goToOfflineFactorsFragment()){
-            selectedTab(0);
+            selectedTab(Variables.tabOneOfflineFragment);
         }
         else if (_homePresenter.goToOnlineFactorsFragment()){
-            selectedTab(1);
+            selectedTab(Variables.tabTwoOnlineFragment);
         }
         else if (_homePresenter.goToImageFactorsFragment()){
-            selectedTab(2);
+            selectedTab(Variables.tabThreeImageFragment);
         }
         else if (_homePresenter.goToProfileFragment()){
-            selectedTab(3);
+            selectedTab(Variables.tabFourProfileFragment);
         }
     }
 
     @Override
-    public void selectedTab(int itemId){
-        _viewPager.setCurrentItem(itemId);
-        _homePresenter.showTabSelected(itemId);
+    public void selectedTab(String tabName){
+
+        int tabNum = 0;
+        switch (tabName){
+            case "offline":
+                tabNum = 0;
+                break;
+            case "online":
+                tabNum = 1;
+                break;
+            case "image":
+                tabNum = 2;
+                break;
+            case "profile":
+                tabNum = 3;
+                break;
+        }
+
+
+        _viewPager.setCurrentItem(tabNum);
+        _homePresenter.showTabSelected(tabName);
     }
 
     @Override
-    public void getDataItemTabFragment(int tabNum, int ColorItemNotSelected, int ColorItemSelected) {
+    public void getDataItemTabFragment(String tabName, int ColorItemNotSelected, int ColorItemSelected) {
         _imageTabOnlineFactor.setColorFilter(ColorItemNotSelected);
         _imageTabOfflineFactor.setColorFilter(ColorItemNotSelected);
         _imageTabImageFactor.setColorFilter(ColorItemNotSelected);
@@ -397,24 +430,25 @@ public class HomeActivity extends AppCompatActivity
         _textTabOImageFactor.setTextColor(ColorItemNotSelected);
         _textTabProfile.setTextColor(ColorItemNotSelected);
 
-        switch (tabNum){
-            case 0:
+        switch (tabName){
+            case "offline":
                 _textTabOfflineFactor.setTextColor(ColorItemSelected);
                 _imageTabOfflineFactor.setColorFilter(ColorItemSelected);
                 break;
-            case 1:
+            case "online":
                 _textTabOnlineFactor.setTextColor(ColorItemSelected);
                 _imageTabOnlineFactor.setColorFilter(ColorItemSelected);
                 break;
-            case 2:
+            case "image":
                 _textTabOImageFactor.setTextColor(ColorItemSelected);
                 _imageTabImageFactor.setColorFilter(ColorItemSelected);
                 break;
-            case 3:
+            case "profile":
                 _textTabProfile.setTextColor(ColorItemSelected);
                 _imageTabOProfile.setColorFilter(ColorItemSelected);
                 break;
         }
+
     }
 
 

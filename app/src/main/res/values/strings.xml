@@ -10,6 +10,9 @@
     <!--==========================================================================================-->
     <string name="btnPersonPanel"> حساب کاربر </string>
     <string name="btnSubscribePanel"> اشتراک ها </string>
+    <string name="btnImagesPanel"> لوگو و مهر </string>
+    <string name="btnFactorsPanel"> فاکتورها </string>
+    <string name="btnStoresPanel"> فروشگاه ها </string>
     <string name="btnTicketPanel"> تیکت ها </string>
     <string name="btnCommandPanel"> نظرات </string>
 
@@ -80,7 +83,7 @@
     <string name="textView_homeActivity_btnGoToAddFactor"> فاکتور جدید </string>
     <string name="textView_homeActivity_btnSaveImageFactor"> ذخیره </string>
 
-    <string name="textView_homeActivity_tabOnline"> انلاین </string>
+    <string name="textView_homeActivity_tabOnline"> فایل ها </string>
     <string name="textView_homeActivity_hintSearchFactor"> جستجو شماره رزرو </string>
     <string name="textView_homeActivity_txtHeaderResNum"> شماره رزرو </string>
     <string name="textView_homeActivity_txtHeaderCustomerName"> خریدار </string>
@@ -322,5 +325,7 @@
     <string name="textView_aboutUsActivity_titlePhone"> تلفن </string>
     <string name="textView_aboutUsActivity_titleSocial"> شبکه اجتماعی </string>
     <string name="textView_aboutUsActivity_titleVersion"> نسخه </string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 
 </resources>

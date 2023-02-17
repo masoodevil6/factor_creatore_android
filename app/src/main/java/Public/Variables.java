@@ -16,6 +16,12 @@ public class Variables {
     public static final String WebDownloadApps = Web + "/download-apps";
 
     ////-------------------------------------------------------
+    public static final String tabOneOfflineFragment = "offline";
+    public static final String tabTwoOnlineFragment = "online";
+    public static final String tabThreeImageFragment = "image";
+    public static final String tabFourProfileFragment = "profile";
+
+    ////-------------------------------------------------------
     public static final int REQUEST_CODE_CHOOSE_LOGO_FACTOR_FILE =3000;
     public static final int REQUEST_CODE_CHOOSE_MOHR_FACTOR_FILE =3001;
 
@@ -28,7 +34,6 @@ public class Variables {
             Manifest.permission.WRITE_EXTERNAL_STORAGE ,
     };
 
-
     ////-------------------------------------------------------
     public static final String LOG  = "log";
     public static final String PassPrice  = " تومان ";
@@ -40,7 +45,6 @@ public class Variables {
     public static final String BACK_STACK_CHOOSE_FORM_FACTOR="BACK_STACK_CHOOSE_FORM_FACTOR";
 
     ////-------------------------------------------------------
-    //public static final int REQUEST_CODE_LOGIN_ACTIVITY=1000;
     public static final int REQUEST_CODE_ADD_UNIT_ACTIVITY=1001;
     public static final int REQUEST_CODE_ADD_STORE_ACTIVITY=1002;
     public static final int REQUEST_CODE_ADD_FACTOR_ACTIVITY=1003;
