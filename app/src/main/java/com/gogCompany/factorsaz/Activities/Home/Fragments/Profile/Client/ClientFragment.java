@@ -4,22 +4,30 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import com.gogCompany.factorsaz.R;
 
-public class ClientFragment extends Fragment implements ClientContract.ClientView {
+import Public.Variables;
+
+public class ClientFragment extends Fragment implements ClientContract.ClientView  , View.OnClickListener{
 
     ClientContract.ClientPresenter _clientPresenter;
 
+    TextView _titlePerson;
+    CardView _btnPersonPanel , _btnSubscribePanel , _btnImagesPanel , _btnFactorsPanel , _btnStoresPanel , _btnTicketsPanel , _btnCommandsPanel , _btLogoutPanel;
+
     View _view;
 
-    public ClientFragment() {
-
+    OnGetFunc _onGetFunc;
+    public ClientFragment(OnGetFunc onGetFunc) {
+        _onGetFunc = onGetFunc;
     }
 
 
@@ -39,20 +47,93 @@ public class ClientFragment extends Fragment implements ClientContract.ClientVie
     }
 
     private void castViews() {
-
+        _titlePerson = (TextView) _view.findViewById(R.id.textView_clientProfile_titlePerson);
+        _btnPersonPanel = (CardView) _view.findViewById(R.id.cardView_clientProfile_btnPersonPanel);
+        _btnSubscribePanel = (CardView) _view.findViewById(R.id.cardView_clientProfile_btnSubscribePanel);
+        _btnImagesPanel = (CardView) _view.findViewById(R.id.cardView_clientProfile_btnImagesPanel);
+        _btnFactorsPanel = (CardView) _view.findViewById(R.id.cardView_clientProfile_btnFactorsPanel);
+        _btnStoresPanel = (CardView) _view.findViewById(R.id.cardView_clientProfile_btnStoresPanel);
+        _btnTicketsPanel = (CardView) _view.findViewById(R.id.cardView_clientProfile_btnTicketsPanel);
+        _btnCommandsPanel = (CardView) _view.findViewById(R.id.cardView_clientProfile_btnCommandsPanel);
+        _btLogoutPanel = (CardView) _view.findViewById(R.id.cardView_clientProfile_btLogoutPanel);
     }
 
     private void preparationMVP() {
         _clientPresenter = new ClientPresenter(getContext() , getActivity() );
+        _clientPresenter.onAttach(this);
     }
 
     private void actionPage() {
-
+        _btnPersonPanel.setOnClickListener(this);
+        _btnSubscribePanel.setOnClickListener(this);
+        _btnImagesPanel.setOnClickListener(this);
+        _btnFactorsPanel.setOnClickListener(this);
+        _btnStoresPanel.setOnClickListener(this);
+        _btnTicketsPanel.setOnClickListener(this);
+        _btnCommandsPanel.setOnClickListener(this);
+        _btLogoutPanel.setOnClickListener(this);
     }
+
+
+    @Override
+    public void onClick(View v) {
+        int itemId = v.getId();
+        switch (itemId){
+            case R.id.cardView_clientProfile_btnPersonPanel:
+                _onGetFunc.goToPanelFragment(Variables.profilePersonPanel);
+                break;
+            case R.id.cardView_clientProfile_btnSubscribePanel:
+                _onGetFunc.goToPanelFragment(Variables.profileSubscribePanel);
+                break;
+            case R.id.cardView_clientProfile_btnImagesPanel:
+                _onGetFunc.goToImageFragment();
+                break;
+            case R.id.cardView_clientProfile_btnFactorsPanel:
+                _onGetFunc.goToFactorsFragment();
+                break;
+            case R.id.cardView_clientProfile_btnStoresPanel:
+                _onGetFunc.goToStoresFragment();
+                break;
+            case R.id.cardView_clientProfile_btnTicketsPanel:
+                _onGetFunc.goToPanelFragment(Variables.profileTicketPanel);
+                break;
+            case R.id.cardView_clientProfile_btnCommandsPanel:
+                _onGetFunc.goToPanelFragment(Variables.profileCommandPanel);
+                break;
+            case R.id.cardView_clientProfile_btLogoutPanel:
+                _onGetFunc.logoutFromPanel();
+                break;
+        }
+    }
+
+
+    @Override
+    public void getUserEmail(String userEmail) {
+        _titlePerson.setText(userEmail);
+    }
+
+
+    public void gotoPanelClient(String panelName){
+        _clientPresenter.goToPanelClient(panelName);
+    }
+
+
 
     @Override
     public void onDestroyView() {
         _clientPresenter.onDetach();
         super.onDestroyView();
     }
+
+
+    ///// ================================
+
+    public interface OnGetFunc {
+        void goToPanelFragment(String panelName);
+        void goToImageFragment();
+        void goToFactorsFragment();
+        void goToStoresFragment();
+        void logoutFromPanel();
+    }
+
 }

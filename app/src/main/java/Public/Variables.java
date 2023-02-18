@@ -22,6 +22,13 @@ public class Variables {
     public static final String tabFourProfileFragment = "profile";
 
     ////-------------------------------------------------------
+    public static final String profilePersonPanel = "person";
+    public static final String profileSubscribePanel = "subscribe";
+    public static final String profileTicketPanel = "ticket";
+    public static final String profileCommandPanel = "command";
+
+
+    ////-------------------------------------------------------
     public static final int REQUEST_CODE_CHOOSE_LOGO_FACTOR_FILE =3000;
     public static final int REQUEST_CODE_CHOOSE_MOHR_FACTOR_FILE =3001;
 
@@ -39,7 +46,13 @@ public class Variables {
     public static final String PassPrice  = " تومان ";
 
     ////-------------------------------------------------------
-    public static final String BACK_STACK_REGISTER_FRAGMENT="BACK_STACK_REGISTER_FRAGMENT";
+   // public static final String BACK_STACK_CLIENT_FRAGMENT="BACK_STACK_CLIENT_FRAGMENT";
+    public static final String BACK_STACK_PERSON_PANEL_FRAGMENT="BACK_STACK_PERSON_PANEL_FRAGMENT";
+    public static final String BACK_STACK_SUBSCRIBE_PANEL_FRAGMENT="BACK_STACK_SUBSCRIBE_PANEL_FRAGMENT";
+    public static final String BACK_STACK_TICKET_PANEL_FRAGMENT="BACK_STACK_TICKET_PANEL_FRAGMENT";
+    public static final String BACK_STACK_COMMENT_PANEL_FRAGMENT="BACK_STACK_COMMENT_PANEL_FRAGMENT";
+
+    //public static final String BACK_STACK_REGISTER_FRAGMENT="BACK_STACK_REGISTER_FRAGMENT";
     public static final String BACK_STACK_CONFIRM_FRAGMENT="BACK_STACK_CONFIRM_FRAGMENT";
 
     public static final String BACK_STACK_CHOOSE_FORM_FACTOR="BACK_STACK_CHOOSE_FORM_FACTOR";

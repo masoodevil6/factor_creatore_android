@@ -37,6 +37,7 @@
     <color name="green_400">#43A047</color>
 
     <color name="red_400">#EF5350</color>
+    <color name="red_danger">#dc3545</color>
 
 
     <color name="yellow_200">#FFF59D</color>

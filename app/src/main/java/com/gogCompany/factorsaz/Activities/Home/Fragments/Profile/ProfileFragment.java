@@ -11,6 +11,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import com.gogCompany.factorsaz.Activities.Home.IHomeContract;
 import com.gogCompany.factorsaz.R;
 
 
@@ -18,6 +19,7 @@ public class ProfileFragment extends Fragment implements IProfileContract.Profil
 
     IProfileContract.ProfilePresenter _profilePresenter;
     View _view;
+    IHomeContract.onRunViewFragmentSelected _onRunViewFragmentSelected;
 
     String _textErrorMsg="";
     OnGetFunc _onGetFunc;
@@ -57,9 +59,18 @@ public class ProfileFragment extends Fragment implements IProfileContract.Profil
 
     }
 
+
+    public void setOnRunViewFragmentSelected(IHomeContract.onRunViewFragmentSelected onRunViewFragmentSelected){
+        _onRunViewFragmentSelected = onRunViewFragmentSelected;
+    }
+
     @Override
     public void onResume() {
         super.onResume();
+        if (_onRunViewFragmentSelected != null){
+            _onRunViewFragmentSelected.onCompleteView();
+        }
+
         checkAttachFragment();
     }
 
@@ -77,10 +88,48 @@ public class ProfileFragment extends Fragment implements IProfileContract.Profil
         }
     }
 
+    public void gotoFragmentPanelSelected(String panelName){
+        if (_view != null){
+            _profilePresenter.gotoFragmentPanelSelected(panelName);
+        }
+    }
+
+
+    @Override
+    public void clientIsUnauthenticatedApp() {
+        _onGetFunc.clientIsUnauthenticatedApp();
+    }
+
+    @Override
+    public void goToImageFragment() {
+        _onGetFunc.goToImageFragment();
+    }
+
+    @Override
+    public void goToFactorsFragment() {
+        _onGetFunc.goToFactorsFragment();
+    }
+
+    @Override
+    public void goToStoresFragment() {
+        _onGetFunc.goToStoresFragment();
+    }
+
+    @Override
+    public void logoutFromPanel() {
+        _onGetFunc.logoutFromPanel();
+    }
 
     @Override
     public void loginSuccessClient() {
         _onGetFunc.loginSuccessClient();
+    }
+
+    @Override
+    public void gotoPanelSelectedInClientFragment() {
+        if (_onRunViewFragmentSelected != null){
+            _onRunViewFragmentSelected.onCompleteView();
+        }
     }
 
 
@@ -94,7 +143,14 @@ public class ProfileFragment extends Fragment implements IProfileContract.Profil
     ///// ================================
 
     public interface OnGetFunc {
+        void clientIsUnauthenticatedApp();
+
         void loginSuccessClient();
+
+        void goToImageFragment();
+        void goToFactorsFragment();
+        void goToStoresFragment();
+        void logoutFromPanel();
     }
 
 }

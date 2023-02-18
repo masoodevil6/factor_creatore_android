@@ -62,7 +62,7 @@
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/view_offlineFactorFragment_formListFormsSelected"
         android:layout_width="match_parent"
-        android:layout_height="175dp"
+        android:layout_height="wrap_content"
         android:visibility="gone"
         android:layout_alignParentBottom="true"
         android:layout_alignParentRight="true"

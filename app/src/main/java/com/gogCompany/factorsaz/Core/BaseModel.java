@@ -43,6 +43,11 @@ public class BaseModel {
         ClientEmail = sharedPreferences.getString("inputLogin" , "");
     }
 
+    protected String getClientEmailConnected(){
+        SharedPreferences sharedPreferences = getSharedPreferencesLogin();
+        return sharedPreferences.getString("inputLogin" , "");
+    }
+
     protected boolean checkLoginClient(){
         if (!ClientEmail.equals("")){
             return  true;

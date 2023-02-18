@@ -6,10 +6,12 @@ import android.content.Context;
 import androidx.fragment.app.FragmentManager;
 
 
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Client.ClientFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Login.Confirm.ConfirmLoginFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Login.Register.RegisterLoginFragment;
 
 
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Person.PersonPanelFragment;
 import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
 import com.gogCompany.factorsaz.R;
 
@@ -24,6 +26,7 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
     boolean _changeStatusProfile = false;*/
 
     RegisterLoginFragment _registerLoginFragment;
+    ClientFragment _clientFragment;
 
     /// [ 0 => login  , 1 => profile]
     int _statusFragmentGroup = 0;
@@ -102,7 +105,8 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
                         preparationConfirmFragment(dataRegister);
                     }
                 });
-        _publicCodeFragmentManager.commitFragment(_registerLoginFragment , Variables.BACK_STACK_REGISTER_FRAGMENT);
+        //_publicCodeFragmentManager.commitFragment(_registerLoginFragment , Variables.BACK_STACK_REGISTER_FRAGMENT);
+        _publicCodeFragmentManager.commitFragment(_registerLoginFragment );
 
     }
 
@@ -127,6 +131,7 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
     /////==================================================
     //// profile Fragments
     /////==================================================
+
     private void startFragmentProfile(){
         _publicCodeFragmentManager.deleteAllBackStackFragments();
         preparationProfileFragment();
@@ -134,9 +139,104 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
     }
 
     private void preparationProfileFragment() {
+        _clientFragment = new ClientFragment(new ClientFragment.OnGetFunc() {
+            @Override
+            public void goToPanelFragment(String panelName) {
+                _view.gotoPanelSelectedInClientFragment();
+                gotoFragmentPanelSelected(panelName);
+            }
 
+            @Override
+            public void goToImageFragment() {
+                _view.goToImageFragment();
+            }
+
+            @Override
+            public void goToFactorsFragment() {
+                _view.goToFactorsFragment();
+            }
+
+            @Override
+            public void goToStoresFragment() {
+                _view.goToStoresFragment();
+            }
+
+            @Override
+            public void logoutFromPanel() {
+                _view.logoutFromPanel();
+            }
+        });
+
+        //_publicCodeFragmentManager.commitFragment(_clientFragment , Variables.BACK_STACK_CLIENT_FRAGMENT);
+        _publicCodeFragmentManager.commitFragment(_clientFragment);
+    }
+
+
+
+    /////==================================================
+    //// panels Fragments
+    /////==================================================
+
+
+    @Override
+    public void gotoFragmentPanelSelected(String panelName ){
+        switch (panelName){
+            case Variables.profilePersonPanel:
+                preparationPersonPanelFragment();
+                break;
+            case Variables.profileSubscribePanel:
+                preparationSubscribePanelFragment();
+                break;
+            case Variables.profileTicketPanel:
+                preparationTicketPanelFragment();
+                break;
+            case Variables.profileCommandPanel:
+                preparationCommentPanelFragment();
+                break;
+        }
 
     }
+
+
+    private void preparationPersonPanelFragment(){
+        PersonPanelFragment personPanelFragment = new PersonPanelFragment(new PersonPanelFragment.OnGetFunc() {
+            @Override
+            public void clientIsUnauthenticatedApp() {
+                _view.clientIsUnauthenticatedApp();
+            }
+        });
+        _publicCodeFragmentManager.commitFragment(personPanelFragment , Variables.BACK_STACK_PERSON_PANEL_FRAGMENT , true);
+        _statusFragmentGroup = 1;
+    }
+
+    private void preparationSubscribePanelFragment(){
+        //// ========
+
+        //_publicCodeFragmentManager.commitFragment(- , Variables.BACK_STACK_SUBSCRIBE_PANEL_FRAGMENT);
+        _statusFragmentGroup = 1;
+    }
+
+    private void preparationTicketPanelFragment(){
+        //// ========
+
+        //_publicCodeFragmentManager.commitFragment(- , Variables.BACK_STACK_TICKET_PANEL_FRAGMENT);
+        _statusFragmentGroup = 1;
+    }
+
+    private void preparationCommentPanelFragment(){
+        //// ========
+
+        //_publicCodeFragmentManager.commitFragment(- , Variables.BACK_STACK_COMMENT_PANEL_FRAGMENT);
+        _statusFragmentGroup = 1;
+    }
+
+
+
+
+
+
+
+
 
 
     @Override

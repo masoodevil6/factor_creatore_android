@@ -208,7 +208,6 @@ public class HomeActivity extends AppCompatActivity
         _mypopupWindow.showAsDropDown((View)findViewById(R.id.menu_toolbar_panel));
         _mypopupWindow.getContentView().setOnClickListener(this);
 
-
         view.findViewById(R.id.linearLayout_customPopupMenuProfile_personProfile).setOnClickListener(this);
         view.findViewById(R.id.linearLayout_customPopupMenuProfile_subscribeProfile).setOnClickListener(this);
         view.findViewById(R.id.linearLayout_customPopupMenuProfile_imagesProfile).setOnClickListener(this);
@@ -275,7 +274,7 @@ public class HomeActivity extends AppCompatActivity
                 break;
 
             case R.id.menu_drawer_goToProfileClient:
-                ////// ==============
+                _homePresenter.goToPanelClient(Variables.profilePersonPanel);
                 break;
 
             case R.id.menu_drawer_goFactorsClient:
@@ -315,11 +314,11 @@ public class HomeActivity extends AppCompatActivity
 
 
             case R.id.linearLayout_customPopupMenuProfile_personProfile:
-
+                _homePresenter.goToPanelClient(Variables.profilePersonPanel);
                 _mypopupWindow.dismiss();
                 break;
             case R.id.linearLayout_customPopupMenuProfile_subscribeProfile:
-
+                _homePresenter.goToPanelClient(Variables.profileSubscribePanel);
                 _mypopupWindow.dismiss();
                 break;
             case R.id.linearLayout_customPopupMenuProfile_imagesProfile:
@@ -335,11 +334,11 @@ public class HomeActivity extends AppCompatActivity
                 _mypopupWindow.dismiss();
                 break;
             case R.id.linearLayout_customPopupMenuProfile_ticketProfile:
-
+                _homePresenter.goToPanelClient(Variables.profileTicketPanel);
                 _mypopupWindow.dismiss();
                 break;
             case R.id.linearLayout_customPopupMenuProfile_commentProfile:
-
+                _homePresenter.goToPanelClient(Variables.profileCommandPanel);
                 _mypopupWindow.dismiss();
                 break;
             case R.id.linearLayout_customPopupMenuProfile_logoutProfile:
@@ -395,29 +394,22 @@ public class HomeActivity extends AppCompatActivity
         }
     }
 
+
     @Override
     public void selectedTab(String tabName){
+        selectedTab(tabName , true);
+    }
 
-        int tabNum = 0;
-        switch (tabName){
-            case "offline":
-                tabNum = 0;
-                break;
-            case "online":
-                tabNum = 1;
-                break;
-            case "image":
-                tabNum = 2;
-                break;
-            case "profile":
-                tabNum = 3;
-                break;
+    @Override
+    public void selectedTab(String tabName, boolean setTabNum ){
+        int tabNum = _homePresenter.getTabNumSelected(tabName);
+        if (setTabNum){
+            _homePresenter.setTabNumSelected(tabNum);
         }
-
-
         _viewPager.setCurrentItem(tabNum);
         _homePresenter.showTabSelected(tabName);
     }
+
 
     @Override
     public void getDataItemTabFragment(String tabName, int ColorItemNotSelected, int ColorItemSelected) {
@@ -451,12 +443,16 @@ public class HomeActivity extends AppCompatActivity
 
     }
 
-
     @Override
     protected void onDestroy() {
         _homePresenter.onDetach();
         super.onDestroy();
     }
+
+
+
+
+    //// ==================
 
 
 

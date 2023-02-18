@@ -20,7 +20,9 @@ public interface IHomeContract {
         void readyItemMainMenu();
         void readyItemDrawerMenus();
 
-        void selectedTab(String tabName);
+        void selectedTab(String tabName );
+        void selectedTab(String tabName , boolean setTabNum );
+
         void setupTabLayoutAndPagerAdapter(HomeViewPagerAdapter homeViewPagerAdapter);
         void getDataItemTabFragment(String tabName , int ColorItemNotSelected , int ColorItemSelected);
 
@@ -30,7 +32,6 @@ public interface IHomeContract {
         void goToLoginActivity();
         void getResultLoginActivity();
 
-
         void goToListSubscribeActivity();
         void goToListUnitsActivity();
         void goToListStoresActivity();
@@ -39,16 +40,22 @@ public interface IHomeContract {
         void goToAboutUs();
         void goToSite();
 
-        void logoutClient();
-
         void goToAddNewFactor();
+
+        void goToPanelClient(String panelName);
+        void logoutClient();
 
 
         boolean goToOnlineFactorsFragment();
         boolean goToOfflineFactorsFragment();
         boolean goToImageFactorsFragment();
         boolean goToProfileFragment();
+
+        int getTabNumSelected(String tabName);
+        void setTabNumSelected(int tabNum);
+
         void showTabSelected(String tabName);
+
 
         void getResultInfoFactorActivity(int requestCode , int resultCode , @Nullable Intent intent);
         void onRequestPermissionsResultInFragmentOnlineFactor(int requestCode, String[] permissions, int[] grantResults);
@@ -57,5 +64,13 @@ public interface IHomeContract {
         void getResultSelectedImageFactor(int requestCode, int resultCode, @Nullable Intent data);
         void onRequestPermissionsResultInFragmentImageFactor(int requestCode, String[] permissions, int[] grantResults);
     }
+
+
+
+    /////////////==============================
+    public interface onRunViewFragmentSelected{
+        void onCompleteView();
+    }
+
 
 }

@@ -6,11 +6,11 @@ import com.gogCompany.factorsaz.Core.BaseView;
 public interface ClientContract {
 
     interface ClientView extends BaseView {
-
+        void getUserEmail(String userEmail);
     }
 
     interface ClientPresenter extends BasePresenter<ClientContract.ClientView> {
-
+        void goToPanelClient(String panelName);
     }
 
 }

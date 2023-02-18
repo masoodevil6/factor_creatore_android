@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".Activities.Home.Fragments.Profile.Panels.Person.PersonPanelFragment">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardView_personPanelFragment_nav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/PrimaryColor"
+        app:cardCornerRadius="0dp"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentRight="true">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            style="@style/line_horizontal_table_white_separately"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layoutDirection="rtl"
+            android:layout_margin="@dimen/marginCenterStandard">
+
+            <ImageView
+                android:id="@+id/imageView_personPanelFragment_iconBack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/icon_back_white"
+                android:layout_gravity="center"
+                android:layout_marginHorizontal="@dimen/marginCenterStandard"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="40dp"
+                android:layout_margin="@dimen/marginCenterStandard"
+                style="@style/text_white_large"
+                android:gravity="center"
+                android:layout_gravity="center"
+                android:text="@string/btnPersonPanel"/>
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+
+
+    <FrameLayout
+        android:id="@+id/frameLayout_personPanelFragment_layoutProgressInfo"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
+        android:layout_below="@+id/cardView_personPanelFragment_nav">
+
+        <ProgressBar
+            android:layout_centerVertical="true"
+            android:layout_centerHorizontal="true"
+            android:gravity="center_horizontal|center_vertical"
+            style="?android:attr/progressBarStyleInverse"
+            android:layout_gravity="center_vertical|center_horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+    </FrameLayout>
+
+
+    <ScrollView
+        android:id="@+id/scrollView_personPanelFragment_layoutInfoClient"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
+        android:layout_below="@+id/cardView_personPanelFragment_nav">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:strokeColor="@color/black"
+                app:strokeWidth="2dp"
+                app:cardCornerRadius="0dp"
+                android:layout_margin="@dimen/marginCenterStandard">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_margin="@dimen/marginCenterStandard">
+
+                    <TextView
+                        style="@style/text_white_medium"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/marginCenterStandard"
+                        android:background="@color/PrimaryColor"
+                        android:gravity="center_horizontal"
+                        android:text="@string/textView_personPanelFragment_titlePerson"
+                        android:textAlignment="center" />
+
+
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/grey_500"
+                        android:paddingLeft="@dimen/marginSurroundingStandard"
+                        android:paddingTop="@dimen/marginCenterStandard"
+                        android:paddingRight="@dimen/marginSurroundingStandard"
+                        android:text="@string/textView_personPanelFragment_titlePerson"
+                        android:textColor="@color/white" />
+
+                    <EditText
+                        android:id="@+id/editText_personPanelFragment_clientName"
+                        android:textColor="@color/black"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/textView_personPanelFragment_titlePerson" />
+
+
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/grey_500"
+                        android:paddingLeft="@dimen/marginSurroundingStandard"
+                        android:paddingTop="@dimen/marginCenterStandard"
+                        android:paddingRight="@dimen/marginSurroundingStandard"
+                        android:text="@string/textView_personPanelFragment_titlePersonFamily"
+                        android:textColor="@color/white" />
+
+                    <EditText
+                        android:id="@+id/editText_personPanelFragment_clientFamily"
+                        android:textColor="@color/black"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/textView_personPanelFragment_titlePersonFamily" />
+
+
+
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_margin="@dimen/marginCenterStandard">
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"/>
+
+                        <include
+                            android:id="@+id/layout_personPanelFragment_layoutBtnSubmitClient"
+                            layout="@layout/custom_layout_button_submit"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</RelativeLayout>
