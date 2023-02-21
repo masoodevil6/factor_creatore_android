@@ -18,15 +18,28 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
     PopUpWindowMassage _popUpWindowMassage;
     ButtonSubmitData _buttonSubmitDataClient;
 
+    ButtonSubmitData _buttonSubmitDataPhone;
+    ButtonSubmitData _buttonSubmitDataCodePhone;
+
+    ButtonSubmitData _buttonSubmitDataEmail;
+    ButtonSubmitData _buttonSubmitDataCodeEmail;
+
     Context _context;
     Activity _activity;
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
-    public PersonPanelPresenter(Context context , Activity activity , View layoutBtnSubmitClient) {
+    public PersonPanelPresenter(Context context , Activity activity , View layoutBtnSubmitClient ,
+                                View layoutBtnSubmitPhone ,View layoutBtnSubmitCodePhone ,
+                                View layoutBtnSubmitEmail ,View layoutBtnSubmitCodeEmail) {
         super(context);
         _context = context;
         _activity = activity;
 
         _popUpWindowMassage = new PopUpWindowMassage(_context);
+
+
+        ///// =================================
+        /// submit info client
+        ///// =================================
         _buttonSubmitDataClient = new ButtonSubmitData(
                 layoutBtnSubmitClient,
                 context.getString(R.string.button_personPanelFragment_btnSubmitClient),
@@ -36,7 +49,59 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
                         _view.readyForGetInfoClient();
                     }
                 });
+
+
+
+        ///// =================================
+        /// submit verify phone
+        ///// =================================
+        _buttonSubmitDataPhone = new ButtonSubmitData(
+                layoutBtnSubmitPhone,
+                context.getString(R.string.button_personPanelFragment_btnSubmitPhone),
+                new ButtonSubmitData.OnClickButtonSubmit() {
+                    @Override
+                    public void onclick() {
+                        _view.readyForGetInputClientPhone();
+                    }
+                });
+
+        _buttonSubmitDataCodePhone = new ButtonSubmitData(
+                layoutBtnSubmitCodePhone,
+                context.getString(R.string.button_personPanelFragment_btnSubmitCode),
+                new ButtonSubmitData.OnClickButtonSubmit() {
+                    @Override
+                    public void onclick() {
+                        _view.readyForGetCodeClientPhone();
+                    }
+                });
+
+
+
+        ///// =================================
+        /// submit verify email
+        ///// =================================
+        _buttonSubmitDataEmail = new ButtonSubmitData(
+                layoutBtnSubmitEmail,
+                context.getString(R.string.button_personPanelFragment_btnSubmitEmail),
+                new ButtonSubmitData.OnClickButtonSubmit() {
+                    @Override
+                    public void onclick() {
+                        _view.readyForGetInputClientEmail();
+                    }
+                });
+
+        _buttonSubmitDataCodeEmail = new ButtonSubmitData(
+                layoutBtnSubmitCodeEmail,
+                context.getString(R.string.button_personPanelFragment_btnSubmitCode),
+                new ButtonSubmitData.OnClickButtonSubmit() {
+                    @Override
+                    public void onclick() {
+                        _view.readyForGetCodeClientEmail();
+                    }
+                });
     }
+
+
 
     @Override
     public void onAttach(IPersonPanelContract.PersonPanelView view) {
@@ -51,6 +116,8 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
             @Override
             public void onGetInfo(PersonInfo personInfo) {
                 _view.getInfoClient(personInfo.getClientName() , personInfo.getClientFamily());
+                checkStatusPhoneClient(personInfo.getClientPhone());
+                checkStatusEmailClient(personInfo.getClientEmail());
                 _view.endLoadingInfoClient();
             }
 
@@ -85,8 +152,145 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
                 }
             }
         });
+    }
+
+
+
+
+
+    private void checkStatusPhoneClient(String clientPhone){
+        if (clientPhone == null || clientPhone.equals("")){
+            _view.showLayoutFormVerifyPhone();
+        }
+        else {
+            _view.showLayoutSuccessVerifyPhone(clientPhone);
+        }
+    }
+
+
+    @Override
+    public void setInputClientPhone(String clientPhone) {
+        _buttonSubmitDataPhone.showProgress();
+        setOnSetClientPhone(clientPhone, new OnSetClientPhone() {
+            @Override
+            public void onGetSuccess() {
+                _buttonSubmitDataPhone.showButton();
+                _view.showLayoutFormCodeSubmitPhoneClient();
+            }
+
+            @Override
+            public void onError(String errorMsg, boolean Unauthenticated) {
+                _popUpWindowMassage.showMassage(errorMsg);
+                _buttonSubmitDataPhone.showButton();
+                if (Unauthenticated){
+                    _view.clientIsUnauthenticatedApp();
+                }
+            }
+        });
+    }
+
+
+    @Override
+    public void setCodeClientPhone(String codePhone) {
+        _buttonSubmitDataCodeEmail.showProgress();
+
+        setOnSetClientPhoneCode(codePhone, new OnSetClientPhoneCode() {
+            @Override
+            public void onGetSuccess(String phone, String msg) {
+                _buttonSubmitDataCodeEmail.showButton();
+                _popUpWindowMassage.showMassage(msg);
+                backFromLayoutFormCodeSubmitPhoneClient();
+                _view.showLayoutSuccessVerifyPhone(phone);
+            }
+
+            @Override
+            public void onError(String errorMsg, boolean Unauthenticated) {
+                _popUpWindowMassage.showMassage(errorMsg);
+                _buttonSubmitDataCodeEmail.showButton();
+                if (Unauthenticated){
+                    _view.clientIsUnauthenticatedApp();
+                }
+            }
+        });
 
     }
+
+    @Override
+    public void backFromLayoutFormCodeSubmitPhoneClient() {
+        //phone = "";
+        //phoneToken = "";
+        _view.showLayoutFormSubmitPhoneClient();
+    }
+
+
+
+
+
+    private void checkStatusEmailClient(String clientEmail){
+        if (clientEmail == null || clientEmail.equals("")){
+            _view.showLayoutFormVerifyEmail();
+        }
+        else {
+            _view.showLayoutSuccessVerifyEmail(clientEmail);
+        }
+    }
+
+    @Override
+    public void setInputClientEmail(String clientEmail) {
+        _buttonSubmitDataEmail.showProgress();
+
+        setOnSetClientEmail(clientEmail, new OnSetClientEmail() {
+            @Override
+            public void onGetSuccess() {
+                _buttonSubmitDataEmail.showButton();
+                _view.showLayoutFormCodeSubmitEmailClient();
+            }
+
+            @Override
+            public void onError(String errorMsg, boolean Unauthenticated) {
+                _popUpWindowMassage.showMassage(errorMsg);
+                _buttonSubmitDataEmail.showButton();
+                if (Unauthenticated){
+                    _view.clientIsUnauthenticatedApp();
+                }
+            }
+        });
+    }
+
+    @Override
+    public void setCodeClientEmail(String codeEmail) {
+        _buttonSubmitDataCodeEmail.showProgress();
+
+        setOnSetClientEmailCode(codeEmail, new OnSetClientEmailCode() {
+            @Override
+            public void onGetSuccess(String email, String msg) {
+                _buttonSubmitDataCodeEmail.showButton();
+                _view.showLayoutFormCodeSubmitEmailClient();
+                backFromLayoutFormCodeSubmitEmailClient();
+                _view.showLayoutSuccessVerifyEmail(email);
+            }
+
+            @Override
+            public void onError(String errorMsg, boolean Unauthenticated) {
+                _popUpWindowMassage.showMassage(errorMsg);
+                _buttonSubmitDataCodeEmail.showButton();
+                if (Unauthenticated){
+                    _view.clientIsUnauthenticatedApp();
+                }
+            }
+        });
+    }
+
+    @Override
+    public void backFromLayoutFormCodeSubmitEmailClient() {
+        //email = "";
+        //emailToken = "";
+        _view.showLayoutFormSubmitEmailClient();
+    }
+
+
+
+
 
     @Override
     public void onDetach() {

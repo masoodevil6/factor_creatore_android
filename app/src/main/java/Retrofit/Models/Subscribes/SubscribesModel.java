@@ -40,12 +40,12 @@ public class SubscribesModel {
     private String TotalPriceText;
 
     @SerializedName("time_set")
-    private long TimeStart;
+    private String TimeStart;
     @SerializedName("time_set_text")
     private String TimeSetText;
 
     @SerializedName("time_end")
-    private long TimeEnd;
+    private String TimeEnd;
     @SerializedName("time_end_text")
     private String TimeEndText;
 
@@ -163,11 +163,11 @@ public class SubscribesModel {
         TotalPriceText = totalPriceText;
     }
 
-    public long getTimeStart() {
+    public String getTimeStart() {
         return TimeStart;
     }
 
-    public void setTimeStart(long timeStart) {
+    public void setTimeStart(String timeStart) {
         TimeStart = timeStart;
     }
 
@@ -179,11 +179,11 @@ public class SubscribesModel {
         TimeSetText = timeSetText;
     }
 
-    public long getTimeEnd() {
+    public String getTimeEnd() {
         return TimeEnd;
     }
 
-    public void setTimeEnd(long timeEnd) {
+    public void setTimeEnd(String timeEnd) {
         TimeEnd = timeEnd;
     }
 
@@ -241,7 +241,7 @@ public class SubscribesModel {
     }
 
     public double getPercentActive() {
-        return Math.floor((getNowToEnd() / getStartToEnd()) * 100);
+        return Math.floor((getNowToEnd()* 100 / getStartToEnd()) );
     }
 
     public String getUrlSubscribeWithSlug()

@@ -10,6 +10,12 @@ public class PersonInfo {
     @SerializedName("family")
     private String clientFamily;
 
+    @SerializedName("mobile")
+    private String clientPhone;
+
+    @SerializedName("email")
+    private String clientEmail;
+
     public String getClientName() {
         return clientName;
     }
@@ -24,5 +30,21 @@ public class PersonInfo {
 
     public void setClientFamily(String clientFamily) {
         this.clientFamily = clientFamily;
+    }
+
+    public String getClientPhone() {
+        return clientPhone;
+    }
+
+    public void setClientPhone(String clientPhone) {
+        this.clientPhone = clientPhone;
+    }
+
+    public String getClientEmail() {
+        return clientEmail;
+    }
+
+    public void setClientEmail(String clientEmail) {
+        this.clientEmail = clientEmail;
     }
 }

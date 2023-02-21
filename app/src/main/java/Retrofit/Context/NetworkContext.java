@@ -54,20 +54,20 @@ public class NetworkContext {
         return _apiPublicRequest;
     }
 
-    public static IApiSubscribeRequest ApiClientRequest(Context context){
-        if (_apiSubscribeRequest == null)
-        {
-            _apiSubscribeRequest = getRetrofit(context).create(IApiSubscribeRequest.class);
-        }
-        return _apiSubscribeRequest;
-    }
-
-    public static IApiClientRequest ApiSubscribeRequest(Context context){
+    public static IApiClientRequest ApiClientRequest(Context context){
         if (_apiClientRequest == null)
         {
             _apiClientRequest = getRetrofit(context).create(IApiClientRequest.class);
         }
         return _apiClientRequest;
+    }
+
+    public static IApiSubscribeRequest ApiSubscribeRequest(Context context){
+        if (_apiSubscribeRequest == null)
+        {
+            _apiSubscribeRequest = getRetrofit(context).create(IApiSubscribeRequest.class);
+        }
+        return _apiSubscribeRequest;
     }
 
 

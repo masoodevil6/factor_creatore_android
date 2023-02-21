@@ -11,7 +11,6 @@ import retrofit2.http.POST;
 
 public interface IApiSubscribeRequest {
 
-    @FormUrlEncoded
     @POST("user/subscribes/actives")
     Call<List<SubscribesModel>> ListSubscribesActive();
 

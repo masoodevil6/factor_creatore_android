@@ -12,7 +12,7 @@ android {
         targetSdkVersion 31
         versionCode 1
         versionName "1.0.0"
-
+        multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -35,6 +35,8 @@ ext {
     persian_date_version = '4.2.1'
     cardview_version = '1.0.0'
     recyclerview_version = '1.2.1'
+    eazegraph = '1.2.5l@aar'
+    nineoldandroids = '2.4.0'
 }
 
 dependencies {
@@ -59,6 +61,9 @@ dependencies {
 
     implementation "androidx.cardview:cardview:$cardview_version"
     implementation "androidx.recyclerview:recyclerview:$recyclerview_version"
+
+    implementation "com.github.blackfizz:eazegraph:$eazegraph"
+    implementation "com.nineoldandroids:library:$nineoldandroids"
 
     testImplementation 'junit:junit:4.+'
     androidTestImplementation 'androidx.test.ext:junit:1.1.1'

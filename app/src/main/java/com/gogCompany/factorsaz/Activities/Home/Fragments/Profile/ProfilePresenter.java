@@ -12,6 +12,7 @@ import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Login.Register
 
 
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Person.PersonPanelFragment;
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Subscribe.SubscribePanelFragment;
 import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
 import com.gogCompany.factorsaz.R;
 
@@ -210,9 +211,13 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
     }
 
     private void preparationSubscribePanelFragment(){
-        //// ========
-
-        //_publicCodeFragmentManager.commitFragment(- , Variables.BACK_STACK_SUBSCRIBE_PANEL_FRAGMENT);
+        SubscribePanelFragment subscribePanelFragment = new SubscribePanelFragment(new SubscribePanelFragment.OnGetFunc() {
+            @Override
+            public void clientIsUnauthenticatedApp() {
+                _view.clientIsUnauthenticatedApp();
+            }
+        });
+        _publicCodeFragmentManager.commitFragment(subscribePanelFragment , Variables.BACK_STACK_SUBSCRIBE_PANEL_FRAGMENT);
         _statusFragmentGroup = 1;
     }
 

@@ -52,6 +52,7 @@
     <string name="Errors_getErrorNotSelectedActiveForm"> کاربری گرامی، شما اشتراک مربوط به فرم انتخاب شده را ندارید </string>
     <string name="Errors_getErrorNotSelectedForm"> کاربری گرامی، برای ادامه باید فرم فاکتور خود را انتخاب نمایید </string>
     <string name="Errors_notNotLoginForCreateFactor"> کاربری گرامی، برای استخراج فاکتور،  باید وارد حساب کاربری خود را شوید  </string>
+    <string name="Errors_notNotValidFormatInput"> فرمت ارسال شده صحیح نمی باشد  </string>
 
     <!--==========================================================================================-->
     <!-- Messages -->
@@ -99,13 +100,36 @@
     <string name="textView_homeActivity_btnChooseImageMohrFactor"> انتخاب تصویر مهر </string>
 
 
+
     <string name="textView_homeActivity_tabProfile"> پروفایل </string>
     <string name="textView_clientProfileFragment_textWelcome"> خوش آمدید </string>
+
+
+
 
     <string name="textView_personPanelFragment_titlePerson"> اطلاعات کاربری </string>
     <string name="textView_personPanelFragment_titlePersonName"> نام کوچک  </string>
     <string name="textView_personPanelFragment_titlePersonFamily"> نام خانوادگی  </string>
     <string name="button_personPanelFragment_btnSubmitClient"> ثبت  </string>
+
+    <string name="textView_personPanelFragment_titlePersonCode"> کد دریافتی  </string>
+    <string name="button_personPanelFragment_btnSubmitCode"> بررسی و اعمال کد  </string>
+
+    <string name="textView_personPanelFragment_titlePersonVerifyPhoneSuccess"> شماره موبایل تایید شده  </string>
+    <string name="textView_personPanelFragment_titlePersonVerifyPhone"> تایید شماره موبایل  </string>
+    <string name="textView_personPanelFragment_titlePersonPhone"> شماره موبایل  </string>
+    <string name="button_personPanelFragment_btnSubmitPhone"> ثبت موبایل  </string>
+
+    <string name="textView_personPanelFragment_titlePersonVerifyEmailSuccess"> آدرس ایمیل تایید شده  </string>
+    <string name="textView_personPanelFragment_titlePersonVerifyEmail"> تایید آدرس ایمیل  </string>
+    <string name="textView_personPanelFragment_titlePersonEmail"> آدرس ایمیل  </string>
+    <string name="button_personPanelFragment_btnSubmitEmail"> ثبت ایمیل  </string>
+
+
+
+    <string name="button_SubscribePanelFragment_partPeriod"> باقی مانده  </string>
+    <string name="button_SubscribePanelFragment_totalPeriod"> کل دوره  </string>
+    <string name="button_SubscribePanelFragment_titleNotExistSubscribe"> کاربر گرامی در حال حاضر اشتراک فعالی ندارید. می توایند با رفتن به بخش "اشتراک ها"، اقدام به فعال سازی نمایید … </string>
 
 
     <!--==========================================================================================-->
