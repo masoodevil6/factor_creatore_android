@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item  android:id="@+id/menu_public_btnAddComment"
+        android:title="@string/btnAddComment"
+        android:icon="@drawable/icon_add_white"
+        app:showAsAction="always"/>
+
+    <item  android:id="@+id/menu_public_btnHome"
+        android:title="@string/btnHome"
+        android:icon="@drawable/icon_home_white"
+        app:showAsAction="always"/>
+
+    <item  android:id="@+id/menu_public_btnBack"
+        android:title="@string/btnBack"
+        android:icon="@drawable/drawable_rotate_btn_back_white"
+        app:showAsAction="always"/>
+
+</menu>

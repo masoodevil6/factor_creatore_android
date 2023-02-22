@@ -1,0 +1,129 @@
+package com.gogCompany.factorsaz.Activities.Comments.List;
+
+import android.app.Activity;
+import android.content.Context;
+import android.os.Build;
+import android.view.View;
+
+import androidx.annotation.RequiresApi;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
+import com.gogCompany.factorsaz.Publics.Interfaces.IOnCompleteResponse;
+import com.gogCompany.factorsaz.Publics.Views.CrazyLoading;
+import com.gogCompany.factorsaz.Publics.Views.IPublicCallBackResponse;
+import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
+import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemComment;
+
+import java.util.List;
+
+import Public.Helpers;
+import Retrofit.Models.Comments.ResultLikeOrDislikeComment;
+
+public class ListCommentPresenter extends ListCommentModel implements IListCommentContract.ListCommentPresenter{
+
+    PopUpWindowMassage _popUpWindowMassage;
+    IntentBetweenActivity _intentBetweenActivity;
+    CrazyLoading<RecyclerViewItemComment> crazyLoading;
+
+    Context _context;
+    Activity _activity;
+    View _checkNet;
+    RecyclerView _recyclerView;
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+    public ListCommentPresenter(Context context , Activity activity ,View checkNet ,  RecyclerView recyclerView) {
+        super(context);
+        _context = context;
+        _activity = activity;
+        _checkNet = checkNet;
+        _recyclerView = recyclerView;
+
+        _intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
+        _popUpWindowMassage = new PopUpWindowMassage(_context);
+    }
+
+    @Override
+    public void onAttach(IListCommentContract.ListCommentView view) {
+        _view = view;
+
+        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
+        crazyLoading = new CrazyLoading<RecyclerViewItemComment>(_context , _checkNet, _recyclerView , linearLayoutManager ,
+                new CrazyLoading.OnGetStatusLoading<RecyclerViewItemComment>() {
+                    @Override
+                    public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
+                        setOnGetComments(page , publicCallBackResponse);
+                    }
+
+                    @Override
+                    public RecyclerViewItemComment onReadyRecyclerViewItem(List data) {
+                        return readyRecyclerViewItemComment(data);
+                    }
+
+                    @Override
+                    public void onGetError(String msgError) {
+                        _popUpWindowMassage.showMassage(msgError);
+                    }
+                });
+    }
+
+    private RecyclerViewItemComment readyRecyclerViewItemComment(List listComments) {
+        return new RecyclerViewItemComment(_context, listComments, new RecyclerViewItemComment.OnClickItemComment() {
+            @Override
+            public void onClickLike(long commentId, IOnCompleteResponse<ResultLikeOrDislikeComment> response) {
+               setLikeOrDislikeComment(commentId , 1 , response);
+            }
+
+            @Override
+            public void onClickDislike(long commentId, IOnCompleteResponse<ResultLikeOrDislikeComment> response) {
+                setLikeOrDislikeComment(commentId , -1 , response);
+            }
+        });
+    }
+
+    private void setLikeOrDislikeComment(long commentId , int likeOrDislike , IOnCompleteResponse<ResultLikeOrDislikeComment> response){
+
+        setOnSetLikeOrDislikeComment(commentId, likeOrDislike, new OnSetLikeOrDislikeComment() {
+            @Override
+            public void onResult(ResultLikeOrDislikeComment result) {
+                response.onGetResponse(result);
+            }
+
+            @Override
+            public void onError(String errorMsg, boolean Unauthenticated) {
+                if (Unauthenticated){
+                    _popUpWindowMassage.showMassage(Helpers.getUnauthenticatedResponse(_context));
+                }
+                else {
+                    _popUpWindowMassage.showMassage(errorMsg);
+                }
+            }
+        });
+
+    }
+
+
+
+    @Override
+    public void goToHome() {
+        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+    }
+
+    @Override
+    public void goToAddCommentActivity() {
+        if (checkLoginClient()){
+            _intentBetweenActivity.goToAddCommentActivity();
+        }
+        else {
+            _intentBetweenActivity.goToHomeActivityInLoginFragment(Helpers.getUnauthenticatedResponse(_context));
+        }
+    }
+
+    @Override
+    public void onDetach() {
+        _view = null;
+    }
+
+
+
+}

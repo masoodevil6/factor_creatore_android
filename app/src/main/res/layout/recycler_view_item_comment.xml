@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_margin="@dimen/marginCenterStandard"
+    app:cardCornerRadius="5dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/white">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@color/PrimaryColor"
+            android:paddingHorizontal="@dimen/marginCenterStandard">
+
+            <TextView
+                android:id="@+id/textView_recyclerViewItemComment_textClientNameComment"
+                style="@style/text_white_medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="right"
+                tools:text="نام کاربر"/>
+
+            <TextView
+                android:id="@+id/textView_recyclerViewItemComment_textDateComment"
+                style="@style/text_white_medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="right"
+                tools:text="نام کاربر"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/white"
+                android:layout_marginHorizontal="@dimen/marginCenterStandard"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layoutDirection="ltr"
+                android:layout_marginVertical="@dimen/marginCenterStandard">
+
+                <ImageView
+                    android:id="@+id/imageView_recyclerViewItemComment_iconDislikeComment"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="30dp"
+                    android:src="@drawable/icon_dislike_off_comment_white"
+                    android:layout_marginVertical="@dimen/marginCenterStandard"
+                    android:layout_marginHorizontal="@dimen/marginSurroundingStandard"/>
+
+                <TextView
+                    android:id="@+id/textView_recyclerViewItemComment_textNumLikeComment"
+                    style="@style/text_white_x_large"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_gravity="center"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    tools:text="+1"/>
+
+                <ImageView
+                    android:id="@+id/imageView_recyclerViewItemComment_iconLikeComment"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="30dp"
+                    android:src="@drawable/icon_like_off_comment_white"
+                    android:layout_marginVertical="@dimen/marginCenterStandard"
+                    android:layout_marginHorizontal="@dimen/marginSurroundingStandard"/>
+
+            </LinearLayout>
+
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/textView_recyclerViewItemComment_textBodyComment"
+            style="@style/text_black_medium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="right"
+            tools:text="متن نظر"
+            android:layout_marginVertical="@dimen/marginCenterStandard"/>
+
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardView_recyclerViewItemComment_layoutAnswer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+            android:layout_marginBottom="@dimen/marginCenterStandard"
+            app:cardCornerRadius="5dp"
+            app:strokeColor="@color/PrimaryColor"
+            app:strokeWidth="2dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@color/white">
+
+                <TextView
+                    style="@style/text_white_medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="right"
+                    android:text="@string/textView_listCommentActivity_titleAnswer"
+                    android:padding="@dimen/marginCenterStandard"
+                    android:background="@color/PrimaryColor"/>
+
+                <TextView
+                    android:id="@+id/textView_recyclerViewItemComment_textAnswerBodyComment"
+                    style="@style/text_black_medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="right"
+                    tools:text="متن پاسخ"
+                    android:layout_margin="@dimen/marginCenterStandard"/>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

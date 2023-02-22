@@ -8,7 +8,7 @@
         app:showAsAction="always"/>
 
     <item  android:id="@+id/menu_public_btnBack"
-        android:title="@string/btnLoginClient"
+        android:title="@string/btnBack"
         android:icon="@drawable/drawable_rotate_btn_back_white"
         app:showAsAction="always"/>
 

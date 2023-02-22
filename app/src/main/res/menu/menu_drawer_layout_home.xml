@@ -39,6 +39,11 @@
                     android:icon="@drawable/icon_form_black"
                     android:title="@string/btnGoToListForms" />
 
+                <item
+                    android:id="@+id/menu_drawer_goToCommentActivity"
+                    android:icon="@drawable/icon_command_black"
+                    android:title="@string/btnGoToListComments" />
+
             </menu>
         </item>
     </group>

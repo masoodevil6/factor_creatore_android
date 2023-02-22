@@ -53,7 +53,7 @@ public class ListSubscribePresenter extends ListSubscribeModel implements IListS
             }
 
             @Override
-            public RecyclerViewItemSubscribe onReadyRecyclerViewItemSubscribe(List data) {
+            public RecyclerViewItemSubscribe onReadyRecyclerViewItem(List data) {
                 return readyRecyclerViewItemSubscribe(data);
             }
 

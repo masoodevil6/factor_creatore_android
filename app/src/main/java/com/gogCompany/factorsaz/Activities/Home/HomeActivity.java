@@ -269,6 +269,10 @@ public class HomeActivity extends AppCompatActivity
                 _homePresenter.goToListFormsActivity();
                 break;
 
+            case R.id.menu_drawer_goToCommentActivity:
+                _homePresenter.goToListCommentsActivity();
+                break;
+
             case R.id.menu_drawer_goToLoginClient:
                 _homePresenter.goToLoginActivity();
                 break;

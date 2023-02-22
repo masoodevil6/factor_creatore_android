@@ -36,6 +36,7 @@ public interface IHomeContract {
         void goToListUnitsActivity();
         void goToListStoresActivity();
         void goToListFormsActivity();
+        void goToListCommentsActivity();
 
         void goToAboutUs();
         void goToSite();

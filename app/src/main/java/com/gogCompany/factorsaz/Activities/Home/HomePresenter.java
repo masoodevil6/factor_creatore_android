@@ -79,6 +79,11 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     }
 
     @Override
+    public void goToListCommentsActivity() {
+        _intentBetweenActivity.goToListCommentActivity();
+    }
+
+    @Override
     public void goToAboutUs() {
         _intentBetweenActivity.goToAboutUsActivity();
     }

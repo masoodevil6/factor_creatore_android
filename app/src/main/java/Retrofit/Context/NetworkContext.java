@@ -3,6 +3,7 @@ package Retrofit.Context;
 import android.content.Context;
 
 import Retrofit.APIs.IApiClientRequest;
+import Retrofit.APIs.IApiCommentRequest;
 import Retrofit.APIs.IApiFactorRequest;
 import Retrofit.APIs.IApiFormRequest;
 import Retrofit.APIs.IApiLoginRequest;
@@ -20,6 +21,7 @@ public class NetworkContext {
     private static IApiPublicRequest _apiPublicRequest;
     private static IApiClientRequest _apiClientRequest;
     private static IApiSubscribeRequest _apiSubscribeRequest;
+    private static IApiCommentRequest _apiCommentRequest;
 
 
     public static IApiFactorRequest ApiFactorRequest(Context context){
@@ -68,6 +70,14 @@ public class NetworkContext {
             _apiSubscribeRequest = getRetrofit(context).create(IApiSubscribeRequest.class);
         }
         return _apiSubscribeRequest;
+    }
+
+    public static IApiCommentRequest ApiCommentRequest(Context context){
+        if (_apiCommentRequest == null)
+        {
+            _apiCommentRequest = getRetrofit(context).create(IApiCommentRequest.class);
+        }
+        return _apiCommentRequest;
     }
 
 

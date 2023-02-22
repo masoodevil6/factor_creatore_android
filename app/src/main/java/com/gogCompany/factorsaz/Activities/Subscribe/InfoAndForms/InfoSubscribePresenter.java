@@ -96,7 +96,7 @@ public class InfoSubscribePresenter extends InfoSubscribeModel implements IInfoS
             }
 
             @Override
-            public RecyclerViewItemForm onReadyRecyclerViewItemSubscribe(List data) {
+            public RecyclerViewItemForm onReadyRecyclerViewItem(List data) {
                 return readyRecyclerViewItemForm(data);
             }
 

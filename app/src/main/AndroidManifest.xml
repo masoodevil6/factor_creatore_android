@@ -18,7 +18,8 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FactorSaz"
         android:usesCleartextTraffic="true">
-
+        <activity android:name=".Activities.Comments.Add.AddCommentActivity"></activity>
+        <activity android:name=".Activities.Comments.List.ListCommentActivity" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -36,8 +37,9 @@
             android:exported="false"
             tools:ignore="Instantiatable" />
 
-        <activity android:name=".Activities.AboutUs.AboutUsActivity"
-            android:noHistory="true"/>
+        <activity
+            android:name=".Activities.AboutUs.AboutUsActivity"
+            android:noHistory="true" />
         <activity
             android:name=".Activities.Subscribe.payment.PaymentSubscribeActivity"
             android:noHistory="true" />

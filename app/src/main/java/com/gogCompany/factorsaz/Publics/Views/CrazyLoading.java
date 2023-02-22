@@ -82,7 +82,7 @@ public class CrazyLoading<T extends RecyclerView.Adapter<RecyclerView.ViewHolder
             public void onGetData(List data, boolean existNextPage) {
                 if (isForStart){
                     _data = data;
-                    _recyclerAdapter = _onGetStatusLoading.onReadyRecyclerViewItemSubscribe(_data);
+                    _recyclerAdapter = _onGetStatusLoading.onReadyRecyclerViewItem(_data);
                     readyRecyclerViewList();
                 }
                 else {
@@ -131,7 +131,7 @@ public class CrazyLoading<T extends RecyclerView.Adapter<RecyclerView.ViewHolder
     //// ===============================================
     public interface OnGetStatusLoading<T>{
         void onGetDataResponse(int page , IPublicCallBackResponse publicCallBackResponse);
-        T onReadyRecyclerViewItemSubscribe(List data);
+        T onReadyRecyclerViewItem(List data);
         void onGetError(String msgError);
     }
 }

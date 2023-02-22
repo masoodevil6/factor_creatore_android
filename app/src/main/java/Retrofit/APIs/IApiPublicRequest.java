@@ -4,6 +4,7 @@ import java.util.List;
 
 import Retrofit.Models.AboutUs.AboutUsModel;
 import Retrofit.Models.CategoryAndForm.Forms.FormModel;
+import Retrofit.Models.Comments.CommentModel;
 import Retrofit.Models.ListResultRequestModel;
 import Retrofit.Models.Subscribes.SubscribesModel;
 import retrofit2.Call;
@@ -29,5 +30,8 @@ public interface IApiPublicRequest {
 
     @GET("forms-selected")
     Call<List<FormModel>> FormsSelected();
+
+    @POST("comments")
+    Call<ListResultRequestModel<CommentModel>> Comments(@Query("page") int page);
 
 }

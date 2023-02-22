@@ -14,6 +14,8 @@ import androidx.annotation.RequiresApi;
 import androidx.core.content.FileProvider;
 
 import com.gogCompany.factorsaz.Activities.AboutUs.AboutUsActivity;
+import com.gogCompany.factorsaz.Activities.Comments.Add.AddCommentActivity;
+import com.gogCompany.factorsaz.Activities.Comments.List.ListCommentActivity;
 import com.gogCompany.factorsaz.Activities.Export.ExportActivity;
 import com.gogCompany.factorsaz.Activities.Home.HomeActivity;
 import com.gogCompany.factorsaz.Activities.InfoFactor.InfoFactorActivity;
@@ -220,6 +222,21 @@ public class IntentBetweenActivity {
         intent.putExtra("subscribeSlug" ,  subscribeSlug);
         goToActivity(intent);
     }
+
+
+
+
+    public void goToListCommentActivity(){
+        Intent intent = new Intent(context , ListCommentActivity.class);
+        goToActivity(intent);
+    }
+
+    public void goToAddCommentActivity(){
+        Intent intent = new Intent(context , AddCommentActivity.class);
+        goToActivity(intent);
+    }
+
+
 
 
 
