@@ -363,4 +363,12 @@
     <string name="textView_listCommentActivity_titlePage"> نظرات </string>
     <string name="textView_listCommentActivity_titleAnswer"> پاسخ </string>
 
+    <!--==========================================================================================-->
+    <!-- Add Comment activity -->
+    <!--==========================================================================================-->
+    <string name="textView_addCommentActivity_titlePage"> ثبت نظر </string>
+    <string name="textView_addCommentActivity_titleTopSendMessage"> ارسال نظر جدید توسط: </string>
+    <string name="textView_addCommentActivity_titleCommentBody"> متن نظر </string>
+    <string name="button_addCommentActivity_btnSendComment"> ثبت نظر </string>
+
 </resources>

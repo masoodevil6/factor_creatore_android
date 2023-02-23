@@ -9,6 +9,10 @@ import retrofit2.http.POST;
 
 public interface IApiClientRequest {
 
+    @POST("user/person/full-name")
+    Call<String> getFullNameClient();
+
+
     @POST("user/person/info")
     Call<PersonInfo> getUserInfo();
 

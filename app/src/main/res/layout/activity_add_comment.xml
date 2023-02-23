@@ -1,9 +1,124 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".Activities.Comments.Add.AddCommentActivity">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar_addCommentActivity"
+        android:background="@color/PrimaryColor"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_scrollFlags="enterAlways"
+        android:layoutDirection="ltr"
+        app:menu="@menu/menu_public_layout_with_back_and_title"/>
+
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardView_addCommentActivity_layoutSendComment"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/toolbar_addCommentActivity"
+        android:layout_margin="@dimen/marginCenterStandard">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@color/PrimaryColor"
+                android:paddingHorizontal="@dimen/marginCenterStandard">
+
+                <TextView
+                    style="@style/text_white_x_large"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textStyle="bold"
+                    android:gravity="right"
+                    android:text="@string/textView_addCommentActivity_titleTopSendMessage"/>
+
+                <TextView
+                    android:id="@+id/textView_addCommentActivity_textClientName"
+                    style="@style/text_white_large"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    tools:text="نام کاربر"
+                    android:layout_marginBottom="@dimen/marginCenterStandard"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_margin="@dimen/marginCenterStandard">
+
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/grey_500"
+                    android:paddingLeft="@dimen/marginSurroundingStandard"
+                    android:paddingTop="@dimen/marginCenterStandard"
+                    android:paddingRight="@dimen/marginSurroundingStandard"
+                    android:text="@string/textView_addCommentActivity_titleCommentBody"
+                    android:textColor="@color/white" />
+
+                <EditText
+                    android:id="@+id/editText_addCommentActivity_commentBody"
+                    android:textColor="@color/black"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minLines="3"
+                    android:hint="@string/textView_addCommentActivity_titleCommentBody" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layoutDirection="rtl"
+                    android:orientation="horizontal"
+                    android:layout_margin="@dimen/marginCenterStandard">
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="0dp"/>
+
+                    <include
+                        android:id="@+id/layout_addCommentActivity_layoutBtnSubmitComment"
+                        layout="@layout/custom_layout_button_submit"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+
+    <include
+        android:id="@+id/layout_addCommentActivity_checkNet"
+        layout="@layout/custom_layout_loading_data"
+        android:layout_width="match_parent"
+        android:translationZ="2dp"
+        android:layout_height="match_parent"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentBottom="true"
+        android:layout_below="@+id/toolbar_listSubscribeActivity"/>
+
+
+</RelativeLayout>

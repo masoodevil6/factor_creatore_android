@@ -12,4 +12,8 @@ public interface IApiCommentRequest {
     @POST("user/comments/like-or-dislike-comment")
     Call<ResultLikeOrDislikeComment> likeOrDislikeComment(@Field("commentId") long commentId , @Field("likeOrDislike") int likeOrDislike);
 
+    @FormUrlEncoded
+    @POST("user/comments/send")
+    Call<String> sendComment(@Field("body") String body);
+
 }
