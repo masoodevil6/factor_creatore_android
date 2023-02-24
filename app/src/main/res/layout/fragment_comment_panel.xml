@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".Activities.Home.Fragments.Profile.Panels.Comments.CommentPanelFragment">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardView_commentPanelFragment_nav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/PrimaryColor"
+        app:cardCornerRadius="0dp"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentRight="true">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            style="@style/line_horizontal_table_white_separately"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layoutDirection="rtl"
+            android:layout_margin="@dimen/marginCenterStandard">
+
+            <ImageView
+                android:id="@+id/imageView_commentPanelFragment_iconBack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/icon_back_white"
+                android:layout_gravity="center"
+                android:layout_marginHorizontal="@dimen/marginCenterStandard"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="40dp"
+                android:layout_margin="@dimen/marginCenterStandard"
+                style="@style/text_white_large"
+                android:gravity="center"
+                android:layout_gravity="center"
+                android:text="@string/btnCommandPanel"/>
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+
+
+    <Button
+        android:id="@+id/button_commentPanelFragment_btnGoToAddComment"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/marginCenterStandard"
+        android:layout_marginRight="@dimen/marginCenterStandard"
+        android:layout_marginBottom="@dimen/marginDoubleSurroundingStandard"
+        android:backgroundTint="@color/lightBlue_600"
+        android:drawableLeft="@drawable/icon_command_white"
+        android:text="@string/button_commentPanelFragment_btnGoToAddComment"
+        android:textColor="@color/white"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentLeft="true"/>
+
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentLeft="true"
+        android:layout_below="@+id/cardView_commentPanelFragment_nav"
+        android:layout_above="@+id/button_commentPanelFragment_btnGoToAddComment"
+        android:layout_marginHorizontal="@dimen/marginCenterStandard"
+        android:layout_marginTop="@dimen/marginCenterStandard"
+        app:strokeColor="@color/black"
+        app:strokeWidth="2dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <FrameLayout
+                android:id="@+id/frameLayout_commentPanelFragment_layoutNotExistComment"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/marginCenterStandard"
+                    android:layout_gravity="center_vertical"
+                    app:strokeWidth="2dp"
+                    app:strokeColor="@color/red_400">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layoutDirection="rtl"
+                        android:layout_margin="@dimen/marginSurroundingStandard">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/icon_error_red"/>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/button_commentPanelFragment_titleNotExistComment"
+                            style="@style/text_red_medium"
+                            android:textStyle="bold"/>
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+            </FrameLayout>
+
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView_commentPanelFragment_listComments"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentBottom="true"
+                android:layout_below="@+id/cardView_subscribePanelFragment_nav"/>
+
+
+            <include
+                android:id="@+id/layout_commentPanelFragment_checkNet"
+                layout="@layout/custom_layout_loading_data"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:translationZ="2dp"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentBottom="true"
+                android:layout_below="@+id/cardView_subscribePanelFragment_nav"/>
+
+        </RelativeLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</RelativeLayout >

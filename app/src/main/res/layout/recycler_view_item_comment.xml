@@ -89,14 +89,15 @@
             android:layout_height="wrap_content"
             android:gravity="right"
             tools:text="متن نظر"
-            android:layout_marginVertical="@dimen/marginCenterStandard"/>
+            android:layout_marginVertical="@dimen/marginCenterStandard"
+            android:layout_marginHorizontal="@dimen/marginDoubleSurroundingStandard"/>
 
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardView_recyclerViewItemComment_layoutAnswer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+            android:layout_marginHorizontal="@dimen/marginDoubleSurroundingStandard"
             android:layout_marginBottom="@dimen/marginCenterStandard"
             app:cardCornerRadius="5dp"
             app:strokeColor="@color/PrimaryColor"
@@ -124,7 +125,8 @@
                     android:layout_height="wrap_content"
                     android:gravity="right"
                     tools:text="متن پاسخ"
-                    android:layout_margin="@dimen/marginCenterStandard"/>
+                    android:layout_marginVertical="@dimen/marginCenterStandard"
+                    android:layout_marginHorizontal="@dimen/marginDoubleSurroundingStandard"/>
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

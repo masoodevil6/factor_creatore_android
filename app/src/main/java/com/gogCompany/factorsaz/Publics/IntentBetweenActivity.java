@@ -17,6 +17,8 @@ import com.gogCompany.factorsaz.Activities.AboutUs.AboutUsActivity;
 import com.gogCompany.factorsaz.Activities.Comments.Add.AddCommentActivity;
 import com.gogCompany.factorsaz.Activities.Comments.List.ListCommentActivity;
 import com.gogCompany.factorsaz.Activities.Export.ExportActivity;
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Tickets.Add.AddTicketPanelActivity;
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Tickets.Info.InfoTicketPanelActivity;
 import com.gogCompany.factorsaz.Activities.Home.HomeActivity;
 import com.gogCompany.factorsaz.Activities.InfoFactor.InfoFactorActivity;
 import com.gogCompany.factorsaz.Activities.Product.ProductActivity;
@@ -233,6 +235,28 @@ public class IntentBetweenActivity {
 
     public void goToAddCommentActivity(){
         Intent intent = new Intent(context , AddCommentActivity.class);
+        goToActivity(intent);
+    }
+
+
+
+
+
+
+    public void goToInfoTicketActivity(long ticketFolderId){
+        Intent intent = new Intent(context , InfoTicketPanelActivity.class);
+        intent.putExtra("ticketFolderId" ,  ticketFolderId);
+        goToActivity(intent);
+    }
+
+
+    public void goToAddTicketActivity(){
+        Intent intent = new Intent(context , AddTicketPanelActivity.class);
+        goToActivity(intent);
+    }
+    public void goToAddTicketActivity(long ticketFolderId){
+        Intent intent = new Intent(context , AddTicketPanelActivity.class);
+        intent.putExtra("ticketFolderId" ,  ticketFolderId);
         goToActivity(intent);
     }
 

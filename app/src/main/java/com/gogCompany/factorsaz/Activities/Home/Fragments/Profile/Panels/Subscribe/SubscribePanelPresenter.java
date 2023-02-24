@@ -46,7 +46,6 @@ public class SubscribePanelPresenter extends SubscribePanelModel implements ISub
                 getListSubscribesActive();
             }
         });
-
     }
 
     private void getListSubscribesActive() {
@@ -78,6 +77,7 @@ public class SubscribePanelPresenter extends SubscribePanelModel implements ISub
 
         _view.onGetListSubscribeActive(recyclerViewItemSubscribeActive , linearLayoutManager , existSubscribe);
     }
+
 
     @Override
     public void gotoListSubscribesActivity() {

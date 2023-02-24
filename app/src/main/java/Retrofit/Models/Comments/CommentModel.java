@@ -12,6 +12,8 @@ public class CommentModel {
     private int seen;
     @SerializedName("approved")
     private int approved;
+    @SerializedName("approved_title")
+    private String approvedTitle;
     @SerializedName("status")
     private int status;
     @SerializedName("created_at")
@@ -63,6 +65,14 @@ public class CommentModel {
 
     public void setApproved(int approved) {
         this.approved = approved;
+    }
+
+    public String getApprovedTitle() {
+        return approvedTitle;
+    }
+
+    public void setApprovedTitle(String approvedTitle) {
+        this.approvedTitle = approvedTitle;
     }
 
     public int getStatus() {

@@ -11,8 +11,10 @@ import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Login.Confirm.
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Login.Register.RegisterLoginFragment;
 
 
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Comments.CommentPanelFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Person.PersonPanelFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Subscribe.SubscribePanelFragment;
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Tickets.TicketPanelFragment;
 import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
 import com.gogCompany.factorsaz.R;
 
@@ -222,16 +224,24 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
     }
 
     private void preparationTicketPanelFragment(){
-        //// ========
-
-        //_publicCodeFragmentManager.commitFragment(- , Variables.BACK_STACK_TICKET_PANEL_FRAGMENT);
+        TicketPanelFragment ticketPanelFragment = new TicketPanelFragment(new TicketPanelFragment.OnGetFunc() {
+            @Override
+            public void clientIsUnauthenticatedApp() {
+                _view.clientIsUnauthenticatedApp();
+            }
+        });
+        _publicCodeFragmentManager.commitFragment(ticketPanelFragment , Variables.BACK_STACK_TICKET_PANEL_FRAGMENT);
         _statusFragmentGroup = 1;
     }
 
     private void preparationCommentPanelFragment(){
-        //// ========
-
-        //_publicCodeFragmentManager.commitFragment(- , Variables.BACK_STACK_COMMENT_PANEL_FRAGMENT);
+        CommentPanelFragment commentPanelFragment = new CommentPanelFragment(new CommentPanelFragment.OnGetFunc() {
+            @Override
+            public void clientIsUnauthenticatedApp() {
+                _view.clientIsUnauthenticatedApp();
+            }
+        });
+        _publicCodeFragmentManager.commitFragment(commentPanelFragment , Variables.BACK_STACK_COMMENT_PANEL_FRAGMENT);
         _statusFragmentGroup = 1;
     }
 

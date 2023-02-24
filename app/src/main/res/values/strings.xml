@@ -133,6 +133,25 @@
     <string name="button_SubscribePanelFragment_titleNotExistSubscribe"> کاربر گرامی در حال حاضر اشتراک فعالی ندارید. می توایند با رفتن به بخش "اشتراک ها"، اقدام به فعال سازی نمایید … </string>
 
 
+    <string name="button_commentPanelFragment_btnGoToAddComment"> ارسال نظر جدید  </string>
+    <string name="button_commentPanelFragment_titleNotExistComment"> کاربر گرامی در حال حاضر نظری ثبت نکرده اید، می توانید با رفتن به بخش "ارسال نظر جدید" اقدام به ثبت نظر خود نمایید … </string>
+
+
+    <string name="button_ticketPanelFragment_btnGoToAddComment"> ارسال تیکت جدید  </string>
+    <string name="textView_ticketPanelFragment_titleNotExistTicket"> کاربر گرامی در حال حاضر تیکتی ثبت نکرده اید، می توانید با رفتن به بخش "ارسال تیکت جدید" اقدام به ثبت تیکت خود نمایید … </string>
+    <string name="button_ticketPanelFragment_btnShowInfoTicket"> مشاهده </string>
+
+    <!--==========================================================================================-->
+    <!-- info Ticket activity -->
+    <!--==========================================================================================-->
+    <string name="textView_infoTicketActivity_titlePage"> اطلاعات تیکت </string>
+    <string name="button_infoTicketActivity_btnAddTicket"> ارسال تیکت </string>
+    <string name="textView_infoTicketActivity_titleAnswer"> پاسخ ها </string>
+    <string name="textView_infoTicketActivity_titleClientSend"> [شما] </string>
+    <string name="textView_infoTicketActivity_titleAdminSend"> [ادمین] </string>
+
+
+
     <!--==========================================================================================-->
     <!-- login activity -->
     <!--==========================================================================================-->
@@ -370,5 +389,8 @@
     <string name="textView_addCommentActivity_titleTopSendMessage"> ارسال نظر جدید توسط: </string>
     <string name="textView_addCommentActivity_titleCommentBody"> متن نظر </string>
     <string name="button_addCommentActivity_btnSendComment"> ثبت نظر </string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
 
 </resources>

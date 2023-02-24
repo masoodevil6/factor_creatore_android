@@ -9,6 +9,7 @@ import Retrofit.APIs.IApiFormRequest;
 import Retrofit.APIs.IApiLoginRequest;
 import Retrofit.APIs.IApiPublicRequest;
 import Retrofit.APIs.IApiSubscribeRequest;
+import Retrofit.APIs.IApiTicketRequest;
 import Room.Repositories.FactorRepository;
 import retrofit2.Retrofit;
 
@@ -22,6 +23,7 @@ public class NetworkContext {
     private static IApiClientRequest _apiClientRequest;
     private static IApiSubscribeRequest _apiSubscribeRequest;
     private static IApiCommentRequest _apiCommentRequest;
+    private static IApiTicketRequest _apiTicketRequest;
 
 
     public static IApiFactorRequest ApiFactorRequest(Context context){
@@ -78,6 +80,14 @@ public class NetworkContext {
             _apiCommentRequest = getRetrofit(context).create(IApiCommentRequest.class);
         }
         return _apiCommentRequest;
+    }
+
+    public static IApiTicketRequest ApiTicketRequest(Context context){
+        if (_apiTicketRequest == null)
+        {
+            _apiTicketRequest = getRetrofit(context).create(IApiTicketRequest.class);
+        }
+        return _apiTicketRequest;
     }
 
 

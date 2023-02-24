@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Activities.Home.Fragments.Profile.Panels.Tickets.Info.InfoTicketPanelActivity">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar_infoTicketActivity"
+        android:background="@color/PrimaryColor"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_scrollFlags="enterAlways"
+        android:layoutDirection="ltr"
+        app:menu="@menu/menu_public_layout_with_back_and_title"/>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardView_infoTicketActivity_layoutParentTicket"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="5dp"
+        android:layout_margin="@dimen/marginCenterStandard"
+        android:layout_below="@+id/toolbar_infoTicketActivity">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@color/white">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@color/PrimaryColor"
+                android:paddingHorizontal="@dimen/marginCenterStandard">
+
+                <TextView
+                    android:id="@+id/textView_infoTicketActivity_titleTicket"
+                    style="@style/text_white_medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="right"
+                    tools:text="عنوان موضوع"/>
+
+                <TextView
+                    android:id="@+id/textView_infoTicketActivity_titleCategory"
+                    style="@style/text_white_medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="right"
+                    tools:text="عنوان دسته"/>
+
+                <TextView
+                    android:id="@+id/textView_infoTicketActivity_dateTicket"
+                    style="@style/text_white_medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="right"
+                    tools:text="نام کاربر"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/white"
+                    android:layout_marginHorizontal="@dimen/marginCenterStandard"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layoutDirection="rtl"
+                    android:layout_marginVertical="@dimen/marginCenterStandard">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="match_parent"
+                        app:cardBackgroundColor="@color/white"
+                        android:layout_margin="@dimen/marginCenterStandard"
+                        app:cardCornerRadius="5dp">
+
+                        <TextView
+                            android:id="@+id/textView_infoTicketActivity_titleStatusTicket"
+                            style="@style/text_black_medium"
+                            android:layout_width="match_parent"
+                            android:layout_gravity="center"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            tools:text="تیکت بسته"/>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="40dp"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/textView_infoTicketActivity_textTicket"
+                style="@style/text_black_medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="right"
+                tools:text="متن نظر"
+                android:layout_marginVertical="@dimen/marginCenterStandard"
+                android:layout_marginHorizontal="@dimen/marginDoubleSurroundingStandard"/>
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <LinearLayout
+        android:id="@+id/linearLayout_infoTicketActivity_layoutAnswer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_below="@+id/cardView_infoTicketActivity_layoutParentTicket"
+        android:layout_above="@+id/button_infoTicketActivity_btnAddTicket"
+        android:layout_marginHorizontal="@dimen/marginDoubleSurroundingStandard"
+        android:layout_marginTop="@dimen/marginSurroundingStandard">
+
+        <TextView
+            style="@style/text_green_medium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="right"
+            android:textStyle="bold"
+            android:text="@string/textView_infoTicketActivity_titleAnswer"
+
+            android:layout_marginHorizontal="@dimen/marginDoubleSurroundingStandard"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/green_400"
+            android:layout_marginHorizontal="@dimen/marginCenterStandard"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView_infoTicketActivity_listTicket"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginRight="@dimen/marginSurroundingStandard" />
+
+    </LinearLayout>
+
+
+    <FrameLayout
+        android:id="@+id/frameLayout_infoTicketActivity_layoutNotExistAnswers"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/cardView_infoTicketActivity_layoutParentTicket"
+        android:layout_above="@+id/button_infoTicketActivity_btnAddTicket"
+        android:visibility="gone">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/marginCenterStandard"
+            android:layout_gravity="center_vertical"
+            app:strokeWidth="2dp"
+            app:strokeColor="@color/red_400">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layoutDirection="rtl"
+                android:layout_margin="@dimen/marginSurroundingStandard">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/icon_error_red"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/button_commentPanelFragment_titleNotExistComment"
+                    style="@style/text_red_medium"
+                    android:textStyle="bold"/>
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </FrameLayout>
+
+
+
+    <Button
+        android:id="@+id/button_infoTicketActivity_btnAddTicket"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/marginCenterStandard"
+        android:layout_marginRight="@dimen/marginCenterStandard"
+        android:layout_marginBottom="@dimen/marginSurroundingStandard"
+        android:backgroundTint="@color/lightBlue_600"
+        android:drawableLeft="@drawable/icon_add_white"
+        android:text="@string/button_infoTicketActivity_btnAddTicket"
+        android:textColor="@color/white"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentLeft="true"/>
+
+
+
+    <include
+        android:id="@+id/layout_infoTicketActivity_checkNet"
+        layout="@layout/custom_layout_loading_data"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:translationZ="2dp"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentBottom="true"
+        android:layout_below="@+id/toolbar_infoTicketActivity" />
+
+
+</RelativeLayout>

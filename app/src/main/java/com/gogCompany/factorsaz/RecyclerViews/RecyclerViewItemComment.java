@@ -87,8 +87,6 @@ public class RecyclerViewItemComment extends RecyclerView.Adapter<RecyclerView.V
         holder._textDateComment.setText(itemComment.getCreatedAt());
         holder._textBodyComment.setText(itemComment.getBody());
 
-
-
         setStatusLikeOrDislikeComment(holder , itemComment.getLikeOrDislike() , itemComment.getCountLike());
 
         holder._iconLikeComment.setOnClickListener(new View.OnClickListener() {
