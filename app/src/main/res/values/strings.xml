@@ -63,6 +63,7 @@
     <!-- Messages -->
     <!--==========================================================================================-->
     <string name="Messages_titleGetPermissionStorage"> کاربر گرامی، شما برای دریافت فایل ها نیاز به تایید مجوز حافظه برای ذخیره سازی هستید </string>
+    <string name="Messages_titleSendSuccessTicket"> تیکت با موفقیت ارسال گشت </string>
 
 
     <!--==========================================================================================-->
@@ -150,6 +151,14 @@
     <string name="textView_infoTicketActivity_titleClientSend"> [شما] </string>
     <string name="textView_infoTicketActivity_titleAdminSend"> [ادمین] </string>
 
+    <!--==========================================================================================-->
+    <!-- add Ticket activity -->
+    <!--==========================================================================================-->
+    <string name="textView_addTicketActivity_titlePage"> ارسال تیکت جدید </string>
+    <string name="textView_addTicketActivity_titleTicket"> عنوان تیکت </string>
+    <string name="textView_addTicketActivity_textTicket"> متن تیکت </string>
+    <string name="textView_addTicketActivity_categoryTicket"> دسته بندی </string>
+    <string name="button_addTicketActivity_btnSendTicket"> ارسال </string>
 
 
     <!--==========================================================================================-->

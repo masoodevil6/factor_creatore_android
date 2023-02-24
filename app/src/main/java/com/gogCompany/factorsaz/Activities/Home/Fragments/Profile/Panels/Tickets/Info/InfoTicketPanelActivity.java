@@ -102,6 +102,13 @@ public class InfoTicketPanelActivity extends AppCompatActivity implements IInfoT
         return  false;
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+
+        _infoTicketPanelPresenter.getDataInfoTicket();
+    }
+
 
     private void actionPage() {
         _btnAddTicket.setOnClickListener(this);

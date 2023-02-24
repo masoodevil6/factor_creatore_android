@@ -51,6 +51,7 @@ public class CommentPanelPresenter extends CommentPanelModel implements IComment
         readyDataRecyclerView();
     }
 
+    @Override
     public void readyDataRecyclerView(){
         _view.showListComments();
 

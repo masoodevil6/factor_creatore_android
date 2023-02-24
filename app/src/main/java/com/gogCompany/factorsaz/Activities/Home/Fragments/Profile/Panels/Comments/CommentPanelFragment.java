@@ -75,6 +75,13 @@ public class CommentPanelFragment extends Fragment implements ICommentPanelContr
     }
 
     @Override
+    public void onResume() {
+        super.onResume();
+
+        _commentPanelPresenter.readyDataRecyclerView();
+    }
+
+    @Override
     public void onClick(View v) {
         int itemId = v.getId();
         switch (itemId) {

@@ -17,6 +17,7 @@ public interface IInfoTicketPanelContract {
     interface InfoTicketPanelPresenter extends BasePresenter<IInfoTicketPanelContract.InfoTicketPanelView> {
         void goToHome();
         void goToAddTicket();
+        void getDataInfoTicket();
     }
 
 }

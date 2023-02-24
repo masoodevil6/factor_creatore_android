@@ -14,6 +14,7 @@ public interface ICommentPanelContract {
 
     interface CommentPanelPresenter extends BasePresenter<ICommentPanelContract.CommentPanelView> {
         void onGoToAddCommentClient();
+        void readyDataRecyclerView();
     }
 
 }

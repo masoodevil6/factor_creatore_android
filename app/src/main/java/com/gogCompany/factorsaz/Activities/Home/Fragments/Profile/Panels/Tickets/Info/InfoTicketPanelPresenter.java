@@ -53,7 +53,8 @@ public class InfoTicketPanelPresenter extends InfoTicketPanelModel implements II
         });
     }
 
-    private void getDataInfoTicket() {
+    @Override
+    public void getDataInfoTicket() {
         setOnGetInfoTicketClient(_ticketFolderId, new OnGetInfoTicketClient() {
             @Override
             public void onGetInfoTicket(InfoTicketModel infoTicket) {
