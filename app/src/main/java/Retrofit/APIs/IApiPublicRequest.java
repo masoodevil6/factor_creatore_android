@@ -9,6 +9,7 @@ import Retrofit.Models.ListResultRequestModel;
 import Retrofit.Models.Subscribes.SubscribesModel;
 import retrofit2.Call;
 import retrofit2.http.Field;
+import retrofit2.http.FormUrlEncoded;
 import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.Path;
@@ -19,8 +20,9 @@ public interface IApiPublicRequest {
     @GET("about-us")
     Call<AboutUsModel> AboutUsInfo();
 
+    @FormUrlEncoded
     @POST("subscribe/{subscribeSlug}")
-    Call<SubscribesModel> Subscribe(@Path("subscribeSlug") String subscribeSlug);
+    Call<SubscribesModel> Subscribe(@Path("subscribeSlug") String subscribeSlug , @Field("cookie") String cookie);
 
     @POST("subscribes")
     Call<ListResultRequestModel<SubscribesModel>> Subscribes(@Query("page") int page);

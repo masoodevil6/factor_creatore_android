@@ -34,8 +34,9 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
     CardView _layoutInfoSubscribe , _layoutActiveSubscribe;
     TextView _titleSubscribe , _durationSubscribe , _realPriceSubscribe , _totalPriceSubscribe;
     WebView _describeSubscribe;
-    LinearLayout _formRealPriceSubscribe , _layoutButtonPayment;
-    Button _btnPaymentSubscribe;
+    LinearLayout _formRealPriceSubscribe , _layoutButtonPayment ;
+
+    Button _btnAddToBasket , _btnGotoBasket;
     RecyclerView _listForms;
     View _checkNet;
 
@@ -76,9 +77,13 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
         _formRealPriceSubscribe = (LinearLayout) findViewById(R.id.linearLayout_customFormPriceSubscribe_formRealPriceSubscribe);
         _realPriceSubscribe = (TextView) findViewById(R.id.textView_customFormPriceSubscribe_realPriceSubscribe);
         _totalPriceSubscribe = (TextView) findViewById(R.id.textView_customFormPriceSubscribe_totalPriceSubscribe);
+
         _layoutButtonPayment = (LinearLayout) findViewById(R.id.LinearLayout_infoSubscribeActivity_layoutButtonPayment);
-        _btnPaymentSubscribe = (Button) findViewById(R.id.button_infoSubscribeActivity_btnPaymentSubscribe);
         _layoutActiveSubscribe = (CardView) findViewById(R.id.cardView_infoSubscribeActivity_layoutActiveSubscribe);
+
+        _btnAddToBasket = (Button) findViewById(R.id.linearLayout_infoSubscribeActivity_btnAddToBasket);
+        _btnGotoBasket = (Button) findViewById(R.id.button_infoSubscribeActivity_btnGotoBasket);
+
         _listForms = (RecyclerView) findViewById(R.id.recyclerView_infoSubscribeActivity_listForms);
         _checkNet = (View) findViewById(R.id.layout_infoSubscribeActivity_checkNet);
     }
@@ -111,10 +116,17 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
     }
 
     private void pageAction() {
-        _btnPaymentSubscribe.setOnClickListener(new View.OnClickListener() {
+        _btnAddToBasket.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                _infoSubscribePresenter.goToPaymentSubscribe();
+                _infoSubscribePresenter.addToBasket();
+            }
+        });
+
+        _btnGotoBasket.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                _infoSubscribePresenter.goToBaskets();
             }
         });
     }
@@ -137,7 +149,19 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
     }
 
     @Override
-    public void onGetDataSubscribe(String subscribeTitle, String subscribeDescription, String subscribeDuration, long offPrice, String realPriceText, String totalPriceText, boolean isActive) {
+    public void showBtnAddToBasket() {
+        _btnAddToBasket.setVisibility(View.VISIBLE);
+        _btnGotoBasket.setVisibility(View.GONE);
+    }
+
+    @Override
+    public void showBtnGoToBasket() {
+        _btnAddToBasket.setVisibility(View.GONE);
+        _btnGotoBasket.setVisibility(View.VISIBLE);
+    }
+
+    @Override
+    public void onGetDataSubscribe(String subscribeTitle, String subscribeDescription, String subscribeDuration, long offPrice, String realPriceText, String totalPriceText, boolean isActive , boolean existInBasket) {
         _titleSubscribe.setText(subscribeTitle);
         _describeSubscribe.loadDataWithBaseURL(null, subscribeDescription , "text/html", "utf-8", null);
 
@@ -159,6 +183,13 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
         else {
             _layoutButtonPayment.setVisibility(View.VISIBLE);
             _layoutActiveSubscribe.setVisibility(View.GONE);
+
+            if (!existInBasket){
+                showBtnAddToBasket();
+            }
+            else {
+                showBtnGoToBasket();
+            }
         }
     }
 

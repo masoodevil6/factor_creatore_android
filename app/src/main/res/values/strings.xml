@@ -362,8 +362,7 @@
     <!--==========================================================================================-->
     <string name="textView_listSubscribeActivity_titlePage"> لیست اشتراک ها </string>
 
-    <string name="button_recyclerViewItemSubscribe_btnPaymentSubscribe">  خرید اشتراک </string>
-    <string name="button_recyclerViewItemSubscribe_btnFormsSubscribe"> فرم ها </string>
+    <string name="button_recyclerViewItemSubscribe_btnFormsSubscribe"> مشاهده  </string>
     <string name="textView_recyclerViewItemSubscribe_titleActiveSubscribe"> فعال </string>
 
 
@@ -375,7 +374,8 @@
 
     <string name="textView_infoSubscribeActivity_textActiveForm"> در حال حاضر، اشتراک فوق برای شما فعال می باشد </string>
 
-    <string name="button_infoSubscribeActivity_btnPaymentSubscribe">  خرید و فعال سازی </string>
+    <string name="button_infoSubscribeActivity_textExistInBasket"> موجود در سبد خرید (مشاهده)</string>
+    <string name="button_infoSubscribeActivity_btnPaymentSubscribe"> افزودن به سبد خرید </string>
     <string name="button_infoSubscribeActivity_btnGoToNewFactor"> فاکتور جدید </string>
 
 

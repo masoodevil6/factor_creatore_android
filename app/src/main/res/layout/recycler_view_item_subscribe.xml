@@ -48,7 +48,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardView__recyclerViewItemSubscribe_titleActive"
                 android:layout_width="0dp"
-                android:layout_weight="1"
+                android:layout_weight="0.75"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/marginCenterStandard"
                 android:layout_marginVertical="@dimen/marginSurroundingStandard"
@@ -69,18 +69,6 @@
 
             </com.google.android.material.card.MaterialCardView>
 
-            <Button
-                android:id="@+id/button_recyclerViewItemSubscribe_btnPaymentSubscribe"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:layout_height="wrap_content"
-                android:visibility="gone"
-                android:layout_marginHorizontal="@dimen/marginCenterStandard"
-                android:backgroundTint="@color/lightBlue_600"
-                android:drawableLeft="@drawable/icon_payment_white"
-                android:text="@string/button_recyclerViewItemSubscribe_btnPaymentSubscribe"
-                android:textColor="@color/white" />
-
             <View
                 android:layout_width="0dp"
                 android:layout_weight="0.5"
@@ -92,7 +80,7 @@
                 android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/marginCenterStandard"
-                android:drawableRight="@drawable/icon_file_white"
+                android:drawableRight="@drawable/icon_eye_white"
                 android:text="@string/button_recyclerViewItemSubscribe_btnFormsSubscribe"
                 android:textColor="@color/white" />
 

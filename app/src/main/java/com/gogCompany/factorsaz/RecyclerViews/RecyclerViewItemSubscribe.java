@@ -72,22 +72,14 @@ public class RecyclerViewItemSubscribe extends RecyclerView.Adapter<RecyclerView
 
         if (itemSubscribe.getActive()){
             holder._titleActive.setVisibility(View.VISIBLE);
-            holder._btnPaymentSubscribe.setVisibility(View.GONE);
         }
         else{
             holder._titleActive.setVisibility(View.GONE);
-            holder._btnPaymentSubscribe.setVisibility(View.VISIBLE);
         }
 
         holder._realPriceSubscribe.setText(itemSubscribe.getRealPriceText());
         holder._totalPriceSubscribe.setText(itemSubscribe.getTotalPriceText());
 
-        holder._btnPaymentSubscribe.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                _onClickItemSubscribe.onClickPayment(itemSubscribe.getSlug());
-            }
-        });
         holder._btnFormsSubscribe.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -127,7 +119,7 @@ public class RecyclerViewItemSubscribe extends RecyclerView.Adapter<RecyclerView
         TextView _titleSubscribe , _durationSubscribe , _realPriceSubscribe , _totalPriceSubscribe;
         WebView _describeSubscribe;
         LinearLayout _formRealPriceSubscribe;
-        Button _btnPaymentSubscribe , _btnFormsSubscribe;
+        Button _btnFormsSubscribe;
         CardView _titleActive;
 
         public ItemSubscribeViewHolder(@NonNull View itemView) {
@@ -138,7 +130,6 @@ public class RecyclerViewItemSubscribe extends RecyclerView.Adapter<RecyclerView
             _formRealPriceSubscribe = (LinearLayout) itemView.findViewById(R.id.linearLayout_customFormPriceSubscribe_formRealPriceSubscribe);
             _realPriceSubscribe = (TextView) itemView.findViewById(R.id.textView_customFormPriceSubscribe_realPriceSubscribe);
             _totalPriceSubscribe = (TextView) itemView.findViewById(R.id.textView_customFormPriceSubscribe_totalPriceSubscribe);
-            _btnPaymentSubscribe = (Button) itemView.findViewById(R.id.button_recyclerViewItemSubscribe_btnPaymentSubscribe);
             _btnFormsSubscribe = (Button) itemView.findViewById(R.id.button_recyclerViewItemSubscribe_btnFormsSubscribe);
             _titleActive = (CardView) itemView.findViewById(R.id.cardView__recyclerViewItemSubscribe_titleActive);
         }
@@ -153,6 +144,5 @@ public class RecyclerViewItemSubscribe extends RecyclerView.Adapter<RecyclerView
 
     public interface OnClickItemSubscribe {
         void onClickShowForms(String subscribeSlug);
-        void onClickPayment(String subscribeSlug);
     }
 }

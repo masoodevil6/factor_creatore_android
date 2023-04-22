@@ -2,11 +2,14 @@ package Retrofit.Context;
 
 import android.content.Context;
 
+import Retrofit.APIs.IApiClientMessageRequest;
+import Retrofit.APIs.IApiClientOrderRequest;
 import Retrofit.APIs.IApiClientRequest;
 import Retrofit.APIs.IApiCommentRequest;
 import Retrofit.APIs.IApiFactorRequest;
 import Retrofit.APIs.IApiFormRequest;
 import Retrofit.APIs.IApiLoginRequest;
+import Retrofit.APIs.IApiOrderRequest;
 import Retrofit.APIs.IApiPublicRequest;
 import Retrofit.APIs.IApiSubscribeRequest;
 import Retrofit.APIs.IApiTicketRequest;
@@ -16,6 +19,9 @@ import retrofit2.Retrofit;
 public class NetworkContext {
 
     private static Retrofit _retrofit;
+    private static IApiClientMessageRequest _apiClientMessageRequest;
+    private static IApiClientOrderRequest _apiClientOrderRequest;
+    private static IApiOrderRequest _apiOrderRequest;
     private static IApiFactorRequest _apiFactorRequest;
     private static IApiFormRequest _apiFormRequest;
     private static IApiLoginRequest _apiLoginRequest;
@@ -24,6 +30,31 @@ public class NetworkContext {
     private static IApiSubscribeRequest _apiSubscribeRequest;
     private static IApiCommentRequest _apiCommentRequest;
     private static IApiTicketRequest _apiTicketRequest;
+
+
+    public static IApiClientMessageRequest ApiClientMessageRequest(Context context){
+        if (_apiClientMessageRequest == null)
+        {
+            _apiClientMessageRequest = getRetrofit(context).create(IApiClientMessageRequest.class);
+        }
+        return _apiClientMessageRequest;
+    }
+
+    public static IApiClientOrderRequest ApiClientOrderRequest(Context context){
+        if (_apiClientOrderRequest == null)
+        {
+            _apiClientOrderRequest = getRetrofit(context).create(IApiClientOrderRequest.class);
+        }
+        return _apiClientOrderRequest;
+    }
+
+    public static IApiOrderRequest ApiOrderRequest(Context context){
+        if (_apiOrderRequest == null)
+        {
+            _apiOrderRequest = getRetrofit(context).create(IApiOrderRequest.class);
+        }
+        return _apiOrderRequest;
+    }
 
 
     public static IApiFactorRequest ApiFactorRequest(Context context){

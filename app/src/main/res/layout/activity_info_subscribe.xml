@@ -83,23 +83,37 @@
                     android:orientation="horizontal">
 
                     <Button
-                        android:id="@+id/button_infoSubscribeActivity_btnPaymentSubscribe"
+                        android:id="@+id/linearLayout_infoSubscribeActivity_btnAddToBasket"
                         android:layout_width="0dp"
                         android:layout_weight="1"
+                        android:visibility="gone"
                         android:layout_height="wrap_content"
                         android:layout_marginHorizontal="@dimen/marginCenterStandard"
                         android:backgroundTint="@color/lightBlue_600"
-                        android:drawableLeft="@drawable/icon_tik_white"
+                        android:drawableLeft="@drawable/icon_basket_white"
                         android:text="@string/button_infoSubscribeActivity_btnPaymentSubscribe"
                         android:textColor="@color/white" />
+
+
+                    <Button
+                        android:id="@+id/button_infoSubscribeActivity_btnGotoBasket"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:visibility="gone"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                        android:drawableLeft="@drawable/icon_basket_white"
+                        android:text="@string/button_infoSubscribeActivity_textExistInBasket"
+                        android:textColor="@color/white" />
+
 
                     <View
                         android:layout_width="0dp"
                         android:layout_weight="1"
                         android:layout_height="match_parent"/>
 
-                </LinearLayout>
 
+                </LinearLayout>
 
                 <androidx.cardview.widget.CardView
                     android:id="@+id/cardView_infoSubscribeActivity_layoutActiveSubscribe"

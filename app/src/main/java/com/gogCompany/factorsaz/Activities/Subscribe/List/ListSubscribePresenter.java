@@ -70,11 +70,6 @@ public class ListSubscribePresenter extends ListSubscribeModel implements IListS
             public void onClickShowForms(String subscribeSlug) {
                 _intentBetweenActivity.goToInfoSubscribeActivity(subscribeSlug);
             }
-
-            @Override
-            public void onClickPayment(String subscribeSlug) {
-                _intentBetweenActivity.goToPaymentSubscribeActivity(subscribeSlug);
-            }
         });
     }
 

@@ -59,6 +59,9 @@ public class SubscribesModel {
     @SerializedName("active")
     private boolean active;
 
+    @SerializedName("existInBasket")
+    private boolean existInBasket;
+
     public long getId() {
         return id;
     }
@@ -225,6 +228,14 @@ public class SubscribesModel {
 
     public void setActive(boolean active) {
         this.active = active;
+    }
+
+    public boolean isExistInBasket() {
+        return existInBasket;
+    }
+
+    public void setExistInBasket(boolean existInBasket) {
+        this.existInBasket = existInBasket;
     }
 
     public String getStartToNowText()

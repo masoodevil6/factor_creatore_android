@@ -3,6 +3,8 @@ package com.gogCompany.factorsaz.Core;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import java.sql.Timestamp;
+
 import static com.gogCompany.factorsaz.Core.G.ClientEmail;
 
 public class BaseModel {
@@ -81,6 +83,23 @@ public class BaseModel {
         editor.putString("MohrName" , mohrName)
                 .apply();
     }
+
+    protected String getCookieBasket(){
+        SharedPreferences sharedPreferences = getSharedPreferencesSetting();
+        if (sharedPreferences.contains("cookieBasket")){
+            return sharedPreferences.getString("cookieBasket" , "");
+        }
+        else {
+            Long tsLong = System.currentTimeMillis()/1000;
+            String ts = tsLong.toString();
+
+            SharedPreferences.Editor editor = sharedPreferences.edit();
+            editor.putString("cookieBasket" , ts)
+                    .apply();
+            return ts;
+        }
+    }
+
 
 
     ////// ================================================================

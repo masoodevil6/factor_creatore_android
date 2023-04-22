@@ -69,7 +69,7 @@ public class InfoSubscribePresenter extends InfoSubscribeModel implements IInfoS
                 _view.onGetDataSubscribe(
                         subscribe.getTitle() , subscribe.getDescriptionHtml() , subscribe.getDurationText() ,
                         subscribe.getOffPrice() , subscribe.getRealPriceText() , subscribe.getTotalPriceText() ,
-                        subscribe.getActive()
+                        subscribe.getActive() , subscribe.isExistInBasket()
                 );
                 _view.finishLoadingFormInfoSubscribe();
                 getListFormsInSubscribe();
@@ -124,8 +124,27 @@ public class InfoSubscribePresenter extends InfoSubscribeModel implements IInfoS
 
 
     @Override
-    public void goToPaymentSubscribe() {
-        _intentBetweenActivity.goToPaymentSubscribeActivity(_subscribeSlug);
+    public void addToBasket() {
+        _view.startLoadingFormInfoSubscribe();
+        setAddToOrderBasket(_subscribeSlug, new OnAddToOrderBasket() {
+            @Override
+            public void onSuccess() {
+                _view.showBtnGoToBasket();
+                _view.finishLoadingFormInfoSubscribe();
+            }
+
+            @Override
+            public void onError(String errorMsg) {
+                _popUpWindowMassage.showMassage(errorMsg);
+                _view.finishLoadingFormInfoSubscribe();
+            }
+        });
+
+    }
+
+    @Override
+    public void goToBaskets() {
+
     }
 
     @Override

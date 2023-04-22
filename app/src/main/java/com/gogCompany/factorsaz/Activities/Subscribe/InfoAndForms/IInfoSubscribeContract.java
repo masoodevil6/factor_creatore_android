@@ -13,11 +13,16 @@ public interface IInfoSubscribeContract {
         void startLoadingFormInfoSubscribe();
         void finishLoadingFormInfoSubscribe();
         void hideFormInfoSubscribe();
-        void onGetDataSubscribe(String subscribeTitle , String subscribeDescription , String subscribeDuration , long offPrice , String realPriceText, String totalPriceText , boolean isActive);
+
+        void showBtnAddToBasket();
+        void showBtnGoToBasket();
+
+        void onGetDataSubscribe(String subscribeTitle , String subscribeDescription , String subscribeDuration , long offPrice , String realPriceText, String totalPriceText , boolean isActive, boolean existInBasket);
     }
 
     interface InfoSubscribePresenter extends BasePresenter<IInfoSubscribeContract.InfoSubscribeView> {
-        void goToPaymentSubscribe();
+        void addToBasket();
+        void goToBaskets();
         void getResultNewFactorActivity(int requestCode, int resultCode, @Nullable Intent data);
         void goToHome();
     }

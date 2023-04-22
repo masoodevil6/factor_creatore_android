@@ -26,7 +26,6 @@ import com.gogCompany.factorsaz.Activities.Store.Info.InfoStoreActivity;
 import com.gogCompany.factorsaz.Activities.Store.List.ListStoreActivity;
 import com.gogCompany.factorsaz.Activities.Subscribe.InfoAndForms.InfoSubscribeActivity;
 import com.gogCompany.factorsaz.Activities.Subscribe.List.ListSubscribeActivity;
-import com.gogCompany.factorsaz.Activities.Subscribe.payment.PaymentSubscribeActivity;
 import com.gogCompany.factorsaz.Activities.Unit.Info.InfoUnitActivity;
 import com.gogCompany.factorsaz.Activities.Unit.List.ListUnitActivity;
 import com.gogCompany.factorsaz.BuildConfig;
@@ -217,11 +216,6 @@ public class IntentBetweenActivity {
     }
     public void goToListFormsActivity(){
         Intent intent = new Intent(context , InfoSubscribeActivity.class);
-        goToActivity(intent);
-    }
-    public void goToPaymentSubscribeActivity(String subscribeSlug){
-        Intent intent = new Intent(context , PaymentSubscribeActivity.class);
-        intent.putExtra("subscribeSlug" ,  subscribeSlug);
         goToActivity(intent);
     }
 

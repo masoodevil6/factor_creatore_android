@@ -25,7 +25,7 @@ public interface IApiOrderRequest {
 
     @FormUrlEncoded
     @POST("order/basket/add-to-basket")
-    Call<ResultListBasketModel> addToBasket(@Field("cookie") String cookie ,@Field("slug") String slug  );
+    Call<Long> addToBasket(@Field("cookie") String cookie , @Field("slug") String slug  );
 
     @FormUrlEncoded
     @POST("order/basket/delete-basket")
