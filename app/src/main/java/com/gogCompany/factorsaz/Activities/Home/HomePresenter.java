@@ -10,6 +10,7 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.Lifecycle;
 
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Basket.BasketFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Image.ImageFactorFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Online.OnlineFactorsFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Offline.OfflineFactorsFragment;
@@ -28,7 +29,8 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     HomeViewPagerAdapter _homeViewPagerAdapter;
     OfflineFactorsFragment _offlineFactorsFragment;
     OnlineFactorsFragment _onlineFactorsFragment;
-    ImageFactorFragment imageFactorFragment;
+    ImageFactorFragment _imageFactorFragment;
+    BasketFragment _basketFragment;
     ProfileFragment profileFragment;
 
     int tabNumSelected=0;
@@ -179,7 +181,8 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
                 goToAddNewFactor();
             }
         });
-        imageFactorFragment = new ImageFactorFragment();
+        _imageFactorFragment = new ImageFactorFragment();
+        _basketFragment = new BasketFragment();
         profileFragment = new ProfileFragment(_textErrorMsg, new ProfileFragment.OnGetFunc() {
             @Override
             public void clientIsUnauthenticatedApp() {
@@ -218,7 +221,8 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
         ///pager
         _homeViewPagerAdapter.addFragmentInList(_offlineFactorsFragment);
         _homeViewPagerAdapter.addFragmentInList(_onlineFactorsFragment);
-        _homeViewPagerAdapter.addFragmentInList(imageFactorFragment);
+        _homeViewPagerAdapter.addFragmentInList(_imageFactorFragment);
+        _homeViewPagerAdapter.addFragmentInList(_basketFragment);
         _homeViewPagerAdapter.addFragmentInList(profileFragment);
         ///view
         _view.setupTabLayoutAndPagerAdapter(_homeViewPagerAdapter);
@@ -256,8 +260,18 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     }
 
     @Override
+    public boolean goToBasketFragment() {
+        String tabBasket = Variables.tabFourBasketFragment;
+        if (_tabDefault.equals(tabBasket)){
+            showTabSelected(tabBasket);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
     public boolean goToProfileFragment() {
-        String tabProfile = Variables.tabFourProfileFragment;
+        String tabProfile = Variables.tabFiveProfileFragment;
         if (_tabDefault.equals(tabProfile)){
             showTabSelected(tabProfile);
             return true;
@@ -271,11 +285,11 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
     private void checkAttachFragment(){
         if (checkTabSelected()){
-            _view.selectedTab(Variables.tabFourProfileFragment);
+            _view.selectedTab(Variables.tabFiveProfileFragment);
             profileFragment.checkAttachFragment();
         }
         else {
-            _view.selectedTab(Variables.tabFourProfileFragment);
+            _view.selectedTab(Variables.tabFiveProfileFragment);
             profileFragment.setOnRunViewFragmentSelected(new IHomeContract.onRunViewFragmentSelected() {
                 @Override
                 public void onCompleteView() {
@@ -287,11 +301,11 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
     private void goToLoginFragmentWithError(String msgError){
         if (checkTabSelected() ){
-            _view.selectedTab(Variables.tabFourProfileFragment);
+            _view.selectedTab(Variables.tabFiveProfileFragment);
             profileFragment.resetLoginFragment(msgError);
         }
         else {
-            _view.selectedTab(Variables.tabFourProfileFragment);
+            _view.selectedTab(Variables.tabFiveProfileFragment);
             profileFragment.setOnRunViewFragmentSelected(new IHomeContract.onRunViewFragmentSelected() {
                 @Override
                 public void onCompleteView() {
@@ -304,11 +318,11 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
     private void gotoPanelFragmentClient(String panelName){
         if (checkTabSelected() ){
-            _view.selectedTab(Variables.tabFourProfileFragment);
+            _view.selectedTab(Variables.tabFiveProfileFragment);
             profileFragment.gotoFragmentPanelSelected(panelName);
         }
         else {
-            _view.selectedTab(Variables.tabFourProfileFragment);
+            _view.selectedTab(Variables.tabFiveProfileFragment);
             profileFragment.setOnRunViewFragmentSelected(new IHomeContract.onRunViewFragmentSelected() {
                 @Override
                 public void onCompleteView() {
@@ -321,7 +335,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
 
     public boolean checkTabSelected(){
-        return tabNumSelected == getTabNumSelected(Variables.tabFourProfileFragment);
+        return tabNumSelected == getTabNumSelected(Variables.tabFiveProfileFragment);
     }
 
     @Override
@@ -337,8 +351,11 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
             case Variables.tabThreeImageFragment:
                 tabNum = 2;
                 break;
-            case Variables.tabFourProfileFragment:
+            case Variables.tabFourBasketFragment:
                 tabNum = 3;
+                break;
+            case Variables.tabFiveProfileFragment:
+                tabNum = 4;
                 break;
         }
         return tabNum;
@@ -387,14 +404,14 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     @Override
     public void getResultSelectedImageFactor(int requestCode, int resultCode, @Nullable Intent data) {
         if ((requestCode == Variables.REQUEST_CODE_CHOOSE_LOGO_FACTOR_FILE || requestCode == Variables.REQUEST_CODE_CHOOSE_MOHR_FACTOR_FILE) && resultCode == Activity.RESULT_OK){
-            imageFactorFragment.getResultSelectedImageFactor(requestCode , resultCode , data);
+            _imageFactorFragment.getResultSelectedImageFactor(requestCode , resultCode , data);
         }
     }
 
     @Override
     public void onRequestPermissionsResultInFragmentImageFactor(int requestCode, String[] permissions, int[] grantResults) {
         if ((requestCode == Variables.REQUEST_CODE_PERMISSION_STORAGE_FROM_IMAGE_FRAGMENT_LOGO || requestCode == Variables.REQUEST_CODE_PERMISSION_STORAGE_FROM_IMAGE_FRAGMENT_MOHR)){
-            imageFactorFragment.onRequestPermissionsResultInFragment(requestCode , permissions , grantResults);
+            _imageFactorFragment.onRequestPermissionsResultInFragment(requestCode , permissions , grantResults);
         }
     }
 

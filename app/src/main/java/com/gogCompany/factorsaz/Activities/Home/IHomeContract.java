@@ -50,6 +50,7 @@ public interface IHomeContract {
         boolean goToOnlineFactorsFragment();
         boolean goToOfflineFactorsFragment();
         boolean goToImageFactorsFragment();
+        boolean goToBasketFragment();
         boolean goToProfileFragment();
 
         int getTabNumSelected(String tabName);

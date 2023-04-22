@@ -50,9 +50,9 @@ public class HomeActivity extends AppCompatActivity
     private NavigationView _navigationView;
     Menu _menuMain , _menuNav;
     ViewPager2 _viewPager;
-    LinearLayout _itemTabOnlineFactor, _itemTabOfflineFactor, _itemTabImageFactor , _itemTabProfile;
-    ImageView _imageTabOnlineFactor, _imageTabOfflineFactor , _imageTabImageFactor , _imageTabOProfile;
-    TextView _textTabOnlineFactor, _textTabOfflineFactor , _textTabOImageFactor , _textTabProfile;
+    LinearLayout _itemTabOnlineFactor, _itemTabOfflineFactor, _itemTabImageFactor , _itemTabBasket , _itemTabProfile;
+    ImageView _imageTabOnlineFactor, _imageTabOfflineFactor , _imageTabImageFactor , _imageTabBasket , _imageTabOProfile;
+    TextView _textTabOnlineFactor, _textTabOfflineFactor , _textTabOImageFactor , _textTabBasket , _textTabProfile;
 
     CardView _btnAddFactor;
     PopupWindow _mypopupWindow;
@@ -98,15 +98,23 @@ public class HomeActivity extends AppCompatActivity
         ReadyItemsDrawerMenu();
 
         _viewPager = (ViewPager2) findViewById(R.id.viewPager_homeActivity_fragments);
+
         _itemTabOnlineFactor = (LinearLayout) findViewById(R.id.linearLayout_HomeActivity_itemTabOnlineFactor);
         _imageTabOnlineFactor = (ImageView) findViewById(R.id.imageView_HomeActivity_itemTabOnlineFactor);
         _textTabOnlineFactor = (TextView) findViewById(R.id.textView_HomeActivity_itemTabOnlineFactor);
+
         _itemTabOfflineFactor = (LinearLayout) findViewById(R.id.linearLayout_HomeActivity_itemTabOfflineFactor);
         _imageTabOfflineFactor = (ImageView) findViewById(R.id.imageView_HomeActivity_itemTabOfflineFactor);
         _textTabOfflineFactor = (TextView) findViewById(R.id.textView_HomeActivity_itemTabOfflineFactor);
+
         _itemTabImageFactor = (LinearLayout) findViewById(R.id.linearLayout_HomeActivity_itemTabImageFactor);
         _imageTabImageFactor = (ImageView) findViewById(R.id.imageView_HomeActivity_itemTabOImageFactor);
         _textTabOImageFactor = (TextView) findViewById(R.id.textView_HomeActivity_itemTabImageFactor);
+
+        _itemTabBasket = (LinearLayout) findViewById(R.id.linearLayout_HomeActivity_itemTabBasket);
+        _imageTabBasket = (ImageView) findViewById(R.id.imageView_HomeActivity_itemTabBasket);
+        _textTabBasket = (TextView) findViewById(R.id.textView_HomeActivity_itemTabBasket);
+
         _itemTabProfile = (LinearLayout) findViewById(R.id.linearLayout_HomeActivity_itemTabProfile);
         _imageTabOProfile = (ImageView) findViewById(R.id.imageView_HomeActivity_itemTabOProfile);
         _textTabProfile = (TextView) findViewById(R.id.textView_HomeActivity_itemTabProfile);
@@ -122,6 +130,7 @@ public class HomeActivity extends AppCompatActivity
         _itemTabOnlineFactor.setOnClickListener(this);
         _itemTabOfflineFactor.setOnClickListener(this);
         _itemTabImageFactor.setOnClickListener(this);
+        _itemTabBasket.setOnClickListener(this);
         _itemTabProfile.setOnClickListener(this);
 
         _btnAddFactor.setOnClickListener(this);
@@ -295,6 +304,7 @@ public class HomeActivity extends AppCompatActivity
         return true;
     }
 
+
     @SuppressLint("NonConstantResourceId")
     @Override
     public void onClick(View v) {
@@ -309,8 +319,11 @@ public class HomeActivity extends AppCompatActivity
             case R.id.linearLayout_HomeActivity_itemTabImageFactor:
                 selectedTab(Variables.tabThreeImageFragment);
                 break;
+            case R.id.linearLayout_HomeActivity_itemTabBasket:
+                selectedTab(Variables.tabFourBasketFragment);
+                break;
             case R.id.linearLayout_HomeActivity_itemTabProfile:
-                selectedTab(Variables.tabFourProfileFragment);
+                selectedTab(Variables.tabFiveProfileFragment);
                 break;
 
             case R.id.cardView_homeActivity_btnAddFactor:
@@ -394,8 +407,11 @@ public class HomeActivity extends AppCompatActivity
         else if (_homePresenter.goToImageFactorsFragment()){
             selectedTab(Variables.tabThreeImageFragment);
         }
+        else if (_homePresenter.goToBasketFragment()){
+            selectedTab(Variables.tabFourBasketFragment);
+        }
         else if (_homePresenter.goToProfileFragment()){
-            selectedTab(Variables.tabFourProfileFragment);
+            selectedTab(Variables.tabFiveProfileFragment);
         }
     }
 
@@ -416,31 +432,38 @@ public class HomeActivity extends AppCompatActivity
     }
 
 
+
     @Override
     public void getDataItemTabFragment(String tabName, int ColorItemNotSelected, int ColorItemSelected) {
         _imageTabOnlineFactor.setColorFilter(ColorItemNotSelected);
         _imageTabOfflineFactor.setColorFilter(ColorItemNotSelected);
         _imageTabImageFactor.setColorFilter(ColorItemNotSelected);
+        _imageTabBasket.setColorFilter(ColorItemNotSelected);
         _imageTabOProfile.setColorFilter(ColorItemNotSelected);
         _textTabOnlineFactor.setTextColor(ColorItemNotSelected);
         _textTabOfflineFactor.setTextColor(ColorItemNotSelected);
         _textTabOImageFactor.setTextColor(ColorItemNotSelected);
+        _textTabBasket.setTextColor(ColorItemNotSelected);
         _textTabProfile.setTextColor(ColorItemNotSelected);
 
         switch (tabName){
-            case "offline":
+            case Variables.tabOneOfflineFragment:
                 _textTabOfflineFactor.setTextColor(ColorItemSelected);
                 _imageTabOfflineFactor.setColorFilter(ColorItemSelected);
                 break;
-            case "online":
+            case Variables.tabTwoOnlineFragment:
                 _textTabOnlineFactor.setTextColor(ColorItemSelected);
                 _imageTabOnlineFactor.setColorFilter(ColorItemSelected);
                 break;
-            case "image":
+            case Variables.tabThreeImageFragment:
                 _textTabOImageFactor.setTextColor(ColorItemSelected);
                 _imageTabImageFactor.setColorFilter(ColorItemSelected);
                 break;
-            case "profile":
+            case Variables.tabFourBasketFragment:
+                _textTabBasket.setTextColor(ColorItemSelected);
+                _imageTabBasket.setColorFilter(ColorItemSelected);
+                break;
+            case Variables.tabFiveProfileFragment:
                 _textTabProfile.setTextColor(ColorItemSelected);
                 _imageTabOProfile.setColorFilter(ColorItemSelected);
                 break;

@@ -86,7 +86,7 @@
     <!--==========================================================================================-->
 
 
-    <string name="textView_homeActivity_tabOffline"> افلاین </string>
+    <string name="textView_homeActivity_tabOffline"> فاکتورها </string>
     <string name="textView_homeActivity_txtErrorEmptyOfflineFactors"> کاربر گرامی ، شما هنوز فاکتوری نساخته اید </string>
     <string name="textView_homeActivity_btnGoToAddFactor"> فاکتور جدید </string>
     <string name="textView_homeActivity_btnSaveImageFactor"> ذخیره </string>

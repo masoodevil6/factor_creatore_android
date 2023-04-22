@@ -19,7 +19,8 @@ public class Variables {
     public static final String tabOneOfflineFragment = "offline";
     public static final String tabTwoOnlineFragment = "online";
     public static final String tabThreeImageFragment = "image";
-    public static final String tabFourProfileFragment = "profile";
+    public static final String tabFourBasketFragment = "basket";
+    public static final String tabFiveProfileFragment = "profile";
 
     ////-------------------------------------------------------
     public static final String profilePersonPanel = "person";
