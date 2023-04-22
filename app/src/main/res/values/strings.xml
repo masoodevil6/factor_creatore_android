@@ -107,6 +107,9 @@
     <string name="textView_homeActivity_btnChooseImageMohrFactor"> انتخاب تصویر مهر </string>
 
 
+    <string name="textView_homeActivity_tabBasket"> سبد خرید </string>
+
+
     <string name="textView_homeActivity_tabProfile"> پروفایل </string>
     <string name="textView_clientProfileFragment_textWelcome"> خوش آمدید </string>
 

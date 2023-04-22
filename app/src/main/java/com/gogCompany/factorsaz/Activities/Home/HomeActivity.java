@@ -53,7 +53,8 @@ public class HomeActivity extends AppCompatActivity
     LinearLayout _itemTabOnlineFactor, _itemTabOfflineFactor, _itemTabImageFactor , _itemTabProfile;
     ImageView _imageTabOnlineFactor, _imageTabOfflineFactor , _imageTabImageFactor , _imageTabOProfile;
     TextView _textTabOnlineFactor, _textTabOfflineFactor , _textTabOImageFactor , _textTabProfile;
-    FloatingActionButton _btnAddFactor;
+
+    CardView _btnAddFactor;
     PopupWindow _mypopupWindow;
 
     String _tabDefault= Variables.tabOneOfflineFragment;
@@ -110,7 +111,7 @@ public class HomeActivity extends AppCompatActivity
         _imageTabOProfile = (ImageView) findViewById(R.id.imageView_HomeActivity_itemTabOProfile);
         _textTabProfile = (TextView) findViewById(R.id.textView_HomeActivity_itemTabProfile);
 
-        _btnAddFactor = (FloatingActionButton) findViewById(R.id.floatActionButton_homeActivity_btnAddFactor);
+        _btnAddFactor = (CardView) findViewById(R.id.cardView_homeActivity_btnAddFactor);
 
     }
 
@@ -312,7 +313,7 @@ public class HomeActivity extends AppCompatActivity
                 selectedTab(Variables.tabFourProfileFragment);
                 break;
 
-            case R.id.floatActionButton_homeActivity_btnAddFactor:
+            case R.id.cardView_homeActivity_btnAddFactor:
                 _homePresenter.goToAddNewFactor();
                 break;
 

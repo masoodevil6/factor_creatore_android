@@ -49,123 +49,192 @@
                     android:orientation="horizontal">
 
                     <LinearLayout
-                        android:id="@+id/linearLayout_HomeActivity_itemTabOfflineFactor"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:paddingTop="5dp"
-                        android:paddingBottom="5dp">
+                        android:layout_width="50dp"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/drawable_border_btn_add_factor"
+                        android:orientation="vertical">
 
-                        <ImageView
-                            android:id="@+id/imageView_HomeActivity_itemTabOfflineFactor"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardView_homeActivity_btnAddFactor"
+                            android:clickable="true"
+                            android:foreground="?android:selectableItemBackground"
+                            android:layout_width="45dp"
+                            android:layout_height="45dp"
                             android:layout_gravity="center"
-                            android:src="@drawable/icon_file_black" />
+                            app:strokeColor="@color/PrimaryColor"
+                            app:strokeWidth="2dp"
+                            app:cardBackgroundColor="@color/SecondaryColor"
+                            app:cardCornerRadius="50dp">
 
-                        <TextView
-                            android:id="@+id/textView_HomeActivity_itemTabOfflineFactor"
-                            style="@style/text_white_Low"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:text="@string/textView_homeActivity_tabOffline" />
+                            <ImageView
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/icon_add_black" />
+
+                        </com.google.android.material.card.MaterialCardView>
 
                     </LinearLayout>
-
-                    <View
-                        android:layout_width="2dp"
-                        android:layout_height="match_parent"
-                        style="@style/line_vertical_table_white_separately"/>
 
                     <LinearLayout
-                        android:id="@+id/linearLayout_HomeActivity_itemTabOnlineFactor"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:paddingTop="5dp"
-                        android:paddingBottom="5dp">
+                        android:orientation="horizontal">
 
-                        <ImageView
-                            android:id="@+id/imageView_HomeActivity_itemTabOnlineFactor"
-                            android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:id="@+id/linearLayout_HomeActivity_itemTabOfflineFactor"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:src="@drawable/icon_print_black" />
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingTop="5dp"
+                            android:paddingBottom="5dp">
 
-                        <TextView
-                            android:id="@+id/textView_HomeActivity_itemTabOnlineFactor"
-                            style="@style/text_white_Low"
-                            android:layout_width="match_parent"
+                            <ImageView
+                                android:id="@+id/imageView_HomeActivity_itemTabOfflineFactor"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:src="@drawable/icon_file_black" />
+
+                            <TextView
+                                android:id="@+id/textView_HomeActivity_itemTabOfflineFactor"
+                                style="@style/text_white_Low"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="@string/textView_homeActivity_tabOffline" />
+
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="2dp"
+                            android:layout_height="match_parent"
+                            style="@style/line_vertical_table_white_separately"/>
+
+                        <LinearLayout
+                            android:id="@+id/linearLayout_HomeActivity_itemTabOnlineFactor"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:text="@string/textView_homeActivity_tabOnline" />
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingTop="5dp"
+                            android:paddingBottom="5dp">
+
+                            <ImageView
+                                android:id="@+id/imageView_HomeActivity_itemTabOnlineFactor"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:src="@drawable/icon_print_black" />
+
+                            <TextView
+                                android:id="@+id/textView_HomeActivity_itemTabOnlineFactor"
+                                style="@style/text_white_Low"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="@string/textView_homeActivity_tabOnline" />
+
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="2dp"
+                            android:layout_height="match_parent"
+                            style="@style/line_vertical_table_white_separately"/>
+
+                        <LinearLayout
+                            android:id="@+id/linearLayout_HomeActivity_itemTabImageFactor"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingTop="5dp"
+                            android:paddingBottom="5dp">
+
+                            <ImageView
+                                android:id="@+id/imageView_HomeActivity_itemTabOImageFactor"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:src="@drawable/icon_image_black" />
+
+                            <TextView
+                                android:id="@+id/textView_HomeActivity_itemTabImageFactor"
+                                style="@style/text_white_Low"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="@string/textView_homeActivity_tabImage" />
+
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="2dp"
+                            android:layout_height="match_parent"
+                            style="@style/line_vertical_table_white_separately"/>
+
+                        <LinearLayout
+                            android:id="@+id/linearLayout_HomeActivity_itemTabBasket"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingTop="5dp"
+                            android:paddingBottom="5dp">
+
+                            <ImageView
+                                android:id="@+id/imageView_HomeActivity_itemTabBasket"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:src="@drawable/icon_basket_black" />
+
+                            <TextView
+                                android:id="@+id/textView_HomeActivity_itemTabBasket"
+                                style="@style/text_white_Low"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="@string/textView_homeActivity_tabBasket" />
+
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="2dp"
+                            android:layout_height="match_parent"
+                            style="@style/line_vertical_table_white_separately"/>
+
+                        <LinearLayout
+                            android:id="@+id/linearLayout_HomeActivity_itemTabProfile"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingTop="5dp"
+                            android:paddingBottom="5dp">
+
+                            <ImageView
+                                android:id="@+id/imageView_HomeActivity_itemTabOProfile"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:src="@drawable/icon_profile_black" />
+
+                            <TextView
+                                android:id="@+id/textView_HomeActivity_itemTabProfile"
+                                style="@style/text_white_Low"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="@string/textView_homeActivity_tabProfile" />
+
+                        </LinearLayout>
 
                     </LinearLayout>
 
-                    <View
-                        android:layout_width="2dp"
-                        android:layout_height="match_parent"
-                        style="@style/line_vertical_table_white_separately"/>
 
-                    <LinearLayout
-                        android:id="@+id/linearLayout_HomeActivity_itemTabImageFactor"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:paddingTop="5dp"
-                        android:paddingBottom="5dp">
-
-                        <ImageView
-                            android:id="@+id/imageView_HomeActivity_itemTabOImageFactor"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:src="@drawable/icon_image_black" />
-
-                        <TextView
-                            android:id="@+id/textView_HomeActivity_itemTabImageFactor"
-                            style="@style/text_white_Low"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:text="@string/textView_homeActivity_tabImage" />
-
-                    </LinearLayout>
-
-                    <View
-                        android:layout_width="2dp"
-                        android:layout_height="match_parent"
-                        style="@style/line_vertical_table_white_separately"/>
-
-                    <LinearLayout
-                        android:id="@+id/linearLayout_HomeActivity_itemTabProfile"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:paddingTop="5dp"
-                        android:paddingBottom="5dp">
-
-                        <ImageView
-                            android:id="@+id/imageView_HomeActivity_itemTabOProfile"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:src="@drawable/icon_profile_black" />
-
-                        <TextView
-                            android:id="@+id/textView_HomeActivity_itemTabProfile"
-                            style="@style/text_white_Low"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:text="@string/textView_homeActivity_tabProfile" />
-
-                    </LinearLayout>
 
                 </LinearLayout>
 
@@ -188,18 +257,20 @@
 
         </RelativeLayout>
 
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
+        <!--<com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/floatActionButton_homeActivity_btnAddFactor"
             android:layout_width="55dp"
             android:layout_height="55dp"
-            android:layout_gravity="bottom|center"
+            android:layout_gravity="bottom|right"
             app:backgroundTint="@color/white"
             app:tint="@android:color/black"
             app:borderWidth="2dp"
             android:backgroundTint="@color/SecondaryColor"
             android:src="@drawable/icon_add_white"
             app:maxImageSize="30dp"
-            android:layout_marginBottom="27.5dp"/>
+            app:fabCustomSize="55dp"
+            android:layout_marginBottom="@dimen/marginCenterStandard"
+            android:layout_marginRight="@dimen/marginCenterStandard"/>-->
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
