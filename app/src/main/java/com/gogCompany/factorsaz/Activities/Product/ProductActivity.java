@@ -200,7 +200,7 @@ public class ProductActivity extends AppCompatActivity
         _productPresenter.OnFinishAllDataProduct(
                 _nameProduct.getText().toString() ,
                 getDoubleValueNumProduct(),
-                _spinnerSelectUnit.getSelectedItem().toString() ,
+                _spinnerSelectUnit.getSelectedItem() != null ?  _spinnerSelectUnit.getSelectedItem().toString() : "",
                 !_onePriceProduct.getText().toString().equals("")  ?  Long.parseLong(_onePriceProduct.getText().toString()) : 0,
                 !_offPriceProduct.getText().toString().equals("") ?  Long.parseLong(_offPriceProduct.getText().toString()) : 0
         );
@@ -216,7 +216,7 @@ public class ProductActivity extends AppCompatActivity
     public void onTextChanged(CharSequence s, int start, int before, int count) {
         _productPresenter.OnChangeTextNumOrOneOrOffOrTotalProduct(
                 getDoubleValueNumProduct(),
-                _spinnerSelectUnit.getSelectedItem().toString() ,
+                _spinnerSelectUnit.getSelectedItem() != null ?  _spinnerSelectUnit.getSelectedItem().toString() : "",
                 !_onePriceProduct.getText().toString().equals("")  ?  Long.parseLong(_onePriceProduct.getText().toString()) : 0,
                 !_offPriceProduct.getText().toString().equals("")  ?  Long.parseLong(_offPriceProduct.getText().toString()) : 0
         );

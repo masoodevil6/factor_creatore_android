@@ -9,13 +9,16 @@
     app:strokeColor="@color/black"
     app:strokeWidth="2dp">
 
-    <LinearLayout
+
+    <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_height="wrap_content">
 
         <TextView
             android:id="@+id/textView_recyclerViewItemForm_titleSubscribe"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentRight="true"
             style="@style/text_white_medium"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -26,12 +29,18 @@
 
         <ImageView
             android:id="@+id/imageView_recyclerViewItemForm_imgSubscribe"
+            android:layout_below="@+id/textView_recyclerViewItemForm_titleSubscribe"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentRight="true"
             android:layout_width="match_parent"
             android:layout_height="120dp"
             android:src="@drawable/icon_not_exist_image_gray"/>
 
         <Button
             android:id="@+id/button_recyclerViewItemForm_gotoNewFactor"
+            android:layout_below="@+id/imageView_recyclerViewItemForm_imgSubscribe"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentRight="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
@@ -40,6 +49,15 @@
             android:text="@string/button_infoSubscribeActivity_btnGoToNewFactor"
             android:textColor="@color/white"/>
 
-    </LinearLayout>
+
+        <include
+            layout="@layout/custom_layout_button_zoom"
+            android:id="@+id/layout_recyclerViewItemForm_btnZoomImage"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_above="@+id/button_recyclerViewItemForm_gotoNewFactor"
+            android:layout_alignParentLeft="true"
+            android:layout_margin="@dimen/marginCenterStandard"/>
+    </RelativeLayout>
 
 </com.google.android.material.card.MaterialCardView>

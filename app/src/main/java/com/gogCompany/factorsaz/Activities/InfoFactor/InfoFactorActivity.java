@@ -326,7 +326,7 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
     @Override
     public void onRequestFactorAndProducts() {
         _infoFactorPresenter.onInsertFactorAndProducts(
-                _spinnerSelectStore.getSelectedItem().toString() ,
+                _spinnerSelectStore.getSelectedItem() != null ?  _spinnerSelectStore.getSelectedItem().toString() : "",
                 _nameCustomer.getText().toString() ,
                 _phoneCustomer.getText().toString() ,
                 _addressCustomer.getText().toString() ,

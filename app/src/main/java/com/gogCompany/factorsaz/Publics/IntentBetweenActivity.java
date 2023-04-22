@@ -44,7 +44,7 @@ public class IntentBetweenActivity {
 
     private static IntentBetweenActivity intentBetweenActivity;
     Context context;
-    private IntentBetweenActivity(Context context){
+    public IntentBetweenActivity(Context context){
         this.context = context;
     }
 
@@ -340,8 +340,10 @@ public class IntentBetweenActivity {
 
     public void goToUrl(String url){
         Uri uri = Uri.parse(url); // missing 'http://' will cause crashed
-        Intent intent = new Intent(Intent.ACTION_VIEW, uri);
-        goToActivity(intent);
+        Intent intent = new Intent(Intent.ACTION_VIEW);
+        intent.setFlags(Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY);
+        intent.setData(uri);
+        startActivity(intent);
     }
 
     public void resetActivity(Activity activity){

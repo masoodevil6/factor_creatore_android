@@ -10,6 +10,7 @@ import android.widget.ArrayAdapter;
 import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFormInCategory;
@@ -31,7 +32,10 @@ public class FormFactorPresenter extends FormFactorModel implements IFormFactorC
     List<FormModel> _forms = new ArrayList<>();
     InfoFormModel _infoFormSelected = new InfoFormModel();
     FormModel _formSelected = new FormModel();
+    IntentBetweenActivity _intentBetweenActivity;
     long _formCategoryIdSelected = 0;
+
+    String imageFormSrc=null;
 
     Context _context;
     Activity _activity;
@@ -43,6 +47,7 @@ public class FormFactorPresenter extends FormFactorModel implements IFormFactorC
         _activity = activity;
         _factorId = factorId;
 
+        _intentBetweenActivity = new IntentBetweenActivity(_context);
         _popUpWindowMassage = new PopUpWindowMassage(_context);
     }
 
@@ -181,9 +186,8 @@ public class FormFactorPresenter extends FormFactorModel implements IFormFactorC
 
     private void readyInfoFormFactorSelected() {
         if (_formSelected != null && _formSelected.getId() > 0){
-            String imageSrc = "";
             if (_formSelected.getImages() != null){
-                imageSrc =  _formSelected.getImages().getCurrentImageSource();
+                imageFormSrc =  _formSelected.getImages().getCurrentImageSource();
             }
 
             Spanned formDescription = null;
@@ -193,7 +197,7 @@ public class FormFactorPresenter extends FormFactorModel implements IFormFactorC
                 formDescription = Html.fromHtml(_infoFormSelected.getDescription());
             }
 
-            _view.onGetDataFormSelected(_formSelected.getName() , _formSelected.getActiveText() , imageSrc , _infoFormSelected.getDescription());
+            _view.onGetDataFormSelected(_formSelected.getName() , _formSelected.getActiveText() , imageFormSrc , _infoFormSelected.getDescription());
             readyRecyclerItemPageForm();
             readyArrayAdapterPagesInForm();
 
@@ -261,6 +265,13 @@ public class FormFactorPresenter extends FormFactorModel implements IFormFactorC
             _view.finishLoadingData(true , true);
         }
 
+    }
+
+    @Override
+    public void onClickBtnZoomImageForm() {
+        if (imageFormSrc!=null){
+            _intentBetweenActivity.goToUrl(imageFormSrc);
+        }
     }
 
 

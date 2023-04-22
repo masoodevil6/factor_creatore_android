@@ -113,6 +113,11 @@ public class InfoSubscribePresenter extends InfoSubscribeModel implements IInfoS
             public void onClickNewFactor(long formId) {
                 _intentBetweenActivity.goToAddFactorActivityForResult(0 , formId , _activity);
             }
+
+            @Override
+            public void onClickZoomForm(String formImageSrc) {
+                _intentBetweenActivity.goToUrl(formImageSrc);
+            }
         });
     }
 

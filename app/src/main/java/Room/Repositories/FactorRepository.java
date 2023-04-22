@@ -51,18 +51,19 @@ public class FactorRepository extends BaseRepository<FactorModel , IFactorDao> i
                 factor.setFactorStorePhone(store.getStorePhone());
                 factor.setFactorStoreAddress(store.getStoreAddress());
             }
-
-            factor.setFactorDateCreate(Helpers.getPersianDateTimeNow());
-            factor.setFactorDateUpdate(Helpers.getPersianDateTimeNow());
-
-            factor.setFactorResNum(String.valueOf(Helpers.GenerateRandomNum()));
-            id = _dao.InsertResult(factor);
-            for (FactorProductModel product: products){
-                product.setFactorId(id);
-                LocalContext.factorProductRepository(context).InsertResult(product);
-            }
-
         }
+
+        factor.setFactorDateCreate(Helpers.getPersianDateTimeNow());
+        factor.setFactorDateUpdate(Helpers.getPersianDateTimeNow());
+
+        factor.setFactorResNum(String.valueOf(Helpers.GenerateRandomNum()));
+        id = _dao.InsertResult(factor);
+        for (FactorProductModel product: products){
+            product.setFactorId(id);
+            LocalContext.factorProductRepository(context).InsertResult(product);
+        }
+
+
         return id;
     }
 
@@ -86,21 +87,22 @@ public class FactorRepository extends BaseRepository<FactorModel , IFactorDao> i
                     factor.setFactorStoreAddress(store.getStoreAddress());
                 }
 
-                factor.setFactorDateUpdate(Helpers.getPersianDateTimeNow());
+            }
 
-                for (FactorProductModel product: ListProduct){
-                    LocalContext.factorProductRepository(context).DeleteResult(product);
-                }
+            factor.setFactorDateUpdate(Helpers.getPersianDateTimeNow());
 
-                for (FactorProductModel product: products){
-                    product.setFactorId(factor.getFactorId());
-                    LocalContext.factorProductRepository(context).InsertResult(product);
-                }
+            for (FactorProductModel product: ListProduct){
+                LocalContext.factorProductRepository(context).DeleteResult(product);
+            }
 
-                if (UpdateResult(factor))
-                {
-                    return factor.getFactorId();
-                }
+            for (FactorProductModel product: products){
+                product.setFactorId(factor.getFactorId());
+                LocalContext.factorProductRepository(context).InsertResult(product);
+            }
+
+            if (UpdateResult(factor))
+            {
+                return factor.getFactorId();
             }
 
         }

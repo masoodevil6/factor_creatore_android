@@ -70,6 +70,11 @@ public class OfflineFactorPresenter extends OfflineFactorsModel implements IOffl
             public void onClickNewFactor(long formId) {
                 _intentBetweenActivity.goToAddFactorActivityForResult(0 , formId , _activity);
             }
+
+            @Override
+            public void onClickImageForm(String imageSrc) {
+                _intentBetweenActivity.goToUrl(imageSrc);
+            }
         });
         _view.onGetListFormsSelected(recyclerViewItemFromSelected , linearLayoutManager);
         _view.showFormSelected();

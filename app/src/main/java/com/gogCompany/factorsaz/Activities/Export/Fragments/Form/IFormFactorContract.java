@@ -41,5 +41,7 @@ public interface IFormFactorContract {
 
         void onCheckFinishSelectForm(String pageTitle);
 
+        void onClickBtnZoomImageForm();
+
     }
 }

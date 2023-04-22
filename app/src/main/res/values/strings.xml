@@ -58,6 +58,7 @@
     <string name="Errors_getErrorNotSelectedForm"> کاربری گرامی، برای ادامه باید فرم فاکتور خود را انتخاب نمایید </string>
     <string name="Errors_notNotLoginForCreateFactor"> کاربری گرامی، برای استخراج فاکتور،  باید وارد حساب کاربری خود را شوید  </string>
     <string name="Errors_notNotValidFormatInput"> فرمت ارسال شده صحیح نمی باشد  </string>
+    <string name="Errors_notExistProductInFactor"> برای ادامه حداقل باید یک کالا را در فاکتور خود اضافه کنید  </string>
 
     <!--==========================================================================================-->
     <!-- Messages -->

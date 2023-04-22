@@ -8,13 +8,13 @@ public class TemplateFactorModel {
     private long form_id;
     private String size;
 
-    private String store_name;
-    private String store_phone;
-    private String store_address;
+    private String store_name = "";
+    private String store_phone = "";
+    private String store_address = "";
 
-    private String customer_name;
-    private String customer_phone;
-    private String customer_address;
+    private String customer_name = "";
+    private String customer_phone = "";
+    private String customer_address = "";
 
     private List<TemplateProductsFactorModel> products;
 

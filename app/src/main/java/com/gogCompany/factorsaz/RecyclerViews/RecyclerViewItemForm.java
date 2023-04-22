@@ -91,6 +91,12 @@ public class RecyclerViewItemForm extends RecyclerView.Adapter<RecyclerView.View
                 _onClickItemForm.onClickNewFactor(itemForm.getId());
             }
         });
+        holder._btnZoomImage.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                _onClickItemForm.onClickZoomForm(itemForm.getImages().getCurrentImageSource());
+            }
+        });
     }
 
 
@@ -99,6 +105,7 @@ public class RecyclerViewItemForm extends RecyclerView.Adapter<RecyclerView.View
         TextView _titleSubscribe;
         ImageView _imgSubscribe;
         Button _gotoNewFactor;
+        View _btnZoomImage;
 
         public ItemFormViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -106,6 +113,7 @@ public class RecyclerViewItemForm extends RecyclerView.Adapter<RecyclerView.View
             _titleSubscribe = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemForm_titleSubscribe);
             _imgSubscribe = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemForm_imgSubscribe);
             _gotoNewFactor = (Button) itemView.findViewById(R.id.button_recyclerViewItemForm_gotoNewFactor);
+            _btnZoomImage = (View) itemView.findViewById(R.id.layout_recyclerViewItemForm_btnZoomImage);
         }
     }
 
@@ -119,6 +127,7 @@ public class RecyclerViewItemForm extends RecyclerView.Adapter<RecyclerView.View
 
     public interface OnClickItemForm {
         void onClickNewFactor(long formId);
+        void onClickZoomForm(String formImageSrc);
     }
 
 }

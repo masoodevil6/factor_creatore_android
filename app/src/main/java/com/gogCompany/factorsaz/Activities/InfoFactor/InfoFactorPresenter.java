@@ -303,18 +303,26 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
         _factor.setFactorCustomerAddress(customerAddress);
         _factor.setFactorDescription(description);
 
-        setOnSaveFactorAndProductsClient(_factor, _listProducts, _formId ,
-                new OnSaveFactorAndProductsClient() {
-                    @Override
-                    public void onSaveFactor(long factorId) {
-                        _intentBetweenActivity.goBackHomeFromInfoFactorActivityForResult(factorId , _activity);
-                    }
 
-                    @Override
-                    public void onError(String errorMsg) {
-                        _popUpWindowMassage.showMassage(errorMsg);
-                    }
-                });
+        if (_listProducts.size() > 0){
+            setOnSaveFactorAndProductsClient(_factor, _listProducts, _formId ,
+                    new OnSaveFactorAndProductsClient() {
+                        @Override
+                        public void onSaveFactor(long factorId) {
+                            _intentBetweenActivity.goBackHomeFromInfoFactorActivityForResult(factorId , _activity);
+                        }
+
+                        @Override
+                        public void onError(String errorMsg) {
+                            _popUpWindowMassage.showMassage(errorMsg);
+                        }
+                    });
+        }
+        else {
+            _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_notExistProductInFactor));
+        }
+
+
     }
 
     @Override

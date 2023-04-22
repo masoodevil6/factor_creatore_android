@@ -44,6 +44,7 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
     Button _btnBack , _btnNext;
     Spinner _spinnerSelectCategory, _spinnerSelectSizeForm;
     ImageView _imageForm;
+    View _btnZoomImage;
     TextView _txtStatusForm , _txtTitleForm;
     WebView _webTextDescriptionForm;
     RecyclerView _listForms , _listPagesForm;
@@ -89,6 +90,7 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
         _layoutProgressInfoForm = (FrameLayout) _view.findViewById(R.id.frameLayout_formFactorFragment_layoutProgressInfoForm);
         _layoutNotSelectedForm = (FrameLayout) _view.findViewById(R.id.frameLayout_formFactorFragment_layoutNotSelectedForm);
         _imageForm = (ImageView) _view.findViewById(R.id.imageView_infoFactorActivity_imageForm);
+        _btnZoomImage = (View) _view.findViewById(R.id.layout_infoFactorActivity_btnZoomImage);
         _txtStatusForm = (TextView) _view.findViewById(R.id.textView_infoFactorActivity_txtStatusForm);
         _txtTitleForm = (TextView) _view.findViewById(R.id.textView_infoFactorActivity_txtTitleForm);
         _webTextDescriptionForm = (WebView) _view.findViewById(R.id.webView_infoFactorActivity_txtDescriptionForm);
@@ -105,6 +107,7 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
     private void actionPage() {
         _btnBack.setOnClickListener(this);
         _btnNext.setOnClickListener(this);
+        _btnZoomImage.setOnClickListener(this);
 
         _spinnerSelectCategory.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
@@ -129,6 +132,9 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
                 break;
             case R.id.button_formFactorFragment_btnNext:
                 _formFactorPresenter.onCheckFinishSelectForm(_spinnerSelectSizeForm.getSelectedItem().toString());
+                break;
+            case R.id.layout_infoFactorActivity_btnZoomImage:
+                _formFactorPresenter.onClickBtnZoomImageForm();
                 break;
         }
     }

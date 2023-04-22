@@ -135,9 +135,28 @@ public class CreateFactorModel extends BaseModel {
         templateFactorModel.setDescription(factor.getFactorDescription());
         templateFactorModel.setForm_id(factor.getFormId());
         templateFactorModel.setSize(pageSize);
-        templateFactorModel.setStore_name(factor.getFactorStoreName());
-        templateFactorModel.setStore_phone(factor.getFactorStorePhone());
-        templateFactorModel.setStore_address(factor.getFactorStoreAddress());
+
+        if (factor.getFactorStoreName() != null){
+            templateFactorModel.setStore_name(factor.getFactorStoreName());
+        }
+        else {
+            templateFactorModel.setStore_name("");
+        }
+
+        if (factor.getFactorStorePhone() != null){
+            templateFactorModel.setStore_phone(factor.getFactorStorePhone());
+        }
+        else {
+            templateFactorModel.setStore_phone("");
+        }
+
+        if (factor.getFactorStoreAddress() != null){
+            templateFactorModel.setStore_address(factor.getFactorStoreAddress());
+        }
+        else {
+            templateFactorModel.setStore_address("");
+        }
+
         templateFactorModel.setCustomer_name(factor.getFactorCustomerName());
         templateFactorModel.setCustomer_phone(factor.getFactorCustomerPhone());
         templateFactorModel.setCustomer_address(factor.getFactorCustomerAddress());
