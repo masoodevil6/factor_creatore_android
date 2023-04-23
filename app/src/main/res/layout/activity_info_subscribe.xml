@@ -19,43 +19,122 @@
         android:layout_alignParentRight="true"
         android:layout_alignParentLeft="true"/>
 
+
     <LinearLayout
-        android:id="@+id/linearLayout_infoSubscribeActivity_fromInfoSubscribeAndLoading"
+        android:id="@+id/linearlayout_infoSubscribeActivity_formBtn"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentRight="true"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:layout_below="@+id/toolbar_infoSubscribeActivity"
-        android:layout_alignParentRight="true"
-        android:layout_alignParentLeft="true">
+        android:paddingTop="@dimen/marginCenterStandard"
+        android:background="@color/PrimaryColor"
+        android:orientation="vertical">
 
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardView_infoSubscribeActivity_layoutInfoSubscribe"
+        <include layout="@layout/custom_form_price_subscribe"/>
+
+        <View
+            android:background="@color/grey_50"
             android:layout_width="match_parent"
-            android:layout_height="200dp"
+            android:layout_height="1dp"/>
+
+        <RelativeLayout
+            android:id="@+id/relativeLayout_infoSubscribeActivity_layoutButtonPayment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:visibility="gone"
-            app:strokeColor="@color/black"
-            app:strokeWidth="2dp"
             android:layout_margin="@dimen/marginCenterStandard">
 
-            <LinearLayout
+            <Button
+                android:id="@+id/linearLayout_infoSubscribeActivity_btnAddToBasket"
+                android:layout_alignParentTop="true"
+                android:layout_alignParentLeft="true"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                android:backgroundTint="@color/lightBlue_600"
+                android:drawableLeft="@drawable/icon_basket_white"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/marginCenterStandard"
+                android:text="@string/button_infoSubscribeActivity_btnPaymentSubscribe"
+                android:textColor="@color/white" />
+
+            <Button
+                android:id="@+id/button_infoSubscribeActivity_btnGotoBasket"
+                android:layout_alignParentTop="true"
+                android:layout_alignParentLeft="true"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/green_400"
+                android:visibility="gone"
+                android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                android:drawableLeft="@drawable/icon_basket_white"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/marginCenterStandard"
+                android:text="@string/button_infoSubscribeActivity_textExistInBasket"
+                android:textColor="@color/white" />
+
+        </RelativeLayout>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardView_infoSubscribeActivity_layoutActiveSubscribe"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/green_400"
+            app:cardCornerRadius="5dp"
+            android:layout_margin="@dimen/marginCenterStandard">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/textView_infoSubscribeActivity_textActiveForm"
+                android:gravity="right"
+                android:drawableRight="@drawable/icon_tik_white"
+                style="@style/text_white_medium"
+                android:paddingVertical="@dimen/marginCenterStandard"/>
+
+        </androidx.cardview.widget.CardView>
+
+    </LinearLayout>
+
+
+
+    <LinearLayout
+        android:layout_below="@+id/toolbar_infoSubscribeActivity"
+        android:layout_above="@+id/linearlayout_infoSubscribeActivity_formBtn"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardView_infoSubscribeActivity_layoutInfoSubscribe"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:orientation="vertical">
+                android:visibility="gone"
+                app:strokeColor="@color/black"
+                app:strokeWidth="2dp"
+                android:layout_margin="@dimen/marginCenterStandard">
 
-                <TextView
-                    android:id="@+id/textView_infoSubscribeActivity_titleSubscribe"
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    tools:text="عنوان اشتراک"
-                    android:gravity="center"
-                    android:background="@color/black"
-                    style="@style/text_white_medium"
-                    android:paddingVertical="@dimen/marginCenterStandard"/>
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
 
-                <FrameLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1">
+                    <TextView
+                        android:id="@+id/textView_infoSubscribeActivity_titleSubscribe"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        tools:text="عنوان اشتراک"
+                        android:gravity="center"
+                        android:background="@color/black"
+                        style="@style/text_white_medium"
+                        android:paddingVertical="@dimen/marginCenterStandard"/>
 
                     <WebView
                         android:id="@+id/webView_infoSubscribeActivity_describeSubscribe"
@@ -63,123 +142,62 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:gravity="center_horizontal"
-                        android:text="@string/textView_exportActivity_textFormCategory"
+                        tools:text="متن توصیف"
                         android:textAlignment="center"
                         android:layout_margin="@dimen/marginCenterStandard"
                         tools:ignore="WebViewLayout" />
 
-                </FrameLayout>
-
-
-
-                <include layout="@layout/custom_form_price_subscribe"/>
-
-                <LinearLayout
-                    android:id="@+id/LinearLayout_infoSubscribeActivity_layoutButtonPayment"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:visibility="gone"
-                    android:layout_margin="@dimen/marginCenterStandard"
-                    android:orientation="horizontal">
-
-                    <Button
-                        android:id="@+id/linearLayout_infoSubscribeActivity_btnAddToBasket"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:visibility="gone"
-                        android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/marginCenterStandard"
-                        android:backgroundTint="@color/lightBlue_600"
-                        android:drawableLeft="@drawable/icon_basket_white"
-                        android:text="@string/button_infoSubscribeActivity_btnPaymentSubscribe"
-                        android:textColor="@color/white" />
-
-
-                    <Button
-                        android:id="@+id/button_infoSubscribeActivity_btnGotoBasket"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:visibility="gone"
-                        android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/marginCenterStandard"
-                        android:drawableLeft="@drawable/icon_basket_white"
-                        android:text="@string/button_infoSubscribeActivity_textExistInBasket"
-                        android:textColor="@color/white" />
-
-
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="match_parent"/>
-
-
                 </LinearLayout>
 
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/cardView_infoSubscribeActivity_layoutActiveSubscribe"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:cardBackgroundColor="@color/green_400"
-                    app:cardCornerRadius="5dp"
-                    android:layout_margin="@dimen/marginCenterStandard">
+            </com.google.android.material.card.MaterialCardView>
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/textView_infoSubscribeActivity_textActiveForm"
-                        android:gravity="right"
-                        android:drawableRight="@drawable/icon_tik_white"
-                        style="@style/text_white_medium"
-                        android:paddingVertical="@dimen/marginCenterStandard"/>
+            <FrameLayout
+                android:id="@+id/linearLayout_infoSubscribeActivity_layoutProgressSubscribe"
+                android:visibility="gone"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentBottom="true"
+                android:layout_alignParentTop="true"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginVertical="@dimen/marginSurroundingStandard">
 
-                </androidx.cardview.widget.CardView>
+                <ProgressBar
+                    android:layout_centerVertical="true"
+                    android:layout_centerHorizontal="true"
+                    android:gravity="center_horizontal|center_vertical"
+                    style="?android:attr/progressBarStyleInverse"
+                    android:layout_gravity="center_vertical|center_horizontal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+            </FrameLayout>
+
+        </RelativeLayout>
 
 
-
-
-
-            </LinearLayout>
-
-        </com.google.android.material.card.MaterialCardView>
-
-        <FrameLayout
-            android:id="@+id/linearLayout_infoSubscribeActivity_layoutProgressSubscribe"
-            android:visibility="gone"
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView_infoSubscribeActivity_listForms"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_marginVertical="@dimen/marginSurroundingStandard">
-
-            <ProgressBar
-                android:layout_centerVertical="true"
-                android:layout_centerHorizontal="true"
-                android:gravity="center_horizontal|center_vertical"
-                style="?android:attr/progressBarStyleInverse"
-                android:layout_gravity="center_vertical|center_horizontal"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
-
-        </FrameLayout>
+            android:layout_height="0dp"
+            android:layout_weight="2"
+            android:layout_alignParentRight="true"
+            android:layout_alignParentLeft="true"
+            android:layout_below="@+id/linearLayout_infoSubscribeActivity_fromInfoSubscribeAndLoading"
+            android:layout_alignParentBottom="true"/>
 
     </LinearLayout>
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerView_infoSubscribeActivity_listForms"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_alignParentRight="true"
-        android:layout_alignParentLeft="true"
-        android:layout_below="@+id/linearLayout_infoSubscribeActivity_fromInfoSubscribeAndLoading"
-        android:layout_alignParentBottom="true"/>
 
     <include
         android:id="@+id/layout_infoSubscribeActivity_checkNet"
         layout="@layout/custom_layout_loading_data"
         android:layout_width="match_parent"
-        android:translationZ="2dp"
         android:layout_height="match_parent"
+        android:translationZ="2dp"
+        android:layout_below="@+id/toolbar_infoSubscribeActivity"
         android:layout_alignParentRight="true"
         android:layout_alignParentLeft="true"
-        android:layout_below="@+id/linearLayout_infoSubscribeActivity_fromInfoSubscribeAndLoading"
         android:layout_alignParentBottom="true"/>
 
 </RelativeLayout>

@@ -19,6 +19,7 @@ import android.webkit.WebView;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import com.gogCompany.factorsaz.R;
@@ -34,8 +35,8 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
     CardView _layoutInfoSubscribe , _layoutActiveSubscribe;
     TextView _titleSubscribe , _durationSubscribe , _realPriceSubscribe , _totalPriceSubscribe;
     WebView _describeSubscribe;
-    LinearLayout _formRealPriceSubscribe , _layoutButtonPayment ;
-
+    LinearLayout _formRealPriceSubscribe  , _formBtn;
+    RelativeLayout _layoutButtonPayment;
     Button _btnAddToBasket , _btnGotoBasket;
     RecyclerView _listForms;
     View _checkNet;
@@ -78,7 +79,8 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
         _realPriceSubscribe = (TextView) findViewById(R.id.textView_customFormPriceSubscribe_realPriceSubscribe);
         _totalPriceSubscribe = (TextView) findViewById(R.id.textView_customFormPriceSubscribe_totalPriceSubscribe);
 
-        _layoutButtonPayment = (LinearLayout) findViewById(R.id.LinearLayout_infoSubscribeActivity_layoutButtonPayment);
+        _formBtn = (LinearLayout) findViewById(R.id.linearlayout_infoSubscribeActivity_formBtn);
+        _layoutButtonPayment = (RelativeLayout) findViewById(R.id.relativeLayout_infoSubscribeActivity_layoutButtonPayment);
         _layoutActiveSubscribe = (CardView) findViewById(R.id.cardView_infoSubscribeActivity_layoutActiveSubscribe);
 
         _btnAddToBasket = (Button) findViewById(R.id.linearLayout_infoSubscribeActivity_btnAddToBasket);
@@ -135,12 +137,15 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
     @Override
     public void startLoadingFormInfoSubscribe() {
         _layoutInfoSubscribe.setVisibility(View.GONE);
+        _formBtn.setVisibility(View.GONE);
         _layoutProgressSubscribe.setVisibility(View.VISIBLE);
     }
     @Override
     public void finishLoadingFormInfoSubscribe() {
         _layoutInfoSubscribe.setVisibility(View.VISIBLE);
+        _formBtn.setVisibility(View.VISIBLE);
         _layoutProgressSubscribe.setVisibility(View.GONE);
+
     }
     @Override
     public void hideFormInfoSubscribe() {
