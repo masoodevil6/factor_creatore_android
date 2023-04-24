@@ -116,15 +116,13 @@
     <string name="textView_homeActivity_titleTotalPricePayment"> مبلغ قابل پرداخت </string>
     <string name="textView_homeActivity_titleNotExistBasket"> کاربر گرامی، سبد خرید شما خالی می باشد </string>
 
-    <string name="textView_homeActivity_titleErrorNotLoginForPayment"> کاربر گرامی، برای پرداخت و نهایی کردن سفارش خود، باید وارد حساب کاربری خود شوید </string>
+    <string name="textView_homeActivity_titleErrorNotLoginForPayment"> کاربر گرامی، برای پرداخت و نهایی کردن سفارش ، باید وارد حساب کاربری خود شوید </string>
 
     <string name="textView_recyclerViewItemBasket_titleRowBasket"> ردیف </string>
     <string name="textView_recyclerViewItemBasket_titleNameBasket"> عنوان </string>
     <string name="textView_recyclerViewItemBasket_titleDescriptionBasket"> توضیحات </string>
     <string name="textView_recyclerViewItemBasket_titlePriceBasket"> نهایی </string>
     <string name="textView_recyclerViewItemBasket_titleDeleteBasket"> حذف </string>
-
-
 
 
     <string name="textView_homeActivity_tabProfile"> پروفایل </string>
@@ -372,6 +370,23 @@
     <string name="button_exportActivity_titleBtnCancel"> لغو </string>
     <string name="button_exportActivity_titleBtnBack"> قبلی </string>
     <string name="button_exportActivity_titleBtnDownload"> دانلود </string>
+
+    <!--==========================================================================================-->
+    <!-- payment activity -->
+    <!--==========================================================================================-->
+    <string name="textView_paymentActivity_titlePage"> پرداخت سفارش </string>
+    <string name="textView_paymentActivity_titlePaymentStepOne"> پرداخت </string>
+    <string name="textView_paymentActivity_titlePaymentStepTwo"> نتیجه </string>
+
+    <string name="editText_paymentActivity_titleCodeOff"> کد تخفیف </string>
+    <string name="button_paymentActivity_btnCheckCodeOff">  جستجو </string>
+    <string name="textView_paymentActivity_errorEmptyInputCodeOff">  فیلد کد تخفیف خالی می باشد </string>
+
+    <string name="editText_paymentActivity_titleChoosePayment"> انتخاب درگاه پرداخت </string>
+    <string name="editText_paymentActivity_titleErrorPayment"> در حال حاضر امکان پرداخت سفارشات وجود ندارد، با تشکر از شکیبایی شما، لطفا بعدا تلاش نمایید.. </string>
+
+    <string name="button_paymentActivity_btnCancelPayment"> لغو </string>
+    <string name="button_paymentActivity_btnGoPayment"> پرداخت </string>
 
 
     <!--==========================================================================================-->

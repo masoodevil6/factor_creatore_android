@@ -21,6 +21,7 @@ import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Tickets
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Tickets.Info.InfoTicketPanelActivity;
 import com.gogCompany.factorsaz.Activities.Home.HomeActivity;
 import com.gogCompany.factorsaz.Activities.InfoFactor.InfoFactorActivity;
+import com.gogCompany.factorsaz.Activities.Payment.PaymentActivity;
 import com.gogCompany.factorsaz.Activities.Product.ProductActivity;
 import com.gogCompany.factorsaz.Activities.Store.Info.InfoStoreActivity;
 import com.gogCompany.factorsaz.Activities.Store.List.ListStoreActivity;
@@ -262,6 +263,11 @@ public class IntentBetweenActivity {
     }
 
 
+
+    public void goToPaymentActivity(){
+        Intent intent = new Intent(context , PaymentActivity.class);
+        goToActivity(intent);
+    }
 
 
 

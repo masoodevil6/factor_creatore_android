@@ -82,11 +82,11 @@
 
         <TextView
             style="@style/text_white_x_large"
-            android:gravity="center"
-            android:text="@string/textView_loginActivity_insertEmailOrPhone"
-            android:justificationMode="inter_word"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:justificationMode="inter_word"
+            android:text="@string/textView_loginActivity_insertEmailOrPhone" />
 
         <EditText
             android:id="@+id/editText_registerLoginFragment_inputLogin"

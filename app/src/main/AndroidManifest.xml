@@ -20,6 +20,7 @@
         android:usesCleartextTraffic="true">
 
 
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.provider"
@@ -36,32 +37,31 @@
             android:exported="false"
             tools:ignore="Instantiatable" />
 
-
+        <activity android:name=".Activities.Payment.PaymentActivity"/>
         <activity
             android:name=".Activities.Home.Fragments.Profile.Panels.Tickets.Add.AddTicketPanelActivity"
-            android:screenOrientation="portrait"/>
+            android:screenOrientation="portrait" />
         <activity
             android:name=".Activities.Home.Fragments.Profile.Panels.Tickets.Info.InfoTicketPanelActivity"
-            android:screenOrientation="portrait"/>
+            android:screenOrientation="portrait" />
         <activity
             android:name=".Activities.Comments.Add.AddCommentActivity"
-            android:screenOrientation="portrait"/>
+            android:screenOrientation="portrait" />
         <activity
             android:name=".Activities.Comments.List.ListCommentActivity"
-            android:screenOrientation="portrait"/>
+            android:screenOrientation="portrait" />
         <activity
             android:name=".Activities.AboutUs.AboutUsActivity"
-            android:screenOrientation="portrait"/>
-
+            android:screenOrientation="portrait" />
         <activity
             android:name=".Activities.Subscribe.InfoAndForms.InfoSubscribeActivity"
-            android:screenOrientation="portrait"/>
+            android:screenOrientation="portrait" />
         <activity
             android:name=".Activities.Subscribe.List.ListSubscribeActivity"
-            android:screenOrientation="portrait"/>
+            android:screenOrientation="portrait" />
         <activity
             android:name=".Activities.Export.ExportActivity"
-            android:screenOrientation="portrait"/>
+            android:screenOrientation="portrait" />
         <activity
             android:name=".Activities.Product.ProductActivity"
             android:screenOrientation="portrait" />
@@ -83,32 +83,36 @@
         <activity
             android:name=".Activities.Home.HomeActivity"
             android:screenOrientation="portrait" />
-
-
         <activity
             android:name=".Activities.Splash.SplashActivity"
             android:exported="true"
             android:screenOrientation="portrait">
-            <intent-filter >
+            <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <intent-filter >
+            <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
+
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="www.factorcreator.ir" />
+
+                <data
+                    android:host="www.factorcreator.ir"
+                    android:scheme="https" />
             </intent-filter>
-            <intent-filter >
+            <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
+
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="http" android:host="www.factorcreator.ir" />
+
+                <data
+                    android:host="www.factorcreator.ir"
+                    android:scheme="http" />
             </intent-filter>
         </activity>
-
-
     </application>
-
 
 </manifest>

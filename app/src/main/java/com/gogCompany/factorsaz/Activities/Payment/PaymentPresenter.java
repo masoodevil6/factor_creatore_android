@@ -1,0 +1,79 @@
+package com.gogCompany.factorsaz.Activities.Payment;
+
+import android.app.Activity;
+import android.content.Context;
+
+import androidx.fragment.app.FragmentManager;
+
+import com.gogCompany.factorsaz.Activities.Payment.Fragments.Payment.PaymentFragment;
+import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
+import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
+import com.gogCompany.factorsaz.R;
+
+public class PaymentPresenter extends PaymentModel implements IPaymentContract.PaymentContractPresenter  {
+
+    IntentBetweenActivity _intentBetweenActivity;
+
+    int _step = 0;
+    PublicCodeFragmentManager _publicCodeFragmentManager;
+    PaymentFragment paymentFragment;
+
+
+    Context _context;
+    Activity _activity;
+    FragmentManager _fragmentManager;
+    public PaymentPresenter(Context context ,   Activity activity , FragmentManager fragmentManager) {
+        super(context);
+        this._context = context;
+        this._activity = activity;
+        this._fragmentManager = fragmentManager;
+
+        _intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
+        _publicCodeFragmentManager = new PublicCodeFragmentManager(fragmentManager , R.id.frameLayout_paymentActivity_formFragments);
+    }
+
+    @Override
+    public void onAttach(IPaymentContract.PaymentContractView view) {
+        this._view = view;
+
+        preparationPaymentFragment();
+    }
+
+    private void preparationPaymentFragment() {
+        paymentFragment = new PaymentFragment(new PaymentFragment.OnGoToFoPayment() {
+            @Override
+            public void goToPayment(String urlPayment) {
+                goToUrlRequestPayment(urlPayment);
+            }
+        });
+        _publicCodeFragmentManager.commitFragment(paymentFragment);
+        _step = 1;
+        showTabSelected();
+    }
+
+    private void goToUrlRequestPayment(String urlPayment) {
+        _publicCodeFragmentManager.deleteAllFragments();
+    }
+
+    public void showTabSelected() {
+        int white = _context.getResources().getColor(R.color.white);
+        int grey = _context.getResources().getColor(R.color.black);
+        int blue = _context.getResources().getColor(R.color.lightBlue_500);
+
+        _view.getDataStepFragment(_step , white , grey , blue);
+    }
+
+
+    @Override
+    public void goToHome() {
+        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+    }
+
+
+    @Override
+    public void onDetach() {
+        this._view = null;
+    }
+
+
+}

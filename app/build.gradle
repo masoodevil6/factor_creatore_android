@@ -30,6 +30,11 @@ android {
 
 ext {
     picasso_version = '2.5.2'
+    glide_version = '4.15.1'
+
+    okhttp_version = '3.10.0'
+    sharp_version = '1.1.0'
+
     retrofit_version = '2.8.1'
     room_version = '2.3.0'
     persian_date_version = '4.2.1'
@@ -46,6 +51,10 @@ dependencies {
     implementation 'androidx.constraintlayout:constraintlayout:1.1.3'
 
     implementation "com.squareup.picasso:picasso:$picasso_version"
+    implementation "com.github.bumptech.glide:glide:$glide_version"
+
+    implementation "com.squareup.okhttp3:okhttp:$okhttp_version"
+    implementation "com.pixplicity.sharp:library:$sharp_version"
 
     implementation "com.squareup.retrofit2:retrofit:$retrofit_version"
     implementation "com.squareup.retrofit2:converter-gson:$retrofit_version"

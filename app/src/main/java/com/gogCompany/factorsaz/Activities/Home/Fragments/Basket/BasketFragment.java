@@ -147,6 +147,13 @@ public class BasketFragment extends Fragment implements IBasketContract.BasketCo
     }
 
 
+    @Override
+    public void onDestroyView() {
+        _basketContractPresenter.onDetach();
+        super.onDestroyView();
+    }
+
+
     public interface OnGetFunc {
         void gotoLogin(String msg);
     }
