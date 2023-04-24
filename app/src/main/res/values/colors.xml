@@ -22,6 +22,9 @@
     <color name="grey_700">#616161</color>
     <color name="grey_shine_300">#48454545</color>
 
+    <color name="blue_gray_200">#B0BEC5</color>
+    <color name="blue_gray_300">#90A4AE</color>
+
 
     <color name="glass">#34FFFFFF</color>
     <color name="shine">#99FFFFFF</color>
@@ -58,5 +61,7 @@
     <color name="SecondaryColor">#212529</color>-->
     <color name="PrimaryColor">#212529</color>
     <color name="SecondaryColor">#ffc107</color>
+
+
 
 </resources>

@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardView_recyclerViewItemBasket_itemSocial"
+    android:layout_margin="@dimen/marginCenterStandard"
+    app:cardCornerRadius="5dp"
+    app:strokeColor="@color/black"
+    app:strokeWidth="2dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="110dp"
+                android:layout_height="match_parent"
+                android:background="@color/grey_500"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/white"
+                    android:text="@string/textView_recyclerViewItemBasket_titleRowBasket"
+                    android:gravity="center"/>
+
+            </LinearLayout>
+
+            <View
+                android:background="@color/grey_700"
+                android:layout_width="1dp"
+                android:layout_height="match_parent"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/textView_recyclerViewItemBasket_textRowBasket"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    tools:text="1"
+                    android:gravity="center"/>
+
+                <View
+                    android:background="@color/grey_300"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="110dp"
+                android:layout_height="wrap_content"
+                android:background="@color/grey_500"
+                android:orientation="vertical">
+
+                <View
+                    android:background="@color/white"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:textColor="@color/white"
+                    android:text="@string/textView_recyclerViewItemBasket_titleNameBasket"
+                    android:gravity="center"/>
+
+            </LinearLayout>
+
+            <View
+                android:background="@color/grey_700"
+                android:layout_width="1dp"
+                android:layout_height="match_parent"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/textView_recyclerViewItemBasket_textTitleBasket"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    tools:text="عنوان"
+                    android:gravity="center"/>
+
+                <View
+                    android:background="@color/grey_300"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="110dp"
+                android:layout_height="match_parent"
+                android:background="@color/grey_500"
+                android:orientation="vertical">
+
+                <View
+                    android:background="@color/white"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/white"
+                    android:text="@string/textView_recyclerViewItemBasket_titleDescriptionBasket"
+                    android:gravity="center"/>
+
+            </LinearLayout>
+
+            <View
+                android:background="@color/grey_700"
+                android:layout_width="1dp"
+                android:layout_height="match_parent"/>
+
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:orientation="vertical">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerView_recyclerViewItemBasket_listDescription"
+                    android:layout_margin="@dimen/marginCenterStandard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <View
+                    android:background="@color/grey_300"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="110dp"
+                android:layout_height="match_parent"
+                android:background="@color/grey_500"
+                android:orientation="vertical">
+
+                <View
+                    android:background="@color/white"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/white"
+                    android:text="@string/textView_recyclerViewItemBasket_titlePriceBasket"
+                    android:gravity="center"/>
+
+            </LinearLayout>
+
+            <View
+                android:background="@color/grey_700"
+                android:layout_width="1dp"
+                android:layout_height="match_parent"/>
+
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:orientation="vertical">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="@color/black"
+                    app:cardCornerRadius="5dp"
+                    android:layout_margin="@dimen/marginCenterStandard">
+
+                    <TextView
+                        android:id="@+id/textView_recyclerViewItemBasket_textOffPrice"
+                        android:background="@drawable/drawable_line_through_price"
+                        android:paddingHorizontal="@dimen/marginCenterStandard"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/white"
+                        android:gravity="center"
+                        tools:text="0"/>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/textView_recyclerViewItemBasket_textTotalPrice"
+                    android:background="@drawable/drawable_line_through_price"
+                    android:paddingHorizontal="@dimen/marginCenterStandard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    tools:text="0"/>
+
+
+                <View
+                    android:background="@color/grey_300"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/black"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/imageView_recyclerViewItemBasket_btnDeleteBasket"
+                app:srcCompat="@drawable/icon_delete_white"
+                android:layout_width="22.5dp"
+                android:layout_height="22.5dp"
+                android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+                android:layout_marginVertical="@dimen/marginCenterStandard"
+                tools:ignore="VectorDrawableCompat"
+                android:layout_gravity="center" />
+
+        </LinearLayout>
+
+
+
+    </LinearLayout>
+
+
+</com.google.android.material.card.MaterialCardView>

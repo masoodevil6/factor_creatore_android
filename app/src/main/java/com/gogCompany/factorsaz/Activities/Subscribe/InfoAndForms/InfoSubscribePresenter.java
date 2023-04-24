@@ -144,7 +144,7 @@ public class InfoSubscribePresenter extends InfoSubscribeModel implements IInfoS
 
     @Override
     public void goToBaskets() {
-
+        _intentBetweenActivity.goToHomeActivityInBasketFragment();
     }
 
     @Override

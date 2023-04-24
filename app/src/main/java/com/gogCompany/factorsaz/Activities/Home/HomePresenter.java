@@ -31,7 +31,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     OnlineFactorsFragment _onlineFactorsFragment;
     ImageFactorFragment _imageFactorFragment;
     BasketFragment _basketFragment;
-    ProfileFragment profileFragment;
+    ProfileFragment _profileFragment;
 
     int tabNumSelected=0;
 
@@ -164,6 +164,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
                 goToLoginFragmentWithError(msgError);
             }
         });
+
         _onlineFactorsFragment = new OnlineFactorsFragment(new OnlineFactorsFragment.OnGetFunc() {
             @Override
             public void onUnauthenticated() {
@@ -181,9 +182,17 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
                 goToAddNewFactor();
             }
         });
+
         _imageFactorFragment = new ImageFactorFragment();
-        _basketFragment = new BasketFragment();
-        profileFragment = new ProfileFragment(_textErrorMsg, new ProfileFragment.OnGetFunc() {
+
+        _basketFragment = new BasketFragment(new BasketFragment.OnGetFunc() {
+            @Override
+            public void gotoLogin(String msg) {
+                goToLoginFragmentWithError(msg);
+            }
+        });
+
+        _profileFragment = new ProfileFragment(_textErrorMsg, new ProfileFragment.OnGetFunc() {
             @Override
             public void clientIsUnauthenticatedApp() {
                 _view.readyItemDrawerMenus();
@@ -223,7 +232,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
         _homeViewPagerAdapter.addFragmentInList(_onlineFactorsFragment);
         _homeViewPagerAdapter.addFragmentInList(_imageFactorFragment);
         _homeViewPagerAdapter.addFragmentInList(_basketFragment);
-        _homeViewPagerAdapter.addFragmentInList(profileFragment);
+        _homeViewPagerAdapter.addFragmentInList(_profileFragment);
         ///view
         _view.setupTabLayoutAndPagerAdapter(_homeViewPagerAdapter);
     }
@@ -286,14 +295,14 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     private void checkAttachFragment(){
         if (checkTabSelected()){
             _view.selectedTab(Variables.tabFiveProfileFragment);
-            profileFragment.checkAttachFragment();
+            _profileFragment.checkAttachFragment();
         }
         else {
             _view.selectedTab(Variables.tabFiveProfileFragment);
-            profileFragment.setOnRunViewFragmentSelected(new IHomeContract.onRunViewFragmentSelected() {
+            _profileFragment.setOnRunViewFragmentSelected(new IHomeContract.onRunViewFragmentSelected() {
                 @Override
                 public void onCompleteView() {
-                    profileFragment.checkAttachFragment();
+                    _profileFragment.checkAttachFragment();
                 }
             });
         }
@@ -302,14 +311,14 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     private void goToLoginFragmentWithError(String msgError){
         if (checkTabSelected() ){
             _view.selectedTab(Variables.tabFiveProfileFragment);
-            profileFragment.resetLoginFragment(msgError);
+            _profileFragment.resetLoginFragment(msgError);
         }
         else {
             _view.selectedTab(Variables.tabFiveProfileFragment);
-            profileFragment.setOnRunViewFragmentSelected(new IHomeContract.onRunViewFragmentSelected() {
+            _profileFragment.setOnRunViewFragmentSelected(new IHomeContract.onRunViewFragmentSelected() {
                 @Override
                 public void onCompleteView() {
-                    profileFragment.resetLoginFragment(msgError);
+                    _profileFragment.resetLoginFragment(msgError);
                 }
             });
         }
@@ -319,14 +328,14 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     private void gotoPanelFragmentClient(String panelName){
         if (checkTabSelected() ){
             _view.selectedTab(Variables.tabFiveProfileFragment);
-            profileFragment.gotoFragmentPanelSelected(panelName);
+            _profileFragment.gotoFragmentPanelSelected(panelName);
         }
         else {
             _view.selectedTab(Variables.tabFiveProfileFragment);
-            profileFragment.setOnRunViewFragmentSelected(new IHomeContract.onRunViewFragmentSelected() {
+            _profileFragment.setOnRunViewFragmentSelected(new IHomeContract.onRunViewFragmentSelected() {
                 @Override
                 public void onCompleteView() {
-                    profileFragment.gotoFragmentPanelSelected(panelName);
+                    _profileFragment.gotoFragmentPanelSelected(panelName);
                 }
             });
         }

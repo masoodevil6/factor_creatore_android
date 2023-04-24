@@ -28,8 +28,8 @@ public interface IApiOrderRequest {
     Call<Long> addToBasket(@Field("cookie") String cookie , @Field("slug") String slug  );
 
     @FormUrlEncoded
-    @POST("order/basket/delete-basket")
-    Call<ResultListBasketModel> deleteFromBasket(@Field("cookie") String cookie ,@Field("slug") long basketId  );
+    @POST("order/basket/delete-from-basket")
+    Call<ResultListBasketModel> deleteFromBasket(@Field("cookie") String cookie ,@Field("basketId") long basketId  );
 
 
 

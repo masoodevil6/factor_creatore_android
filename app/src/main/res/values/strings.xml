@@ -108,6 +108,23 @@
 
 
     <string name="textView_homeActivity_tabBasket"> سبد خرید </string>
+    <string name="textView_homeActivity_titleListBasket"> لیست سبد خرید </string>
+    <string name="button_homeActivity_btnPayment"> ثبت و پرداخت </string>
+    <string name="button_homeActivity_btnGoToListSubscribe"> اشتراک ها </string>
+    <string name="textView_homeActivity_titlePricePayment"> مبلغ سفارش </string>
+    <string name="textView_homeActivity_titleOffPricePayment"> تخفیف </string>
+    <string name="textView_homeActivity_titleTotalPricePayment"> مبلغ قابل پرداخت </string>
+    <string name="textView_homeActivity_titleNotExistBasket"> کاربر گرامی، سبد خرید شما خالی می باشد </string>
+
+    <string name="textView_homeActivity_titleErrorNotLoginForPayment"> کاربر گرامی، برای پرداخت و نهایی کردن سفارش خود، باید وارد حساب کاربری خود شوید </string>
+
+    <string name="textView_recyclerViewItemBasket_titleRowBasket"> ردیف </string>
+    <string name="textView_recyclerViewItemBasket_titleNameBasket"> عنوان </string>
+    <string name="textView_recyclerViewItemBasket_titleDescriptionBasket"> توضیحات </string>
+    <string name="textView_recyclerViewItemBasket_titlePriceBasket"> نهایی </string>
+    <string name="textView_recyclerViewItemBasket_titleDeleteBasket"> حذف </string>
+
+
 
 
     <string name="textView_homeActivity_tabProfile"> پروفایل </string>
@@ -402,8 +419,7 @@
     <string name="textView_addCommentActivity_titleTopSendMessage"> ارسال نظر جدید توسط: </string>
     <string name="textView_addCommentActivity_titleCommentBody"> متن نظر </string>
     <string name="button_addCommentActivity_btnSendComment"> ثبت نظر </string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+
 
 
 </resources>

@@ -69,8 +69,15 @@ public class IntentBetweenActivity {
     //* =========================
     public void goToHomeActivityInLoginFragment(String msgError){
         Intent intent = new Intent(context , HomeActivity.class);
-        intent.putExtra("tab" , "profile");
+        intent.putExtra("tab" , Variables.tabFiveProfileFragment);
         intent.putExtra("errorMsg" , msgError);
+        goToActivity(intent);
+        finishActivity();
+    }
+
+    public void goToHomeActivityInBasketFragment(){
+        Intent intent = new Intent(context , HomeActivity.class);
+        intent.putExtra("tab" , Variables.tabFourBasketFragment);
         goToActivity(intent);
         finishActivity();
     }

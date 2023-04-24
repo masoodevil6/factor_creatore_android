@@ -1,15 +1,22 @@
 package Retrofit.Models.Orders;
 
+import java.util.List;
+
 public class OrderBasketModel {
 
     private int itemId;
     private String itemName;
-    private OrderBasketDescriptionModel itemDescription;
+    private List<OrderBasketDescriptionModel> itemDescription;
     private int itemOrderId;
     private int itemOffPrice;
     private String itemOffPriceText;
+    private String itemOffPriceTextPass;
     private int itemPrice;
+    private String itemPriceText;
     private String itemPriceTextPass;
+    private int itemTotalPrice;
+    private String itemTotalPriceText;
+    private String itemTotalPriceTextPass;
 
     public int getItemId() {
         return itemId;
@@ -27,11 +34,11 @@ public class OrderBasketModel {
         this.itemName = itemName;
     }
 
-    public OrderBasketDescriptionModel getItemDescription() {
+    public List<OrderBasketDescriptionModel> getItemDescription() {
         return itemDescription;
     }
 
-    public void setItemDescription(OrderBasketDescriptionModel itemDescription) {
+    public void setItemDescription(List<OrderBasketDescriptionModel> itemDescription) {
         this.itemDescription = itemDescription;
     }
 
@@ -42,6 +49,7 @@ public class OrderBasketModel {
     public void setItemOrderId(int itemOrderId) {
         this.itemOrderId = itemOrderId;
     }
+
 
     public int getItemOffPrice() {
         return itemOffPrice;
@@ -59,6 +67,14 @@ public class OrderBasketModel {
         this.itemOffPriceText = itemOffPriceText;
     }
 
+    public String getItemOffPriceTextPass() {
+        return itemOffPriceTextPass;
+    }
+
+    public void setItemOffPriceTextPass(String itemOffPriceTextPass) {
+        this.itemOffPriceTextPass = itemOffPriceTextPass;
+    }
+
     public int getItemPrice() {
         return itemPrice;
     }
@@ -67,11 +83,43 @@ public class OrderBasketModel {
         this.itemPrice = itemPrice;
     }
 
+    public String getItemPriceText() {
+        return itemPriceText;
+    }
+
+    public void setItemPriceText(String itemPriceText) {
+        this.itemPriceText = itemPriceText;
+    }
+
     public String getItemPriceTextPass() {
         return itemPriceTextPass;
     }
 
     public void setItemPriceTextPass(String itemPriceTextPass) {
         this.itemPriceTextPass = itemPriceTextPass;
+    }
+
+    public int getItemTotalPrice() {
+        return itemTotalPrice;
+    }
+
+    public void setItemTotalPrice(int itemTotalPrice) {
+        this.itemTotalPrice = itemTotalPrice;
+    }
+
+    public String getItemTotalPriceText() {
+        return itemTotalPriceText;
+    }
+
+    public void setItemTotalPriceText(String itemTotalPriceText) {
+        this.itemTotalPriceText = itemTotalPriceText;
+    }
+
+    public String getItemTotalPriceTextPass() {
+        return itemTotalPriceTextPass;
+    }
+
+    public void setItemTotalPriceTextPass(String itemTotalPriceTextPass) {
+        this.itemTotalPriceTextPass = itemTotalPriceTextPass;
     }
 }

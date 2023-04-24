@@ -1,14 +1,182 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".Activities.Home.Fragments.Basket.BasketFragment">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:layout_height="match_parent">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardView_basketFragment_layoutInfoBasket"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_alignParentRight="true"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentBottom="true"
+            android:layout_alignParentTop="true"
+            android:layout_margin="@dimen/marginCenterStandard"
+            app:strokeWidth="2dp"
+            app:strokeColor="@color/grey_400"
+            app:cardCornerRadius="5dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <RelativeLayout
+                    android:id="@+id/relativeLayout_basketFragment_LayoutListBasket"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/textView_basketFragmentHome_titleListBasket"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentLeft="true"
+                        android:paddingRight="@dimen/marginCenterStandard"
+                        android:textColor="@color/white"
+                        android:text="@string/textView_homeActivity_titleListBasket"
+                        android:gravity="center"
+                        android:background="@color/grey_400"
+                        style="@style/text_grey_large"
+                        android:paddingVertical="@dimen/marginCenterStandard"/>
+
+
+                    <LinearLayout
+                        android:id="@+id/linearLayout_basketFragmentHome_layoutButtons"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentLeft="true"
+                        android:layout_alignParentRight="true"
+                        android:layout_alignParentBottom="true"
+                        android:orientation="vertical">
+
+                        <include layout="@layout/custom_layout_text_price_basket"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginHorizontal="@dimen/marginCenterStandard">
+
+                            <Button
+                                android:id="@+id/button_basketFragmentHome_btnListSubscribes"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:drawableLeft="@drawable/icon_basket_white"
+                                android:text="@string/button_homeActivity_btnGoToListSubscribe"/>
+
+                            <View
+                                android:layout_width="0dp"
+                                android:layout_weight="0.5"
+                                android:layout_height="match_parent"/>
+
+                            <include
+                                android:id="@+id/layout_basketFragmentHome_layoutBtnGoToPayment"
+                                layout="@layout/custom_layout_button_submit"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:layout_marginVertical="@dimen/marginCenterStandard"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recyclerView_basketFragmentHome_ListBaskets"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_alignParentRight="true"
+                        android:layout_alignParentLeft="true"
+                        android:layout_margin="@dimen/marginCenterStandard"
+                        android:layout_below="@+id/textView_basketFragmentHome_titleListBasket"
+                        android:layout_above="@+id/linearLayout_basketFragmentHome_layoutButtons"/>
+
+
+                </RelativeLayout>
+
+                <FrameLayout
+                    android:id="@+id/frameLayout_basketFragment_layoutNotExistBasket"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:visibility="gone"
+                    android:layout_marginVertical="@dimen/marginSurroundingStandard"
+                    android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                    android:orientation="vertical">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="@dimen/marginCenterStandard"
+                        android:layout_gravity="center"
+                        app:strokeWidth="2dp" app:strokeColor="@color/red_400" app:cardCornerRadius="5dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                app:srcCompat="@drawable/icon_basket_red"
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                tools:ignore="VectorDrawableCompat"
+                                android:layout_gravity="center"/>
+
+                            <TextView
+                                style="@style/text_red_medium"
+                                android:text="@string/textView_homeActivity_titleNotExistBasket"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textAlignment="center"
+                                android:gravity="center_horizontal" />
+
+                            <Button
+                                android:id="@+id/button_fragmentBasket_btnGoToListSubscribe"
+                                android:layout_gravity="center"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="@dimen/marginCenterStandard"
+                                android:layout_marginRight="@dimen/marginCenterStandard"
+                                android:layout_marginTop="@dimen/marginSurroundingStandard"
+                                android:backgroundTint="@color/lightBlue_600"
+                                android:drawableLeft="@drawable/icon_basket_white"
+                                android:text="@string/button_homeActivity_btnGoToListSubscribe"
+                                android:textColor="@color/white" />
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                </FrameLayout>
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <include
+            android:id="@+id/layout_fragmentBasket_layoutProgressBasket"
+            layout="@layout/custom_layout_loading_data"
+            android:layout_alignParentRight="true"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentBottom="true"
+            android:layout_alignParentTop="true"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:translationZ="2dp"/>
+
+    </RelativeLayout>
 
 </FrameLayout>

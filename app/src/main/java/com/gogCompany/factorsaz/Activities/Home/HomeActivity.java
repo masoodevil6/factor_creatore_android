@@ -427,7 +427,7 @@ public class HomeActivity extends AppCompatActivity
         if (setTabNum){
             _homePresenter.setTabNumSelected(tabNum);
         }
-        _viewPager.setCurrentItem(tabNum);
+        _viewPager.setCurrentItem(tabNum , false);
         _homePresenter.showTabSelected(tabName);
     }
 
@@ -440,11 +440,14 @@ public class HomeActivity extends AppCompatActivity
         _imageTabImageFactor.setColorFilter(ColorItemNotSelected);
         _imageTabBasket.setColorFilter(ColorItemNotSelected);
         _imageTabOProfile.setColorFilter(ColorItemNotSelected);
-        _textTabOnlineFactor.setTextColor(ColorItemNotSelected);
+
         _textTabOfflineFactor.setTextColor(ColorItemNotSelected);
+        _textTabOnlineFactor.setTextColor(ColorItemNotSelected);
         _textTabOImageFactor.setTextColor(ColorItemNotSelected);
         _textTabBasket.setTextColor(ColorItemNotSelected);
         _textTabProfile.setTextColor(ColorItemNotSelected);
+
+
 
         switch (tabName){
             case Variables.tabOneOfflineFragment:

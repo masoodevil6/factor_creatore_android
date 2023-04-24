@@ -24,7 +24,7 @@ import android.widget.TextView;
 
 import com.gogCompany.factorsaz.R;
 
-public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSubscribeContract.InfoSubscribeView {
+public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSubscribeContract.InfoSubscribeView , View.OnClickListener {
 
     IInfoSubscribeContract.InfoSubscribePresenter _infoSubscribePresenter;
 
@@ -50,7 +50,7 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
         getIntents();
         castViews();
         preparationMVP();
-        pageAction();
+        actionPage();
     }
 
     private void getIntents() {
@@ -96,6 +96,11 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
         _infoSubscribePresenter.onAttach(this);
     }
 
+    private void actionPage() {
+        _btnAddToBasket.setOnClickListener(this);
+        _btnGotoBasket.setOnClickListener(this);
+    }
+
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_public_layout_with_back_and_title , menu);
@@ -117,21 +122,7 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
         return  false;
     }
 
-    private void pageAction() {
-        _btnAddToBasket.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                _infoSubscribePresenter.addToBasket();
-            }
-        });
 
-        _btnGotoBasket.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                _infoSubscribePresenter.goToBaskets();
-            }
-        });
-    }
 
 
     @Override
@@ -199,6 +190,21 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
     }
 
 
+    @SuppressLint("NonConstantResourceId")
+    @Override
+    public void onClick(View v) {
+        int itemId = v.getId();
+        switch (itemId){
+            case R.id.linearLayout_infoSubscribeActivity_btnAddToBasket:
+                _infoSubscribePresenter.addToBasket();
+                break;
+            case R.id.button_infoSubscribeActivity_btnGotoBasket:
+                _infoSubscribePresenter.goToBaskets();
+                break;
+        }
+    }
+
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -211,5 +217,6 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
         _infoSubscribePresenter.onDetach();
         super.onDestroy();
     }
+
 
 }
