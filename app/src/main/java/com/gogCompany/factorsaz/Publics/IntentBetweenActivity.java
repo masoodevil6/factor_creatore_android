@@ -271,6 +271,14 @@ public class IntentBetweenActivity {
 
 
 
+    public void goToUrlSubmitPayment(String url){
+        String uri = Uri.parse(url).buildUpon().build().toString();
+        Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(uri));
+        startActivity(browserIntent);
+    }
+
+
+
 
     public void goToGalleryForSelectImageFactorForResult(boolean selectLogoImage , Activity activity){
         Intent intent = new Intent(Intent.ACTION_PICK , android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);

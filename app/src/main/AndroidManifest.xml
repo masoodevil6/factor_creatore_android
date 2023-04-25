@@ -37,7 +37,7 @@
             android:exported="false"
             tools:ignore="Instantiatable" />
 
-        <activity android:name=".Activities.Payment.PaymentActivity"/>
+
         <activity
             android:name=".Activities.Home.Fragments.Profile.Panels.Tickets.Add.AddTicketPanelActivity"
             android:screenOrientation="portrait" />
@@ -92,27 +92,18 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity>
+
+        <activity android:name=".Activities.Payment.PaymentActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
-
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-
-                <data
-                    android:host="www.factorcreator.ir"
-                    android:scheme="https" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data
-                    android:host="www.factorcreator.ir"
-                    android:scheme="http" />
+                <data android:scheme="app" android:host="open.com.gogcompany.factorsaz"/>
             </intent-filter>
         </activity>
+
     </application>
 
 </manifest>

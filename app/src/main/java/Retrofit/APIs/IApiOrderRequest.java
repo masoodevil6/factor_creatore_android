@@ -3,10 +3,10 @@ package Retrofit.APIs;
 import java.util.List;
 
 import Retrofit.Models.Banks.BankModel;
-import Retrofit.Models.Banks.ResultFinishSubmitPaymentModel;
+import Retrofit.Models.Banks.ResultReadyForRequestPaymentModel;
+import Retrofit.Models.Banks.ResultSubmitFinishPaymentModel;
 import Retrofit.Models.Banks.ResultSubmitRequestPaymentModel;
 import Retrofit.Models.CodeOff.ResultCheckCodeOffModel;
-import Retrofit.Models.Login.CheckTokenAndEmailModel;
 import Retrofit.Models.Orders.ResultListBasketModel;
 import retrofit2.Call;
 import retrofit2.http.Field;
@@ -40,7 +40,7 @@ public interface IApiOrderRequest {
 
     @FormUrlEncoded
     @POST("order/payment/get-list-banks")
-    Call<List<BankModel>> getListBanks(@Field("cookie") String cookie);
+    Call<ResultReadyForRequestPaymentModel> getListBanks(@Field("cookie") String cookie);
 
     @FormUrlEncoded
     @POST("order/payment/check-code-off")
@@ -58,6 +58,6 @@ public interface IApiOrderRequest {
 
     @FormUrlEncoded
     @POST("order/result/result-payment")
-    Call<ResultFinishSubmitPaymentModel> resultPayment(@Field("authorityNum") String authorityNum);
+    Call<ResultSubmitFinishPaymentModel> resultPayment(@Field("resNum") String resNum);
 
 }

@@ -35,6 +35,7 @@ public class PaymentFragment extends Fragment implements IPaymentContract.Paymen
     TextView _textResultCheckCodeOff;
     RecyclerView _listPayments;
     FrameLayout _layoutNotExistPayment;
+    TextView _textPricePayment , _textOffPricePayment , _textTotalPricePayment ;
 
     View _view;
     OnGoToFoPayment _onGoToFoPayment;
@@ -74,6 +75,10 @@ public class PaymentFragment extends Fragment implements IPaymentContract.Paymen
 
         _listPayments = (RecyclerView) _view.findViewById(R.id.recyclerView_paymentFragmentPayment_listPayments);
         _layoutNotExistPayment = (FrameLayout) _view.findViewById(R.id.frameLayout_paymentFragmentPayment_layoutNotExistPayment);
+
+        _textPricePayment = (TextView) _view.findViewById(R.id.textView_homeActivity_textPricePayment);
+        _textOffPricePayment = (TextView) _view.findViewById(R.id.textView_homeActivity_textOffPricePayment);
+        _textTotalPricePayment = (TextView) _view.findViewById(R.id.textView_homeActivity_textTotalPricePayment);
     }
 
 
@@ -116,6 +121,12 @@ public class PaymentFragment extends Fragment implements IPaymentContract.Paymen
         _listPayments.setAdapter(recyclerViewItemPayment);
     }
 
+    @Override
+    public void onGetInfoPrice(String realPrice, String offPrice, String totalPrice) {
+        _textPricePayment.setText(realPrice);
+        _textOffPricePayment.setText(offPrice);
+        _textTotalPricePayment.setText(totalPrice);
+    }
 
 
     @Override

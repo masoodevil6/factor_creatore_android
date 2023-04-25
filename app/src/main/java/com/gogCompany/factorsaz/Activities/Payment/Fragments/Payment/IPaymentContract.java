@@ -13,6 +13,7 @@ public interface IPaymentContract {
         void loadingGetData();
         void finishLoadingData();
         void onGetListPayment(RecyclerViewItemPayment recyclerViewItemPayment ,  LinearLayoutManager linearLayoutManager , boolean existPayment);
+        void onGetInfoPrice(String realPrice , String offPrice , String totalPrice);
 
         String onGetInputCodeOff();
         void onGetResultCheckCodeOff(int backgroundColor , String title);

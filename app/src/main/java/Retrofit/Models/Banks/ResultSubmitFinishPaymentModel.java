@@ -2,10 +2,12 @@ package Retrofit.Models.Banks;
 
 import com.google.gson.annotations.SerializedName;
 
-public class ResultFinishSubmitPaymentModel {
+public class ResultSubmitFinishPaymentModel {
 
     @SerializedName("is_status")
     private Boolean isStatus;
+    @SerializedName("order_res_num")
+    private long orderRes;
     @SerializedName("order_id")
     private long orderId;
     @SerializedName("bank_name")
@@ -30,6 +32,14 @@ public class ResultFinishSubmitPaymentModel {
 
     public long getOrderId() {
         return orderId;
+    }
+
+    public long getOrderRes() {
+        return orderRes;
+    }
+
+    public void setOrderRes(long orderRes) {
+        this.orderRes = orderRes;
     }
 
     public void setOrderId(long orderId) {

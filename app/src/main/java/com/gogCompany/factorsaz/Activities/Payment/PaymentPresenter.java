@@ -6,6 +6,7 @@ import android.content.Context;
 import androidx.fragment.app.FragmentManager;
 
 import com.gogCompany.factorsaz.Activities.Payment.Fragments.Payment.PaymentFragment;
+import com.gogCompany.factorsaz.Activities.Payment.Fragments.Result.ResultFragment;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
 import com.gogCompany.factorsaz.R;
@@ -16,14 +17,16 @@ public class PaymentPresenter extends PaymentModel implements IPaymentContract.P
 
     int _step = 0;
     PublicCodeFragmentManager _publicCodeFragmentManager;
-    PaymentFragment paymentFragment;
+    PaymentFragment _paymentFragment;
+    ResultFragment _resultFragment;
 
-
+    String _resNum;
     Context _context;
     Activity _activity;
     FragmentManager _fragmentManager;
-    public PaymentPresenter(Context context ,   Activity activity , FragmentManager fragmentManager) {
+    public PaymentPresenter(String resNum , Context context ,   Activity activity , FragmentManager fragmentManager) {
         super(context);
+        this._resNum = resNum;
         this._context = context;
         this._activity = activity;
         this._fragmentManager = fragmentManager;
@@ -40,20 +43,44 @@ public class PaymentPresenter extends PaymentModel implements IPaymentContract.P
     }
 
     private void preparationPaymentFragment() {
-        paymentFragment = new PaymentFragment(new PaymentFragment.OnGoToFoPayment() {
-            @Override
-            public void goToPayment(String urlPayment) {
-                goToUrlRequestPayment(urlPayment);
-            }
-        });
-        _publicCodeFragmentManager.commitFragment(paymentFragment);
-        _step = 1;
-        showTabSelected();
+        if (_resNum == null || _resNum.equals("")){
+            _paymentFragment = new PaymentFragment(new PaymentFragment.OnGoToFoPayment() {
+                @Override
+                public void goToPayment(String urlPayment) {
+                    goToUrlRequestPayment(urlPayment);
+                }
+            });
+            _publicCodeFragmentManager.commitFragment(_paymentFragment);
+            _step = 1;
+            showTabSelected();
+        }
+        else {
+            _resultFragment = new ResultFragment(_resNum, new ResultFragment.OnGetFun() {
+                @Override
+                public void onGetErrorNotExistPayment() {
+                    _publicCodeFragmentManager.deleteAllFragments();
+                    _resNum = null;
+                    preparationPaymentFragment();
+                }
+
+                @Override
+                public void onGoToInfoOrder(String orderResNum) {
+
+                }
+            });
+            _publicCodeFragmentManager.commitFragment(_paymentFragment);
+            _step = 2;
+            showTabSelected();
+        }
     }
+
 
     private void goToUrlRequestPayment(String urlPayment) {
         _publicCodeFragmentManager.deleteAllFragments();
+        _intentBetweenActivity.goToUrlSubmitPayment(urlPayment);
     }
+
+
 
     public void showTabSelected() {
         int white = _context.getResources().getColor(R.color.white);

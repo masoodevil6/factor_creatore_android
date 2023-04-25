@@ -389,6 +389,22 @@
     <string name="button_paymentActivity_btnGoPayment"> پرداخت </string>
 
 
+    <string name="editText_paymentActivity_infoPaymentFragment_titleResultPayment"> اطلاعات تراکنش </string>
+    <string name="editText_paymentActivity_infoPaymentFragment_textResultPayment"> نتیجه تراکنش </string>
+    <string name="editText_paymentActivity_infoPaymentFragment_textMessagePayment"> پیام </string>
+    <string name="editText_paymentActivity_infoPaymentFragment_textPricePayment"> مبلغ </string>
+    <string name="editText_paymentActivity_infoPaymentFragment_textDescriptionPayment"> موضوع </string>
+    <string name="editText_paymentActivity_infoPaymentFragment_textResNumPayment"> شماره رزرو </string>
+    <string name="editText_paymentActivity_infoPaymentFragment_textRefNumPayment"> شماره تراکنش </string>
+    <string name="editText_paymentActivity_infoPaymentFragment_textBankPayment"> نام درگاه </string>
+
+    <string name="editText_paymentActivity_infoPaymentFragment_resultSuccess"> تراکنش موفق </string>
+    <string name="editText_paymentActivity_infoPaymentFragment_resultError"> تراکنش ناموفق </string>
+
+    <string name="text_paymentActivity_errorNotExistPayment"> تراکنش یافت نشد </string>
+    <string name="button_paymentActivity_showInfoOrder"> مشاهده جزپیات سفارش </string>
+
+
     <!--==========================================================================================-->
     <!-- list subscribes activity -->
     <!--==========================================================================================-->

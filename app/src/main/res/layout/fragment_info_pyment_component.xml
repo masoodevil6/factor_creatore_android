@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".FragmentComponent.InfoPayment.InfoPymentFragmentComponent">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardView_basketFragment_layoutInfoBasket"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentTop="true"
+        android:layout_margin="@dimen/marginCenterStandard"
+        app:strokeWidth="2dp"
+        app:strokeColor="@color/grey_400"
+        app:cardCornerRadius="5dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/textView_basketFragmentHome_titleListBasket"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:layout_alignParentLeft="true"
+                android:paddingRight="@dimen/marginCenterStandard"
+                android:textColor="@color/white"
+                android:text="@string/editText_paymentActivity_infoPaymentFragment_titleResultPayment"
+                android:gravity="center"
+                android:background="@color/grey_400"
+                style="@style/text_grey_large"
+                android:paddingVertical="@dimen/marginCenterStandard"/>
+
+
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/white"/>
+
+            <LinearLayout
+                android:id="@+id/linearLayout_infoPaymentFragment_formResultPayment"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingVertical="@dimen/marginCenterStandard"
+                android:background="@color/red_danger">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_gravity="right"
+                    app:cardBackgroundColor="@color/black"
+                    android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                    app:cardCornerRadius="5dp">
+
+                    <TextView
+                        android:text="@string/editText_paymentActivity_infoPaymentFragment_textResultPayment"
+                        android:gravity="center"
+                        android:textColor="@color/white"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/textView_infoPaymentFragment_txtResultPayment"
+                    tools:text="......"
+                    android:gravity="center"
+                    android:textColor="@color/white"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"/>
+
+            </LinearLayout>
+
+
+
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/white"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingVertical="@dimen/marginCenterStandard"
+                android:background="@color/grey_300">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_gravity="right"
+                    app:cardBackgroundColor="@color/grey_100"
+                    android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                    app:cardCornerRadius="5dp">
+
+                    <TextView
+                        android:text="@string/editText_paymentActivity_infoPaymentFragment_textMessagePayment"
+                        android:gravity="center"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/textView_infoPaymentFragment_textMessagePayment"
+                    tools:text="......"
+                    android:gravity="center"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"/>
+
+            </LinearLayout>
+
+
+
+
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/grey_400"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingVertical="@dimen/marginCenterStandard"
+                android:background="@color/grey_300">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_gravity="right"
+                    app:cardBackgroundColor="@color/grey_100"
+                    android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                    app:cardCornerRadius="5dp">
+
+                    <TextView
+                        android:text="@string/editText_paymentActivity_infoPaymentFragment_textPricePayment"
+                        android:gravity="center"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/textView_infoPaymentFragment_textPricePayment"
+                    tools:text="......"
+                    android:gravity="center"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"/>
+
+            </LinearLayout>
+
+
+
+
+
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/grey_400"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingVertical="@dimen/marginCenterStandard"
+                android:background="@color/grey_300">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_gravity="right"
+                    app:cardBackgroundColor="@color/grey_100"
+                    android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                    app:cardCornerRadius="5dp">
+
+                    <TextView
+                        android:text="@string/editText_paymentActivity_infoPaymentFragment_textDescriptionPayment"
+                        android:gravity="center"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/textView_infoPaymentFragment_textDescriptionPayment"
+                    tools:text="......"
+                    android:gravity="center"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"/>
+
+            </LinearLayout>
+
+
+
+
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/grey_400"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingVertical="@dimen/marginCenterStandard"
+                android:background="@color/grey_300">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_gravity="right"
+                    app:cardBackgroundColor="@color/grey_100"
+                    android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                    app:cardCornerRadius="5dp">
+
+                    <TextView
+                        android:text="@string/editText_paymentActivity_infoPaymentFragment_textResNumPayment"
+                        android:gravity="center"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/textView_infoPaymentFragment_textResNumPayment"
+                    tools:text="......"
+                    android:gravity="center"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"/>
+
+            </LinearLayout>
+
+
+
+
+
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/grey_400"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingVertical="@dimen/marginCenterStandard"
+                android:background="@color/grey_300">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_gravity="right"
+                    app:cardBackgroundColor="@color/grey_100"
+                    android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                    app:cardCornerRadius="5dp">
+
+                    <TextView
+                        android:text="@string/editText_paymentActivity_infoPaymentFragment_textRefNumPayment"
+                        android:gravity="center"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/textView_infoPaymentFragment_textRefNumPayment"
+                    tools:text="......"
+                    android:gravity="center"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"/>
+
+            </LinearLayout>
+
+
+
+
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/grey_400"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingVertical="@dimen/marginCenterStandard"
+                android:background="@color/grey_300">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_gravity="right"
+                    app:cardBackgroundColor="@color/grey_100"
+                    android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                    app:cardCornerRadius="5dp">
+
+                    <TextView
+                        android:text="@string/editText_paymentActivity_infoPaymentFragment_textBankPayment"
+                        android:gravity="center"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/textView_infoPaymentFragment_textBankPayment"
+                    tools:text="......"
+                    android:gravity="center"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"/>
+
+            </LinearLayout>
+
+
+
+
+
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</FrameLayout>

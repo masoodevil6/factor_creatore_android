@@ -19,8 +19,10 @@ import java.util.List;
 
 import Public.Helpers;
 import Retrofit.Models.Banks.BankModel;
+import Retrofit.Models.Banks.ResultReadyForRequestPaymentModel;
 import Retrofit.Models.Banks.ResultSubmitRequestPaymentModel;
 import Retrofit.Models.CodeOff.ResultCheckCodeOffModel;
+import Retrofit.Models.Orders.OrderInfoPriceModel;
 import Retrofit.Models.Orders.ResultListBasketModel;
 
 public class PaymentPresenter extends PaymentModel implements IPaymentContract.PaymentContractPresenter {
@@ -84,8 +86,9 @@ public class PaymentPresenter extends PaymentModel implements IPaymentContract.P
             public void onFinish() {
                 setOnGetListPayments(new OnGetListPayments() {
                     @Override
-                    public void onGetListPayment(List<BankModel> listBanks) {
-                        readyRecyclerViewItemPayment(listBanks);
+                    public void onGetListPayment(ResultReadyForRequestPaymentModel resultReadyForRequestPaymentModel) {
+                        readyRecyclerViewItemPayment(resultReadyForRequestPaymentModel.getListPayments() , resultReadyForRequestPaymentModel.getInfoPrice());
+
                         loadingDataLayout.finishLoadingData();
                         _view.finishLoadingData();
                     }
@@ -103,7 +106,7 @@ public class PaymentPresenter extends PaymentModel implements IPaymentContract.P
 
 
 
-    private void readyRecyclerViewItemPayment(List<BankModel> listBanks) {
+    private void readyRecyclerViewItemPayment(List<BankModel> listBanks, OrderInfoPriceModel infoPrice) {
         boolean existPayment = false;
         if (listBanks.size() > 0){
             existPayment = true;
@@ -119,6 +122,11 @@ public class PaymentPresenter extends PaymentModel implements IPaymentContract.P
         });
 
         _view.onGetListPayment(recyclerViewItemPayment , linearLayoutManager , existPayment);
+        _view.onGetInfoPrice(
+                infoPrice.getRealPriceText() ,
+                infoPrice.getOffPriceText() ,
+                infoPrice.getTotalPriceText()
+        );
     }
 
 

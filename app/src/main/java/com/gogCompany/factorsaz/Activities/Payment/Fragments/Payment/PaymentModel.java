@@ -10,6 +10,7 @@ import Public.Helpers;
 import Retrofit.APIs.IApiOrderRequest;
 import Retrofit.Context.NetworkContext;
 import Retrofit.Models.Banks.BankModel;
+import Retrofit.Models.Banks.ResultReadyForRequestPaymentModel;
 import Retrofit.Models.Banks.ResultSubmitRequestPaymentModel;
 import Retrofit.Models.CodeOff.ResultCheckCodeOffModel;
 import retrofit2.Call;
@@ -35,9 +36,9 @@ public class PaymentModel extends BaseModel {
 
     protected void setOnGetListPayments(OnGetListPayments onGetListPayments){
         if (Helpers.isInternetConnection(_context)){
-            _apiOrderRequest.getListBanks(getCookieBasket()).enqueue(new Callback<List<BankModel>>() {
+            _apiOrderRequest.getListBanks(getCookieBasket()).enqueue(new Callback<ResultReadyForRequestPaymentModel>() {
                 @Override
-                public void onResponse(Call<List<BankModel>> call, Response<List<BankModel>> response) {
+                public void onResponse(Call<ResultReadyForRequestPaymentModel> call, Response<ResultReadyForRequestPaymentModel> response) {
                     if (response.code() == 200 && _view != null){
                         onGetListPayments.onGetListPayment(response.body());
                     }
@@ -47,7 +48,7 @@ public class PaymentModel extends BaseModel {
                 }
 
                 @Override
-                public void onFailure(Call<List<BankModel>> call, Throwable t) {
+                public void onFailure(Call<ResultReadyForRequestPaymentModel> call, Throwable t) {
                     if (_view != null){
                         onGetListPayments.onGetError(Helpers.getPublicErrorResponse(_context) );
                     }
@@ -123,7 +124,7 @@ public class PaymentModel extends BaseModel {
 
 
     public interface OnGetListPayments{
-        void onGetListPayment(List<BankModel> body);
+        void onGetListPayment(ResultReadyForRequestPaymentModel resultReadyForRequestPaymentModel);
         void onGetError(String msg);
     }
 

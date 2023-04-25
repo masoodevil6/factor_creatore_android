@@ -6,6 +6,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.cardview.widget.CardView;
 
 import android.annotation.SuppressLint;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -29,14 +30,24 @@ public class PaymentActivity extends AppCompatActivity implements IPaymentContra
     TextView _titleStepOne ,
             _titleStepTwo ;
 
+    String resNum = null;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_payment);
 
+        getIntents();
         castViews();
         preparationMVP();
         actionPage();
+    }
+
+    private void getIntents() {
+        final Uri data = getIntent().getData();
+        if (data != null){
+            resNum = data.getQueryParameter("resNum");
+        }
     }
 
 
@@ -59,7 +70,7 @@ public class PaymentActivity extends AppCompatActivity implements IPaymentContra
     }
 
     private void preparationMVP() {
-        _paymentContractPresenter = new PaymentPresenter(PaymentActivity.this , this , getSupportFragmentManager());
+        _paymentContractPresenter = new PaymentPresenter(resNum , PaymentActivity.this , this , getSupportFragmentManager());
         _paymentContractPresenter.onAttach(this);
     }
 

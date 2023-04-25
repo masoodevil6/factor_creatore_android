@@ -105,7 +105,7 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_below="@+id/cardView_paymentFragmentPayment_formCheckCodeOff"
-                android:layout_above="@+id/linearLayout_PaymentFragmentPayment_formBtns"
+                android:layout_above="@+id/linearLayout_PaymentFragmentPayment_layoutFormBtns"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="5dp"
@@ -137,7 +137,7 @@
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/recyclerView_paymentFragmentPayment_listPayments"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
                         android:visibility="gone"/>
 
                     <FrameLayout
@@ -192,41 +192,54 @@
 
 
 
-
-
-
             <LinearLayout
-                android:id="@+id/linearLayout_PaymentFragmentPayment_formBtns"
-                android:layout_alignParentBottom="true"
-                android:layout_alignParentLeft="true"
-                android:layout_alignParentRight="true"
+                android:id="@+id/linearLayout_PaymentFragmentPayment_layoutFormBtns"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginHorizontal="@dimen/marginCenterStandard">
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentBottom="true"
+                android:orientation="vertical">
 
-                <Button
-                    android:id="@+id/button_PaymentFragmentPayment_btnCancelPayment"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
+                <include layout="@layout/custom_layout_text_price_basket"/>
+
+
+                <LinearLayout
+                    android:id="@+id/linearLayout_PaymentFragmentPayment_formBtns"
+                    android:layout_alignParentBottom="true"
+                    android:layout_alignParentLeft="true"
+                    android:layout_alignParentRight="true"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:drawableLeft="@drawable/icon_cancel_white"
-                    android:text="@string/button_paymentActivity_btnCancelPayment"/>
+                    android:orientation="horizontal"
+                    android:layout_marginHorizontal="@dimen/marginCenterStandard">
 
-                <View
-                    android:layout_width="0dp"
-                    android:layout_weight="0.5"
-                    android:layout_height="match_parent"/>
+                    <Button
+                        android:id="@+id/button_PaymentFragmentPayment_btnCancelPayment"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:drawableLeft="@drawable/icon_cancel_white"
+                        android:text="@string/button_paymentActivity_btnCancelPayment"/>
 
-                <include
-                    android:id="@+id/layout_paymentFragmentPayment_layoutBtnGoToPayment"
-                    layout="@layout/custom_layout_button_submit"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:layout_marginVertical="@dimen/marginCenterStandard"/>
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_weight="0.5"
+                        android:layout_height="match_parent"/>
+
+                    <include
+                        android:id="@+id/layout_paymentFragmentPayment_layoutBtnGoToPayment"
+                        layout="@layout/custom_layout_button_submit"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="@dimen/marginCenterStandard"/>
+
+                </LinearLayout>
 
             </LinearLayout>
+
+
 
         </RelativeLayout>
 
