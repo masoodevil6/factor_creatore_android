@@ -125,11 +125,11 @@ public class BasketFragment extends Fragment implements IBasketContract.BasketCo
         _onGetFunc.gotoLogin(msg);
     }
 
-  /*  @Override
+    @Override
     public void onResume() {
         super.onResume();
         _basketContractPresenter.getListBasketClient();
-    }*/
+    }
 
 
     @SuppressLint("NonConstantResourceId")

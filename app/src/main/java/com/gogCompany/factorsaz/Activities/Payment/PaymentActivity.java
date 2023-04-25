@@ -148,9 +148,6 @@ public class PaymentActivity extends AppCompatActivity implements IPaymentContra
 
 
 
-
-
-
     @Override
     protected void onDestroy() {
         _paymentContractPresenter.onDetach();

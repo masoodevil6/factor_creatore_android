@@ -20,7 +20,7 @@ import com.gogCompany.factorsaz.R;
 import Retrofit.Models.Banks.ResultSubmitFinishPaymentModel;
 
 
-public class InfoPymentFragmentComponent extends Fragment {
+public class InfoPaymentFragmentComponent extends Fragment {
 
     LinearLayout _formResultPayment;
     TextView _txtResultPayment ,_textMessagePayment , _textPricePayment , _textDescriptionPayment , _textResNumPayment , _textRefNumPayment , _textBankPayment;
@@ -29,7 +29,7 @@ public class InfoPymentFragmentComponent extends Fragment {
 
     Context _context;
     ResultSubmitFinishPaymentModel _resultFinishSubmitPaymentModel;
-    public InfoPymentFragmentComponent(Context context , ResultSubmitFinishPaymentModel resultFinishSubmitPaymentModel) {
+    public InfoPaymentFragmentComponent(Context context , ResultSubmitFinishPaymentModel resultFinishSubmitPaymentModel) {
         this._context = context;
         this._resultFinishSubmitPaymentModel = resultFinishSubmitPaymentModel;
     }

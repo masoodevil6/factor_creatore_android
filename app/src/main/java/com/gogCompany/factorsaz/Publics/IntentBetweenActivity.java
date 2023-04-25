@@ -264,14 +264,17 @@ public class IntentBetweenActivity {
 
 
 
-    public void goToPaymentActivity(){
+    public void goToPaymentActivity(Activity activity){
         Intent intent = new Intent(context , PaymentActivity.class);
-        goToActivity(intent);
+        goToActivityForResult(intent , activity , Variables.REQUEST_CODE_FOR_PAYMENT);
     }
 
 
+    public void goToUrlSubmitPayment(Activity activity , String url){
+        Intent intent = new Intent();
+        activity.setResult(Activity.RESULT_OK , intent);
+        activity.finish();
 
-    public void goToUrlSubmitPayment(String url){
         String uri = Uri.parse(url).buildUpon().build().toString();
         Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(uri));
         startActivity(browserIntent);

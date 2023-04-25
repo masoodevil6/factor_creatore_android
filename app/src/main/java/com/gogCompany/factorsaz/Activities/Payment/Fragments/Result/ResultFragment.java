@@ -60,7 +60,7 @@ public class ResultFragment extends Fragment implements IResultContract.ResultCo
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
-        _resultContractPresenter = new ResultPresenter(_resNum , getContext() , getActivity() , _checkNet);
+        _resultContractPresenter = new ResultPresenter(_resNum , getContext() , getActivity() , getChildFragmentManager() , _checkNet);
         _resultContractPresenter.onAttach(this);
     }
 

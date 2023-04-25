@@ -157,7 +157,7 @@ public class BasketPresenter extends BasketModel implements IBasketContract.Bask
             @Override
             public void onLoginSuccessClient() {
                 _buttonGoToPayment.showButton();
-                _intentBetweenActivity.goToPaymentActivity();
+                _intentBetweenActivity.goToPaymentActivity(_activity);
             }
 
             @Override

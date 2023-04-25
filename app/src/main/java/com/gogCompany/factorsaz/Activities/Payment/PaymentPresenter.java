@@ -68,7 +68,7 @@ public class PaymentPresenter extends PaymentModel implements IPaymentContract.P
 
                 }
             });
-            _publicCodeFragmentManager.commitFragment(_paymentFragment);
+            _publicCodeFragmentManager.commitFragment(_resultFragment);
             _step = 2;
             showTabSelected();
         }
@@ -77,7 +77,7 @@ public class PaymentPresenter extends PaymentModel implements IPaymentContract.P
 
     private void goToUrlRequestPayment(String urlPayment) {
         _publicCodeFragmentManager.deleteAllFragments();
-        _intentBetweenActivity.goToUrlSubmitPayment(urlPayment);
+        _intentBetweenActivity.goToUrlSubmitPayment(_activity , urlPayment);
     }
 
 
