@@ -219,13 +219,17 @@ public class HomeActivity extends AppCompatActivity
         _mypopupWindow.getContentView().setOnClickListener(this);
 
         view.findViewById(R.id.linearLayout_customPopupMenuProfile_personProfile).setOnClickListener(this);
-        view.findViewById(R.id.linearLayout_customPopupMenuProfile_subscribeProfile).setOnClickListener(this);
-        view.findViewById(R.id.linearLayout_customPopupMenuProfile_imagesProfile).setOnClickListener(this);
         view.findViewById(R.id.linearLayout_customPopupMenuProfile_factorsProfile).setOnClickListener(this);
+        view.findViewById(R.id.linearLayout_customPopupMenuProfile_imagesProfile).setOnClickListener(this);
         view.findViewById(R.id.linearLayout_customPopupMenuProfile_storsProfile).setOnClickListener(this);
-        view.findViewById(R.id.linearLayout_customPopupMenuProfile_ticketProfile).setOnClickListener(this);
+        view.findViewById(R.id.linearLayout_customPopupMenuProfile_subscribeProfile).setOnClickListener(this);
+        view.findViewById(R.id.linearLayout_customPopupMenuProfile_ordersProfile).setOnClickListener(this);
         view.findViewById(R.id.linearLayout_customPopupMenuProfile_commentProfile).setOnClickListener(this);
+        view.findViewById(R.id.linearLayout_customPopupMenuProfile_ticketProfile).setOnClickListener(this);
+        view.findViewById(R.id.linearLayout_customPopupMenuProfile_messageProfile).setOnClickListener(this);
+
         view.findViewById(R.id.linearLayout_customPopupMenuProfile_logoutProfile).setOnClickListener(this);
+
     }
 
 
@@ -335,30 +339,39 @@ public class HomeActivity extends AppCompatActivity
                 _homePresenter.goToPanelClient(Variables.profilePersonPanel);
                 _mypopupWindow.dismiss();
                 break;
-            case R.id.linearLayout_customPopupMenuProfile_subscribeProfile:
-                _homePresenter.goToPanelClient(Variables.profileSubscribePanel);
+            case R.id.linearLayout_customPopupMenuProfile_factorsProfile:
+                selectedTab(Variables.tabTwoOnlineFragment);
                 _mypopupWindow.dismiss();
                 break;
             case R.id.linearLayout_customPopupMenuProfile_imagesProfile:
                 selectedTab(Variables.tabThreeImageFragment);
                 _mypopupWindow.dismiss();
                 break;
-            case R.id.linearLayout_customPopupMenuProfile_factorsProfile:
-                selectedTab(Variables.tabTwoOnlineFragment);
-                _mypopupWindow.dismiss();
-                break;
             case R.id.linearLayout_customPopupMenuProfile_storsProfile:
                 _homePresenter.goToListStoresActivity();
                 _mypopupWindow.dismiss();
                 break;
-            case R.id.linearLayout_customPopupMenuProfile_ticketProfile:
-                _homePresenter.goToPanelClient(Variables.profileTicketPanel);
+            case R.id.linearLayout_customPopupMenuProfile_subscribeProfile:
+                _homePresenter.goToPanelClient(Variables.profileSubscribePanel);
+                _mypopupWindow.dismiss();
+                break;
+            case R.id.linearLayout_customPopupMenuProfile_ordersProfile:
+                _homePresenter.goToPanelClient(Variables.profileOrderPanel);
                 _mypopupWindow.dismiss();
                 break;
             case R.id.linearLayout_customPopupMenuProfile_commentProfile:
                 _homePresenter.goToPanelClient(Variables.profileCommandPanel);
                 _mypopupWindow.dismiss();
                 break;
+            case R.id.linearLayout_customPopupMenuProfile_ticketProfile:
+                _homePresenter.goToPanelClient(Variables.profileTicketPanel);
+                _mypopupWindow.dismiss();
+                break;
+            case R.id.linearLayout_customPopupMenuProfile_messageProfile:
+                _homePresenter.goToPanelClient(Variables.profileMessagePanel);
+                _mypopupWindow.dismiss();
+                break;
+
             case R.id.linearLayout_customPopupMenuProfile_logoutProfile:
                 _homePresenter.logoutClient();
                 _mypopupWindow.dismiss();

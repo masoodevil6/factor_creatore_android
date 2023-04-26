@@ -42,33 +42,34 @@ public class TicketPanelPresenter extends TicketPanelModel implements ITicketPan
     public void onAttach(ITicketPanelContract.TicketPanelView view) {
         _view = view;
 
+        onGetListTickets();
+    }
 
+    private void onGetListTickets() {
         _loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
             @Override
             public void onFinish() {
-                readyRecyclerTickets();
+                setOnGetListTicketsClient(new OnGetListTicketsClient() {
+                    @Override
+                    public void onGetListTickets(List<TicketModel> listTickets) {
+                        readyRecyclerViewItemTicketActive(listTickets);
+                        _loadingDataLayout.finishLoadingData();
+                    }
+
+                    @Override
+                    public void onError(String errorMsg, boolean Unauthenticated) {
+                        _popUpWindowMassage.showMassage(errorMsg);
+                        if (Unauthenticated){
+                            _view.clientIsUnauthenticatedApp();
+                        }
+                        _loadingDataLayout.showErrorLayout();
+                    }
+                });
             }
         });
     }
 
-    private void readyRecyclerTickets() {
-        setOnGetListTicketsClient(new OnGetListTicketsClient() {
-            @Override
-            public void onGetListTickets(List<TicketModel> listTickets) {
-                readyRecyclerViewItemTicketActive(listTickets);
-                _loadingDataLayout.finishLoadingData();
-            }
 
-            @Override
-            public void onError(String errorMsg, boolean Unauthenticated) {
-                _popUpWindowMassage.showMassage(errorMsg);
-                if (Unauthenticated){
-                    _view.clientIsUnauthenticatedApp();
-                }
-                _loadingDataLayout.showErrorLayout();
-            }
-        });
-    }
 
     private void readyRecyclerViewItemTicketActive(List<TicketModel> listTickets) {
         boolean existTicket = false;

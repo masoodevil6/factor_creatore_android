@@ -27,6 +27,8 @@ public class Variables {
     public static final String profileSubscribePanel = "subscribe";
     public static final String profileTicketPanel = "ticket";
     public static final String profileCommandPanel = "command";
+    public static final String profileMessagePanel = "message";
+    public static final String profileOrderPanel = "order";
 
 
     ////-------------------------------------------------------
@@ -52,6 +54,8 @@ public class Variables {
     public static final String BACK_STACK_SUBSCRIBE_PANEL_FRAGMENT="BACK_STACK_SUBSCRIBE_PANEL_FRAGMENT";
     public static final String BACK_STACK_TICKET_PANEL_FRAGMENT="BACK_STACK_TICKET_PANEL_FRAGMENT";
     public static final String BACK_STACK_COMMENT_PANEL_FRAGMENT="BACK_STACK_COMMENT_PANEL_FRAGMENT";
+    public static final String BACK_STACK_MESSAGE_PANEL_FRAGMENT="BACK_STACK_MESSAGE_PANEL_FRAGMENT";
+    public static final String BACK_STACK_ORDER_PANEL_FRAGMENT="BACK_STACK_ORDER_PANEL_FRAGMENT";
 
     //public static final String BACK_STACK_REGISTER_FRAGMENT="BACK_STACK_REGISTER_FRAGMENT";
     public static final String BACK_STACK_CONFIRM_FRAGMENT="BACK_STACK_CONFIRM_FRAGMENT";

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".Activities.Home.Fragments.Profile.Panels.Tickets.TicketPanelFragment">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardView_messagesPanelFragment_nav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/PrimaryColor"
+        app:cardCornerRadius="0dp"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentRight="true">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            style="@style/line_horizontal_table_white_separately"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layoutDirection="rtl"
+            android:layout_margin="@dimen/marginCenterStandard">
+
+            <ImageView
+                android:id="@+id/imageView_messagesPanelFragment_iconBack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/icon_back_white"
+                android:layout_gravity="center"
+                android:layout_marginHorizontal="@dimen/marginCenterStandard"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="40dp"
+                android:layout_margin="@dimen/marginCenterStandard"
+                style="@style/text_white_large"
+                android:gravity="center"
+                android:layout_gravity="center"
+                android:text="@string/btnMessagesPanel"/>
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentLeft="true"
+        android:layout_below="@+id/cardView_messagesPanelFragment_nav"
+        android:layout_alignParentBottom="true"
+
+        android:layout_margin="@dimen/marginCenterStandard"
+        app:strokeColor="@color/black"
+        app:strokeWidth="2dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <FrameLayout
+                android:id="@+id/frameLayout_messagesPanelFragment_layoutNotExistMessages"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/marginCenterStandard"
+                    android:layout_gravity="center_vertical"
+                    app:strokeWidth="2dp"
+                    app:strokeColor="@color/red_400">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layoutDirection="rtl"
+                        android:layout_margin="@dimen/marginSurroundingStandard">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/icon_error_red"/>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="@string/textView_ticketPanelFragment_titleNotExistMessages"
+                            style="@style/text_red_medium"
+                            android:textStyle="bold"/>
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+            </FrameLayout>
+
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView_messagesPanelFragment_listMessages"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentBottom="true"
+                android:layout_alignParentTop="true"/>
+
+
+            <include
+                android:id="@+id/layout_messagesPanelFragment_checkNet"
+                layout="@layout/custom_layout_loading_data"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:translationZ="2dp"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentBottom="true"
+                android:layout_alignParentTop="true"/>
+
+        </RelativeLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+
+</RelativeLayout>

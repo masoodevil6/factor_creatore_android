@@ -100,6 +100,12 @@ public class CrazyLoading<T extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 _onGetStatusLoading.onGetError(msgError);
                 loadingDataLayout.showErrorLayout();
             }
+
+            @Override
+            public void onErrorUnauthenticated(String errorMsg) {
+                _onGetStatusLoading.onErrorUnauthenticated(errorMsg);
+                loadingDataLayout.showErrorLayout();
+            }
         };
         _onGetStatusLoading.onGetDataResponse(_page , publicCallBackResponse);
     }
@@ -133,5 +139,6 @@ public class CrazyLoading<T extends RecyclerView.Adapter<RecyclerView.ViewHolder
         void onGetDataResponse(int page , IPublicCallBackResponse publicCallBackResponse);
         T onReadyRecyclerViewItem(List data);
         void onGetError(String msgError);
+        void onErrorUnauthenticated(String errorMsg);
     }
 }

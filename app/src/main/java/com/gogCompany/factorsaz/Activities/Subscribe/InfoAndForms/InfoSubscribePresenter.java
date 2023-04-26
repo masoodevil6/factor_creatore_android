@@ -104,6 +104,11 @@ public class InfoSubscribePresenter extends InfoSubscribeModel implements IInfoS
             public void onGetError(String msgError) {
                 _popUpWindowMassage.showMassage(msgError);
             }
+
+            @Override
+            public void onErrorUnauthenticated(String errorMsg) {
+
+            }
         });
     }
 

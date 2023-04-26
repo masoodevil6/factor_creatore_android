@@ -71,6 +71,11 @@ public class CommentPanelPresenter extends CommentPanelModel implements IComment
             public void onGetError(String msgError) {
                 _popUpWindowMassage.showMassage(msgError);
             }
+
+            @Override
+            public void onErrorUnauthenticated(String errorMsg) {
+                _view.clientIsUnauthenticatedApp();
+            }
         });
     }
 

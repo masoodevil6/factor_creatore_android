@@ -30,6 +30,7 @@ public class RegisterLoginModel extends BaseModel {
         _onSendRegisterDataClient = onSendRegisterDataClient;
 
         if (Helpers.isInternetConnection(_context)){
+            exitFromPanelClient();
             _apiLoginRequest.RegisterEmailOrPhoneClient(inputLogin).enqueue(new Callback<RegisterEmailOrPhoneClientModel>() {
                 @Override
                 public void onResponse(Call<RegisterEmailOrPhoneClientModel> call, Response<RegisterEmailOrPhoneClientModel> response) {

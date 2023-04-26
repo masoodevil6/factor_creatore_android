@@ -15,7 +15,6 @@ import retrofit2.http.POST;
 
 public interface IApiClientMessageRequest {
 
-    @FormUrlEncoded
     @POST("user/messages/get-list-message")
     Call<ListResultRequestModel<MessageModel>> getListMessage();
 

@@ -10,7 +10,7 @@ public interface ClientContract {
     }
 
     interface ClientPresenter extends BasePresenter<ClientContract.ClientView> {
-        void goToPanelClient(String panelName);
+
     }
 
 }

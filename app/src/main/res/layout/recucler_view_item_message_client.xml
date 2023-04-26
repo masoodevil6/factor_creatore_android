@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    app:cardCornerRadius="5dp"
+    android:layout_margin="@dimen/marginCenterStandard">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/white">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@color/PrimaryColor"
+            android:paddingHorizontal="@dimen/marginCenterStandard">
+
+            <TextView
+                android:id="@+id/textView_recyclerViewItemMessageClient_titleMessage"
+                style="@style/text_white_medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="right"
+                tools:text="عنوان موضوع"/>
+
+            <TextView
+                android:id="@+id/textView_recyclerViewItemMessageClient_dateMessage"
+                style="@style/text_white_medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="right"
+                tools:text="تاریخ"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/white"
+                android:layout_marginHorizontal="@dimen/marginCenterStandard"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layoutDirection="rtl"
+                android:layout_marginVertical="@dimen/marginCenterStandard">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardView_recyclerViewItemMessageClient_formTitleStatusMessage"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="match_parent"
+                    app:cardBackgroundColor="@color/white"
+                    android:layout_margin="@dimen/marginCenterStandard"
+                    app:cardCornerRadius="5dp">
+
+                    <TextView
+                        android:id="@+id/textView_recyclerViewItemMessageClient_titleStatusMessage"
+                        style="@style/text_black_medium"
+                        android:layout_width="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        tools:text="دیده شده"/>
+
+                </androidx.cardview.widget.CardView>
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="40dp"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/textView_recyclerViewItemTicketClient_textTicket"
+            style="@style/text_black_medium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="right"
+            tools:text="متن نظر"
+            android:layout_marginVertical="@dimen/marginCenterStandard"
+            android:layout_marginHorizontal="@dimen/marginDoubleSurroundingStandard"/>
+
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

@@ -61,6 +61,11 @@ public class ListSubscribePresenter extends ListSubscribeModel implements IListS
             public void onGetError(String msgError) {
                 _popUpWindowMassage.showMassage(msgError);
             }
+
+            @Override
+            public void onErrorUnauthenticated(String errorMsg) {
+
+            }
         });
     }
 

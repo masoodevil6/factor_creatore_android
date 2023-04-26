@@ -12,6 +12,7 @@ import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Login.Register
 
 
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Comments.CommentPanelFragment;
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Messages.MessagesPanelFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Person.PersonPanelFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Subscribe.SubscribePanelFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Tickets.TicketPanelFragment;
@@ -196,9 +197,17 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
             case Variables.profileCommandPanel:
                 preparationCommentPanelFragment();
                 break;
+            case Variables.profileMessagePanel:
+                preparationMessagePanelFragment();
+                break;
+            case Variables.profileOrderPanel:
+                preparationOrderPanelFragment();
+                break;
         }
 
     }
+
+
 
 
     private void preparationPersonPanelFragment(){
@@ -243,6 +252,23 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
         });
         _publicCodeFragmentManager.commitFragment(commentPanelFragment , Variables.BACK_STACK_COMMENT_PANEL_FRAGMENT);
         _statusFragmentGroup = 1;
+    }
+
+    private void preparationMessagePanelFragment(){
+        MessagesPanelFragment messagesPanelFragment = new MessagesPanelFragment(new MessagesPanelFragment.OnGetFunc() {
+            @Override
+            public void clientIsUnauthenticatedApp() {
+                _view.clientIsUnauthenticatedApp();
+            }
+        });
+        _publicCodeFragmentManager.commitFragment(messagesPanelFragment , Variables.BACK_STACK_MESSAGE_PANEL_FRAGMENT);
+        _statusFragmentGroup = 1;
+    }
+
+    private void preparationOrderPanelFragment() {
+        //......
+        //_publicCodeFragmentManager.commitFragment(messagesPanelFragment , Variables.BACK_STACK_ORDER_PANEL_FRAGMENT);
+        //_statusFragmentGroup = 1;
     }
 
 

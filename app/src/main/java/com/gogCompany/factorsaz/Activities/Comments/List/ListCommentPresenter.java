@@ -64,6 +64,11 @@ public class ListCommentPresenter extends ListCommentModel implements IListComme
                     public void onGetError(String msgError) {
                         _popUpWindowMassage.showMassage(msgError);
                     }
+
+                    @Override
+                    public void onErrorUnauthenticated(String errorMsg) {
+
+                    }
                 });
     }
 

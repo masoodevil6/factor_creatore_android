@@ -17,6 +17,7 @@ import Retrofit.APIs.IApiCommentRequest;
 import Retrofit.Context.NetworkContext;
 import Retrofit.Models.Comments.CommentModel;
 import Retrofit.Models.ListResultRequestModel;
+import Retrofit.Models.Messages.MessageModel;
 import Retrofit.Models.Subscribes.SubscribesModel;
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -43,12 +44,21 @@ public class CommentPanelModel extends BaseModel {
             _apiCommentRequest.listComments(page).enqueue(new Callback<ListResultRequestModel<CommentModel>>() {
                 @Override
                 public void onResponse(Call<ListResultRequestModel<CommentModel>> call, Response<ListResultRequestModel<CommentModel>> response) {
-                    if (_view != null && response.body() != null){
-                        ListResultRequestModel<CommentModel> data = response.body();
-                        publicCallBackResponse.onGetData(data.getData() , data.isExistNextPage());
+
+                    if (response.code() == 200 && _view != null){
+                        if (response.body() != null){
+                            ListResultRequestModel<CommentModel> data = response.body();
+                            publicCallBackResponse.onGetData(data.getData() , data.isExistNextPage());
+                        }
+                        else {
+                            publicCallBackResponse.onGetData(new ArrayList<>(), false);
+                        }
                     }
-                    else {
-                        publicCallBackResponse.onGetData(new ArrayList<>(), false);
+                    else if (response.code() == 401){
+                        exitFromPanelClient();
+                        if (_view != null){
+                            publicCallBackResponse.onErrorUnauthenticated(Helpers.getUnauthenticatedResponse(_context));
+                        }
                     }
                 }
 
