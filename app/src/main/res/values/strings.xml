@@ -456,6 +456,8 @@
     <string name="textView_addCommentActivity_titleTopSendMessage"> ارسال نظر جدید توسط: </string>
     <string name="textView_addCommentActivity_titleCommentBody"> متن نظر </string>
     <string name="button_addCommentActivity_btnSendComment"> ثبت نظر </string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 
 
 </resources>
