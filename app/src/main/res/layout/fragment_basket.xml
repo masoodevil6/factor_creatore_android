@@ -42,7 +42,7 @@
                         android:layout_alignParentTop="true"
                         android:layout_alignParentLeft="true"
                         android:paddingRight="@dimen/marginCenterStandard"
-                        android:textColor="@color/white"
+                        android:textColor="@color/black"
                         android:text="@string/textView_homeActivity_titleListBasket"
                         android:gravity="center"
                         android:background="@color/grey_400"

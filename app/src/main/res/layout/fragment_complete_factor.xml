@@ -65,32 +65,97 @@
                 android:layout_gravity="center"
                 android:layout_marginHorizontal="@dimen/marginSurroundingStandard">
 
+
                 <TextView
                     style="@style/text_grey_medium"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="right"
+                    android:gravity="center"
+                    android:background="@color/PrimaryColor"
+                    android:textColor="@color/white"
                     android:text="@string/text_exportActivity_titleTextResult" />
 
-                <TextView
-                    android:id="@+id/textView_completeFactorFragment_textResNum"
-                    style="@style/text_green_medium"
+                <View
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="right"
-                    android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
-                    android:text="@string/text_exportActivity_titleTextResNumResult" />
+                    android:layout_height="1dp"
+                    android:background="@color/white"/>
 
-                <TextView
-                    android:id="@+id/textView_completeFactorFragment_textMsgError"
-                    style="@style/text_red_medium"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:lines="3"
-                    android:ellipsize="end"
-                    android:gravity="right"
-                    android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
-                    tools:text="پیام خطا" />
+                    android:orientation="horizontal"
+                    android:paddingVertical="@dimen/marginCenterStandard"
+                    android:background="@color/grey_300">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_gravity="right"
+                        app:cardBackgroundColor="@color/grey_100"
+                        android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                        app:cardCornerRadius="5dp">
+
+                        <TextView
+                            android:text="@string/text_exportActivity_titleTextResNumResult"
+                            android:gravity="center"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <TextView
+                        android:id="@+id/textView_completeFactorFragment_textResNum"
+                        tools:text="......"
+                        android:gravity="center"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="2"/>
+
+                </LinearLayout>
+
+
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/white"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingVertical="@dimen/marginCenterStandard"
+                    android:background="@color/blue_gray_200">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_gravity="right"
+                        app:cardBackgroundColor="@color/blue_gray_300"
+                        android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                        app:cardCornerRadius="5dp">
+
+                        <TextView
+                            android:text="@string/text_exportActivity_titleResult"
+                            android:gravity="center"
+                            android:textColor="@color/white"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <TextView
+                        android:id="@+id/textView_completeFactorFragment_textMsgError"
+                        android:textColor="@color/white"
+                        tools:text="......"
+                        android:gravity="center"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="2"/>
+
+                </LinearLayout>
 
             </LinearLayout>
 

@@ -60,15 +60,46 @@
                 android:layout_gravity="center"
                 android:layout_marginHorizontal="@dimen/marginSurroundingStandard">
 
-                <TextView
-                    android:id="@+id/textView_formFactorFragment_titleStatusProgress"
-                    style="@style/text_grey_medium"
+
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:lines="2"
-                    android:ellipsize="end"
-                    android:gravity="right"
-                    tools:text="متن وضعیت" />
+                    android:orientation="horizontal"
+                    android:paddingVertical="@dimen/marginCenterStandard"
+                    android:background="@color/grey_300">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_gravity="right"
+                        app:cardBackgroundColor="@color/grey_100"
+                        android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                        app:cardCornerRadius="5dp">
+
+                        <TextView
+                            android:text="@string/text_exportActivity_titleStatusProgress"
+                            android:gravity="center"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <TextView
+                        android:id="@+id/textView_formFactorFragment_titleStatusProgress"
+                        tools:text="......"
+                        android:gravity="center"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="2"/>
+
+                </LinearLayout>
+
+
+
+
+
 
                 <ProgressBar
                     android:id="@+id/progressBar_formFactorFragment"

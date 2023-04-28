@@ -8,6 +8,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -68,7 +69,7 @@ public class RecyclerViewItemBasket extends RecyclerView.Adapter<RecyclerViewIte
 
         TextView _textRowBasket , _textTitleBasket , _textOffPrice , _textTotalPrice;
         RecyclerView _listDescription;
-        ImageView _btnDeleteBasket;
+        CardView _btnDeleteBasket;
 
         public ItemBasketViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -78,7 +79,7 @@ public class RecyclerViewItemBasket extends RecyclerView.Adapter<RecyclerViewIte
             _textOffPrice = (TextView)itemView.findViewById(R.id.textView_recyclerViewItemBasket_textOffPrice);
             _textTotalPrice = (TextView)itemView.findViewById(R.id.textView_recyclerViewItemBasket_textTotalPrice);
             _listDescription = (RecyclerView) itemView.findViewById(R.id.recyclerView_recyclerViewItemBasket_listDescription);
-            _btnDeleteBasket = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemBasket_btnDeleteBasket);
+            _btnDeleteBasket = (CardView) itemView.findViewById(R.id.imageView_recyclerViewItemBasket_btnDeleteBasket);
         }
     }
 

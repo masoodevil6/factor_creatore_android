@@ -175,6 +175,10 @@
         <item name="android:layout_marginEnd" tools:targetApi="jelly_bean_mr1">@dimen/marginCenterStandard</item>
     </style>
 
+    <style name="line_separately_black">
+        <item name="android:background">@color/grey_700</item>
+    </style>
+
     <style name="line_shine_separately">
         <item name="android:background">@color/grey_300</item>
         <item name="android:layout_marginTop">@dimen/marginCenterStandard</item>

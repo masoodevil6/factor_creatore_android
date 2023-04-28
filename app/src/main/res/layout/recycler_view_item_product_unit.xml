@@ -24,15 +24,17 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="40px"
+                android:paddingBottom="20dp"
+                android:background="@color/PrimaryColor"/>
+
             <TextView
                 android:text="@string/textView_productActivity_textUnitProduct"
                 android:gravity="center"
                 android:background="@color/grey_100"
                 android:textColor="@color/black"
-                android:layout_below="@+id/textView_recyclerViewItemStore_titleStore"
-                android:layout_alignParentRight="true"
-                android:layout_alignParentLeft="true"
-                android:layout_centerVertical="true"
                 android:paddingVertical="@dimen/marginCenterStandard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"/>
@@ -45,10 +47,6 @@
                 android:ellipsize="end"
                 android:background="@color/grey_300"
                 android:paddingVertical="@dimen/marginCenterStandard"
-                android:layout_below="@+id/textView_recyclerViewItemStore_titleOrder"
-                android:layout_alignParentRight="true"
-                android:layout_alignParentLeft="true"
-                android:layout_centerVertical="true"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"/>
 

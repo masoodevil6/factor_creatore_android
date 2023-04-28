@@ -65,7 +65,8 @@
         android:layout_alignParentRight="true"
         android:layout_alignParentLeft="true"/>
 
-    <com.google.android.material.card.MaterialCardView
+
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_alignParentRight="true"
@@ -73,78 +74,68 @@
         android:layout_below="@+id/cardView_ticketPanelFragment_nav"
         android:layout_above="@+id/button_ticketPanelFragment_btnGoToAddTicket"
         android:layout_marginHorizontal="@dimen/marginCenterStandard"
-        android:layout_marginTop="@dimen/marginCenterStandard"
-        app:strokeColor="@color/black"
-        app:strokeWidth="2dp">
+        android:layout_marginTop="@dimen/marginCenterStandard">
 
-        <RelativeLayout
+        <FrameLayout
+            android:id="@+id/frameLayout_ticketPanelFragment_layoutNotExistTicket"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent"
+            android:visibility="gone">
 
-            <FrameLayout
-                android:id="@+id/frameLayout_ticketPanelFragment_layoutNotExistTicket"
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:visibility="gone">
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/marginCenterStandard"
+                android:layout_gravity="center_vertical"
+                app:strokeWidth="2dp"
+                app:strokeColor="@color/red_400">
 
-                <com.google.android.material.card.MaterialCardView
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_margin="@dimen/marginCenterStandard"
-                    android:layout_gravity="center_vertical"
-                    app:strokeWidth="2dp"
-                    app:strokeColor="@color/red_400">
+                    android:orientation="horizontal"
+                    android:layoutDirection="rtl"
+                    android:layout_margin="@dimen/marginSurroundingStandard">
 
-                    <LinearLayout
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:src="@drawable/icon_error_red"/>
+
+                    <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:layoutDirection="rtl"
-                        android:layout_margin="@dimen/marginSurroundingStandard">
+                        android:text="@string/textView_ticketPanelFragment_titleNotExistTicket"
+                        style="@style/text_red_medium"
+                        android:textStyle="bold"/>
 
-                        <ImageView
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
-                            android:src="@drawable/icon_error_red"/>
+                </LinearLayout>
 
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/textView_ticketPanelFragment_titleNotExistTicket"
-                            style="@style/text_red_medium"
-                            android:textStyle="bold"/>
+            </com.google.android.material.card.MaterialCardView>
 
-                    </LinearLayout>
+        </FrameLayout>
 
-                </com.google.android.material.card.MaterialCardView>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView_ticketPanelFragment_listTickets"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_alignParentRight="true"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentBottom="true"
+            android:layout_alignParentTop="true"/>
 
-            </FrameLayout>
+        <include
+            android:id="@+id/layout_ticketPanelFragment_checkNet"
+            layout="@layout/custom_layout_loading_data"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:translationZ="2dp"
+            android:layout_alignParentRight="true"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentBottom="true"
+            android:layout_alignParentTop="true"/>
 
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerView_ticketPanelFragment_listTickets"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_alignParentRight="true"
-                android:layout_alignParentLeft="true"
-                android:layout_alignParentBottom="true"
-                android:layout_alignParentTop="true"/>
-
-
-            <include
-                android:id="@+id/layout_ticketPanelFragment_checkNet"
-                layout="@layout/custom_layout_loading_data"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:translationZ="2dp"
-                android:layout_alignParentRight="true"
-                android:layout_alignParentLeft="true"
-                android:layout_alignParentBottom="true"
-                android:layout_alignParentTop="true"/>
-
-        </RelativeLayout>
-
-    </com.google.android.material.card.MaterialCardView>
+    </RelativeLayout>
 
 
 </RelativeLayout>

@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.gogCompany.factorsaz.R;
@@ -21,7 +22,7 @@ public class ClientFragment extends Fragment implements ClientContract.ClientVie
     ClientContract.ClientPresenter _clientPresenter;
 
     TextView _titlePerson;
-    CardView _btnPersonPanel , _btnSubscribePanel , _btnImagesPanel , _btnFactorsPanel ,
+    LinearLayout _btnPersonPanel , _btnSubscribePanel , _btnImagesPanel , _btnFactorsPanel ,
             _btnStoresPanel , _btnTicketsPanel , _btnCommandsPanel , _btLogoutPanel ,
             _btnMessagePanel , _btnOrdersPanel;
 
@@ -51,17 +52,17 @@ public class ClientFragment extends Fragment implements ClientContract.ClientVie
     private void castViews() {
         _titlePerson = (TextView) _view.findViewById(R.id.textView_clientProfile_titlePerson);
 
-        _btnPersonPanel = (CardView) _view.findViewById(R.id.cardView_clientProfile_btnPersonPanel);
-        _btnFactorsPanel = (CardView) _view.findViewById(R.id.cardView_clientProfile_btnFactorsPanel);
-        _btnImagesPanel = (CardView) _view.findViewById(R.id.cardView_clientProfile_btnImagesPanel);
-        _btnStoresPanel = (CardView) _view.findViewById(R.id.cardView_clientProfile_btnStoresPanel);
-        _btnSubscribePanel = (CardView) _view.findViewById(R.id.cardView_clientProfile_btnSubscribePanel);
-        _btnOrdersPanel = (CardView) _view.findViewById(R.id.cardView_clientProfile_btnOrdersPanel);
-        _btnCommandsPanel = (CardView) _view.findViewById(R.id.cardView_clientProfile_btnCommandsPanel);
-        _btnTicketsPanel = (CardView) _view.findViewById(R.id.cardView_clientProfile_btnTicketsPanel);
-        _btnMessagePanel = (CardView) _view.findViewById(R.id.cardView_clientProfile_btnMessagePanel);
+        _btnPersonPanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnPersonPanel);
+        _btnFactorsPanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnFactorsPanel);
+        _btnImagesPanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnImagesPanel);
+        _btnStoresPanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnStoresPanel);
+        _btnSubscribePanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnSubscribePanel);
+        _btnOrdersPanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnOrdersPanel);
+        _btnCommandsPanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnCommandsPanel);
+        _btnTicketsPanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnTicketsPanel);
+        _btnMessagePanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnMessagePanel);
 
-        _btLogoutPanel = (CardView) _view.findViewById(R.id.cardView_clientProfile_btLogoutPanel);
+        _btLogoutPanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btLogoutPanel);
     }
 
     private void preparationMVP() {

@@ -1,36 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".Activities.Home.Fragments.Profile.Client.ClientFragment"
-    android:layout_margin="2dp"
+    android:layout_margin="5dp"
     app:cardBackgroundColor="@color/PrimaryColor"
     app:cardCornerRadius="0dp">
 
-    <FrameLayout
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:layoutDirection="rtl"
-            android:layout_margin="@dimen/marginSurroundingStandard"
-            android:background="@drawable/drawable_border_profile">
+            android:layout_margin="@dimen/marginSurroundingStandard">
 
             <ImageView
                 android:layout_width="55dp"
                 android:layout_height="55dp"
                 android:src="@drawable/icon_profile_white"/>
-
-            <View
-                android:layout_width="2dp"
-                android:layout_height="match_parent"
-                android:background="@color/white"
-                android:layout_marginHorizontal="@dimen/marginSurroundingStandard"/>
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -67,515 +62,549 @@
 
         </LinearLayout>
 
-    </FrameLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:layout_gravity="center">
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="5dp"
-            android:background="@color/white"/>
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
-            android:layout_marginVertical="@dimen/marginSurroundingStandard">
+            android:layout_marginTop="@dimen/marginCenterStandard"
+            android:orientation="vertical">
 
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="5dp"
+                android:background="@color/white"/>
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardView_clientProfile_btnPersonPanel"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/SecondaryColor"
-                app:cardCornerRadius="5dp"
-                android:clickable="true"
-                android:foreground="?android:selectableItemBackground"
-                android:layout_marginBottom="@dimen/marginSurroundingStandard"
-                app:strokeWidth="2dp"
-                app:strokeColor="@color/PrimaryColor">
+                android:orientation="vertical"
+                android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+                android:layout_marginVertical="@dimen/marginSurroundingStandard">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:layoutDirection="rtl">
+                    android:layoutDirection="rtl"
+                    android:layout_marginTop="@dimen/marginCenterStandard">
 
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/icon_person_black"
-                        android:padding="@dimen/marginCenterStandard"/>
-
-                    <View
-                        android:layout_width="2dp"
-                        android:layout_height="match_parent"
-                        android:background="@color/PrimaryColor"
-                        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"/>
-
-                    <TextView
+                    <LinearLayout
+                        android:id="@+id/cardView_clientProfile_btnPersonPanel"
                         android:layout_width="0dp"
-                        android:layout_weight="1"
                         android:layout_height="wrap_content"
-                        style="@style/text_black_large"
-                        android:layout_gravity="center"
-                        android:text="@string/btnPersonPanel"/>
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:clickable="true"
+                        android:foreground="?android:selectableItemBackground">
 
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/icon_arrow_black"
-                        android:padding="@dimen/marginCenterStandard"/>
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            app:cardBackgroundColor="@color/SecondaryColor"
+                            app:cardCornerRadius="5dp"
+                            android:layout_marginBottom="@dimen/marginSurroundingStandard"
+                            android:layout_gravity="center">
+
+                            <ImageView
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/icon_person_black"
+                                android:padding="@dimen/marginCenterStandard"/>
+
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center"
+                            android:layoutDirection="ltr">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                style="@style/text_white_medium"
+                                android:layout_gravity="center"
+                                android:text="@string/btnPersonPanel"/>
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cardView_clientProfile_btnFactorsPanel"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:clickable="true"
+                        android:foreground="?android:selectableItemBackground">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            app:cardBackgroundColor="@color/SecondaryColor"
+                            app:cardCornerRadius="5dp"
+                            android:layout_marginBottom="@dimen/marginSurroundingStandard"
+                            android:layout_gravity="center">
+
+                            <ImageView
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/icon_print_black"
+                                android:padding="@dimen/marginCenterStandard"/>
+
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center"
+                            android:layoutDirection="ltr">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                style="@style/text_white_medium"
+                                android:layout_gravity="center"
+                                android:text="@string/btnFactorsPanel"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cardView_clientProfile_btnImagesPanel"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:clickable="true"
+                        android:foreground="?android:selectableItemBackground">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            app:cardBackgroundColor="@color/SecondaryColor"
+                            app:cardCornerRadius="5dp"
+                            android:layout_marginBottom="@dimen/marginSurroundingStandard"
+                            android:layout_gravity="center">
+
+                            <ImageView
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/icon_image_black"
+                                android:padding="@dimen/marginCenterStandard"/>
+
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center"
+                            android:layoutDirection="ltr">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                style="@style/text_white_medium"
+                                android:layout_gravity="center"
+                                android:text="@string/btnImagesPanel"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
 
                 </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardView_clientProfile_btnFactorsPanel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/SecondaryColor"
-                app:cardCornerRadius="5dp"
-                android:clickable="true"
-                android:foreground="?android:selectableItemBackground"
-                android:layout_marginBottom="@dimen/marginSurroundingStandard"
-                app:strokeWidth="2dp"
-                app:strokeColor="@color/PrimaryColor">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:layoutDirection="rtl">
+                    android:layoutDirection="rtl"
+                    android:layout_marginTop="@dimen/marginCenterStandard">
 
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/icon_print_black"
-                        android:padding="@dimen/marginCenterStandard"/>
-
-                    <View
-                        android:layout_width="2dp"
-                        android:layout_height="match_parent"
-                        android:background="@color/PrimaryColor"
-                        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"/>
-
-                    <TextView
+                    <LinearLayout
+                        android:id="@+id/cardView_clientProfile_btnStoresPanel"
                         android:layout_width="0dp"
-                        android:layout_weight="1"
                         android:layout_height="wrap_content"
-                        style="@style/text_black_large"
-                        android:layout_gravity="center"
-                        android:text="@string/btnFactorsPanel"/>
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:clickable="true"
+                        android:foreground="?android:selectableItemBackground">
 
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/icon_arrow_black"
-                        android:padding="@dimen/marginCenterStandard"/>
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            app:cardBackgroundColor="@color/SecondaryColor"
+                            app:cardCornerRadius="5dp"
+                            android:layout_marginBottom="@dimen/marginSurroundingStandard"
+                            android:layout_gravity="center">
+
+                            <ImageView
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/icon_store_black"
+                                android:padding="@dimen/marginCenterStandard"/>
+
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center"
+                            android:layoutDirection="ltr">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                style="@style/text_white_medium"
+                                android:layout_gravity="center"
+                                android:text="@string/btnStoresPanel"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cardView_clientProfile_btnSubscribePanel"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:clickable="true"
+                        android:foreground="?android:selectableItemBackground">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            app:cardBackgroundColor="@color/SecondaryColor"
+                            app:cardCornerRadius="5dp"
+                            android:layout_marginBottom="@dimen/marginSurroundingStandard"
+                            android:layout_gravity="center">
+
+                            <ImageView
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/icon_payment_black"
+                                android:padding="@dimen/marginCenterStandard"/>
+
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center"
+                            android:layoutDirection="ltr">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                style="@style/text_white_medium"
+                                android:layout_gravity="center"
+                                android:text="@string/btnSubscribePanel"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cardView_clientProfile_btnOrdersPanel"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:clickable="true"
+                        android:foreground="?android:selectableItemBackground">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            app:cardBackgroundColor="@color/SecondaryColor"
+                            app:cardCornerRadius="5dp"
+                            android:layout_marginBottom="@dimen/marginSurroundingStandard"
+                            android:layout_gravity="center">
+
+                            <ImageView
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/icon_basket_black"
+                                android:padding="@dimen/marginCenterStandard"/>
+
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center"
+                            android:layoutDirection="ltr">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                style="@style/text_white_medium"
+                                android:layout_gravity="center"
+                                android:text="@string/btnOrdersPanel"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
 
                 </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardView_clientProfile_btnImagesPanel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/SecondaryColor"
-                app:cardCornerRadius="5dp"
-                android:clickable="true"
-                android:foreground="?android:selectableItemBackground"
-                android:layout_marginBottom="@dimen/marginSurroundingStandard"
-                app:strokeWidth="2dp"
-                app:strokeColor="@color/PrimaryColor">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:layoutDirection="rtl">
+                    android:layoutDirection="rtl"
+                    android:layout_marginTop="@dimen/marginCenterStandard">
 
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/icon_image_black"
-                        android:padding="@dimen/marginCenterStandard"/>
-
-                    <View
-                        android:layout_width="2dp"
-                        android:layout_height="match_parent"
-                        android:background="@color/PrimaryColor"
-                        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"/>
-
-                    <TextView
+                    <LinearLayout
+                        android:id="@+id/cardView_clientProfile_btnCommandsPanel"
                         android:layout_width="0dp"
-                        android:layout_weight="1"
                         android:layout_height="wrap_content"
-                        style="@style/text_black_large"
-                        android:layout_gravity="center"
-                        android:text="@string/btnImagesPanel"/>
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:clickable="true"
+                        android:foreground="?android:selectableItemBackground">
 
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/icon_arrow_black"
-                        android:padding="@dimen/marginCenterStandard"/>
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            app:cardBackgroundColor="@color/SecondaryColor"
+                            app:cardCornerRadius="5dp"
+                            android:layout_marginBottom="@dimen/marginSurroundingStandard"
+                            android:layout_gravity="center">
+
+                            <ImageView
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/icon_command_black"
+                                android:padding="@dimen/marginCenterStandard"/>
+
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center"
+                            android:layoutDirection="ltr">
+
+
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                style="@style/text_white_medium"
+                                android:layout_gravity="center"
+                                android:text="@string/btnCommandPanel"/>
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cardView_clientProfile_btnTicketsPanel"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:clickable="true"
+                        android:foreground="?android:selectableItemBackground">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            app:cardBackgroundColor="@color/SecondaryColor"
+                            app:cardCornerRadius="5dp"
+                            android:layout_marginBottom="@dimen/marginSurroundingStandard"
+                            android:layout_gravity="center">
+
+                            <ImageView
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/icon_ticket_black"
+                                android:padding="@dimen/marginCenterStandard"/>
+
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center"
+                            android:layoutDirection="ltr">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                style="@style/text_white_medium"
+                                android:layout_gravity="center"
+                                android:text="@string/btnTicketPanel"/>
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cardView_clientProfile_btnMessagePanel"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:clickable="true"
+                        android:foreground="?android:selectableItemBackground">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            app:cardBackgroundColor="@color/SecondaryColor"
+                            app:cardCornerRadius="5dp"
+                            android:layout_marginBottom="@dimen/marginSurroundingStandard"
+                            android:layout_gravity="center">
+
+                            <ImageView
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/icon_message_black"
+                                android:padding="@dimen/marginCenterStandard"/>
+
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center"
+                            android:layoutDirection="ltr">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                style="@style/text_white_medium"
+                                android:layout_gravity="center"
+                                android:text="@string/btnMessagesPanel"/>
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
 
                 </LinearLayout>
 
-            </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardView_clientProfile_btnStoresPanel"
+            <View
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/SecondaryColor"
-                app:cardCornerRadius="5dp"
-                android:clickable="true"
-                android:foreground="?android:selectableItemBackground"
-                android:layout_marginBottom="@dimen/marginSurroundingStandard"
-                app:strokeWidth="2dp"
-                app:strokeColor="@color/PrimaryColor">
+                android:layout_height="5dp"
+                android:background="@color/white"
+                android:layout_marginBottom="@dimen/marginSurroundingStandard"/>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layoutDirection="rtl">
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/icon_store_black"
-                        android:padding="@dimen/marginCenterStandard"/>
-
-                    <View
-                        android:layout_width="2dp"
-                        android:layout_height="match_parent"
-                        android:background="@color/PrimaryColor"
-                        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"/>
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="wrap_content"
-                        style="@style/text_black_large"
-                        android:layout_gravity="center"
-                        android:text="@string/btnStoresPanel"/>
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/icon_arrow_black"
-                        android:padding="@dimen/marginCenterStandard"/>
-
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardView_clientProfile_btnSubscribePanel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/SecondaryColor"
-                app:cardCornerRadius="5dp"
-                android:clickable="true"
-                android:foreground="?android:selectableItemBackground"
-                android:layout_marginBottom="@dimen/marginSurroundingStandard"
-                app:strokeWidth="2dp"
-                app:strokeColor="@color/PrimaryColor">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layoutDirection="rtl">
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/icon_payment_black"
-                        android:padding="@dimen/marginCenterStandard"/>
-
-                    <View
-                        android:layout_width="2dp"
-                        android:layout_height="match_parent"
-                        android:background="@color/PrimaryColor"
-                        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"/>
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="wrap_content"
-                        style="@style/text_black_large"
-                        android:layout_gravity="center"
-                        android:text="@string/btnSubscribePanel"/>
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/icon_arrow_black"
-                        android:padding="@dimen/marginCenterStandard"/>
-
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
-
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardView_clientProfile_btnOrdersPanel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/SecondaryColor"
-                android:layout_marginBottom="@dimen/marginSurroundingStandard"
-                app:cardCornerRadius="5dp"
-                android:clickable="true"
-                android:foreground="?android:selectableItemBackground"
-                app:strokeWidth="2dp"
-                app:strokeColor="@color/PrimaryColor">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layoutDirection="rtl">
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/icon_basket_black"
-                        android:padding="@dimen/marginCenterStandard"/>
-
-                    <View
-                        android:layout_width="2dp"
-                        android:layout_height="match_parent"
-                        android:background="@color/PrimaryColor"
-                        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"/>
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="wrap_content"
-                        style="@style/text_black_large"
-                        android:layout_gravity="center"
-                        android:text="@string/btnOrdersPanel"/>
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/icon_arrow_black"
-                        android:padding="@dimen/marginCenterStandard"/>
-
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardView_clientProfile_btnCommandsPanel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/SecondaryColor"
-                android:layout_marginBottom="@dimen/marginSurroundingStandard"
-                app:cardCornerRadius="5dp"
-                android:clickable="true"
-                android:foreground="?android:selectableItemBackground"
-                app:strokeWidth="2dp"
-                app:strokeColor="@color/PrimaryColor">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layoutDirection="rtl">
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/icon_command_black"
-                        android:padding="@dimen/marginCenterStandard"/>
-
-                    <View
-                        android:layout_width="2dp"
-                        android:layout_height="match_parent"
-                        android:background="@color/PrimaryColor"
-                        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"/>
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="wrap_content"
-                        style="@style/text_black_large"
-                        android:layout_gravity="center"
-                        android:text="@string/btnCommandPanel"/>
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/icon_arrow_black"
-                        android:padding="@dimen/marginCenterStandard"/>
-
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardView_clientProfile_btnTicketsPanel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/SecondaryColor"
-                app:cardCornerRadius="5dp"
-                android:clickable="true"
-                android:foreground="?android:selectableItemBackground"
-                android:layout_marginBottom="@dimen/marginSurroundingStandard"
-                app:strokeWidth="2dp"
-                app:strokeColor="@color/PrimaryColor">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layoutDirection="rtl">
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/icon_ticket_black"
-                        android:padding="@dimen/marginCenterStandard"/>
-
-                    <View
-                        android:layout_width="2dp"
-                        android:layout_height="match_parent"
-                        android:background="@color/PrimaryColor"
-                        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"/>
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="wrap_content"
-                        style="@style/text_black_large"
-                        android:layout_gravity="center"
-                        android:text="@string/btnTicketPanel"/>
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/icon_arrow_black"
-                        android:padding="@dimen/marginCenterStandard"/>
-
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardView_clientProfile_btnMessagePanel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/SecondaryColor"
-                app:cardCornerRadius="5dp"
-                android:clickable="true"
-                android:foreground="?android:selectableItemBackground"
-                app:strokeWidth="2dp"
-                app:strokeColor="@color/PrimaryColor">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layoutDirection="rtl">
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/icon_message_black"
-                        android:padding="@dimen/marginCenterStandard"/>
-
-                    <View
-                        android:layout_width="2dp"
-                        android:layout_height="match_parent"
-                        android:background="@color/PrimaryColor"
-                        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"/>
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="wrap_content"
-                        style="@style/text_black_large"
-                        android:layout_gravity="center"
-                        android:text="@string/btnMessagesPanel"/>
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/icon_arrow_black"
-                        android:padding="@dimen/marginCenterStandard"/>
-
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
-        </LinearLayout>
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="5dp"
-            android:background="@color/white"
-            android:layout_marginBottom="@dimen/marginSurroundingStandard"/>
-
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardView_clientProfile_btLogoutPanel"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/red_danger"
-            app:cardCornerRadius="5dp"
-            android:clickable="true"
-            android:foreground="?android:selectableItemBackground"
-            android:layout_margin="@dimen/marginSurroundingStandard"
-            app:strokeWidth="2dp"
-            app:strokeColor="@color/white">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layoutDirection="rtl">
+                android:layoutDirection="rtl"
+                android:layout_marginTop="@dimen/marginCenterStandard">
 
-                <ImageView
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:src="@drawable/icon_logout_white"
-                    android:padding="@dimen/marginCenterStandard"/>
-
-                <View
-                    android:layout_width="2dp"
-                    android:layout_height="match_parent"
-                    android:background="@color/white"
-                    android:layout_marginHorizontal="@dimen/marginSurroundingStandard"/>
-
-                <TextView
+                <FrameLayout
                     android:layout_width="0dp"
-                    android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    style="@style/text_white_large"
-                    android:layout_gravity="center"
-                    android:text="@string/btnLogoutClient"/>
+                    android:layout_weight="1"/>
+
+                <LinearLayout
+                    android:id="@+id/cardView_clientProfile_btLogoutPanel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:foreground="?android:selectableItemBackground">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        app:cardBackgroundColor="@color/red_danger"
+                        app:cardCornerRadius="5dp"
+                        android:layout_marginBottom="@dimen/marginSurroundingStandard"
+                        android:layout_gravity="center">
+
+                        <ImageView
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/icon_logout_white"
+                            android:padding="@dimen/marginCenterStandard"/>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:layoutDirection="ltr">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            style="@style/text_white_medium"
+                            android:layout_gravity="center"
+                            android:text="@string/btnLogoutClient"/>
+
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"/>
 
             </LinearLayout>
 
-        </com.google.android.material.card.MaterialCardView>
 
+        </LinearLayout>
 
     </LinearLayout>
-
-
 
 </com.google.android.material.card.MaterialCardView>

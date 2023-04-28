@@ -10,6 +10,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
+import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.github.mfathi91.time.PersianDate;
@@ -88,16 +89,16 @@ public class RecyclerViewItemOfflineFactor extends RecyclerView.Adapter<Recycler
     public class ItemOfflineFactorViewHolder extends RecyclerView.ViewHolder{
 
         TextView _txtNameResNum , _txtCustomerName , _txtDateCreatedAt;
-        ImageView _btnEditFactor , _btnDeleteFactor , _btnPrintFactor;
+        CardView _btnEditFactor , _btnDeleteFactor , _btnPrintFactor;
         public ItemOfflineFactorViewHolder(@NonNull View itemView) {
             super(itemView);
 
             _txtNameResNum = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemOfflineFactor_txtNameResNum);
             _txtCustomerName = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemOfflineFactor_txtCustomerName);
             _txtDateCreatedAt = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemOfflineFactor_txtDateCreatedAt);
-            _btnEditFactor = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemOfflineFactor_btnEditFactor);
-            _btnDeleteFactor = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemOfflineFactor_btnDeleteFactor);
-            _btnPrintFactor = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemOfflineFactor_btnPrintFactor);
+            _btnEditFactor = (CardView) itemView.findViewById(R.id.imageView_recyclerViewItemOfflineFactor_btnEditFactor);
+            _btnDeleteFactor = (CardView) itemView.findViewById(R.id.imageView_recyclerViewItemOfflineFactor_btnDeleteFactor);
+            _btnPrintFactor = (CardView) itemView.findViewById(R.id.imageView_recyclerViewItemOfflineFactor_btnPrintFactor);
         }
     }
 

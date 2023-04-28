@@ -369,8 +369,12 @@
     <string name="text_exportActivity_textStatusRequestCreate"> در حال درخواست ساخت فاکتور  </string>
     <string name="text_exportActivity_textStatusSuccessRequestCreate"> فاکتور ساخته شد  </string>
 
+    <string name="text_exportActivity_titleStatusProgress"> وضعیت </string>
+
     <string name="text_exportActivity_titleTextResult"> نتیجه </string>
     <string name="text_exportActivity_titleTextResNumResult"> شماره رزرو </string>
+    <string name="text_exportActivity_titleResult"> پیام </string>
+
 
     <string name="button_exportActivity_titleBtnNext"> بعدی </string>
     <string name="button_exportActivity_titleBtnCancel"> لغو </string>

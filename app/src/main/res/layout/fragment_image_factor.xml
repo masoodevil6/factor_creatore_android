@@ -28,7 +28,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/textView_homeActivity_titleChooseImageLogoFactor"
                 android:gravity="center"
-                android:textColor="@color/white"
+                android:textColor="@color/black"
                 android:background="@color/grey_400"
                 style="@style/text_grey_large"
                 android:paddingVertical="@dimen/marginCenterStandard"/>
@@ -100,7 +100,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/textView_homeActivity_titleChooseImageMohrFactor"
                 android:gravity="center"
-                android:textColor="@color/white"
+                android:textColor="@color/black"
                 android:background="@color/grey_400"
                 style="@style/text_grey_large"
                 android:paddingVertical="@dimen/marginCenterStandard"/>

@@ -10,6 +10,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
+import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.gogCompany.factorsaz.R;
@@ -125,18 +126,18 @@ public class RecyclerViewItemOnlineFactor extends RecyclerView.Adapter<RecyclerV
 
     public class ItemOnlineFactorViewHolder extends RecyclerView.ViewHolder{
         TextView _txtNameResNum , _txtCustomerName , _txtDateCreatedAt;
-        ImageView _btnDownloadFactor , _btnDeleteFactor , _btnOpenFactor , _btnShareFactor , _btnFolderFactor;
+        CardView _btnDownloadFactor , _btnDeleteFactor , _btnOpenFactor , _btnShareFactor , _btnFolderFactor;
         public ItemOnlineFactorViewHolder(@NonNull View itemView) {
             super(itemView);
 
             _txtNameResNum = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemOnlineFactor_txtNameResNum);
             _txtCustomerName = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemOnlineFactor_txtCustomerName);
             _txtDateCreatedAt = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemOnlineFactor_txtDateCreatedAt);
-            _btnDownloadFactor = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemOnlineFactor_btnDownloadFactor);
-            _btnDeleteFactor = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemOnlineFactor_btnDeleteFactor);
-            _btnOpenFactor = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemOnlineFactor_btnOpenFactor);
-            _btnShareFactor = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemOnlineFactor_btnShareFactor);
-            _btnFolderFactor = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemOnlineFactor_btnFolderFactor);
+            _btnDownloadFactor = (CardView) itemView.findViewById(R.id.imageView_recyclerViewItemOnlineFactor_btnDownloadFactor);
+            _btnDeleteFactor = (CardView) itemView.findViewById(R.id.imageView_recyclerViewItemOnlineFactor_btnDeleteFactor);
+            _btnOpenFactor = (CardView) itemView.findViewById(R.id.imageView_recyclerViewItemOnlineFactor_btnOpenFactor);
+            _btnShareFactor = (CardView) itemView.findViewById(R.id.imageView_recyclerViewItemOnlineFactor_btnShareFactor);
+            _btnFolderFactor = (CardView) itemView.findViewById(R.id.imageView_recyclerViewItemOnlineFactor_btnFolderFactor);
         }
     }
 
