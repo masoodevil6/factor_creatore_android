@@ -25,7 +25,6 @@ import Retrofit.Models.Tickets.TicketModel;
 
 public class MessagesPanelPresenter extends MessagesPanelModel implements IMessagesPanelContract.MessagesPanelPresenter{
 
-    LoadingDataLayout _loadingDataLayout;
     PopUpWindowMassage _popUpWindowMassage;
     CrazyLoading<RecyclerViewItemMessageClient> crazyLoading;
 
@@ -41,7 +40,6 @@ public class MessagesPanelPresenter extends MessagesPanelModel implements IMessa
         this._checkNet = checkNet;
         this._recyclerView = recyclerView;
 
-        _loadingDataLayout=new LoadingDataLayout(context , checkNet);
         _popUpWindowMassage = new PopUpWindowMassage(_context);
     }
 
@@ -70,6 +68,11 @@ public class MessagesPanelPresenter extends MessagesPanelModel implements IMessa
             @Override
             public void onGetError(String msgError) {
                 _popUpWindowMassage.showMassage(msgError);
+            }
+
+            @Override
+            public void onGetStatusExistRecordForFirst(boolean statusExist) {
+
             }
 
             @Override

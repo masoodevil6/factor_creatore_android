@@ -66,6 +66,11 @@ public class ListCommentPresenter extends ListCommentModel implements IListComme
                     }
 
                     @Override
+                    public void onGetStatusExistRecordForFirst(boolean statusExist) {
+
+                    }
+
+                    @Override
                     public void onErrorUnauthenticated(String errorMsg) {
 
                     }

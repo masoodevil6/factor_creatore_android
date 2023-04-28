@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_margin="@dimen/marginCenterStandard"
+    app:cardCornerRadius="@dimen/cornerRadiusMin"
+    app:cardBackgroundColor="@color/white"
+    app:strokeColor="@color/dark"
+    app:strokeWidth="2dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layoutDirection="ltr">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_alignParentRight="true"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentTop="true"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:text="@string/textView_listOrderPanelFragment_recyclerViewItemOrderClient_titleResNumOrder"
+                android:gravity="center"
+                android:background="@color/grey_100"
+                android:textColor="@color/black"
+                android:layout_below="@+id/textView_recyclerViewItemStore_titleStore"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:paddingVertical="@dimen/marginCenterStandard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:id="@+id/textView_recyclerViewItemOrderClient_resNumOrder"
+                android:gravity="center"
+                tools:text="..."
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:background="@color/grey_300"
+                android:paddingVertical="@dimen/marginCenterStandard"
+                android:layout_below="@+id/textView_recyclerViewItemStore_titleOrder"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <View
+                style="@style/line_white_separately"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"/>
+
+
+
+
+            <TextView
+                android:text="@string/textView_listOrderPanelFragment_recyclerViewItemOrderClient_titleAmountOrder"
+                android:gravity="center"
+                android:background="@color/blue_gray_200"
+                android:textColor="@color/white"
+                android:layout_below="@+id/textView_recyclerViewItemStore_titleStore"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:paddingVertical="@dimen/marginCenterStandard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:id="@+id/textView_recyclerViewItemOrderClient_amountOrder"
+                android:gravity="center"
+                tools:text="..."
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:background="@color/blue_gray_300"
+                android:textColor="@color/white"
+                android:paddingVertical="@dimen/marginCenterStandard"
+                android:layout_below="@+id/textView_recyclerViewItemStore_titleStore"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <View
+                style="@style/line_white_separately"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"/>
+
+
+
+            <TextView
+                android:text="@string/textView_listOrderPanelFragment_recyclerViewItemOrderClient_titleDateCreatedOrder"
+                android:gravity="center"
+                android:background="@color/grey_100"
+                android:textColor="@color/black"
+                android:layout_below="@+id/textView_recyclerViewItemStore_titleStore"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:paddingVertical="@dimen/marginCenterStandard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:id="@+id/textView_recyclerViewItemOrderClient_dateCreatedOrder"
+                android:gravity="center"
+                tools:text="..."
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:background="@color/grey_300"
+                android:paddingVertical="@dimen/marginCenterStandard"
+                android:layout_below="@+id/textView_recyclerViewItemStore_titleStore"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <View
+                style="@style/line_white_separately"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"/>
+
+
+
+
+            <TextView
+                android:text="@string/textView_listOrderPanelFragment_recyclerViewItemOrderClient_titleResultOrder"
+                android:gravity="center"
+                android:background="@color/blue_gray_200"
+                android:textColor="@color/white"
+                android:layout_below="@+id/textView_recyclerViewItemStore_titleStore"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:paddingVertical="@dimen/marginCenterStandard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:id="@+id/textView_recyclerViewItemOrderClient_resultOrder"
+                android:gravity="center"
+                tools:text="..."
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:background="@color/blue_gray_300"
+                android:textColor="@color/white"
+                android:paddingVertical="@dimen/marginCenterStandard"
+                android:layout_below="@+id/textView_recyclerViewItemStore_titleStore"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+
+
+
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardView_recyclerViewItemOrderClient_formVisitOrder"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_margin="@dimen/marginCenterStandard"
+            app:cardBackgroundColor="@color/SecondaryColor"
+            app:strokeWidth="2dp"
+            app:strokeColor="@color/PrimaryColor"
+            android:clickable="true"
+            android:foreground="?android:selectableItemBackground"
+            app:cardCornerRadius="@dimen/cornerRadiusMin">
+
+            <ImageView
+                app:srcCompat="@drawable/icon_visit_black"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:layout_margin="@dimen/marginCenterStandard"
+                tools:ignore="VectorDrawableCompat" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+
+
+
+    </RelativeLayout>
+
+</com.google.android.material.card.MaterialCardView>

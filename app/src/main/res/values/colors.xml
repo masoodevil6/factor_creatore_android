@@ -33,6 +33,7 @@
 
     <color name="blackShine">#D7000000</color>
     <color name="black">#FF000000</color>
+    <color name="dark">#343a40</color>
 
     <color name="lightGreen_400">#9CCC65</color>
 

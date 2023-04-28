@@ -63,6 +63,11 @@ public class ListSubscribePresenter extends ListSubscribeModel implements IListS
             }
 
             @Override
+            public void onGetStatusExistRecordForFirst(boolean statusExist) {
+
+            }
+
+            @Override
             public void onErrorUnauthenticated(String errorMsg) {
 
             }

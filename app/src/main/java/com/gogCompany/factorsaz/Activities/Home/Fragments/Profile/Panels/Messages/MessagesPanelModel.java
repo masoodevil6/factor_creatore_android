@@ -35,7 +35,7 @@ public class MessagesPanelModel extends BaseModel {
 
     protected void setOnGetListMessagesClient(int page , IPublicCallBackResponse publicCallBackResponse){
         if (Helpers.isInternetConnection(_context)){
-            _apiClientMessageRequest.getListMessage().enqueue(new Callback<ListResultRequestModel<MessageModel>>() {
+            _apiClientMessageRequest.getListMessage(page).enqueue(new Callback<ListResultRequestModel<MessageModel>>() {
                 @Override
                 public void onResponse(Call<ListResultRequestModel<MessageModel>> call, Response<ListResultRequestModel<MessageModel>> response) {
 

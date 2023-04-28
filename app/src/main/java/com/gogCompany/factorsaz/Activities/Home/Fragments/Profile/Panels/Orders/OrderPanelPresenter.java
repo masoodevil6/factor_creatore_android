@@ -7,6 +7,7 @@ import androidx.fragment.app.FragmentManager;
 
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Orders.Fragments.ListOrders.ListOrdersFragment;
 import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
+import com.gogCompany.factorsaz.R;
 
 import Public.Variables;
 
@@ -26,6 +27,8 @@ public class OrderPanelPresenter extends OrderPanelModel implements IOrderPanelC
         this._context = context;
         this._activity = activity;
         this._fragmentManager = fragmentManager;
+
+        _publicCodeFragmentManager = new PublicCodeFragmentManager(fragmentManager , R.id.linearLayout_orderPanelFragment_formLayout);
     }
 
 
@@ -38,21 +41,22 @@ public class OrderPanelPresenter extends OrderPanelModel implements IOrderPanelC
 
     private void readyFragmentOrder() {
         if (_orderResNum != null && !_orderResNum.equals("")){
+
+        }
+        else {
             _listOrdersFragment = new ListOrdersFragment(new ListOrdersFragment.OnGetFunc() {
                 @Override
                 public void clientIsUnauthenticatedApp() {
-
+                    _view.clientIsUnauthenticatedApp();
                 }
 
                 @Override
                 public void goToInfoOrderFromResNum(String orderResNum) {
-
+                    _orderResNum = orderResNum;
+                    readyFragmentOrder();
                 }
             });
             _publicCodeFragmentManager.commitFragment(_listOrdersFragment);
-        }
-        else {
-
         }
     }
 

@@ -105,7 +105,12 @@ public class InfoSubscribePresenter extends InfoSubscribeModel implements IInfoS
                 _popUpWindowMassage.showMassage(msgError);
             }
 
-            @Override
+                    @Override
+                    public void onGetStatusExistRecordForFirst(boolean statusExist) {
+
+                    }
+
+                    @Override
             public void onErrorUnauthenticated(String errorMsg) {
 
             }

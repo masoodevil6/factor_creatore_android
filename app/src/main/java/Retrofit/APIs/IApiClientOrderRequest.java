@@ -14,7 +14,7 @@ public interface IApiClientOrderRequest {
 
     @FormUrlEncoded
     @POST("user/orders/get-list-order")
-    Call<ListResultRequestModel<OrderModel>> getListOrder(@Query("resNum") String resNum , @Query("isFinish") int isFinish);
+    Call<ListResultRequestModel<OrderModel>> getListOrder(@Query("page") int page , @Field("resNum") String resNum , @Field("isFinish") int isFinish);
 
     @FormUrlEncoded
     @POST("user/orders/get-info-order")

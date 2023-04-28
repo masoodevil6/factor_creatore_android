@@ -12,10 +12,11 @@ import retrofit2.http.Body;
 import retrofit2.http.Field;
 import retrofit2.http.FormUrlEncoded;
 import retrofit2.http.POST;
+import retrofit2.http.Query;
 
 public interface IApiClientMessageRequest {
 
     @POST("user/messages/get-list-message")
-    Call<ListResultRequestModel<MessageModel>> getListMessage();
+    Call<ListResultRequestModel<MessageModel>> getListMessage(@Query("page") int page);
 
 }

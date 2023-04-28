@@ -412,6 +412,19 @@
 
 
     <!--==========================================================================================-->
+    <!-- order panelClient Home activity -->
+    <!--==========================================================================================-->
+
+    <string name="textView_listOrderPanelFragment_recyclerViewItemOrderClient_titleResNumOrder"> شماره رزرو سفارش </string>
+    <string name="textView_listOrderPanelFragment_recyclerViewItemOrderClient_titleAmountOrder"> مبلغ </string>
+    <string name="textView_listOrderPanelFragment_recyclerViewItemOrderClient_titleDateCreatedOrder"> تاریخ ثبت </string>
+    <string name="textView_listOrderPanelFragment_recyclerViewItemOrderClient_titleResultOrder"> آخرین نتیجه </string>
+
+    <string name="textView_listOrderPanelFragment_titleNotExistOrder"> سفارشی یافت نشد </string>
+    <string name="button_listOrderPanelFragment_btnNewSubscribe"> اشتراک ها </string>
+
+
+    <!--==========================================================================================-->
     <!-- list subscribes activity -->
     <!--==========================================================================================-->
     <string name="textView_listSubscribeActivity_titlePage"> لیست اشتراک ها </string>
@@ -456,8 +469,6 @@
     <string name="textView_addCommentActivity_titleTopSendMessage"> ارسال نظر جدید توسط: </string>
     <string name="textView_addCommentActivity_titleCommentBody"> متن نظر </string>
     <string name="button_addCommentActivity_btnSendComment"> ثبت نظر </string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
 
 
 </resources>

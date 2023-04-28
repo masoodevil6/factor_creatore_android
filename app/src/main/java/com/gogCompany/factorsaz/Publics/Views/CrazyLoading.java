@@ -34,6 +34,10 @@ public class CrazyLoading<T extends RecyclerView.Adapter<RecyclerView.ViewHolder
         _linearLayoutManager = linearLayoutManager;
 
         loadingDataLayout=new LoadingDataLayout(context , _checkNet);
+        onStartLoading();
+    }
+
+    private void onStartLoading(){
         loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
             @Override
             public void onFinish() {
@@ -75,7 +79,9 @@ public class CrazyLoading<T extends RecyclerView.Adapter<RecyclerView.ViewHolder
         }, 1500);
     }
 
-
+    //// ---------------------------------------------------------
+    //   On Get Data Response
+    //// ---------------------------------------------------------
     private void getDataResponse(boolean isForStart ) {
         IPublicCallBackResponse publicCallBackResponse = new IPublicCallBackResponse() {
             @Override
@@ -84,6 +90,14 @@ public class CrazyLoading<T extends RecyclerView.Adapter<RecyclerView.ViewHolder
                     _data = data;
                     _recyclerAdapter = _onGetStatusLoading.onReadyRecyclerViewItem(_data);
                     readyRecyclerViewList();
+
+                    if (_page == 1){
+                        boolean existItemOrder = false;
+                        if (data.size() > 0){
+                            existItemOrder = true;
+                        }
+                        _onGetStatusLoading.onGetStatusExistRecordForFirst(existItemOrder);
+                    }
                 }
                 else {
                     _data.addAll(_data.size() , _data);
@@ -134,11 +148,21 @@ public class CrazyLoading<T extends RecyclerView.Adapter<RecyclerView.ViewHolder
         });
     }
 
+    public void resetPagerRecyclerView(){
+        existMoreSubscribe = true;
+        _data = new ArrayList<>();
+        _page=1;
+        loadingMoreData= false;
+        onStartLoading();
+        //_recyclerAdapter.notifyDataSetChanged();
+    }
+
     //// ===============================================
     public interface OnGetStatusLoading<T>{
         void onGetDataResponse(int page , IPublicCallBackResponse publicCallBackResponse);
         T onReadyRecyclerViewItem(List data);
         void onGetError(String msgError);
+        void onGetStatusExistRecordForFirst(boolean statusExist);
         void onErrorUnauthenticated(String errorMsg);
     }
 }

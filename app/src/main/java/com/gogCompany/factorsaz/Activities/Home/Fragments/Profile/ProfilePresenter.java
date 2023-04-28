@@ -13,6 +13,8 @@ import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Login.Register
 
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Comments.CommentPanelFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Messages.MessagesPanelFragment;
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Orders.Fragments.ListOrders.ListOrdersFragment;
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Orders.OrderPanelFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Person.PersonPanelFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Subscribe.SubscribePanelFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Tickets.TicketPanelFragment;
@@ -266,9 +268,14 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
     }
 
     private void preparationOrderPanelFragment() {
-        //......
-        //_publicCodeFragmentManager.commitFragment(messagesPanelFragment , Variables.BACK_STACK_ORDER_PANEL_FRAGMENT);
-        //_statusFragmentGroup = 1;
+        OrderPanelFragment orderPanelFragment = new OrderPanelFragment("", new OrderPanelFragment.OnGetFunc() {
+            @Override
+            public void clientIsUnauthenticatedApp() {
+                _view.clientIsUnauthenticatedApp();
+            }
+        });
+        _publicCodeFragmentManager.commitFragment(orderPanelFragment , Variables.BACK_STACK_ORDER_PANEL_FRAGMENT);
+        _statusFragmentGroup = 1;
     }
 
 

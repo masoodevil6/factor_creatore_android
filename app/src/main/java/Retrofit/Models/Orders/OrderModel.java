@@ -15,10 +15,22 @@ public class OrderModel {
     private long codePrice;
     @SerializedName("real_price")
     private long realPrice;
+    @SerializedName("real_price_text")
+    private String realPriceText;
+    @SerializedName("real_price_text_pass")
+    private String realPriceTextPass;
     @SerializedName("off_price")
     private long offPrice;
+    @SerializedName("off_price_text")
+    private String offPriceText;
+    @SerializedName("off_price_text_pass")
+    private String offPriceTextPass;
     @SerializedName("total_Price")
     private long totalPrice;
+    @SerializedName("total_price_text")
+    private String totalPriceText;
+    @SerializedName("total_price_text_pass")
+    private String totalPriceTextPass;
     @SerializedName("is_finish")
     private boolean isFinish;
     @SerializedName("description_finish")
@@ -27,6 +39,8 @@ public class OrderModel {
     private long userId;
     @SerializedName("created_at")
     private String createdAt;
+    @SerializedName("created_at_persian")
+    private String createdAtPersian;
     @SerializedName("updated_at")
     private String updatedAt;
     @SerializedName("order_baskets")
@@ -72,6 +86,22 @@ public class OrderModel {
         this.realPrice = realPrice;
     }
 
+    public String getRealPriceText() {
+        return realPriceText;
+    }
+
+    public void setRealPriceText(String realPriceText) {
+        this.realPriceText = realPriceText;
+    }
+
+    public String getRealPriceTextPass() {
+        return realPriceTextPass;
+    }
+
+    public void setRealPriceTextPass(String realPriceTextPass) {
+        this.realPriceTextPass = realPriceTextPass;
+    }
+
     public long getOffPrice() {
         return offPrice;
     }
@@ -80,12 +110,44 @@ public class OrderModel {
         this.offPrice = offPrice;
     }
 
+    public String getOffPriceText() {
+        return offPriceText;
+    }
+
+    public void setOffPriceText(String offPriceText) {
+        this.offPriceText = offPriceText;
+    }
+
+    public String getOffPriceTextPass() {
+        return offPriceTextPass;
+    }
+
+    public void setOffPriceTextPass(String offPriceTextPass) {
+        this.offPriceTextPass = offPriceTextPass;
+    }
+
     public long getTotalPrice() {
         return totalPrice;
     }
 
     public void setTotalPrice(long totalPrice) {
         this.totalPrice = totalPrice;
+    }
+
+    public String getTotalPriceText() {
+        return totalPriceText;
+    }
+
+    public void setTotalPriceText(String totalPriceText) {
+        this.totalPriceText = totalPriceText;
+    }
+
+    public String getTotalPriceTextPass() {
+        return totalPriceTextPass;
+    }
+
+    public void setTotalPriceTextPass(String totalPriceTextPass) {
+        this.totalPriceTextPass = totalPriceTextPass;
     }
 
     public boolean isFinish() {
@@ -118,6 +180,14 @@ public class OrderModel {
 
     public void setCreatedAt(String createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public String getCreatedAtPersian() {
+        return createdAtPersian;
+    }
+
+    public void setCreatedAtPersian(String createdAtPersian) {
+        this.createdAtPersian = createdAtPersian;
     }
 
     public String getUpdatedAt() {

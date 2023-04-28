@@ -8,6 +8,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.gogCompany.factorsaz.R;
@@ -64,12 +65,12 @@ public class RecyclerViewItemUnits  extends RecyclerView.Adapter<RecyclerViewIte
     public class ItemUnitViewHolder extends RecyclerView.ViewHolder{
 
         TextView _titleUnit;
-        ImageView _btnEdit , _btnDelete;
+        CardView _btnEdit , _btnDelete;
         public ItemUnitViewHolder(@NonNull View itemView) {
             super(itemView);
             _titleUnit = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemUnit_titleUnit);
-            _btnEdit = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemUnit_btnEdit);
-            _btnDelete = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemUnit_btnDelete);
+            _btnEdit = (CardView) itemView.findViewById(R.id.imageView_recyclerViewItemUnit_btnEdit);
+            _btnDelete = (CardView) itemView.findViewById(R.id.imageView_recyclerViewItemUnit_btnDelete);
         }
     }
 

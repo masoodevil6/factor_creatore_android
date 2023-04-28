@@ -1,14 +1,145 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".Activities.Home.Fragments.Profile.Panels.Orders.Fragments.ListOrders.ListOrdersFragment">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardView_listOrderPanelFragment_formSearch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/PrimaryColor"
+        app:cardCornerRadius="0dp"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentRight="true">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            style="@style/line_horizontal_table_white_separately"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layoutDirection="rtl">
+
+            <Spinner
+                android:id="@+id/spinner_listOrderPanelFragment_spinnerSearchIsFinish"
+                android:layout_width="0dp"
+                android:layout_weight="2"
+                android:background="@drawable/drawable_spinner_white"
+                android:textDirection="ltr"
+                android:layout_marginVertical="@dimen/marginCenterStandard"
+                android:layout_marginRight="@dimen/marginCenterStandard"
+                android:layout_height="match_parent"/>
+
+            <EditText
+                android:id="@+id/editText_listOrderPanelFragment_editTextSearchResNum"
+                style="@style/editText_email_gray_large"
+                android:layout_gravity="center"
+                android:layout_width="0dp"
+                android:layout_weight="3"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:layout_marginRight="@dimen/marginCenterStandard"
+                android:hint="@string/textView_homeActivity_hintSearchFactor" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardView_listOrderPanelFragment_btnSearchOrder"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_margin="@dimen/marginCenterStandard"
+                app:cardCornerRadius="5px">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:srcCompat="@drawable/drawable_form_icon_search"
+                    tools:ignore="VectorDrawableCompat" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:orientation="vertical"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentRight="true"
+        android:layout_below="@+id/cardView_listOrderPanelFragment_formSearch">
 
-</FrameLayout>
+        <FrameLayout
+            android:id="@+id/frameLayout_listOrderPanelFragment_layoutNotExistOrder"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:visibility="gone"
+            android:layout_marginVertical="@dimen/marginSurroundingStandard"
+            android:layout_marginHorizontal="@dimen/marginCenterStandard"
+            android:orientation="vertical">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/marginCenterStandard"
+                android:layout_gravity="center"
+                app:strokeWidth="2dp"
+                app:strokeColor="@color/red_400"
+                app:cardCornerRadius="5dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        app:srcCompat="@drawable/icon_error_red"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        tools:ignore="VectorDrawableCompat"
+                        android:layout_gravity="center"/>
+
+                    <TextView
+                        style="@style/text_red_medium"
+                        android:text="@string/textView_listOrderPanelFragment_titleNotExistOrder"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAlignment="center"
+                        android:gravity="center_horizontal" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </FrameLayout>
+
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView_listOrderPanelFragment_listOrders"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            android:layout_marginVertical="@dimen/marginSurroundingStandard"
+            android:layout_marginHorizontal="@dimen/marginCenterStandard" />
+
+        <include
+            android:id="@+id/layout_listOrderPanelFragment_layoutProgressSearch"
+            layout="@layout/custom_layout_loading_data"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:translationZ="2dp"/>
+
+    </LinearLayout>
+
+</RelativeLayout>

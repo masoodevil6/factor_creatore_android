@@ -73,6 +73,11 @@ public class CommentPanelPresenter extends CommentPanelModel implements IComment
             }
 
             @Override
+            public void onGetStatusExistRecordForFirst(boolean statusExist) {
+
+            }
+
+            @Override
             public void onErrorUnauthenticated(String errorMsg) {
                 _view.clientIsUnauthenticatedApp();
             }
