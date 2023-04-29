@@ -6,10 +6,13 @@ import android.os.Build;
 import android.view.View;
 
 import androidx.annotation.RequiresApi;
+import androidx.fragment.app.FragmentManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Basket.BasketModel;
+import com.gogCompany.factorsaz.FragmentComponent.InfoOrder.InfoPriceBasketFragmentComponent;
 import com.gogCompany.factorsaz.Publics.LoadingDataLayout;
+import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
 import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
@@ -36,11 +39,13 @@ public class PaymentPresenter extends PaymentModel implements IPaymentContract.P
 
     Context _context;
     Activity _activity;
+    FragmentManager _fragmentManager;
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
-    public PaymentPresenter(Context context , Activity activity , View _checkNet , View _layoutBtnGoToPayment , View _layoutBtnCheckCodeOff) {
+    public PaymentPresenter(Context context , Activity activity , FragmentManager fragmentManager , View _checkNet , View _layoutBtnGoToPayment , View _layoutBtnCheckCodeOff) {
         super(context);
         this._context = context;
         this._activity = activity;
+        this._fragmentManager = fragmentManager;
 
         loadingDataLayout=new LoadingDataLayout(context , _checkNet);
         _popUpWindowMassage = new PopUpWindowMassage(_context);
@@ -122,11 +127,10 @@ public class PaymentPresenter extends PaymentModel implements IPaymentContract.P
         });
 
         _view.onGetListPayment(recyclerViewItemPayment , linearLayoutManager , existPayment);
-        _view.onGetInfoPrice(
-                infoPrice.getRealPriceText() ,
-                infoPrice.getOffPriceText() ,
-                infoPrice.getTotalPriceText()
-        );
+
+        InfoPriceBasketFragmentComponent infoPriceBasketFragmentComponent = new InfoPriceBasketFragmentComponent(_context , infoPrice);
+        PublicCodeFragmentManager publicCodeFragmentManager_forInfoPrice = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_PaymentFragmentPayment_layoutInfoPrice);
+        publicCodeFragmentManager_forInfoPrice.commitFragment(infoPriceBasketFragmentComponent );
     }
 
 

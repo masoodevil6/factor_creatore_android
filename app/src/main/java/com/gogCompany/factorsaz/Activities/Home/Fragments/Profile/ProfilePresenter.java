@@ -40,10 +40,12 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
     Context _context;
     Activity _activity;
     String _textErrorMsg;
-    public ProfilePresenter(Context context, Activity activity, FragmentManager fragmentManager , String textErrorMsg) {
+    String _orderResNum;
+    public ProfilePresenter(Context context, Activity activity, FragmentManager fragmentManager , String textErrorMsg , String orderResNum) {
         super(context);
         _context = context;
         _activity = activity;
+        _orderResNum = orderResNum;
         setTextError(textErrorMsg);
 
         _publicCodeFragmentManager = new PublicCodeFragmentManager(fragmentManager , R.id.frameLayout_profileFragment_formFragment);
@@ -175,6 +177,17 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
 
         //_publicCodeFragmentManager.commitFragment(_clientFragment , Variables.BACK_STACK_CLIENT_FRAGMENT);
         _publicCodeFragmentManager.commitFragment(_clientFragment);
+
+        if (_orderResNum!=null && !_orderResNum.equals("")){
+            preparationOrderPanelFragment();
+        }
+    }
+
+    @Override
+    public void resetClientPanelsToMainPanel(){
+        if (_statusFragmentGroup == 1){
+            _publicCodeFragmentManager.deleteAllBackStackFragments();
+        }
     }
 
 
@@ -206,7 +219,6 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
                 preparationOrderPanelFragment();
                 break;
         }
-
     }
 
 
@@ -268,7 +280,7 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
     }
 
     private void preparationOrderPanelFragment() {
-        OrderPanelFragment orderPanelFragment = new OrderPanelFragment("", new OrderPanelFragment.OnGetFunc() {
+        OrderPanelFragment orderPanelFragment = new OrderPanelFragment(_orderResNum, new OrderPanelFragment.OnGetFunc() {
             @Override
             public void clientIsUnauthenticatedApp() {
                 _view.clientIsUnauthenticatedApp();
@@ -276,6 +288,7 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
         });
         _publicCodeFragmentManager.commitFragment(orderPanelFragment , Variables.BACK_STACK_ORDER_PANEL_FRAGMENT);
         _statusFragmentGroup = 1;
+        _orderResNum = null;
     }
 
 

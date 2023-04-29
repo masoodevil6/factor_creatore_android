@@ -56,11 +56,10 @@ public class Variables {
     public static final String BACK_STACK_COMMENT_PANEL_FRAGMENT="BACK_STACK_COMMENT_PANEL_FRAGMENT";
     public static final String BACK_STACK_MESSAGE_PANEL_FRAGMENT="BACK_STACK_MESSAGE_PANEL_FRAGMENT";
     public static final String BACK_STACK_ORDER_PANEL_FRAGMENT="BACK_STACK_ORDER_PANEL_FRAGMENT";
-
     //public static final String BACK_STACK_REGISTER_FRAGMENT="BACK_STACK_REGISTER_FRAGMENT";
     public static final String BACK_STACK_CONFIRM_FRAGMENT="BACK_STACK_CONFIRM_FRAGMENT";
-
     public static final String BACK_STACK_CHOOSE_FORM_FACTOR="BACK_STACK_CHOOSE_FORM_FACTOR";
+    public static final String BACK_STACK_INFO_ORDER_SELECTED="BACK_STACK_INFO_ORDER_SELECTED";
 
     ////-------------------------------------------------------
     public static final int REQUEST_CODE_ADD_UNIT_ACTIVITY=1001;

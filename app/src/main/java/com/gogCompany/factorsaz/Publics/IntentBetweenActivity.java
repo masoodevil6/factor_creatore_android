@@ -76,6 +76,14 @@ public class IntentBetweenActivity {
         finishActivity();
     }
 
+    public void goToHomeActivityInOrderInfoSelected(String orderResNum){
+        Intent intent = new Intent(context , HomeActivity.class);
+        intent.putExtra("tab" , Variables.tabFiveProfileFragment);
+        intent.putExtra("orderResNum" , orderResNum);
+        goToActivity(intent);
+        finishActivity();
+    }
+
     public void goToHomeActivityInBasketFragment(){
         Intent intent = new Intent(context , HomeActivity.class);
         intent.putExtra("tab" , Variables.tabFourBasketFragment);

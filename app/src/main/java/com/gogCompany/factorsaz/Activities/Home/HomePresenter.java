@@ -37,17 +37,19 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
 
     Context _context;
+    String _orderResNum;
     Activity _activity;
     FragmentManager _fragmentManager;
     String _tabDefault;
     String _textErrorMsg;
-    public HomePresenter(Context context , Activity activity, FragmentManager fragmentManager , Lifecycle lifecycle ,  String tabDefault ,  String textErrorMsg){
+    public HomePresenter(Context context , Activity activity, FragmentManager fragmentManager , Lifecycle lifecycle ,  String tabDefault ,  String textErrorMsg , String orderResNum){
         super(context);
         _context = context;
         _activity = activity;
         _fragmentManager = fragmentManager;
         _tabDefault = tabDefault;
         _textErrorMsg = textErrorMsg;
+        _orderResNum = orderResNum;
 
         _intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
         _homeViewPagerAdapter = new HomeViewPagerAdapter(_fragmentManager , lifecycle);
@@ -192,7 +194,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
             }
         });
 
-        _profileFragment = new ProfileFragment(_textErrorMsg, new ProfileFragment.OnGetFunc() {
+        _profileFragment = new ProfileFragment(_orderResNum , _textErrorMsg, new ProfileFragment.OnGetFunc() {
             @Override
             public void clientIsUnauthenticatedApp() {
                 _view.readyItemDrawerMenus();
@@ -288,6 +290,13 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
         return false;
     }
 
+
+    @Override
+    public void resetClientPanelsToMainPanel() {
+        if (_profileFragment != null){
+            _profileFragment.resetClientPanelsToMainPanel();
+        }
+    }
 
 
 
@@ -386,6 +395,9 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
         _view.getDataItemTabFragment(tabName , grey , blue);
     }
+
+
+
 
 
 

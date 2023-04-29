@@ -23,12 +23,21 @@ public class RecyclerViewItemBasket extends RecyclerView.Adapter<RecyclerViewIte
 
     Context _context;
     List<OrderBasketModel> _listOrderBasket;
-    OnClickItemBasket _onClickItemBasket;
-    public RecyclerViewItemBasket(Context context , List<OrderBasketModel> listOrderBasket , OnClickItemBasket onClickItemBasket){
+    OnClickItemBasket _onClickItemBasket=null;
+
+    public RecyclerViewItemBasket(Context context , List<OrderBasketModel> listOrderBasket , OnClickItemBasket onClickItemBasket ){
         this._context = context;
         this._listOrderBasket = listOrderBasket;
         this._onClickItemBasket = onClickItemBasket;
     }
+
+    public RecyclerViewItemBasket(Context context , List<OrderBasketModel> listOrderBasket){
+        this._context = context;
+        this._listOrderBasket = listOrderBasket;
+    }
+
+
+
 
     @NonNull
     @Override
@@ -52,12 +61,17 @@ public class RecyclerViewItemBasket extends RecyclerView.Adapter<RecyclerViewIte
         holder._listDescription.setLayoutManager(linearLayoutManager);
         holder._listDescription.setAdapter(recyclerViewItemDescriptionBasket);
 
-        holder._btnDeleteBasket.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                _onClickItemBasket.onClickDelete(itemBasket.getItemId());
-            }
-        });
+        if (_onClickItemBasket!=null){
+            holder._btnDeleteBasket.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    _onClickItemBasket.onClickDelete(itemBasket.getItemId());
+                }
+            });
+        }
+        else {
+            holder._btnDeleteBasket.setVisibility(View.GONE);
+        }
     }
 
     @Override

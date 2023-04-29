@@ -1,4 +1,4 @@
-package com.gogCompany.factorsaz.FragmentComponent.InfoPayment;
+package com.gogCompany.factorsaz.FragmentComponent.InfoOrder;
 
 import android.content.Context;
 import android.os.Build;
@@ -17,6 +17,7 @@ import android.widget.TextView;
 
 import com.gogCompany.factorsaz.R;
 
+import Retrofit.Models.Banks.BankPaymentModel;
 import Retrofit.Models.Banks.ResultSubmitFinishPaymentModel;
 
 
@@ -29,9 +30,16 @@ public class InfoPaymentFragmentComponent extends Fragment {
 
     Context _context;
     ResultSubmitFinishPaymentModel _resultFinishSubmitPaymentModel;
+    BankPaymentModel _bankPaymentModel;
+
     public InfoPaymentFragmentComponent(Context context , ResultSubmitFinishPaymentModel resultFinishSubmitPaymentModel) {
         this._context = context;
         this._resultFinishSubmitPaymentModel = resultFinishSubmitPaymentModel;
+    }
+
+    public InfoPaymentFragmentComponent(Context context , BankPaymentModel bankPaymentModel) {
+        this._context = context;
+        this._bankPaymentModel = bankPaymentModel;
     }
 
 
@@ -69,20 +77,38 @@ public class InfoPaymentFragmentComponent extends Fragment {
         int error = _context.getResources().getColor(R.color.red_danger);
         int success = _context.getResources().getColor(R.color.green_success);
 
-        if (_resultFinishSubmitPaymentModel.getStatus()){
-            _formResultPayment.setBackgroundColor(success);
-            _txtResultPayment.setText(_context.getString(R.string.editText_paymentActivity_infoPaymentFragment_resultSuccess));
+        if (_resultFinishSubmitPaymentModel != null){
+            if (_resultFinishSubmitPaymentModel.getStatus()){
+                _formResultPayment.setBackgroundColor(success);
+                _txtResultPayment.setText(_context.getString(R.string.editText_paymentActivity_infoPaymentFragment_resultSuccess));
+            }
+            else {
+                _formResultPayment.setBackgroundColor(error);
+                _txtResultPayment.setText(_context.getString(R.string.editText_paymentActivity_infoPaymentFragment_resultError));
+            }
+            _textMessagePayment.setText(_resultFinishSubmitPaymentModel.getMessage());
+            _textPricePayment.setText(_resultFinishSubmitPaymentModel.getAmount());
+            _textDescriptionPayment.setText(_resultFinishSubmitPaymentModel.getDescription());
+            _textResNumPayment.setText(_resultFinishSubmitPaymentModel.getResNum());
+            _textRefNumPayment.setText(_resultFinishSubmitPaymentModel.getRefNum());
+            _textBankPayment.setText(_resultFinishSubmitPaymentModel.getBankName());
         }
-        else {
-            _formResultPayment.setBackgroundColor(error);
-            _txtResultPayment.setText(_context.getString(R.string.editText_paymentActivity_infoPaymentFragment_resultError));
+        else if (_bankPaymentModel != null){
+            if (_bankPaymentModel.isStatusPayment()){
+                _formResultPayment.setBackgroundColor(success);
+            }
+            else {
+                _formResultPayment.setBackgroundColor(error);
+            }
+            _txtResultPayment.setText(_bankPaymentModel.getStatusPayment());
+            _textMessagePayment.setText(_bankPaymentModel.getFullMessage());
+            _textPricePayment.setText(_bankPaymentModel.getAmount());
+            _textDescriptionPayment.setText(_bankPaymentModel.getDescription());
+            _textResNumPayment.setText(_bankPaymentModel.getResNum());
+            _textRefNumPayment.setText(_bankPaymentModel.getRefNum());
+            _textBankPayment.setText(_bankPaymentModel.getPaymentName());
         }
-        _textMessagePayment.setText(_resultFinishSubmitPaymentModel.getMessage());
-        _textPricePayment.setText(_resultFinishSubmitPaymentModel.getAmount());
-        _textDescriptionPayment.setText(_resultFinishSubmitPaymentModel.getDescription());
-        _textResNumPayment.setText(_resultFinishSubmitPaymentModel.getResNum());
-        _textRefNumPayment.setText(_resultFinishSubmitPaymentModel.getRefNum());
-        _textBankPayment.setText(_resultFinishSubmitPaymentModel.getBankName());
+
     }
 
 }

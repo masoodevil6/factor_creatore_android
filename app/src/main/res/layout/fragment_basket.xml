@@ -59,7 +59,10 @@
                         android:layout_alignParentBottom="true"
                         android:orientation="vertical">
 
-                        <include layout="@layout/custom_layout_text_price_basket"/>
+                        <FrameLayout
+                            android:id="@+id/frameLayout_basketFragmentHome_layoutInfoPrice"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
 
                         <LinearLayout
                             android:layout_width="match_parent"

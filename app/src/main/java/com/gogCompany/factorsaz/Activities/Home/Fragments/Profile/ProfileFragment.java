@@ -21,11 +21,14 @@ public class ProfileFragment extends Fragment implements IProfileContract.Profil
     View _view;
     IHomeContract.onRunViewFragmentSelected _onRunViewFragmentSelected;
 
+    String _orderResNum;
+
     String _textErrorMsg="";
     OnGetFunc _onGetFunc;
-    public ProfileFragment(String textErrorMsg , OnGetFunc onGetFunc) {
+    public ProfileFragment(String orderResNum , String textErrorMsg , OnGetFunc onGetFunc) {
         _textErrorMsg = textErrorMsg;
         _onGetFunc = onGetFunc;
+        _orderResNum = orderResNum;
     }
 
 
@@ -46,12 +49,14 @@ public class ProfileFragment extends Fragment implements IProfileContract.Profil
         actionPage();
     }
 
+
+
     private void castViews() {
 
     }
 
     private void preparationMVP() {
-        _profilePresenter = new ProfilePresenter(getContext() , getActivity() , getParentFragmentManager() , _textErrorMsg);
+        _profilePresenter = new ProfilePresenter(getContext() , getActivity() , getParentFragmentManager() , _textErrorMsg , _orderResNum);
         _profilePresenter.onAttach(this);
     }
 
@@ -137,6 +142,12 @@ public class ProfileFragment extends Fragment implements IProfileContract.Profil
     public void onDestroyView() {
         _profilePresenter.onDetach();
         super.onDestroyView();
+    }
+
+    public void resetClientPanelsToMainPanel(){
+        if (_profilePresenter != null){
+            _profilePresenter.resetClientPanelsToMainPanel();
+        }
     }
 
 

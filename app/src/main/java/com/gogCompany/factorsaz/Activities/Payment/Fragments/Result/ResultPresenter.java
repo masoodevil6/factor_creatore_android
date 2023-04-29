@@ -8,7 +8,7 @@ import android.view.View;
 import androidx.annotation.RequiresApi;
 import androidx.fragment.app.FragmentManager;
 
-import com.gogCompany.factorsaz.FragmentComponent.InfoPayment.InfoPaymentFragmentComponent;
+import com.gogCompany.factorsaz.FragmentComponent.InfoOrder.InfoPaymentFragmentComponent;
 import com.gogCompany.factorsaz.Publics.LoadingDataLayout;
 import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;

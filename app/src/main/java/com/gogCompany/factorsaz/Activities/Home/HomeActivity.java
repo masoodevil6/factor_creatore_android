@@ -59,6 +59,7 @@ public class HomeActivity extends AppCompatActivity
 
     String _tabDefault= Variables.tabOneOfflineFragment;
     String _textErrorMsg;
+    String _orderResNum;
 
 
     @Override
@@ -86,6 +87,10 @@ public class HomeActivity extends AppCompatActivity
 
             if (extras.containsKey("errorMsg")){
                 _textErrorMsg = extras.getString("errorMsg" , "");
+            }
+
+            if (extras.containsKey("orderResNum")){
+                _orderResNum = extras.getString("orderResNum" , "");
             }
         }
     }
@@ -137,7 +142,7 @@ public class HomeActivity extends AppCompatActivity
     }
 
     private void preparationMVP() {
-        _homePresenter = new HomePresenter(HomeActivity.this , this , getSupportFragmentManager() ,  getLifecycle() , _tabDefault , _textErrorMsg);
+        _homePresenter = new HomePresenter(HomeActivity.this , this , getSupportFragmentManager() ,  getLifecycle() , _tabDefault , _textErrorMsg , _orderResNum);
         _homePresenter.onAttach(this);
     }
 
@@ -440,6 +445,7 @@ public class HomeActivity extends AppCompatActivity
         if (setTabNum){
             _homePresenter.setTabNumSelected(tabNum);
         }
+        _homePresenter.resetClientPanelsToMainPanel();
         _viewPager.setCurrentItem(tabNum , false);
         _homePresenter.showTabSelected(tabName);
     }

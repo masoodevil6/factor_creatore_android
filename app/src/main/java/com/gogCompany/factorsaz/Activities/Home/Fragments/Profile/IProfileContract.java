@@ -23,6 +23,7 @@ public interface IProfileContract {
         void resetLoginFragment(String textErrorMsg);
         void gotoFragmentPanelSelected(String panelName);
 
+        void resetClientPanelsToMainPanel();
     }
 
 }

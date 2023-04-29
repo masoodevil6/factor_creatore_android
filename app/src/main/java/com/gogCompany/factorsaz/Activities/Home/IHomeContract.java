@@ -53,6 +53,8 @@ public interface IHomeContract {
         boolean goToBasketFragment();
         boolean goToProfileFragment();
 
+        void resetClientPanelsToMainPanel();
+
         int getTabNumSelected(String tabName);
         void setTabNumSelected(int tabNum);
 

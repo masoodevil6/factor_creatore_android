@@ -16,8 +16,6 @@ public interface IBasketContract {
 
         void onGetListBasket(RecyclerViewItemBasket recyclerViewItemBasket , LinearLayoutManager linearLayoutManager, boolean existBasket);
 
-        void onGetInfoPrice(String realPrice , String offPrice , String totalPrice);
-
         void clientNotLogin(String msg);
     }
 

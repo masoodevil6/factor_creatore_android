@@ -6,12 +6,15 @@ import android.os.Build;
 import android.view.View;
 
 import androidx.annotation.RequiresApi;
+import androidx.fragment.app.FragmentManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Image.ImageFactorModel;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Online.OnlineFactorModel;
+import com.gogCompany.factorsaz.FragmentComponent.InfoOrder.InfoPriceBasketFragmentComponent;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.LoadingDataLayout;
+import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
 import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
 import com.gogCompany.factorsaz.Publics.Views.DialogConfirmDelete;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
@@ -33,12 +36,14 @@ public class BasketPresenter extends BasketModel implements IBasketContract.Bask
 
     Context _context;
     Activity _activity;
+    FragmentManager _fragmentManager;
     View _checkNet;
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
-    public BasketPresenter(Context context, Activity activity , View checkNet, View layoutBtnGoToPayment){
+    public BasketPresenter(Context context, Activity activity , FragmentManager fragmentManager , View checkNet, View layoutBtnGoToPayment){
         super(context);
         this._context = context;
         this._activity = activity;
+        this._fragmentManager = fragmentManager;
         this._checkNet = checkNet;
 
         _intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
@@ -99,7 +104,7 @@ public class BasketPresenter extends BasketModel implements IBasketContract.Bask
 
         LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
 
-        RecyclerViewItemBasket recyclerViewItemBasket = new RecyclerViewItemBasket(_context, resultListBasketModel.getListBasket(), new RecyclerViewItemBasket.OnClickItemBasket() {
+        RecyclerViewItemBasket recyclerViewItemBasket = new RecyclerViewItemBasket(_context, resultListBasketModel.getListBasket() , new RecyclerViewItemBasket.OnClickItemBasket() {
             @Override
             public void onClickDelete(long itemBasketId) {
 
@@ -116,11 +121,10 @@ public class BasketPresenter extends BasketModel implements IBasketContract.Bask
 
         _view.onGetListBasket(recyclerViewItemBasket , linearLayoutManager , existBaskets);
 
-        _view.onGetInfoPrice(
-                resultListBasketModel.getInfoPrice().getRealPriceText() ,
-                resultListBasketModel.getInfoPrice().getOffPriceText() ,
-                resultListBasketModel.getInfoPrice().getTotalPriceText()
-        );
+
+        InfoPriceBasketFragmentComponent infoPriceBasketFragmentComponent = new InfoPriceBasketFragmentComponent(_context , resultListBasketModel.getInfoPrice());
+        PublicCodeFragmentManager publicCodeFragmentManager_forInfoPrice = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_basketFragmentHome_layoutInfoPrice);
+        publicCodeFragmentManager_forInfoPrice.commitFragment(infoPriceBasketFragmentComponent );
     }
 
 

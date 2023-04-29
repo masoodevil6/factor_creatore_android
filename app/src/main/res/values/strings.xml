@@ -61,6 +61,7 @@
     <string name="Errors_notNotLoginForCreateFactor"> کاربری گرامی، برای استخراج فاکتور،  باید وارد حساب کاربری خود را شوید  </string>
     <string name="Errors_notNotValidFormatInput"> فرمت ارسال شده صحیح نمی باشد  </string>
     <string name="Errors_notExistProductInFactor"> برای ادامه حداقل باید یک کالا را در فاکتور خود اضافه کنید  </string>
+    <string name="Errors_notExistOrderInfo"> سفارشی یافت نشد  </string>
 
     <!--==========================================================================================-->
     <!-- Messages -->
@@ -122,7 +123,6 @@
 
     <string name="textView_recyclerViewItemBasket_titleRowBasket"> ردیف </string>
     <string name="textView_recyclerViewItemBasket_titleNameBasket"> عنوان </string>
-    <string name="textView_recyclerViewItemBasket_titleDescriptionBasket"> توضیحات </string>
     <string name="textView_recyclerViewItemBasket_titlePriceBasket"> نهایی </string>
     <string name="textView_recyclerViewItemBasket_titleDeleteBasket"> حذف </string>
 
@@ -427,6 +427,14 @@
     <string name="textView_listOrderPanelFragment_titleNotExistOrder"> سفارشی یافت نشد </string>
     <string name="button_listOrderPanelFragment_btnNewSubscribe"> اشتراک ها </string>
 
+
+    <string name="textView_infoOrderPanelFragment_titlePage"> اطلاعات سفارش </string>
+    <string name="textView_infoOrderPanelFragment_titleListBasket"> لیست سبد خرید </string>
+    <string name="textView_infoOrderPanelFragment_titleInfoPrice"> جمع بندی  </string>
+
+    <string name="textView_infoOrderPanelFragment_titleCodeOff"> کد تخفیف </string>
+    <string name="textView_infoOrderPanelFragment_titleCode"> بن تخفیف</string>
+    <string name="textView_infoOrderPanelFragment_titleCodePrice">مبلغ بن تخفیف </string>
 
     <!--==========================================================================================-->
     <!-- list subscribes activity -->

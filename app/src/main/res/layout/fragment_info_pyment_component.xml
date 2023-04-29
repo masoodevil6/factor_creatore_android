@@ -1,19 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    tools:context=".FragmentComponent.InfoPayment.InfoPaymentFragmentComponent">
+    tools:context=".FragmentComponent.InfoOrder.InfoPaymentFragmentComponent">
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardView_basketFragment_layoutInfoBasket"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentRight="true"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentBottom="true"
-        android:layout_alignParentTop="true"
         android:layout_margin="@dimen/marginCenterStandard"
         app:strokeWidth="2dp"
         app:strokeColor="@color/grey_400"
@@ -31,7 +28,7 @@
                 android:layout_alignParentTop="true"
                 android:layout_alignParentLeft="true"
                 android:paddingRight="@dimen/marginCenterStandard"
-                android:textColor="@color/white"
+                android:textColor="@color/black"
                 android:text="@string/editText_paymentActivity_infoPaymentFragment_titleResultPayment"
                 android:gravity="center"
                 android:background="@color/grey_400"

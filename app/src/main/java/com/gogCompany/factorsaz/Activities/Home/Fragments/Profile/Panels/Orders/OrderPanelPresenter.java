@@ -5,6 +5,7 @@ import android.content.Context;
 
 import androidx.fragment.app.FragmentManager;
 
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Orders.Fragments.InfoOrder.InfoOrderFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Orders.Fragments.ListOrders.ListOrdersFragment;
 import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
 import com.gogCompany.factorsaz.R;
@@ -16,6 +17,7 @@ public class OrderPanelPresenter extends OrderPanelModel implements IOrderPanelC
 
     PublicCodeFragmentManager _publicCodeFragmentManager;
     ListOrdersFragment _listOrdersFragment;
+    InfoOrderFragment _infoOrderFragment;
 
     Context _context;
     Activity _activity;
@@ -41,7 +43,19 @@ public class OrderPanelPresenter extends OrderPanelModel implements IOrderPanelC
 
     private void readyFragmentOrder() {
         if (_orderResNum != null && !_orderResNum.equals("")){
+            _infoOrderFragment = new InfoOrderFragment(_orderResNum, new InfoOrderFragment.OnGetFunc() {
+                @Override
+                public void clientIsUnauthenticatedApp() {
+                    _view.clientIsUnauthenticatedApp();
+                }
 
+                @Override
+                public void notExistOrderSelected() {
+                    _orderResNum = null;
+                    readyFragmentOrder();
+                }
+            });
+            _publicCodeFragmentManager.commitFragment(_infoOrderFragment , Variables.BACK_STACK_INFO_ORDER_SELECTED , false);
         }
         else {
             _listOrdersFragment = new ListOrdersFragment(new ListOrdersFragment.OnGetFunc() {
