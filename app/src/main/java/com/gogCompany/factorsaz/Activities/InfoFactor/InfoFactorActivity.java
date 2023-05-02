@@ -41,21 +41,35 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
     long _factorId =0;
     long _formId =0;
 
+
     Toolbar _toolbar;
     View _btnAddFactor;
     RelativeLayout _btnAddProduct , _btnCancelAddFactor;
     CardView _btnAddStore;
     Button _btnExportFactor;
+
     LinearLayout _layoutExportFactor ,
-            _btnShowFormStore , _formStore ,
-            _btnShowFormCustomer , _formCustomer ,
-            _btnShowFormDescription , _formDescription ,
-            _btnShowFormProducts , _formProducts;
-    ImageView _iconOpenFormStore , _iconOpenFormCustomer , _iconOpenFormDescription , _iconOpenFormProduct;
+            _itemTabStoreFactor , _formStore ,
+            _itemTabCustomerFactor , _formCustomer ,
+            _itemTabDescriptionFactor , _formDescription ,
+            _itemTabProductsFactor;
+    RelativeLayout _formProducts;
+    ImageView _iconItemTabStoreFactor ,
+            _iconItemTabCustomerFactor ,
+            _iconItemTabDescriptionFactor ,
+            _iconItemTabProductsFactor;
+    TextView _titleItemTabStoreFactor ,
+            _titleItemTabCustomerFactor ,
+            _titleItemTabDescriptionFactor ,
+            _titleItemTabProductsFactor;
+
     TextView _txtResNum , _nameStore , _phoneStore , _addressStore , _totalPriceProduct;
     Spinner _spinnerSelectStore;
     EditText _nameCustomer , _phoneCustomer , _addressCustomer , _description;
     RecyclerView _listProducts;
+
+
+
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
@@ -85,9 +99,23 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
         _toolbar.setTitle(InfoFactorActivity.this.getString(R.string.textView_infoFactorActivity_titlePage));
         setSupportActionBar(_toolbar);
 
+
+        _btnAddFactor = (View) findViewById(R.id.button_infoFactorActivity_btnAddFactor);
+        _btnCancelAddFactor = (RelativeLayout) findViewById(R.id.relativeLayout_infoFactorActivity_btnCancelAddFactor);
+
+
         _layoutExportFactor = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_layoutExportFactor);
         _txtResNum = (TextView) findViewById(R.id.textView_infoFactorActivity_txtResNum);
         _btnExportFactor = (Button) findViewById(R.id.button_infoFactorActivity_btnExportFactor);
+
+
+        // ---------------------
+        // tab One
+        //----------------------
+        _itemTabStoreFactor = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_itemTabStoreFactor);
+        _iconItemTabStoreFactor =(ImageView) findViewById(R.id.imageView_infoFactorActivity_iconItemTabStoreFactor);
+        _titleItemTabStoreFactor =(TextView) findViewById(R.id.textView_infoFactorActivity_titleItemTabStoreFactor);
+        _formStore = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_formStore);
 
         _spinnerSelectStore = (Spinner) findViewById(R.id.spinner_infoFactorActivity_spinnerSelectStore);
         _btnAddStore = (CardView) findViewById(R.id.cardView_infoFactorActivity_btnAddStore);
@@ -95,37 +123,44 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
         _phoneStore = (TextView) findViewById(R.id.textView_infoFactorActivity_phoneStore);
         _addressStore = (TextView) findViewById(R.id.textView_infoFactorActivity_addressStore);
 
+
+        // ---------------------
+        // tab Two
+        //----------------------
+        _itemTabCustomerFactor = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_itemTabCustomerFactor);
+        _iconItemTabCustomerFactor = (ImageView) findViewById(R.id.imageView_infoFactorActivity_iconItemTabCustomerFactor);
+        _titleItemTabCustomerFactor = (TextView) findViewById(R.id.textView_infoFactorActivity_titleItemTabCustomerFactor);
+        _formCustomer = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_formCustomer);
+
         _nameCustomer = (EditText) findViewById(R.id.editText_infoFactorActivity_nameCustomer);
         _phoneCustomer = (EditText) findViewById(R.id.editText_infoFactorActivity_phoneCustomer);
         _addressCustomer = (EditText) findViewById(R.id.editText_infoFactorActivity_addressCustomer);
 
+
+        // ---------------------
+        // tab three
+        //----------------------
+        _itemTabDescriptionFactor = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_itemTabDescriptionFactor);
+        _iconItemTabDescriptionFactor = (ImageView) findViewById(R.id.imageView_infoFactorActivity_iconItemTabDescriptionFactor);
+        _titleItemTabDescriptionFactor = (TextView) findViewById(R.id.textView_infoFactorActivity_titleItemTabDescriptionFactor);
+        _formDescription = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_formDescription);
+
         _description = (EditText) findViewById(R.id.editText_infoFactorActivity_description);
+
+
+        // ---------------------
+        // tab four
+        //----------------------
+        _itemTabProductsFactor = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_itemTabProductsFactor);
+        _iconItemTabProductsFactor = (ImageView) findViewById(R.id.imageView_infoFactorActivity_iconItemTabProductsFactor);
+        _titleItemTabProductsFactor = (TextView) findViewById(R.id.textView_infoFactorActivity_titleItemTabProductsFactor);
+        _formProducts = (RelativeLayout) findViewById(R.id.relativeLayout_infoFactorActivity_formProducts);
 
         _btnAddProduct = (RelativeLayout) findViewById(R.id.relativeLayout_infoFactorActivity_btnAddProduct);
         _listProducts = (RecyclerView) findViewById(R.id.recyclerView_infoFactorActivity_listProducts);
         _totalPriceProduct = (TextView) findViewById(R.id.textView_footerCustomLayout_totalPriceProduct);
 
-        _btnShowFormStore = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_btnShowFormStore);
-        _iconOpenFormStore = (ImageView) findViewById(R.id.imageView_infoFactorActivity_iconOpenFormStore);
-        _formStore = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_formStore);
-
-        _btnShowFormCustomer = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_btnShowFormCustomer);
-        _iconOpenFormCustomer = (ImageView) findViewById(R.id.imageView_infoFactorActivity_iconOpenFormCustomer);
-        _formCustomer = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_formCustomer);
-
-        _btnShowFormDescription = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_btnShowFormDescription);
-        _iconOpenFormDescription = (ImageView) findViewById(R.id.imageView_infoFactorActivity_iconOpenFormDescription);
-        _formDescription = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_formDescription);
-
-        _btnShowFormProducts = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_btnShowFormProducts);
-        _iconOpenFormProduct = (ImageView) findViewById(R.id.imageView_infoFactorActivity_iconOpenFormProduct);
-        _formProducts = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_formProducts);
-
-        _btnAddFactor = (View) findViewById(R.id.button_infoFactorActivity_btnAddFactor);
-        _btnCancelAddFactor = (RelativeLayout) findViewById(R.id.relativeLayout_infoFactorActivity_btnCancelAddFactor);
     }
-
-
 
 
 
@@ -175,35 +210,44 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
             }
         });
 
-        _btnShowFormStore.setOnClickListener(this);
-        _btnShowFormCustomer.setOnClickListener(this);
-        _btnShowFormDescription.setOnClickListener(this);
-        _btnShowFormProducts.setOnClickListener(this);
+
+        _itemTabStoreFactor.setOnClickListener(this);
+        _itemTabCustomerFactor.setOnClickListener(this);
+        _itemTabDescriptionFactor.setOnClickListener(this);
+        _itemTabProductsFactor.setOnClickListener(this);
+
 
         _btnCancelAddFactor.setOnClickListener(this);
         _btnAddProduct.setOnClickListener(this);
         _btnAddStore.setOnClickListener(this);
         _btnExportFactor.setOnClickListener(this);
+
+        _infoFactorPresenter.selectedTab(Variables.tabFourInfoFactor);
     }
 
 
     @SuppressLint("NonConstantResourceId")
     @Override
     public void onClick(View v) {
+
+
         int itemId = v.getId();
         switch (itemId){
-            case R.id.linearLayout_infoFactorActivity_btnShowFormStore:
-                _infoFactorPresenter.onRequestOpenTabStore();
+
+            case R.id.linearLayout_infoFactorActivity_itemTabStoreFactor:
+                _infoFactorPresenter.selectedTab(Variables.tabOneInfoFactor);
                 break;
-            case R.id.linearLayout_infoFactorActivity_btnShowFormCustomer:
-                _infoFactorPresenter.onRequestOpenTabCustomer();
+            case R.id.linearLayout_infoFactorActivity_itemTabCustomerFactor:
+                _infoFactorPresenter.selectedTab(Variables.tabTwoInfoFactor);
                 break;
-            case R.id.linearLayout_infoFactorActivity_btnShowFormDescription:
-                _infoFactorPresenter.onRequestOpenTabDescription();
+            case R.id.linearLayout_infoFactorActivity_itemTabDescriptionFactor:
+                _infoFactorPresenter.selectedTab(Variables.tabThreeInfoFactor);
                 break;
-            case R.id.linearLayout_infoFactorActivity_btnShowFormProducts:
-                _infoFactorPresenter.onRequestOpenTabProducts();
+            case R.id.linearLayout_infoFactorActivity_itemTabProductsFactor:
+                _infoFactorPresenter.selectedTab(Variables.tabFourInfoFactor);
                 break;
+
+
 
             case R.id.relativeLayout_infoFactorActivity_btnCancelAddFactor:
                 onBackPressed();
@@ -220,68 +264,53 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
         }
     }
 
-    public void closeAllTabs(Drawable iconClose){
+
+
+    @Override
+    public void getDataItemTabInfoFactor(String tabName, int ColorItemNotSelected, int ColorItemSelected) {
+
         _formStore.setVisibility(View.GONE);
-        _iconOpenFormStore.setBackground(iconClose);
         _formCustomer.setVisibility(View.GONE);
-        _iconOpenFormCustomer.setBackground(iconClose);
         _formDescription.setVisibility(View.GONE);
-        _iconOpenFormDescription.setBackground(iconClose);
         _formProducts.setVisibility(View.GONE);
-        _iconOpenFormProduct.setBackground(iconClose);
+
+        _iconItemTabStoreFactor.setColorFilter(ColorItemNotSelected);
+        _iconItemTabCustomerFactor.setColorFilter(ColorItemNotSelected);
+        _iconItemTabDescriptionFactor.setColorFilter(ColorItemNotSelected);
+        _iconItemTabProductsFactor.setColorFilter(ColorItemNotSelected);
+
+        _titleItemTabStoreFactor.setTextColor(ColorItemNotSelected);
+        _titleItemTabCustomerFactor.setTextColor(ColorItemNotSelected);
+        _titleItemTabDescriptionFactor.setTextColor(ColorItemNotSelected);
+        _titleItemTabProductsFactor.setTextColor(ColorItemNotSelected);
+
+        switch (tabName){
+            case Variables.tabOneInfoFactor:
+                _titleItemTabStoreFactor.setTextColor(ColorItemSelected);
+                _iconItemTabStoreFactor.setColorFilter(ColorItemSelected);
+                _formStore.setVisibility(View.VISIBLE);
+                break;
+            case Variables.tabTwoInfoFactor:
+                _titleItemTabCustomerFactor.setTextColor(ColorItemSelected);
+                _iconItemTabCustomerFactor.setColorFilter(ColorItemSelected);
+                _formCustomer.setVisibility(View.VISIBLE);
+                break;
+            case Variables.tabThreeInfoFactor:
+                _titleItemTabDescriptionFactor.setTextColor(ColorItemSelected);
+                _iconItemTabDescriptionFactor.setColorFilter(ColorItemSelected);
+                _formDescription.setVisibility(View.VISIBLE);
+                break;
+            case Variables.tabFourInfoFactor:
+                _titleItemTabProductsFactor.setTextColor(ColorItemSelected);
+                _iconItemTabProductsFactor.setColorFilter(ColorItemSelected);
+                _formProducts.setVisibility(View.VISIBLE);
+                break;
+        }
+
     }
 
-    @Override
-    public void onOpenTabStore(boolean opening, Drawable iconClose , Drawable iconOpen) {
-        closeAllTabs(iconClose);
-        _formStore.setVisibility(View.VISIBLE);
-        _iconOpenFormStore.setBackground(iconOpen);
-        /*if (opening){
-            _formStore.setVisibility(View.VISIBLE);
-        }
-        else{
-            _formStore.setVisibility(View.GONE);
-        }*/
-    }
 
-    @Override
-    public void onOpenTabCustomer(boolean opening, Drawable iconClose , Drawable iconOpen) {
-        closeAllTabs(iconClose);
-        _formCustomer.setVisibility(View.VISIBLE);
-        _iconOpenFormCustomer.setBackground(iconOpen);
-        /*if (opening){
-            _formCustomer.setVisibility(View.VISIBLE);
-        }
-        else{
-            _formCustomer.setVisibility(View.GONE);
-        }*/
-    }
 
-    @Override
-    public void onOpenTabDescription(boolean opening, Drawable iconClose , Drawable iconOpen) {
-        closeAllTabs(iconClose);
-        _formDescription.setVisibility(View.VISIBLE);
-        _iconOpenFormDescription.setBackground(iconOpen);
-        /*if (opening){
-            _formDescription.setVisibility(View.VISIBLE);
-        }
-        else{
-            _formDescription.setVisibility(View.GONE);
-        }*/
-    }
-
-    @Override
-    public void onOpenTabProducts(boolean opening, Drawable iconClose , Drawable iconOpen) {
-        closeAllTabs(iconClose);
-        _formProducts.setVisibility(View.VISIBLE);
-        _iconOpenFormProduct.setBackground(iconOpen);
-        /*if (opening){
-            _formProducts.setVisibility(View.VISIBLE);
-        }
-        else{
-            _formProducts.setVisibility(View.GONE);
-        }*/
-    }
 
 
     @Override

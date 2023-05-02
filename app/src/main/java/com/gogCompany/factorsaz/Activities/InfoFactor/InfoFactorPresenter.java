@@ -9,6 +9,7 @@ import android.view.View;
 import android.widget.ArrayAdapter;
 
 import androidx.annotation.RequiresApi;
+import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
@@ -89,53 +90,19 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
     ////==============================================
     //// open/close tabs
     ////==============================================
-    @Override
-    public void onRequestOpenTabStore() {
-        if (_isOpenStore){
-            _view.onOpenTabStore(false , _iconClose , _iconOpen);
-            _isOpenStore = false;
-        }
-        else{
-            _view.onOpenTabStore(true, _iconClose , _iconOpen);
-            _isOpenStore = true;
-        }
-    }
+
 
     @Override
-    public void onRequestOpenTabCustomer() {
-        if (_isOpenCustomer){
-            _view.onOpenTabCustomer(false, _iconClose , _iconOpen);
-            _isOpenCustomer = false;
-        }
-        else{
-            _view.onOpenTabCustomer(true, _iconClose , _iconOpen);
-            _isOpenCustomer = true;
-        }
+    public void selectedTab(String tabName) {
+        int grey = _context.getResources().getColor(R.color.white);
+        int blue = _context.getResources().getColor(R.color.SecondaryColor);
+
+        _view.getDataItemTabInfoFactor(tabName , grey , blue);
     }
 
-    @Override
-    public void onRequestOpenTabDescription() {
-        if (_isOpenDescription){
-            _view.onOpenTabDescription(false, _iconClose , _iconOpen);
-            _isOpenDescription = false;
-        }
-        else{
-            _view.onOpenTabDescription(true, _iconClose , _iconOpen);
-            _isOpenDescription = true;
-        }
-    }
 
-    @Override
-    public void onRequestOpenTabProducts() {
-        if (_isOpenProducts){
-            _view.onOpenTabProducts(false, _iconClose , _iconOpen);
-            _isOpenProducts = false;
-        }
-        else{
-            _view.onOpenTabProducts(true, _iconClose , _iconOpen);
-            _isOpenProducts = true;
-        }
-    }
+
+
 
 
 

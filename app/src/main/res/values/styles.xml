@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
+
+
+
+
     <!--text-->
     <style name="text_white_Low">
         <item name="android:textSize"> @dimen/textSizeLow </item>

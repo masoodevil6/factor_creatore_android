@@ -80,100 +80,113 @@
 
     </LinearLayout>
 
-    <ScrollView
+    <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:layout_below="@+id/toolbar_infoStoreActivity"
         android:layout_alignParentRight="true"
         android:layout_alignParentLeft="true"
-        android:layout_above="@+id/linearLayout_infoStoreActivity_layoutButtons">
+        android:layout_above="@+id/linearLayout_infoStoreActivity_layoutButtons"
+        android:layout_marginBottom="@dimen/marginCenterStandard"
+        android:layout_marginHorizontal="@dimen/marginCenterStandard"
+        android:layout_marginTop="@dimen/marginCenterStandard"
+        app:strokeWidth="2dp"
+        app:strokeColor="@color/PrimaryColor">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginRight="@dimen/marginCenterStandard"
-            android:layout_marginLeft="@dimen/marginCenterStandard">
+            android:orientation="vertical">
 
-            <LinearLayout
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginTop="@dimen/marginCenterStandard">
+                android:background="@color/PrimaryColor"
+                android:textColor="@color/white"
+                android:text="@string/textView_StoreActivity_titleStore"
+                android:paddingTop="@dimen/marginCenterStandard"
+                android:paddingRight="@dimen/marginSurroundingStandard"
+                android:paddingLeft="@dimen/marginSurroundingStandard" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@color/grey_500"
-                    android:textColor="@color/white"
-                    android:text="@string/textView_StoreActivity_titleStore"
-                    android:paddingTop="@dimen/marginCenterStandard"
-                    android:paddingRight="@dimen/marginSurroundingStandard"
-                    android:paddingLeft="@dimen/marginSurroundingStandard" />
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+                android:layout_marginVertical="@dimen/marginSurroundingStandard"
+                android:hint="@string/textView_StoreActivity_titleStore">
 
                 <EditText
                     android:id="@+id/editText_infoStoreActivity_nameStore"
                     android:textColor="@color/black"
-                    android:hint="@string/textView_StoreActivity_titleStore"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-
-            </LinearLayout>
-
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginTop="@dimen/marginCenterStandard">
-
-                <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/grey_500"
-                    android:textColor="@color/white"
-                    android:text="@string/textView_StoreActivity_phoneStore"
-                    android:paddingTop="@dimen/marginCenterStandard"
-                    android:paddingRight="@dimen/marginSurroundingStandard"
-                    android:paddingLeft="@dimen/marginSurroundingStandard" />
+                    android:layout_marginHorizontal="@dimen/marginCenterStandard"/>
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+
+
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/PrimaryColor"
+                android:textColor="@color/white"
+                android:text="@string/textView_StoreActivity_phoneStore"
+                android:paddingTop="@dimen/marginCenterStandard"
+                android:paddingRight="@dimen/marginSurroundingStandard"
+                android:paddingLeft="@dimen/marginSurroundingStandard" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+                android:layout_marginVertical="@dimen/marginSurroundingStandard"
+                android:hint="@string/textView_StoreActivity_phoneStore">
 
                 <EditText
                     android:id="@+id/editText_infoStoreActivity_phoneStore"
                     android:textColor="@color/black"
-                    android:hint="@string/textView_StoreActivity_phoneStore"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-
-            </LinearLayout>
-
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginTop="@dimen/marginCenterStandard">
-
-                <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/grey_500"
-                    android:textColor="@color/white"
-                    android:text="@string/textView_StoreActivity_addressStore"
-                    android:paddingTop="@dimen/marginCenterStandard"
-                    android:paddingRight="@dimen/marginSurroundingStandard"
-                    android:paddingLeft="@dimen/marginSurroundingStandard" />
+                    android:layout_marginHorizontal="@dimen/marginCenterStandard"/>
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/PrimaryColor"
+                android:textColor="@color/white"
+                android:text="@string/textView_StoreActivity_addressStore"
+                android:paddingTop="@dimen/marginCenterStandard"
+                android:paddingRight="@dimen/marginSurroundingStandard"
+                android:paddingLeft="@dimen/marginSurroundingStandard" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+                android:layout_marginVertical="@dimen/marginSurroundingStandard"
+                android:hint="@string/textView_StoreActivity_addressStore">
 
                 <EditText
                     android:id="@+id/editText_infoStoreActivity_addressStore"
                     android:textColor="@color/black"
-                    android:hint="@string/textView_StoreActivity_addressStore"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/marginCenterStandard"/>
 
-            </LinearLayout>
+            </com.google.android.material.textfield.TextInputLayout>
+
+
 
         </LinearLayout>
 
-    </ScrollView>
+    </com.google.android.material.card.MaterialCardView>
 
 </RelativeLayout>

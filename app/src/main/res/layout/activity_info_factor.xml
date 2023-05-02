@@ -81,121 +81,265 @@
     </LinearLayout>
 
 
-    <ScrollView
+    <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:layout_above="@+id/linearLayout_infoFactorActivity_layoutButtons"
         android:layout_below="@+id/toolbar_infoFactorActivity"
         android:layout_alignParentLeft="true"
         android:layout_alignParentRight="true">
 
-        <LinearLayout
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardView_infoFactorActivity_formTabs"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/marginCenterStandard"
-            android:layout_marginRight="@dimen/marginCenterStandard"
-            android:orientation="vertical">
+            app:cardBackgroundColor="@color/PrimaryColor"
+            app:cardElevation="-16dp"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentRight="true">
+
 
             <LinearLayout
-                android:id="@+id/linearLayout_infoFactorActivity_layoutExportFactor"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginVertical="@dimen/marginSurroundingStandard"
-                android:layout_marginHorizontal="@dimen/marginCenterStandard"
-                android:background="@drawable/drawable_border_black"
-                android:layoutDirection="rtl"
-                android:orientation="horizontal">
+                android:orientation="vertical">
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/marginCenterStandard"
-                    android:layout_marginRight="@dimen/marginCenterStandard"
-                    android:layout_marginBottom="@dimen/marginCenterStandard"
-                    android:layout_weight="0.75"
-                    android:text="@string/textView_infoFactorActivity_titleResNum" />
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/white"/>
 
-                <TextView
-                    android:id="@+id/textView_infoFactorActivity_txtResNum"
-                    style="@style/text_red_x_large"
-                    android:layout_width="0dp"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/marginCenterStandard"
-                    android:layout_marginRight="@dimen/marginCenterStandard"
-                    android:layout_marginBottom="@dimen/marginCenterStandard"
-                    android:layout_weight="0.75"
-                    android:gravity="center_horizontal"
-                    android:textAlignment="center"
-                    tools:text="1234" />
+                    android:layoutDirection="rtl"
+                    android:orientation="horizontal">
 
-                <Button
-                    android:id="@+id/button_infoFactorActivity_btnExportFactor"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="@dimen/marginCenterStandard"
-                    android:layout_marginRight="@dimen/marginCenterStandard"
-                    android:layout_weight="1"
-                    android:backgroundTint="@color/lightBlue_600"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:text="@string/button_infoFactorActivity_btnExportFactor" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:id="@+id/linearLayout_infoFactorActivity_itemTabStoreFactor"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingTop="5dp"
+                            android:paddingBottom="5dp">
+
+                            <ImageView
+                                android:id="@+id/imageView_infoFactorActivity_iconItemTabStoreFactor"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:src="@drawable/icon_store_black" />
+
+                            <TextView
+                                android:id="@+id/textView_infoFactorActivity_titleItemTabStoreFactor"
+                                style="@style/text_white_Low"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="@string/textView_infoFactorActivity_titleFormStore" />
+
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="2dp"
+                            android:layout_height="match_parent"
+                            style="@style/line_vertical_table_white_separately"/>
+
+
+
+
+
+                        <LinearLayout
+                            android:id="@+id/linearLayout_infoFactorActivity_itemTabCustomerFactor"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingTop="5dp"
+                            android:paddingBottom="5dp">
+
+                            <ImageView
+                                android:id="@+id/imageView_infoFactorActivity_iconItemTabCustomerFactor"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:src="@drawable/icon_person_black" />
+
+                            <TextView
+                                android:id="@+id/textView_infoFactorActivity_titleItemTabCustomerFactor"
+                                style="@style/text_white_Low"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="@string/textView_infoFactorActivity_titleFormCustomer" />
+
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="2dp"
+                            android:layout_height="match_parent"
+                            style="@style/line_vertical_table_white_separately"/>
+
+
+
+
+                        <LinearLayout
+                            android:id="@+id/linearLayout_infoFactorActivity_itemTabDescriptionFactor"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingTop="5dp"
+                            android:paddingBottom="5dp">
+
+                            <ImageView
+                                android:id="@+id/imageView_infoFactorActivity_iconItemTabDescriptionFactor"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:src="@drawable/icon_info_black" />
+
+                            <TextView
+                                android:id="@+id/textView_infoFactorActivity_titleItemTabDescriptionFactor"
+                                style="@style/text_white_Low"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="@string/textView_infoFactorActivity_titleFormDescription" />
+
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="2dp"
+                            android:layout_height="match_parent"
+                            style="@style/line_vertical_table_white_separately"/>
+
+
+
+
+
+                        <LinearLayout
+                            android:id="@+id/linearLayout_infoFactorActivity_itemTabProductsFactor"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingTop="5dp"
+                            android:paddingBottom="5dp">
+
+                            <ImageView
+                                android:id="@+id/imageView_infoFactorActivity_iconItemTabProductsFactor"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:src="@drawable/icon_items_black" />
+
+                            <TextView
+                                android:id="@+id/textView_infoFactorActivity_titleItemTabProductsFactor"
+                                style="@style/text_white_Low"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="@string/textView_infoFactorActivity_titleFormProducts" />
+
+                        </LinearLayout>
+
+
+
+                    </LinearLayout>
+
+                </LinearLayout>
 
             </LinearLayout>
 
 
-            <LinearLayout
-                android:layout_width="match_parent"
+        </androidx.cardview.widget.CardView>
+
+        <LinearLayout
+            android:id="@+id/linearLayout_infoFactorActivity_layoutExportFactor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="@dimen/marginSurroundingStandard"
+            android:layout_marginHorizontal="@dimen/marginCenterStandard"
+            android:background="@drawable/drawable_border_black"
+            android:layout_below="@+id/cardView_infoFactorActivity_formTabs"
+            android:layoutDirection="rtl"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginVertical="@dimen/marginSurroundingStandard"
-                android:layout_marginHorizontal="@dimen/marginCenterStandard"
-                android:background="@drawable/drawable_border_black"
-                android:layoutDirection="rtl"
+                android:layout_marginTop="@dimen/marginCenterStandard"
+                android:layout_marginRight="@dimen/marginCenterStandard"
+                android:layout_marginBottom="@dimen/marginCenterStandard"
+                android:layout_weight="0.75"
+                android:text="@string/textView_infoFactorActivity_titleResNum" />
+
+            <TextView
+                android:id="@+id/textView_infoFactorActivity_txtResNum"
+                style="@style/text_red_x_large"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/marginCenterStandard"
+                android:layout_marginRight="@dimen/marginCenterStandard"
+                android:layout_marginBottom="@dimen/marginCenterStandard"
+                android:layout_weight="0.75"
+                android:gravity="center_horizontal"
+                android:textAlignment="center"
+                tools:text="1234" />
+
+            <Button
+                android:id="@+id/button_infoFactorActivity_btnExportFactor"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/marginCenterStandard"
+                android:layout_marginRight="@dimen/marginCenterStandard"
+                android:layout_weight="1"
+                android:backgroundTint="@color/lightBlue_600"
+                android:clickable="true"
+                android:focusable="true"
+                android:text="@string/button_infoFactorActivity_btnExportFactor" />
+
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@+id/linearLayout_infoFactorActivity_layoutExportFactor"
+            android:layout_alignParentBottom="true"
+            android:layout_marginBottom="@dimen/marginCenterStandard"
+            android:layout_marginHorizontal="@dimen/marginCenterStandard"
+            android:layout_marginTop="@dimen/marginCenterStandard"
+            app:strokeWidth="2dp"
+            app:strokeColor="@color/PrimaryColor">
+
+            <LinearLayout
+                android:layout_below="@+id/linearLayout_infoFactorActivity_layoutExportFactor"
+                android:layout_above="@+id/cardView_infoFactorActivity_formTabs"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
                 android:orientation="vertical">
-
-                <LinearLayout
-                    android:id="@+id/linearLayout_infoFactorActivity_btnShowFormStore"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@color/PrimaryColor"
-                    android:orientation="horizontal"
-                    android:padding="@dimen/marginCenterStandard">
-
-                    <TextView
-                        style="@style/text_white_medium"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_horizontal"
-                        android:text="@string/textView_infoFactorActivity_titleFormStore"
-                        android:textAlignment="center" />
-
-                    <ImageView
-                        android:id="@+id/imageView_infoFactorActivity_iconOpenFormStore"
-                        android:layout_width="25dp"
-                        android:layout_height="25dp"
-                        android:layout_marginLeft="@dimen/marginCenterStandard"
-                        android:layout_marginRight="@dimen/marginCenterStandard"
-                        android:background="@drawable/drawable_icon_arrow_close_white"
-                        android:layout_centerVertical="true"
-                        android:layout_alignParentTop="true"
-                        android:layout_alignParentLeft="true"/>
-
-
-                </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/linearLayout_infoFactorActivity_formStore"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:visibility="gone"
-                    android:layout_marginLeft="@dimen/marginCenterStandard"
-                    android:layout_marginRight="@dimen/marginCenterStandard"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@color/grey_500"
+                        android:background="@color/PrimaryColor"
                         android:paddingLeft="@dimen/marginSurroundingStandard"
                         android:paddingTop="@dimen/marginCenterStandard"
                         android:paddingRight="@dimen/marginSurroundingStandard"
@@ -207,6 +351,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/marginCenterStandard"
                         android:layout_marginBottom="@dimen/marginCenterStandard"
+                        android:layout_marginHorizontal="@dimen/marginCenterStandard"
                         android:orientation="horizontal">
 
                         <Spinner
@@ -238,7 +383,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@color/grey_500"
+                        android:background="@color/PrimaryColor"
                         android:paddingLeft="@dimen/marginSurroundingStandard"
                         android:paddingTop="@dimen/marginCenterStandard"
                         android:paddingRight="@dimen/marginSurroundingStandard"
@@ -250,12 +395,13 @@
                         android:layout_width="match_parent"
                         android:layout_height="30dp"
                         android:gravity="center_vertical"
+                        android:layout_marginHorizontal="@dimen/marginCenterStandard"
                         android:hint="@string/textView_infoFactorActivity_textNameStore" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@color/grey_500"
+                        android:background="@color/PrimaryColor"
                         android:paddingLeft="@dimen/marginSurroundingStandard"
                         android:paddingTop="@dimen/marginCenterStandard"
                         android:paddingRight="@dimen/marginSurroundingStandard"
@@ -267,12 +413,13 @@
                         android:layout_width="match_parent"
                         android:layout_height="30dp"
                         android:gravity="center_vertical"
+                        android:layout_marginHorizontal="@dimen/marginCenterStandard"
                         android:hint="@string/textView_infoFactorActivity_textPhoneStore" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@color/grey_500"
+                        android:background="@color/PrimaryColor"
                         android:paddingLeft="@dimen/marginSurroundingStandard"
                         android:paddingTop="@dimen/marginCenterStandard"
                         android:paddingRight="@dimen/marginSurroundingStandard"
@@ -284,53 +431,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="30dp"
                         android:gravity="center_vertical"
+                        android:layout_marginHorizontal="@dimen/marginCenterStandard"
                         android:hint="@string/textView_infoFactorActivity_textAddressStore" />
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-
-
-
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginVertical="@dimen/marginSurroundingStandard"
-                android:layout_marginHorizontal="@dimen/marginCenterStandard"
-                android:background="@drawable/drawable_border_black"
-                android:layoutDirection="rtl"
-                android:orientation="vertical">
-
-
-                <LinearLayout
-                    android:id="@+id/linearLayout_infoFactorActivity_btnShowFormCustomer"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@color/PrimaryColor"
-                    android:orientation="horizontal"
-                    android:padding="@dimen/marginCenterStandard">
-
-                    <TextView
-                        style="@style/text_white_medium"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_horizontal"
-                        android:text="@string/textView_infoFactorActivity_titleFormCustomer"
-                        android:textAlignment="center" />
-
-                    <ImageView
-                        android:id="@+id/imageView_infoFactorActivity_iconOpenFormCustomer"
-                        android:layout_width="25dp"
-                        android:layout_height="25dp"
-                        android:layout_marginLeft="@dimen/marginCenterStandard"
-                        android:layout_marginRight="@dimen/marginCenterStandard"
-                        android:background="@drawable/drawable_icon_arrow_close_white"
-                        android:layout_centerVertical="true"
-                        android:layout_alignParentTop="true"
-                        android:layout_alignParentLeft="true"/>
 
                 </LinearLayout>
 
@@ -338,106 +440,92 @@
                     android:id="@+id/linearLayout_infoFactorActivity_formCustomer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="@dimen/marginCenterStandard"
-                    android:layout_marginRight="@dimen/marginCenterStandard"
                     android:visibility="gone"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@color/grey_500"
+                        android:background="@color/PrimaryColor"
                         android:paddingLeft="@dimen/marginSurroundingStandard"
                         android:paddingTop="@dimen/marginCenterStandard"
                         android:paddingRight="@dimen/marginSurroundingStandard"
                         android:text="@string/textView_infoFactorActivity_textNameCustomer"
                         android:textColor="@color/white" />
 
-                    <EditText
-                        android:id="@+id/editText_infoFactorActivity_nameCustomer"
-                        android:textColor="@color/black"
+                    <com.google.android.material.textfield.TextInputLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="@string/textView_infoFactorActivity_textNameCustomer" />
+                        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+                        android:layout_marginVertical="@dimen/marginSurroundingStandard"
+                        android:hint="@string/textView_infoFactorActivity_textNameCustomer">
+
+                        <EditText
+                            android:id="@+id/editText_infoFactorActivity_nameCustomer"
+                            android:textColor="@color/black"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/marginCenterStandard"/>
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@color/grey_500"
+                        android:background="@color/PrimaryColor"
                         android:paddingLeft="@dimen/marginSurroundingStandard"
                         android:paddingTop="@dimen/marginCenterStandard"
                         android:paddingRight="@dimen/marginSurroundingStandard"
                         android:text="@string/textView_infoFactorActivity_textPhoneCustomer"
                         android:textColor="@color/white" />
 
-                    <EditText
-                        android:id="@+id/editText_infoFactorActivity_phoneCustomer"
-                        android:textColor="@color/black"
+
+
+                    <com.google.android.material.textfield.TextInputLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="@string/textView_infoFactorActivity_textPhoneCustomer" />
+                        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+                        android:layout_marginVertical="@dimen/marginSurroundingStandard"
+                        android:hint="@string/textView_infoFactorActivity_textPhoneCustomer">
+
+                        <EditText
+                            android:id="@+id/editText_infoFactorActivity_phoneCustomer"
+                            android:textColor="@color/black"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/marginCenterStandard" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@color/grey_500"
+                        android:background="@color/PrimaryColor"
                         android:paddingLeft="@dimen/marginSurroundingStandard"
                         android:paddingTop="@dimen/marginCenterStandard"
                         android:paddingRight="@dimen/marginSurroundingStandard"
                         android:text="@string/textView_infoFactorActivity_textAddressCustomer"
                         android:textColor="@color/white" />
 
-                    <EditText
-                        android:id="@+id/editText_infoFactorActivity_addressCustomer"
-                        android:textColor="@color/black"
+                    <com.google.android.material.textfield.TextInputLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="@string/textView_infoFactorActivity_textAddressCustomer" />
+                        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+                        android:layout_marginVertical="@dimen/marginSurroundingStandard"
+                        android:hint="@string/textView_infoFactorActivity_textAddressCustomer">
 
-                </LinearLayout>
+                        <EditText
+                            android:id="@+id/editText_infoFactorActivity_addressCustomer"
+                            android:textColor="@color/black"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/marginCenterStandard" />
 
-            </LinearLayout>
+                    </com.google.android.material.textfield.TextInputLayout>
 
-
-
-
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginVertical="@dimen/marginSurroundingStandard"
-                android:layout_marginHorizontal="@dimen/marginCenterStandard"
-                android:background="@drawable/drawable_border_black"
-                android:layoutDirection="rtl"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:id="@+id/linearLayout_infoFactorActivity_btnShowFormDescription"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@color/PrimaryColor"
-                    android:orientation="horizontal"
-                    android:padding="@dimen/marginCenterStandard">
-
-                    <TextView
-                        style="@style/text_white_medium"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_horizontal"
-                        android:text="@string/textView_infoFactorActivity_titleFormDescription"
-                        android:textAlignment="center" />
-
-                    <ImageView
-                        android:id="@+id/imageView_infoFactorActivity_iconOpenFormDescription"
-                        android:layout_width="25dp"
-                        android:layout_height="25dp"
-                        android:layout_marginLeft="@dimen/marginCenterStandard"
-                        android:layout_marginRight="@dimen/marginCenterStandard"
-                        android:background="@drawable/drawable_icon_arrow_close_white"
-                        android:layout_centerVertical="true"
-                        android:layout_alignParentTop="true"
-                        android:layout_alignParentLeft="true"/>
 
                 </LinearLayout>
 
@@ -445,82 +533,58 @@
                     android:id="@+id/linearLayout_infoFactorActivity_formDescription"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="@dimen/marginCenterStandard"
-                    android:layout_marginRight="@dimen/marginCenterStandard"
                     android:visibility="gone"
                     android:orientation="vertical">
 
-                    <EditText
-                        android:id="@+id/editText_infoFactorActivity_description"
-                        android:textColor="@color/black"
+                    <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="@string/textView_infoFactorActivity_titleFormDescription" />
+                        android:background="@color/PrimaryColor"
+                        android:paddingLeft="@dimen/marginSurroundingStandard"
+                        android:paddingTop="@dimen/marginCenterStandard"
+                        android:paddingRight="@dimen/marginSurroundingStandard"
+                        android:text="@string/textView_infoFactorActivity_titleFormDescription"
+                        android:textColor="@color/white" />
 
-                </LinearLayout>
-
-            </LinearLayout>
-
-
-
-
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginVertical="@dimen/marginSurroundingStandard"
-                android:layout_marginHorizontal="@dimen/marginCenterStandard"
-                android:background="@drawable/drawable_border_black"
-                android:layoutDirection="rtl"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:id="@+id/linearLayout_infoFactorActivity_btnShowFormProducts"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@color/PrimaryColor"
-                    android:orientation="horizontal"
-                    android:padding="@dimen/marginCenterStandard">
-
-                    <TextView
-                        style="@style/text_white_medium"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:gravity="center_horizontal"
-                        android:text="@string/textView_infoFactorActivity_titleFormProducts"
-                        android:textAlignment="center" />
+                        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+                        android:layout_marginTop="@dimen/marginSurroundingStandard"
+                        android:hint="@string/textView_infoFactorActivity_titleFormDescription">
 
-                    <ImageView
-                        android:id="@+id/imageView_infoFactorActivity_iconOpenFormProduct"
-                        android:layout_width="25dp"
-                        android:layout_height="25dp"
-                        android:layout_marginLeft="@dimen/marginCenterStandard"
-                        android:layout_marginRight="@dimen/marginCenterStandard"
-                        android:background="@drawable/icon_arrow_open_white"
-                        android:layout_centerVertical="true"
-                        android:layout_alignParentTop="true"
-                        android:layout_alignParentLeft="true"/>
+                        <EditText
+                            android:id="@+id/editText_infoFactorActivity_description"
+                            android:inputType="textMultiLine"
+                            android:minLines="6"
+                            android:lines="8"
+                            android:maxLines="10"
+                            android:scrollbars="vertical"
+                            android:textColor="@color/black"
+                            android:gravity="right|top"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+
 
                 </LinearLayout>
 
-
-                <LinearLayout
-                    android:id="@+id/linearLayout_infoFactorActivity_formProducts"
+                <RelativeLayout
+                    android:id="@+id/relativeLayout_infoFactorActivity_formProducts"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="@dimen/marginCenterStandard"
-                    android:layout_marginRight="@dimen/marginCenterStandard"
-                    android:layout_marginBottom="@dimen/marginCenterStandard"
-                    android:orientation="vertical">
+                    android:layout_height="match_parent"
+                    android:visibility="gone">
 
                     <androidx.cardview.widget.CardView
+                        android:id="@+id/cardView_infoFactorActivity_formBtnAddProduct"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="@dimen/marginCenterStandard"
-                        android:layout_marginTop="@dimen/marginCenterStandard"
-                        android:layout_marginRight="@dimen/marginCenterStandard"
-                        android:layout_marginBottom="@dimen/marginCenterStandard"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentLeft="true"
+                        android:layout_alignParentRight="true"
+                        android:layout_margin="@dimen/marginSurroundingStandard"
                         android:clickable="true"
                         android:foreground="?attr/selectableItemBackground"
                         app:cardBackgroundColor="@color/lightBlue_600"
@@ -556,21 +620,37 @@
 
                     </androidx.cardview.widget.CardView>
 
-                    <include layout="@layout/custom_layout_header_product_table" />
-
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/recyclerView_infoFactorActivity_listProducts"
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:layout_above="@+id/cardView_infoFactorActivity_formBtnAddProduct"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentRight="true"
+                        android:layout_alignParentLeft="true"
+                        android:layout_margin="@dimen/marginCenterStandard">
 
-                    <include layout="@layout/custom_layout_footer_product_table" />
+                        <include layout="@layout/custom_layout_header_product_table" />
 
-                </LinearLayout>
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/recyclerView_infoFactorActivity_listProducts"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+
+                        <include layout="@layout/custom_layout_footer_product_table" />
+
+                    </LinearLayout>
+
+                </RelativeLayout>
 
             </LinearLayout>
 
-        </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-    </ScrollView>
+
+    </RelativeLayout>
+
+
+
 
 </RelativeLayout>

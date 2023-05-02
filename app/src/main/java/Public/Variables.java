@@ -23,6 +23,12 @@ public class Variables {
     public static final String tabFiveProfileFragment = "profile";
 
     ////-------------------------------------------------------
+    public static final String tabOneInfoFactor = "Store";
+    public static final String tabTwoInfoFactor = "Customer";
+    public static final String tabThreeInfoFactor = "Description";
+    public static final String tabFourInfoFactor = "Products";
+
+    ////-------------------------------------------------------
     public static final String profilePersonPanel = "person";
     public static final String profileSubscribePanel = "subscribe";
     public static final String profileTicketPanel = "ticket";

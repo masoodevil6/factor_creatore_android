@@ -16,10 +16,9 @@ import Room.Models.UserStoreModel;
 public interface IInfoFactorContract {
 
     interface InfoFactorView extends BaseView {
-        void onOpenTabStore(boolean opening , Drawable iconClose , Drawable iconOpen);
-        void onOpenTabCustomer(boolean opening  , Drawable iconClose , Drawable iconOpen);
-        void onOpenTabDescription(boolean opening  , Drawable iconClose , Drawable iconOpen);
-        void onOpenTabProducts(boolean opening  , Drawable iconClose , Drawable iconOpen);
+
+        void getDataItemTabInfoFactor(String tabName, int ColorItemNotSelected, int ColorItemSelected);
+
 
         void onGetInfoFactorSelected(String resNum , String customerName, String customerPhone , String customerAddress , String description);
         void onGetListStoreClient( ArrayAdapter<String> arrayAdapter);
@@ -30,10 +29,8 @@ public interface IInfoFactorContract {
     }
 
     interface InfoFactorPresenter extends BasePresenter<IInfoFactorContract.InfoFactorView> {
-        void onRequestOpenTabStore();
-        void onRequestOpenTabCustomer();
-        void onRequestOpenTabDescription();
-        void onRequestOpenTabProducts();
+        void selectedTab(String tabName);
+
 
         void onGetTitleStoreSelected(String titleUnit);
 
