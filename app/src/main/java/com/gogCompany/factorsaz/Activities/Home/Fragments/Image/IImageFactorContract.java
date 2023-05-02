@@ -1,6 +1,7 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Image;
 
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 
 import androidx.annotation.Nullable;
@@ -15,9 +16,11 @@ public interface IImageFactorContract {
 
     interface ImageFactorFactorView extends BaseView {
         void showImageSelectedForLogo(Uri logoFile , String fileName);
-        void showImageSelectedForMohr(Uri mohrFile , String fileName);
-
+        void showNotExistImageForLogo();
         void showStateBtnDeleteLogoImageClient(boolean stateBtn);
+
+        void showImageSelectedForMohr(Uri mohrFile , String fileName);
+        void showNotExistImageForMohr();
         void showStateBtnDeleteMohrImageClient(boolean stateBtn);
     }
 

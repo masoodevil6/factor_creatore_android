@@ -100,7 +100,7 @@ public class BaseModel {
     }
 
     protected boolean setDeleteMohrFileName(){
-        String MohrFileName = getLogoNameSaved();
+        String MohrFileName = getMohrNameSaved();
         if (MohrFileName != null && !MohrFileName.equals("")){
             SharedPreferences sharedPreferences = getSharedPreferencesSetting();
             SharedPreferences.Editor editor = sharedPreferences.edit();

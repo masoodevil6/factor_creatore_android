@@ -106,6 +106,9 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
             existBtn = true;
             _view.showImageSelectedForLogo(logoUri , "");
         }
+        else {
+            _view.showNotExistImageForLogo();
+        }
         _view.showStateBtnDeleteLogoImageClient(existBtn);
     }
 
@@ -117,6 +120,9 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
         if (mohrUri != null){
             existBtn = true;
             _view.showImageSelectedForMohr(mohrUri , "");
+        }
+        else {
+            _view.showNotExistImageForMohr();
         }
         _view.showStateBtnDeleteMohrImageClient(existBtn);
     }
@@ -203,7 +209,8 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
                 _dialogConfirmDelete.ShowLoadingDialog();
                 setDeleteLogoFileName();
                 getDefaultImageLogo();
-                _dialogConfirmDelete.ShowButtonDialog();
+                _dialogConfirmDelete.DismisDialog();
+
             }
         });
     }
@@ -216,7 +223,7 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
                 _dialogConfirmDelete.ShowLoadingDialog();
                 setDeleteMohrFileName();
                 getDefaultImageMohr();
-                _dialogConfirmDelete.ShowButtonDialog();
+                _dialogConfirmDelete.DismisDialog();
             }
         });
     }

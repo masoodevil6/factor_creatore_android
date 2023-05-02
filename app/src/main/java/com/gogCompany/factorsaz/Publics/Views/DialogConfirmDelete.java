@@ -72,6 +72,7 @@ public class DialogConfirmDelete{
         _layoutButtons.setVisibility(View.VISIBLE);
     }
     public void DismisDialog(){
+        ShowButtonDialog();
         _dialog.dismiss();
     }
 

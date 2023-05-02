@@ -2,6 +2,7 @@ package com.gogCompany.factorsaz.Activities.Home.Fragments.Image;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -30,7 +31,7 @@ public class ImageFactorFragment extends Fragment implements IImageFactorContrac
 
     IImageFactorContract.ImageFactorPresenter _imageFactorPresenter;
 
-    ImageView _imageLogoImage , _imageMohrImage;
+    ImageView _imageLogoImage  , _imageLogoNotExitImage, _imageMohrImage , _imageMohrNotExitImage;
     TextView _textImageLogoImage , _textImageMohrImage;
     Button _chooseLogoImage , _chooseMohrImage;
     View _layoutBtnSaveLogo , _layoutBtnSaveMohr;
@@ -60,11 +61,13 @@ public class ImageFactorFragment extends Fragment implements IImageFactorContrac
 
     private void castViews() {
         _imageLogoImage = (ImageView) _view.findViewById(R.id.imageView_imageFragmentHome_imageLogoImage);
+        _imageLogoNotExitImage = (ImageView) _view.findViewById(R.id.imageView_imageFragmentHome_imageLogoNotExitImage);
         _textImageLogoImage = (TextView) _view.findViewById(R.id.textView_imageFragmentHome_textImageLogoImage);
         _chooseLogoImage = (Button) _view.findViewById(R.id.button_imageFragmentHome_chooseLogoImage);
         _layoutBtnSaveLogo = (View) _view.findViewById(R.id.layout_imageFragmentHome_layoutBtnSaveLogo);
 
         _imageMohrImage = (ImageView) _view.findViewById(R.id.imageView_imageFragmentHome_imageMohrImage);
+        _imageMohrNotExitImage = (ImageView) _view.findViewById(R.id.imageView_imageFragmentHome_imageMohrNotExitImage);
         _textImageMohrImage = (TextView) _view.findViewById(R.id.textView_imageFragmentHome_textImageMohrImage);
         _chooseMohrImage = (Button) _view.findViewById(R.id.button_imageFragmentHome_chooseMohrImage);
         _layoutBtnSaveMohr = (View) _view.findViewById(R.id.layout_imageFragmentHome_layoutBtnSaveMohr);
@@ -114,12 +117,15 @@ public class ImageFactorFragment extends Fragment implements IImageFactorContrac
     public void showImageSelectedForLogo(Uri logoFile , String fileName) {
         Picasso.with(getContext()).load(logoFile).into(_imageLogoImage);
         _textImageLogoImage.setText(fileName);
+        _imageLogoImage.setVisibility(View.VISIBLE);
+        _imageLogoNotExitImage.setVisibility(View.GONE);
     }
 
     @Override
-    public void showImageSelectedForMohr(Uri mohrFile , String fileName) {
-        Picasso.with(getContext()).load(mohrFile).into(_imageMohrImage);
-        _textImageMohrImage.setText(fileName);
+    public void showNotExistImageForLogo() {
+        _textImageLogoImage.setText("");
+        _imageLogoImage.setVisibility(View.GONE);
+        _imageLogoNotExitImage.setVisibility(View.VISIBLE);
     }
 
     @Override
@@ -130,6 +136,24 @@ public class ImageFactorFragment extends Fragment implements IImageFactorContrac
         else {
             _btnDeleteLogoImage.setVisibility(View.GONE);
         }
+    }
+
+
+
+
+    @Override
+    public void showImageSelectedForMohr(Uri mohrFile , String fileName) {
+        Picasso.with(getContext()).load(mohrFile).into(_imageMohrImage);
+        _textImageMohrImage.setText(fileName);
+        _imageMohrImage.setVisibility(View.VISIBLE);
+        _imageMohrNotExitImage.setVisibility(View.GONE);
+    }
+
+    @Override
+    public void showNotExistImageForMohr() {
+        _textImageMohrImage.setText("");
+        _imageMohrImage.setVisibility(View.GONE);
+        _imageMohrNotExitImage.setVisibility(View.VISIBLE);
     }
 
     @Override

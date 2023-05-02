@@ -39,9 +39,17 @@
                 android:layout_weight="1">
 
                 <ImageView
+                    android:id="@+id/imageView_imageFragmentHome_imageLogoNotExitImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="@dimen/marginCenterStandard"
+                    android:src="@drawable/icon_not_exist_image_gray"/>
+
+                <ImageView
                     android:id="@+id/imageView_imageFragmentHome_imageLogoImage"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:visibility="gone"
                     android:layout_margin="@dimen/marginCenterStandard"
                     android:src="@drawable/icon_not_exist_image_gray"/>
 
@@ -141,11 +149,20 @@
                 android:layout_height="0dp"
                 android:layout_weight="1">
 
+
+                <ImageView
+                    android:id="@+id/imageView_imageFragmentHome_imageMohrNotExitImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="@dimen/marginCenterStandard"
+                    android:src="@drawable/icon_not_exist_image_gray"/>
+
                 <ImageView
                     android:id="@+id/imageView_imageFragmentHome_imageMohrImage"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_margin="@dimen/marginCenterStandard"
+                    android:visibility="gone"
                     android:src="@drawable/icon_not_exist_image_gray"/>
 
                 <com.google.android.material.card.MaterialCardView
