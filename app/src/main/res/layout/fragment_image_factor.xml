@@ -33,13 +33,44 @@
                 style="@style/text_grey_large"
                 android:paddingVertical="@dimen/marginCenterStandard"/>
 
-            <ImageView
-                android:id="@+id/imageView_imageFragmentHome_imageLogoImage"
+            <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="1"
-                android:layout_margin="@dimen/marginCenterStandard"
-                android:src="@drawable/icon_not_exist_image_gray"/>
+                android:layout_weight="1">
+
+                <ImageView
+                    android:id="@+id/imageView_imageFragmentHome_imageLogoImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="@dimen/marginCenterStandard"
+                    android:src="@drawable/icon_not_exist_image_gray"/>
+
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/imageView_imageFragmentHome_btnDeleteLogoImage"
+                    android:layout_alignParentLeft="true"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentTop="true"
+                    android:layout_margin="@dimen/marginCenterStandard"
+                    app:cardBackgroundColor="@color/SecondaryColor"
+                    app:strokeWidth="2dp"
+                    app:strokeColor="@color/PrimaryColor"
+                    android:clickable="true"
+                    android:foreground="?android:selectableItemBackground"
+                    app:cardCornerRadius="@dimen/cornerRadiusMin">
+
+                    <ImageView
+                        app:srcCompat="@drawable/icon_delete_black"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_margin="@dimen/marginCenterStandard"
+                        tools:ignore="VectorDrawableCompat" />
+
+                </com.google.android.material.card.MaterialCardView>
+
+            </RelativeLayout>
+
 
             <TextView
                 android:id="@+id/textView_imageFragmentHome_textImageLogoImage"
@@ -105,13 +136,43 @@
                 style="@style/text_grey_large"
                 android:paddingVertical="@dimen/marginCenterStandard"/>
 
-            <ImageView
-                android:id="@+id/imageView_imageFragmentHome_imageMohrImage"
+            <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="1"
-                android:layout_margin="@dimen/marginCenterStandard"
-                android:src="@drawable/icon_not_exist_image_gray"/>
+                android:layout_weight="1">
+
+                <ImageView
+                    android:id="@+id/imageView_imageFragmentHome_imageMohrImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="@dimen/marginCenterStandard"
+                    android:src="@drawable/icon_not_exist_image_gray"/>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/imageView_imageFragmentHome_btnDeleteLogoMohr"
+                    android:layout_alignParentLeft="true"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentTop="true"
+                    android:layout_margin="@dimen/marginCenterStandard"
+                    app:cardBackgroundColor="@color/SecondaryColor"
+                    app:strokeWidth="2dp"
+                    app:strokeColor="@color/PrimaryColor"
+                    android:clickable="true"
+                    android:foreground="?android:selectableItemBackground"
+                    app:cardCornerRadius="@dimen/cornerRadiusMin">
+
+                    <ImageView
+                        app:srcCompat="@drawable/icon_delete_black"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_margin="@dimen/marginCenterStandard"
+                        tools:ignore="VectorDrawableCompat" />
+
+                </com.google.android.material.card.MaterialCardView>
+
+            </RelativeLayout>
+
 
             <TextView
                 android:id="@+id/textView_imageFragmentHome_textImageMohrImage"

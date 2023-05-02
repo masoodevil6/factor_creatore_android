@@ -72,6 +72,21 @@ public class BaseModel {
                 .apply();
     }
 
+    protected boolean setDeleteLogoFileName(){
+        String logoFileName = getLogoNameSaved();
+        if (logoFileName != null && !logoFileName.equals("")){
+            SharedPreferences sharedPreferences = getSharedPreferencesSetting();
+            SharedPreferences.Editor editor = sharedPreferences.edit();
+            editor.putString("logoName" , "").apply();
+            return  true;
+        }
+        return  false;
+    }
+
+
+
+
+
     protected String getMohrNameSaved(){
         SharedPreferences sharedPreferences = getSharedPreferencesSetting();
         return sharedPreferences.getString("MohrName" , "");
@@ -83,6 +98,24 @@ public class BaseModel {
         editor.putString("MohrName" , mohrName)
                 .apply();
     }
+
+    protected boolean setDeleteMohrFileName(){
+        String MohrFileName = getLogoNameSaved();
+        if (MohrFileName != null && !MohrFileName.equals("")){
+            SharedPreferences sharedPreferences = getSharedPreferencesSetting();
+            SharedPreferences.Editor editor = sharedPreferences.edit();
+            editor.putString("MohrName" , "").apply();
+            return  true;
+        }
+        return  false;
+    }
+
+
+
+
+    ////// ================================================================
+
+
 
     protected String getCookieBasket(){
         SharedPreferences sharedPreferences = getSharedPreferencesSetting();

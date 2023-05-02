@@ -17,11 +17,16 @@ public interface IImageFactorContract {
         void showImageSelectedForLogo(Uri logoFile , String fileName);
         void showImageSelectedForMohr(Uri mohrFile , String fileName);
 
+        void showStateBtnDeleteLogoImageClient(boolean stateBtn);
+        void showStateBtnDeleteMohrImageClient(boolean stateBtn);
     }
 
     interface ImageFactorPresenter extends BasePresenter<IImageFactorContract.ImageFactorFactorView> {
         void gotoChooseFileImageLogo();
         void gotoChooseFileImageMohr();
+
+        void requestDeleteImageLogoClient();
+        void requestDeleteMohrLogoClient();
 
         void getResultSelectedImageFactor(int requestCode, int resultCode, @Nullable Intent data);
         void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults);

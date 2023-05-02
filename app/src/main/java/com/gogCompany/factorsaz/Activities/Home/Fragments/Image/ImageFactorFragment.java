@@ -9,6 +9,7 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 
 import android.view.LayoutInflater;
@@ -33,6 +34,7 @@ public class ImageFactorFragment extends Fragment implements IImageFactorContrac
     TextView _textImageLogoImage , _textImageMohrImage;
     Button _chooseLogoImage , _chooseMohrImage;
     View _layoutBtnSaveLogo , _layoutBtnSaveMohr;
+    CardView _btnDeleteLogoImage , _btnDeleteLogoMohr;
 
     View _view;
     public ImageFactorFragment() {
@@ -66,6 +68,9 @@ public class ImageFactorFragment extends Fragment implements IImageFactorContrac
         _textImageMohrImage = (TextView) _view.findViewById(R.id.textView_imageFragmentHome_textImageMohrImage);
         _chooseMohrImage = (Button) _view.findViewById(R.id.button_imageFragmentHome_chooseMohrImage);
         _layoutBtnSaveMohr = (View) _view.findViewById(R.id.layout_imageFragmentHome_layoutBtnSaveMohr);
+
+        _btnDeleteLogoImage = (CardView) _view.findViewById(R.id.imageView_imageFragmentHome_btnDeleteLogoImage);
+        _btnDeleteLogoMohr = (CardView) _view.findViewById(R.id.imageView_imageFragmentHome_btnDeleteLogoMohr);
     }
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
@@ -77,6 +82,8 @@ public class ImageFactorFragment extends Fragment implements IImageFactorContrac
     private void actionPage() {
         _chooseLogoImage.setOnClickListener(this);
         _chooseMohrImage.setOnClickListener(this);
+        _btnDeleteLogoImage.setOnClickListener(this);
+        _btnDeleteLogoMohr.setOnClickListener(this);
     }
 
     public void getResultSelectedImageFactor(int requestCode, int resultCode, @Nullable Intent data){
@@ -94,6 +101,12 @@ public class ImageFactorFragment extends Fragment implements IImageFactorContrac
             case R.id.button_imageFragmentHome_chooseMohrImage:
                 _imageFactorPresenter.gotoChooseFileImageMohr();
                 break;
+            case R.id.imageView_imageFragmentHome_btnDeleteLogoImage:
+                _imageFactorPresenter.requestDeleteImageLogoClient();
+                break;
+            case R.id.imageView_imageFragmentHome_btnDeleteLogoMohr:
+                _imageFactorPresenter.requestDeleteMohrLogoClient();
+                break;
         }
     }
 
@@ -107,6 +120,26 @@ public class ImageFactorFragment extends Fragment implements IImageFactorContrac
     public void showImageSelectedForMohr(Uri mohrFile , String fileName) {
         Picasso.with(getContext()).load(mohrFile).into(_imageMohrImage);
         _textImageMohrImage.setText(fileName);
+    }
+
+    @Override
+    public void showStateBtnDeleteLogoImageClient(boolean stateBtn) {
+        if (stateBtn){
+            _btnDeleteLogoImage.setVisibility(View.VISIBLE);
+        }
+        else {
+            _btnDeleteLogoImage.setVisibility(View.GONE);
+        }
+    }
+
+    @Override
+    public void showStateBtnDeleteMohrImageClient(boolean stateBtn) {
+        if (stateBtn){
+            _btnDeleteLogoMohr.setVisibility(View.VISIBLE);
+        }
+        else {
+            _btnDeleteLogoMohr.setVisibility(View.GONE);
+        }
     }
 
 

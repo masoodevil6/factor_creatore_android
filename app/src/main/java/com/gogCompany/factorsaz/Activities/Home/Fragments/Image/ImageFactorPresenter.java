@@ -17,6 +17,7 @@ import androidx.fragment.app.FragmentActivity;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.RequestRunTimePermission;
 import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
+import com.gogCompany.factorsaz.Publics.Views.DialogConfirmDelete;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
 
@@ -32,6 +33,7 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
     ButtonSubmitData _buttonSaveLogoImage , _buttonSaveMohrImage;
     PopUpWindowMassage _popUpWindowMassage;
     IntentBetweenActivity _intentBetweenActivity;
+    DialogConfirmDelete _dialogConfirmDelete;
 
     Uri fileLogo = null;
     Uri fileMohr = null;
@@ -80,6 +82,8 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
                 _activity ,
                 _context.getString(R.string.Messages_titleGetPermissionStorage)
         );
+
+        _dialogConfirmDelete = new DialogConfirmDelete(context);
     }
 
 
@@ -97,18 +101,24 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
     private void getDefaultImageLogo(){
         String logoName = getLogoNameSaved();
         Uri logoUri = Helpers.getPathFileMohrInAppImagesDirectory(_context , logoName);
+        boolean existBtn = false;
         if (logoUri != null){
+            existBtn = true;
             _view.showImageSelectedForLogo(logoUri , "");
         }
+        _view.showStateBtnDeleteLogoImageClient(existBtn);
     }
 
 
     private void getDefaultImageMohr(){
         String mohrName = getMohrNameSaved();
         Uri mohrUri = Helpers.getPathFileMohrInAppImagesDirectory(_context , mohrName);
+        boolean existBtn = false;
         if (mohrUri != null){
+            existBtn = true;
             _view.showImageSelectedForMohr(mohrUri , "");
         }
+        _view.showStateBtnDeleteMohrImageClient(existBtn);
     }
 
 
@@ -183,6 +193,32 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
     @Override
     public void gotoChooseFileImageMohr() {
         _intentBetweenActivity.goToGalleryForSelectImageFactorForResult(false , _activity);
+    }
+
+    @Override
+    public void requestDeleteImageLogoClient() {
+        _dialogConfirmDelete.show( new DialogConfirmDelete.OnGetResultDeleteConfirm() {
+            @Override
+            public void doDelete() {
+                _dialogConfirmDelete.ShowLoadingDialog();
+                setDeleteLogoFileName();
+                getDefaultImageLogo();
+                _dialogConfirmDelete.ShowButtonDialog();
+            }
+        });
+    }
+
+    @Override
+    public void requestDeleteMohrLogoClient() {
+        _dialogConfirmDelete.show( new DialogConfirmDelete.OnGetResultDeleteConfirm() {
+            @Override
+            public void doDelete() {
+                _dialogConfirmDelete.ShowLoadingDialog();
+                setDeleteMohrFileName();
+                getDefaultImageMohr();
+                _dialogConfirmDelete.ShowButtonDialog();
+            }
+        });
     }
 
     @SuppressLint("Range")
