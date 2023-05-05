@@ -138,9 +138,11 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
     //// stores
     ////==============================================
     private void getListStoresClient() {
+
         setOnGetListStoresClient(new OnGetListStoresClient() {
             @Override
             public void onGetStores(List<UserStoreModel> listStores) {
+                _listStores.clear();
                 if (_factorId > 0){
                     for (UserStoreModel itemStore: listStores ) {
                         if (itemStore.getStoreName().equals(_factor.getFactorStoreName())){
@@ -207,6 +209,7 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
         _intentBetweenActivity.goToProductActivityForResult(new FactorProductModel() , -1 , _activity);
     }
 
+
     @Override
     public void getResultInfoProductActivity(int requestCode, int resultCode, Intent data) {
         if (requestCode == Variables.REQUEST_CODE_ADD_PRODUCT_ACTIVITY && resultCode == Activity.RESULT_OK && data != null){
@@ -222,7 +225,6 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
         }
         readyRecyclerViewProduct();
     }
-
 
 
     private void readyRecyclerViewProduct(){
@@ -254,8 +256,6 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
                 });
         _view.onGetListStores(recyclerViewItemProductsInFactor , linearLayoutManager);
     }
-
-
 
 
     @Override
@@ -291,6 +291,7 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
 
 
     }
+
 
     @Override
     public void gotoExportFactorActivity() {

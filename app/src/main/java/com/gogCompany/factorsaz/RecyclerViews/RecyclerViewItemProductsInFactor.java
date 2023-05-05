@@ -10,6 +10,7 @@ import android.widget.TextView;
 
 
 import androidx.annotation.NonNull;
+import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.gogCompany.factorsaz.R;
@@ -54,11 +55,15 @@ public class RecyclerViewItemProductsInFactor extends RecyclerView.Adapter<Recyc
     public void onBindViewHolder(@NonNull ItemProductInFactorViewHolder holder, int position) {
         FactorProductModel productModel = _listProducts.get(position);
 
-        int keyRow = position + 1;
-        holder._txtNumRow.setText(String.valueOf(keyRow));
+        //int keyRow = position + 1;
+        //holder._txtNumRow.setText(String.valueOf(keyRow));
         holder._txtNameProduct.setText(String.valueOf(productModel.getFactorProductName()));
         holder._txtNumProduct.setText( String.valueOf(productModel.getFactorProductNum() + " " + productModel.getFactorProductUnit()) );
+
+        holder._txtPriceOneProduct.setText(Helpers.numberFormat((int) productModel.getFactorProductPrice()));
+        holder._txtPriceOffProduct.setText(Helpers.numberFormat((int) productModel.getFactorProductOff()));
         holder._txtPriceTotalProduct.setText(Helpers.numberFormat((int) productModel.getProductTotalPrice()));
+
         holder._btnEditProduct.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -80,18 +85,20 @@ public class RecyclerViewItemProductsInFactor extends RecyclerView.Adapter<Recyc
 
     public class ItemProductInFactorViewHolder extends RecyclerView.ViewHolder{
 
-        TextView _txtNumRow , _txtNameProduct , _txtNumProduct , _txtPriceTotalProduct;
-        ImageView _btnEditProduct , _btnDeleteProduct;
+        TextView /*_txtNumRow ,*/ _txtNameProduct , _txtNumProduct  , _txtPriceOneProduct , _txtPriceOffProduct , _txtPriceTotalProduct;
+        CardView _btnEditProduct , _btnDeleteProduct;
 
         public ItemProductInFactorViewHolder(@NonNull View itemView) {
             super(itemView);
 
-            _txtNumRow = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemProduct_txtNumRow);
             _txtNameProduct = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemProduct_txtNameProduct);
             _txtNumProduct = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemProduct_txtNumProduct);
-            _txtPriceTotalProduct = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemProduct_txtPriceTotalProduct);
-            _btnEditProduct = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemProduct_btnEditProduct);
-            _btnDeleteProduct = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemUnit_btnDeleteProduct);
+            _txtPriceOneProduct = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemProduct_txtOnePriceProduct);
+            _txtPriceOffProduct = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemProduct_txtOffPriceProduct);
+            _txtPriceTotalProduct = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemProduct_txtTotalPriceProduct);
+
+            _btnEditProduct = (CardView) itemView.findViewById(R.id.cardView_recyclerViewItemProduct_btnEditProduct);
+            _btnDeleteProduct = (CardView) itemView.findViewById(R.id.cardView_recyclerViewItemUnit_btnDeleteProduct);
         }
     }
 

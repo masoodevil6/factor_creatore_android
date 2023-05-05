@@ -268,7 +268,7 @@
             android:id="@+id/linearLayout_infoFactorActivity_layoutExportFactor"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginVertical="@dimen/marginSurroundingStandard"
+            android:layout_marginVertical="@dimen/marginCenterStandard"
             android:layout_marginHorizontal="@dimen/marginCenterStandard"
             android:background="@drawable/drawable_border_black"
             android:layout_below="@+id/cardView_infoFactorActivity_formTabs"
@@ -395,7 +395,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="30dp"
                         android:gravity="center_vertical"
-                        android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                        android:layout_margin="@dimen/marginSurroundingStandard"
                         android:hint="@string/textView_infoFactorActivity_textNameStore" />
 
                     <TextView
@@ -413,7 +413,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="30dp"
                         android:gravity="center_vertical"
-                        android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                        android:layout_margin="@dimen/marginSurroundingStandard"
                         android:hint="@string/textView_infoFactorActivity_textPhoneStore" />
 
                     <TextView
@@ -431,7 +431,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="30dp"
                         android:gravity="center_vertical"
-                        android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                        android:layout_margin="@dimen/marginSurroundingStandard"
                         android:hint="@string/textView_infoFactorActivity_textAddressStore" />
 
                 </LinearLayout>
@@ -567,23 +567,21 @@
 
                     </com.google.android.material.textfield.TextInputLayout>
 
-
-
                 </LinearLayout>
 
-                <RelativeLayout
-                    android:id="@+id/relativeLayout_infoFactorActivity_formProducts"
+
+
+                <LinearLayout
+                    android:id="@+id/linearLayout_infoFactorActivity_formProducts"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:orientation="vertical"
                     android:visibility="gone">
 
                     <androidx.cardview.widget.CardView
                         android:id="@+id/cardView_infoFactorActivity_formBtnAddProduct"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_alignParentBottom="true"
-                        android:layout_alignParentLeft="true"
-                        android:layout_alignParentRight="true"
                         android:layout_margin="@dimen/marginSurroundingStandard"
                         android:clickable="true"
                         android:foreground="?attr/selectableItemBackground"
@@ -620,33 +618,27 @@
 
                     </androidx.cardview.widget.CardView>
 
-                    <LinearLayout
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recyclerView_infoFactorActivity_listProducts"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical"
-                        android:layout_above="@+id/cardView_infoFactorActivity_formBtnAddProduct"
-                        android:layout_alignParentTop="true"
-                        android:layout_alignParentRight="true"
-                        android:layout_alignParentLeft="true"
-                        android:layout_margin="@dimen/marginCenterStandard">
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:layout_margin="@dimen/marginCenterStandard"/>
 
-                        <include layout="@layout/custom_layout_header_product_table" />
 
-                        <androidx.recyclerview.widget.RecyclerView
-                            android:id="@+id/recyclerView_infoFactorActivity_listProducts"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content" />
+                    <include layout="@layout/custom_layout_footer_product_table"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="@dimen/marginCenterStandard"/>
 
-                        <include layout="@layout/custom_layout_footer_product_table" />
-
-                    </LinearLayout>
-
-                </RelativeLayout>
+                </LinearLayout>
 
             </LinearLayout>
 
-        </com.google.android.material.card.MaterialCardView>
 
+
+        </com.google.android.material.card.MaterialCardView>
 
     </RelativeLayout>
 

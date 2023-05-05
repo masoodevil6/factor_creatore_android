@@ -301,10 +301,12 @@
 
     <string name="textView_infoFactorActivity_titleFormProducts"> کالاها </string>
     <string name="button_infoFactorActivity_btnAddProduct"> کالا جدید </string>
-    <string name="textView_infoFactorActivity_headerNumRow"> # </string>
-    <string name="textView_infoFactorActivity_headerNameProduct"> کالا </string>
+    <string name="textView_infoFactorActivity_headerNumRow"> ردیف </string>
+    <string name="textView_infoFactorActivity_headerNameProduct"> توصیف کالا </string>
     <string name="textView_infoFactorActivity_headerNumProduct"> تعداد </string>
-    <string name="textView_infoFactorActivity_headerPriceTotalProduct"> قیمت </string>
+    <string name="textView_infoFactorActivity_headerOffPriceProduct"> تخفیف </string>
+    <string name="textView_infoFactorActivity_headerPriceOneProduct"> قیمت واحد </string>
+    <string name="textView_infoFactorActivity_headerPriceTotalProduct"> قیمت کل </string>
     <string name="textView_infoFactorActivity_headerOptionProduct"> تنظیمات </string>
     <string name="textView_infoFactorActivity_footerTotalPriceProducts"> جمع کل </string>
 

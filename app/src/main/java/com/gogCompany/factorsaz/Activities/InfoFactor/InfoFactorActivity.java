@@ -52,8 +52,7 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
             _itemTabStoreFactor , _formStore ,
             _itemTabCustomerFactor , _formCustomer ,
             _itemTabDescriptionFactor , _formDescription ,
-            _itemTabProductsFactor;
-    RelativeLayout _formProducts;
+            _itemTabProductsFactor , _formProducts;
     ImageView _iconItemTabStoreFactor ,
             _iconItemTabCustomerFactor ,
             _iconItemTabDescriptionFactor ,
@@ -154,7 +153,7 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
         _itemTabProductsFactor = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_itemTabProductsFactor);
         _iconItemTabProductsFactor = (ImageView) findViewById(R.id.imageView_infoFactorActivity_iconItemTabProductsFactor);
         _titleItemTabProductsFactor = (TextView) findViewById(R.id.textView_infoFactorActivity_titleItemTabProductsFactor);
-        _formProducts = (RelativeLayout) findViewById(R.id.relativeLayout_infoFactorActivity_formProducts);
+        _formProducts = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_formProducts);
 
         _btnAddProduct = (RelativeLayout) findViewById(R.id.relativeLayout_infoFactorActivity_btnAddProduct);
         _listProducts = (RecyclerView) findViewById(R.id.recyclerView_infoFactorActivity_listProducts);
