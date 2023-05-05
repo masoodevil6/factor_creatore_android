@@ -380,6 +380,10 @@ public class IntentBetweenActivity {
     }
 
 
+    public void startActivityForResultSmsReceiver(Intent intent , Activity activity){
+        goToActivityForResult(intent , activity ,  Variables.ResultSmsBroadcastReceiver);
+    }
+
 
     ///// ====================================================================
 

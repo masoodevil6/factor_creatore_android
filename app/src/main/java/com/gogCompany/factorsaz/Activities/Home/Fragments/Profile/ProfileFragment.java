@@ -1,5 +1,6 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -150,6 +151,10 @@ public class ProfileFragment extends Fragment implements IProfileContract.Profil
         }
     }
 
+
+    public void getOnActivityResultSmsReceiver(int requestCode, int resultCode, @Nullable Intent data){
+        _profilePresenter.getOnActivityResultSmsReceiver(requestCode, resultCode ,data);
+    }
 
     ///// ================================
 

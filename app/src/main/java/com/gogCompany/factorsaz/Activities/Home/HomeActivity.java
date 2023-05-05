@@ -390,6 +390,7 @@ public class HomeActivity extends AppCompatActivity
         super.onActivityResult(requestCode, resultCode, data);
         _homePresenter.getResultInfoFactorActivity(requestCode , resultCode , data);
         _homePresenter.getResultSelectedImageFactor(requestCode , resultCode , data);
+        _homePresenter.getResultSmsReceiverAuth(requestCode , resultCode , data);
     }
 
     @Override

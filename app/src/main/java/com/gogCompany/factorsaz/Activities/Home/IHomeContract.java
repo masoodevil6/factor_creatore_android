@@ -64,9 +64,10 @@ public interface IHomeContract {
         void getResultInfoFactorActivity(int requestCode , int resultCode , @Nullable Intent intent);
         void onRequestPermissionsResultInFragmentOnlineFactor(int requestCode, String[] permissions, int[] grantResults);
 
-
         void getResultSelectedImageFactor(int requestCode, int resultCode, @Nullable Intent data);
         void onRequestPermissionsResultInFragmentImageFactor(int requestCode, String[] permissions, int[] grantResults);
+
+        void getResultSmsReceiverAuth(int requestCode, int resultCode, @Nullable Intent data);
     }
 
 

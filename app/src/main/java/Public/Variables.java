@@ -74,4 +74,7 @@ public class Variables {
     public static final int REQUEST_CODE_ADD_PRODUCT_ACTIVITY=1004;
     public static final int REQUEST_CODE_EXPORT_FACTOR_ACTIVITY=1005;
     public static final int REQUEST_CODE_FOR_PAYMENT=1006;
+
+    ////-------------------------------------------------------
+    public static final int ResultSmsBroadcastReceiver=2001;
 }

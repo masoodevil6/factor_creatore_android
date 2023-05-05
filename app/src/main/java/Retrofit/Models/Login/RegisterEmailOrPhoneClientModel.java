@@ -19,6 +19,8 @@ public class RegisterEmailOrPhoneClientModel implements Parcelable {
     private long timerDown;
     @SerializedName("otpType")
     private int otpType;
+    @SerializedName("otpSend")
+    private String otpSend;
 
     @SerializedName("title")
     private String title;
@@ -63,6 +65,14 @@ public class RegisterEmailOrPhoneClientModel implements Parcelable {
 
     public void setOtpType(int otpType) {
         this.otpType = otpType;
+    }
+
+    public String getOtpSend() {
+        return otpSend;
+    }
+
+    public void setOtpSend(String otpSend) {
+        this.otpSend = otpSend;
     }
 
     public String getTitle() {

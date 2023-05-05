@@ -1,5 +1,9 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile;
 
+import android.content.Intent;
+
+import androidx.annotation.Nullable;
+
 import com.gogCompany.factorsaz.Core.BasePresenter;
 import com.gogCompany.factorsaz.Core.BaseView;
 
@@ -24,6 +28,8 @@ public interface IProfileContract {
         void gotoFragmentPanelSelected(String panelName);
 
         void resetClientPanelsToMainPanel();
+
+        void getOnActivityResultSmsReceiver(int requestCode, int resultCode, @Nullable Intent data);
     }
 
 }

@@ -1,7 +1,10 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Login.Confirm;
 
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,11 +18,23 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
 
+import com.gogCompany.factorsaz.BroadcastReceivers.SmsReceiver;
 import com.gogCompany.factorsaz.R;
+import com.google.android.gms.auth.api.phone.SmsRetriever;
+import com.google.android.gms.auth.api.phone.SmsRetrieverClient;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 
+import java.util.Objects;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import Public.Variables;
 import Retrofit.Models.Login.RegisterEmailOrPhoneClientModel;
 
 public class ConfirmLoginFragment extends Fragment implements IConfirmLoginContract.ConfirmLoginView{
+
+    SmsReceiver _smsReceiver;
 
     private ConfirmLoginPresenter _confirmLoginPresenter;
     RegisterEmailOrPhoneClientModel _dataRegister;
@@ -54,6 +69,8 @@ public class ConfirmLoginFragment extends Fragment implements IConfirmLoginContr
         actionPage();
     }
 
+
+
     private void castViews() {
         _btnBack = (ImageView)_view.findViewById(R.id.imageView_confirmLoginFragment_btnBack);
         _inputLogin = (TextView) _view.findViewById(R.id.textView_confirmLoginFragment_inputLogin);
@@ -67,7 +84,7 @@ public class ConfirmLoginFragment extends Fragment implements IConfirmLoginContr
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
-        _confirmLoginPresenter = new ConfirmLoginPresenter(getContext() , _layoutBtnSubmit , _layoutBtnResendOtp , _dataRegister);
+        _confirmLoginPresenter = new ConfirmLoginPresenter(getContext()  , getActivity(), _layoutBtnSubmit , _layoutBtnResendOtp , _dataRegister);
         _confirmLoginPresenter.onAttach(this);
     }
 
@@ -112,6 +129,12 @@ public class ConfirmLoginFragment extends Fragment implements IConfirmLoginContr
         _onFinishConfirmLoginClient.onConfirmFinish();
     }
 
+    @Override
+    public void setOtpSmsToEditText(String otp) {
+        _inputOtpCode.setText(otp);
+        onClickSubmitDataOtpCode();
+    }
+
 
     @Override
     public void onDestroyView() {
@@ -119,6 +142,15 @@ public class ConfirmLoginFragment extends Fragment implements IConfirmLoginContr
         super.onDestroyView();
     }
 
+
+
+
+
+    public void getOnActivityResultSmsReceiver(int requestCode, int resultCode, @Nullable Intent data){
+        _confirmLoginPresenter.getOnActivityResultSmsReceiver(requestCode, resultCode, data);
+    }
+
+    //------------------------------------------------------
 
     public interface OnFinishConfirmLoginClient{
         void onConfirmFinish();

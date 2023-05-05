@@ -2,7 +2,9 @@ package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 
+import androidx.annotation.Nullable;
 import androidx.fragment.app.FragmentManager;
 
 
@@ -32,6 +34,7 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
     boolean _changeStatusProfile = false;*/
 
     RegisterLoginFragment _registerLoginFragment;
+    ConfirmLoginFragment _confirmLoginFragment;
     ClientFragment _clientFragment;
 
     /// [ 0 => login  , 1 => profile]
@@ -119,19 +122,25 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
     }
 
     private void preparationConfirmFragment(RegisterEmailOrPhoneClientModel dataRegister) {
-        ConfirmLoginFragment confirmLoginFragment = new ConfirmLoginFragment(dataRegister , new ConfirmLoginFragment.OnFinishConfirmLoginClient() {
+        _confirmLoginFragment = new ConfirmLoginFragment(dataRegister , new ConfirmLoginFragment.OnFinishConfirmLoginClient() {
             @Override
             public void onConfirmFinish() {
                 _publicCodeFragmentManager.deleteAllBackStackFragments();
                 startFragmentProfile();
                 _view.loginSuccessClient();
+                _confirmLoginFragment = null;
                 //_publicCodeFragmentManager.deleteAllFragments();
             }
         });
-        _publicCodeFragmentManager.commitFragment(confirmLoginFragment , Variables.BACK_STACK_CONFIRM_FRAGMENT);
+        _publicCodeFragmentManager.commitFragment(_confirmLoginFragment , Variables.BACK_STACK_CONFIRM_FRAGMENT);
     }
 
-
+    @Override
+    public void getOnActivityResultSmsReceiver(int requestCode, int resultCode, @Nullable Intent data) {
+        if (_confirmLoginFragment != null){
+            _confirmLoginFragment.getOnActivityResultSmsReceiver(requestCode, resultCode, data);
+        }
+    }
 
 
 
@@ -189,6 +198,7 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
             _publicCodeFragmentManager.deleteAllBackStackFragments();
         }
     }
+
 
 
 

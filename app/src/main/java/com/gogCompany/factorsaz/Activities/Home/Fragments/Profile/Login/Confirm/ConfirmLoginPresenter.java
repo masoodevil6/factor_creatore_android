@@ -2,32 +2,54 @@ package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Login.Confirm
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.os.Build;
+import android.util.Log;
 import android.view.View;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
+import com.gogCompany.factorsaz.BroadcastReceivers.SmsReceiver;
+import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
+import com.google.android.gms.auth.api.phone.SmsRetriever;
+import com.google.android.gms.auth.api.phone.SmsRetrieverClient;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 
+import java.util.Objects;
 import java.util.Timer;
 import java.util.TimerTask;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
+import Public.Helpers;
+import Public.Variables;
 import Retrofit.Models.Login.RegisterEmailOrPhoneClientModel;
 
 public class ConfirmLoginPresenter extends ConfirmLoginModel implements IConfirmLoginContract.ConfirmLoginPresenter {
 
-    Context _context;
+    SmsReceiver _smsReceiver;
+
     ButtonSubmitData _buttonSubmitData;
     ButtonSubmitData _buttonResendOtpCodeData;
-    RegisterEmailOrPhoneClientModel _dataRegister;
     PopUpWindowMassage _popUpWindowMassage;
+    IntentBetweenActivity _intentBetweenActivity;
     Timer _timer;
+
+    Context _context;
+    Activity _activity;
+    RegisterEmailOrPhoneClientModel _dataRegister;
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
-    public ConfirmLoginPresenter(Context context, View _layoutBtnSubmit, View _layoutBtnResendOtp , RegisterEmailOrPhoneClientModel dataRegister){
+    public ConfirmLoginPresenter(Context context , Activity activity, View _layoutBtnSubmit, View _layoutBtnResendOtp , RegisterEmailOrPhoneClientModel dataRegister){
         super(context);
         _context = context;
+        _activity = activity;
         _dataRegister = dataRegister;
         _popUpWindowMassage = new PopUpWindowMassage(_context);
 
@@ -50,7 +72,7 @@ public class ConfirmLoginPresenter extends ConfirmLoginModel implements IConfirm
                         resendOtpCodeToClient();
                     }
                 });
-
+        _intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
     }
 
 
@@ -60,6 +82,11 @@ public class ConfirmLoginPresenter extends ConfirmLoginModel implements IConfirm
         _view = view;
         readyInfoTitleOtpView();
         readyTimerView();
+
+        if (_dataRegister.getOtpSend() != null && !_dataRegister.getOtpSend().equals("")){
+            onStartBroadcastRetrieverSms();
+            startServiceSmsReceiver();
+        }
     }
 
     private void readyInfoTitleOtpView() {
@@ -136,6 +163,8 @@ public class ConfirmLoginPresenter extends ConfirmLoginModel implements IConfirm
     }
 
 
+
+
     @Override
     public void submitOtpCodeClient(String otpCode) {
         _buttonSubmitData.showProgress();
@@ -156,6 +185,8 @@ public class ConfirmLoginPresenter extends ConfirmLoginModel implements IConfirm
     }
 
 
+
+
     private void resendOtpCodeToClient() {
         _buttonResendOtpCodeData.showProgress();
         setOnReSendOtpCodeClient(_dataRegister.getToken(),
@@ -165,6 +196,7 @@ public class ConfirmLoginPresenter extends ConfirmLoginModel implements IConfirm
                         _dataRegister = dataRegister;
                         readyTimerView();
                         _view.onFinishResendOtpConfirm();
+                        startServiceSmsReceiver();
                     }
 
                     @Override
@@ -180,6 +212,53 @@ public class ConfirmLoginPresenter extends ConfirmLoginModel implements IConfirm
     public void onDetach() {
         _timer.cancel();
         _view= null;
+        _activity.unregisterReceiver(_smsReceiver);
+    }
+
+    private void startServiceSmsReceiver() {
+        SmsRetrieverClient client = SmsRetriever.getClient(Objects.requireNonNull(_context));
+        client.startSmsUserConsent(_dataRegister.getOtpSend())
+                .addOnSuccessListener(new OnSuccessListener<Void>() {
+                    @Override
+                    public void onSuccess(Void aVoid) {
+                        Log.d("log", "onSuccess: startServiceSmsReceiver ");
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        Log.d("log", "onFailure: startServiceSmsReceiver ");
+                    }
+                });
+    }
+
+
+    private void onStartBroadcastRetrieverSms(){
+        _smsReceiver = new SmsReceiver();
+        _smsReceiver._smsBroadcastListener = new SmsReceiver.SmsBroadcastListener() {
+            @Override
+            public void onSuccess(Intent intent) {
+                _intentBetweenActivity.startActivityForResultSmsReceiver(intent , _activity);
+            }
+
+            @Override
+            public void error() {
+                Log.d("log", "error: onStartBroadcastRetrieverSms");
+            }
+        };
+
+        IntentFilter intentFilter = new IntentFilter(SmsRetriever.SMS_RETRIEVED_ACTION);
+        _activity.registerReceiver(_smsReceiver , intentFilter);
+    }
+
+
+    @Override
+    public void getOnActivityResultSmsReceiver(int requestCode, int resultCode, @Nullable Intent data){
+        if (requestCode == Variables.ResultSmsBroadcastReceiver && resultCode == _activity.RESULT_OK && data != null){
+            String msg = data.getStringExtra(SmsRetriever.EXTRA_SMS_MESSAGE);
+            String otp = Helpers.getOtpCodeFromMessage(msg , 6);
+            _view.setOtpSmsToEditText(otp);
+        }
     }
 
 

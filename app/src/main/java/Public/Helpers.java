@@ -36,6 +36,8 @@ import java.nio.channels.FileChannel;
 import java.text.NumberFormat;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Helpers {
 
@@ -80,6 +82,20 @@ public class Helpers {
         NetworkInfo activeNetworkInfo = connectivityManager.getActiveNetworkInfo();
         return activeNetworkInfo != null && activeNetworkInfo.isConnected();
     }
+
+
+
+
+    public static String getOtpCodeFromMessage(String msg , int numDigit){
+        Pattern pattern = Pattern.compile("(|^)\\d{"+numDigit+"}");
+        Matcher matcher = pattern.matcher(msg);
+        if (matcher.find()){
+            return matcher.group(0);
+        }
+        return null;
+    }
+
+
 
 
 

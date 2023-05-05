@@ -436,6 +436,13 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
         }
     }
 
+    @Override
+    public void getResultSmsReceiverAuth(int requestCode, int resultCode, @Nullable Intent data) {
+        if ((requestCode == Variables.ResultSmsBroadcastReceiver)){
+            _profileFragment.getOnActivityResultSmsReceiver(requestCode , resultCode , data);
+        }
+    }
+
 
     @Override
     public void onDetach() {
