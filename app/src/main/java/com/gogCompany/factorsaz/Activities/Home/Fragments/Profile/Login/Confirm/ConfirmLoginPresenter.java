@@ -212,7 +212,9 @@ public class ConfirmLoginPresenter extends ConfirmLoginModel implements IConfirm
     public void onDetach() {
         _timer.cancel();
         _view= null;
-        _activity.unregisterReceiver(_smsReceiver);
+        if (_smsReceiver != null){
+            _activity.unregisterReceiver(_smsReceiver);
+        }
     }
 
     private void startServiceSmsReceiver() {
