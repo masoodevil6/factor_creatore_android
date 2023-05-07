@@ -14,6 +14,7 @@ public interface IRegisterLoginContract {
 
     interface RegisterLoginPresenter extends BasePresenter<IRegisterLoginContract.RegisterLoginView> {
         void submitEmailOrPhoneClient(String emailOrPhone);
+        void gotoRulesActivity();
     }
 
 }

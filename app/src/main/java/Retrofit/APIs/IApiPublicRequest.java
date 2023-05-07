@@ -6,6 +6,7 @@ import Retrofit.Models.AboutUs.AboutUsModel;
 import Retrofit.Models.CategoryAndForm.Forms.FormModel;
 import Retrofit.Models.Comments.CommentModel;
 import Retrofit.Models.ListResultRequestModel;
+import Retrofit.Models.Rules.RuleModel;
 import Retrofit.Models.Subscribes.SubscribesModel;
 import retrofit2.Call;
 import retrofit2.http.Field;
@@ -19,6 +20,9 @@ public interface IApiPublicRequest {
 
     @GET("about-us")
     Call<AboutUsModel> AboutUsInfo();
+
+    @GET("get-rules/android")
+    Call<List<RuleModel>> ListRules();
 
     @FormUrlEncoded
     @POST("subscribe/{subscribeSlug}")

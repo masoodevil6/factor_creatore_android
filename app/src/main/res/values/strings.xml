@@ -35,6 +35,7 @@
     <string name="btnCreateFactorClient"> فاکتور جدید </string>
     <string name="btnAboutUs">درباره ما </string>
     <string name="btnSite">سایت</string>
+    <string name="btnRules">قوانین و مقررات</string>
 
     <string name="titlePanelClient"> پنل </string>
     <string name="btnGoPanelClient"> پرفایل کاربری </string>
@@ -203,7 +204,7 @@
 
     <string name="textView_loginActivity_stateLogin">
         <span>با ورود یا ثبت نام ، تمامی </span>
-        <a href="http://192.168.1.5:8000/auth/login-register"> شرایط و قوانین </a>
+        <a href=""> شرایط و قوانین </a>
         <span> را می پذیرید. </span>
     </string>
 
@@ -483,6 +484,12 @@
     <string name="textView_addCommentActivity_titleTopSendMessage"> ارسال نظر جدید توسط: </string>
     <string name="textView_addCommentActivity_titleCommentBody"> متن نظر </string>
     <string name="button_addCommentActivity_btnSendComment"> ثبت نظر </string>
+
+
+    <!--==========================================================================================-->
+    <!-- rules activity -->
+    <!--==========================================================================================-->
+    <string name="textView_rulesActivity_titlePage"> قوانین و مقررات </string>
 
 
 </resources>

@@ -8,7 +8,6 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-
     <uses-permission android:name="com.google.android.gms.auth.api.phone.permission.SEND" />
 
     <application
@@ -20,7 +19,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FactorSaz"
         android:usesCleartextTraffic="true">
-
+        <activity android:name=".Activities.Rules.RulesActivity"></activity>
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -37,7 +36,6 @@
             android:enabled="true"
             android:exported="false"
             tools:ignore="Instantiatable" />
-
 
         <activity
             android:name=".Activities.Home.Fragments.Profile.Panels.Tickets.Add.AddTicketPanelActivity"
@@ -94,17 +92,20 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <activity android:name=".Activities.Payment.PaymentActivity"
+        <activity
+            android:name=".Activities.Payment.PaymentActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
+
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="app" android:host="open.com.gogcompany.factorsaz"/>
+
+                <data
+                    android:host="open.com.gogcompany.factorsaz"
+                    android:scheme="app" />
             </intent-filter>
         </activity>
-
     </application>
 
 </manifest>

@@ -276,6 +276,10 @@ public class HomeActivity extends AppCompatActivity
                 _homePresenter.goToSite();
                 break;
 
+            case R.id.menu_drawer_rules:
+                _homePresenter.goToRules();
+                break;
+
             case R.id.menu_drawer_goToAddUnit:
                 _homePresenter.goToListUnitsActivity();
                 break;

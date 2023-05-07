@@ -6,6 +6,7 @@ import android.view.View;
 
 import androidx.annotation.RequiresApi;
 
+import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
@@ -18,6 +19,7 @@ public class RegisterLoginPresenter extends RegisterLoginModel
     Context _context;
     ButtonSubmitData _buttonSubmitData;
     PopUpWindowMassage _popUpWindowMassage;
+    IntentBetweenActivity _intentBetweenActivity;
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public RegisterLoginPresenter(Context context , View _layoutBtnSubmit){
         super(context);
@@ -33,6 +35,7 @@ public class RegisterLoginPresenter extends RegisterLoginModel
                         _view.onClickSubmitData();
                     }
                 });
+        _intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
     }
 
     @Override
@@ -61,6 +64,10 @@ public class RegisterLoginPresenter extends RegisterLoginModel
                 });
     }
 
+    @Override
+    public void gotoRulesActivity() {
+        _intentBetweenActivity.goToRuleActivity();
+    }
 
 
     @Override

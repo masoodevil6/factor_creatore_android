@@ -18,6 +18,10 @@
         android:title="@string/btnSite"
         android:icon="@drawable/icon_web_black"/>
 
+    <item android:id="@+id/menu_drawer_rules"
+        android:title="@string/btnRules"
+        android:icon="@drawable/icon_web_black"/>
+
 
     <group
         android:checkableBehavior="single">

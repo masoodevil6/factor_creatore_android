@@ -27,7 +27,7 @@ public class RegisterLoginFragment extends Fragment implements IRegisterLoginCon
     View _layoutBtnSubmit;
     EditText _inputLogin;
     CardView _formErrorMsg;
-    TextView _ErrorMsg;
+    TextView _ErrorMsg , _textStateLogin;
 
     OnSendRegisterDataClient _onSendRegisterDataClient;
     public RegisterLoginFragment(String textErrorMsg , OnSendRegisterDataClient onSendRegisterDataClient) {
@@ -57,6 +57,8 @@ public class RegisterLoginFragment extends Fragment implements IRegisterLoginCon
         _layoutBtnSubmit = (View) _view.findViewById(R.id.layout_registerLoginFragment_layoutBtnSubmit);
         _inputLogin = (EditText) _view.findViewById(R.id.editText_registerLoginFragment_inputLogin);
 
+        _textStateLogin = (TextView) _view.findViewById(R.id.TextView_registerLoginFragment_textStateLogin);
+
         _formErrorMsg = (CardView) _view.findViewById(R.id.cardView_registerLoginFragment_formErrorMsg);
         _ErrorMsg = (TextView) _view.findViewById(R.id.textView_registerLoginFragment_ErrorMsg);
 
@@ -81,7 +83,12 @@ public class RegisterLoginFragment extends Fragment implements IRegisterLoginCon
     }
 
     private void actionPage() {
-
+        _textStateLogin.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                _registerLoginPresenter.gotoRulesActivity();
+            }
+        });
     }
 
 

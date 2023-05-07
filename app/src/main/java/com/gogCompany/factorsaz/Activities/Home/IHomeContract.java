@@ -40,6 +40,7 @@ public interface IHomeContract {
 
         void goToAboutUs();
         void goToSite();
+        void goToRules();
 
         void goToAddNewFactor();
 

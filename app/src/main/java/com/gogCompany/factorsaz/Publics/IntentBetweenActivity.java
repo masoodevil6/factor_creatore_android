@@ -23,6 +23,7 @@ import com.gogCompany.factorsaz.Activities.Home.HomeActivity;
 import com.gogCompany.factorsaz.Activities.InfoFactor.InfoFactorActivity;
 import com.gogCompany.factorsaz.Activities.Payment.PaymentActivity;
 import com.gogCompany.factorsaz.Activities.Product.ProductActivity;
+import com.gogCompany.factorsaz.Activities.Rules.RulesActivity;
 import com.gogCompany.factorsaz.Activities.Store.Info.InfoStoreActivity;
 import com.gogCompany.factorsaz.Activities.Store.List.ListStoreActivity;
 import com.gogCompany.factorsaz.Activities.Subscribe.InfoAndForms.InfoSubscribeActivity;
@@ -267,6 +268,13 @@ public class IntentBetweenActivity {
     public void goToAddTicketActivity(long ticketFolderId){
         Intent intent = new Intent(context , AddTicketPanelActivity.class);
         intent.putExtra("ticketFolderId" ,  ticketFolderId);
+        goToActivity(intent);
+    }
+
+
+
+    public void goToRuleActivity(){
+        Intent intent = new Intent(context , RulesActivity.class);
         goToActivity(intent);
     }
 

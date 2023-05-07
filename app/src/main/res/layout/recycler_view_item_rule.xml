@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_margin="@dimen/marginCenterStandard">
+
+    <ImageView
+        android:id="@+id/imageView_recyclerViewItemRule_imageRule"
+        android:layout_width="55dp"
+        android:layout_height="55dp"
+        android:layout_margin="@dimen/marginCenterStandard"
+        android:src="@drawable/icon_shield_gray"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentRight="true"/>
+
+    <TextView
+        android:id="@+id/textView_recyclerViewItemRule_titleRule"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_toLeftOf="@+id/imageView_recyclerViewItemRule_imageRule"
+        android:layout_above="@+id/textView_recyclerViewItemRule_descriptionRule"
+        android:layout_alignParentTop="true"
+        tools:text="عنوان قانون"
+        android:gravity="right|center_vertical"
+        android:padding="@dimen/marginCenterStandard"
+        style="@style/text_grey_large"
+        android:textStyle="bold"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        style="@style/line_separately"
+        android:layout_above="@+id/textView_recyclerViewItemRule_descriptionRule"/>
+
+    <TextView
+        android:id="@+id/textView_recyclerViewItemRule_descriptionRule"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/imageView_recyclerViewItemRule_imageRule"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentRight="true"
+        android:padding="@dimen/marginCenterStandard"
+        tools:text="متن قانون"
+        android:gravity="right"
+        style="@style/text_grey_medium"/>
+
+
+</RelativeLayout>
