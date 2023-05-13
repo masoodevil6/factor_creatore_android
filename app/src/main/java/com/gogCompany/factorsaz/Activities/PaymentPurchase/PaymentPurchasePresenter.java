@@ -7,6 +7,7 @@ import android.util.Log;
 import androidx.fragment.app.FragmentManager;
 
 import com.gogCompany.factorsaz.Activities.PaymentPurchase.Fragments.BasketPurchaseFragment.BasketPurchaseFragment;
+import com.gogCompany.factorsaz.Activities.PaymentPurchase.Fragments.PaymentPurchaseFragment.PaymentPurchaseFragment;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
 import com.gogCompany.factorsaz.R;
@@ -19,6 +20,7 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
     PublicCodeFragmentManager _publicCodeFragmentManager;
 
     BasketPurchaseFragment _basketPurchaseFragment;
+    PaymentPurchaseFragment _paymentPurchaseFragment;
 
     String _subscribeSlug;
     Context _context;
@@ -72,7 +74,15 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
 
 
     private void preparationPaymentPurchaseFragment(String subscribeSlug, String codeOff){
-
+        _paymentPurchaseFragment = new PaymentPurchaseFragment(subscribeSlug, codeOff, new PaymentPurchaseFragment.OnGetFunc() {
+            @Override
+            public void gotoLogin(String msg) {
+                _intentBetweenActivity.goToHomeActivityInLoginFragment(msg);
+            }
+        });
+        _publicCodeFragmentManager.commitFragment(_paymentPurchaseFragment , null , true);
+        _step = 2;
+        showTabSelected();
     }
 
 

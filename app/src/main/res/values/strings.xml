@@ -429,11 +429,12 @@
     <string name="editText_purchasePaymentActivity_basketPurchaseFragment_titleCodeOff"> کد تخفیف </string>
     <string name="button_purchasePaymentActivity_basketPurchaseFragment_btnCheckCodeOff">  جستجو </string>
     <string name="textView_purchasePaymentActivity_basketPurchaseFragment_errorEmptyInputCodeOff">  فیلد کد تخفیف خالی می باشد </string>
-
     <string name="textView_purchasePaymentActivity_basketPurchaseFragment_titleListFormsInSubscribe"> نمونه ی فرم ها </string>
-
     <string name="button_purchasePaymentActivity_basketPurchaseFragment_btnCancelPayment"> لغو </string>
     <string name="button_purchasePaymentActivity_basketPurchaseFragment_btnGoPayment"> پرداخت </string>
+
+
+    <string name="textView_purchasePaymentActivity_paymentPurchaseFragment_textLoadingPreparation"> در حال آماده سازی پرداخت </string>
 
 
     <!--==========================================================================================-->
@@ -509,6 +510,8 @@
     <!-- rules activity -->
     <!--==========================================================================================-->
     <string name="textView_rulesActivity_titlePage"> قوانین و مقررات </string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 
 
 </resources>
