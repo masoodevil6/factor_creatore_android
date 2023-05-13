@@ -419,6 +419,24 @@
 
 
     <!--==========================================================================================-->
+    <!-- purchase payment activity -->
+    <!--==========================================================================================-->
+    <string name="textView_purchasePaymentActivity_titlePage"> پرداخت سفارش </string>
+    <string name="textView_purchasePaymentActivity_titlePaymentStepOne"> سبد خرید  </string>
+    <string name="textView_purchasePaymentActivity_titlePaymentStepTwo">  پرداخت </string>
+    <string name="textView_purchasePaymentActivity_titlePaymentStepThree"> نتیجه </string>
+
+    <string name="editText_purchasePaymentActivity_basketPurchaseFragment_titleCodeOff"> کد تخفیف </string>
+    <string name="button_purchasePaymentActivity_basketPurchaseFragment_btnCheckCodeOff">  جستجو </string>
+    <string name="textView_purchasePaymentActivity_basketPurchaseFragment_errorEmptyInputCodeOff">  فیلد کد تخفیف خالی می باشد </string>
+
+    <string name="textView_purchasePaymentActivity_basketPurchaseFragment_titleListFormsInSubscribe"> نمونه ی فرم ها </string>
+
+    <string name="button_purchasePaymentActivity_basketPurchaseFragment_btnCancelPayment"> لغو </string>
+    <string name="button_purchasePaymentActivity_basketPurchaseFragment_btnGoPayment"> پرداخت </string>
+
+
+    <!--==========================================================================================-->
     <!-- order panelClient Home activity -->
     <!--==========================================================================================-->
 
@@ -457,6 +475,7 @@
     <string name="textView_infoSubscribeActivity_textActiveForm"> در حال حاضر، اشتراک فوق برای شما فعال می باشد </string>
 
     <string name="button_infoSubscribeActivity_textExistInBasket"> موجود در سبد خرید (مشاهده)</string>
+    <string name="button_infoSubscribeActivity_btnPaySubscribe"> خرید </string>
     <string name="button_infoSubscribeActivity_btnPaymentSubscribe"> افزودن به سبد خرید </string>
     <string name="button_infoSubscribeActivity_btnGoToNewFactor"> فاکتور جدید </string>
 

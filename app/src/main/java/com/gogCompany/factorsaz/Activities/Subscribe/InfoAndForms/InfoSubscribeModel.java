@@ -106,7 +106,7 @@ public class InfoSubscribeModel extends BaseModel {
 
 
 
-    protected void setAddToOrderBasket(String subscribeSlug , OnAddToOrderBasket onAddToOrderBasket){
+    /*protected void setAddToOrderBasket(String subscribeSlug , OnAddToOrderBasket onAddToOrderBasket){
 
         if (Helpers.isInternetConnection(_context)){
             _apiOrderRequest.addToBasket(getCookieBasket() , subscribeSlug).enqueue(new Callback<Long>() {
@@ -138,7 +138,7 @@ public class InfoSubscribeModel extends BaseModel {
                 onAddToOrderBasket.onError(Helpers.getPublicErrorNotExistInternet(_context));
             }
         }
-    }
+    }*/
 
 
     public interface OnGetSubscribe {
@@ -146,9 +146,9 @@ public class InfoSubscribeModel extends BaseModel {
         void onError(String errorMsg);
     }
 
-    public interface OnAddToOrderBasket {
+    /*public interface OnAddToOrderBasket {
         void onSuccess();
         void onError(String errorMsg);
-    }
+    }*/
 
 }

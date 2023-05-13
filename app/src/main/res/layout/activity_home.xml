@@ -48,7 +48,7 @@
                     android:layoutDirection="rtl"
                     android:orientation="horizontal">
 
-                    <LinearLayout
+                    <!--<LinearLayout
                         android:layout_width="50dp"
                         android:layout_height="match_parent"
                         android:background="@drawable/drawable_border_btn_add_factor"
@@ -74,7 +74,7 @@
 
                         </com.google.android.material.card.MaterialCardView>
 
-                    </LinearLayout>
+                    </LinearLayout>-->
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -175,7 +175,7 @@
                             android:layout_height="match_parent"
                             style="@style/line_vertical_table_white_separately"/>
 
-                        <LinearLayout
+                        <!--<LinearLayout
                             android:id="@+id/linearLayout_HomeActivity_itemTabBasket"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -204,7 +204,7 @@
                         <View
                             android:layout_width="2dp"
                             android:layout_height="match_parent"
-                            style="@style/line_vertical_table_white_separately"/>
+                            style="@style/line_vertical_table_white_separately"/>-->
 
                         <LinearLayout
                             android:id="@+id/linearLayout_HomeActivity_itemTabProfile"
@@ -257,11 +257,11 @@
 
         </RelativeLayout>
 
-        <!--<com.google.android.material.floatingactionbutton.FloatingActionButton
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/floatActionButton_homeActivity_btnAddFactor"
             android:layout_width="55dp"
             android:layout_height="55dp"
-            android:layout_gravity="bottom|right"
+            android:layout_gravity="bottom|center_horizontal"
             app:backgroundTint="@color/white"
             app:tint="@android:color/black"
             app:borderWidth="2dp"
@@ -269,8 +269,8 @@
             android:src="@drawable/icon_add_white"
             app:maxImageSize="30dp"
             app:fabCustomSize="55dp"
-            android:layout_marginBottom="@dimen/marginCenterStandard"
-            android:layout_marginRight="@dimen/marginCenterStandard"/>-->
+            android:layout_marginBottom="@dimen/marginForm"
+            android:layout_marginRight="@dimen/marginCenterStandard"/>
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 

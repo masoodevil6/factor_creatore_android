@@ -51,7 +51,7 @@ public interface IHomeContract {
         boolean goToOnlineFactorsFragment();
         boolean goToOfflineFactorsFragment();
         boolean goToImageFactorsFragment();
-        boolean goToBasketFragment();
+        //boolean goToBasketFragment();
         boolean goToProfileFragment();
 
         void resetClientPanelsToMainPanel();

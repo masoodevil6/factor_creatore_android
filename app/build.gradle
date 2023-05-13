@@ -48,6 +48,9 @@ ext {
 
     playServiceAuth = '19.2.0'
     playServiceAuthApiPhone = '17.5.1'
+
+    poolakey = "2.0.0"
+    jjwt = "0.11.1"
 }
 
 dependencies {
@@ -88,5 +91,7 @@ dependencies {
     androidTestImplementation 'androidx.test.ext:junit:1.1.1'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.2.0'
 
+    implementation "com.github.cafebazaar.Poolakey:poolakey:$poolakey"
+    implementation "io.jsonwebtoken:jjwt-api:$jjwt"
 
 }

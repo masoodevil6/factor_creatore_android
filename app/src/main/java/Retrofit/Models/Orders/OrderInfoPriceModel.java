@@ -2,19 +2,19 @@ package Retrofit.Models.Orders;
 
 public class OrderInfoPriceModel {
 
-    private int realPrice;
+    private long realPrice;
     private String realPriceText;
-    private int offPrice;
+    private long offPrice;
     private String offPriceText;
-    private int totalPrice;
+    private long totalPrice;
     private String totalPriceText;
     private boolean isEmptyBasket;
 
-    public int getRealPrice() {
+    public long getRealPrice() {
         return realPrice;
     }
 
-    public void setRealPrice(int realPrice) {
+    public void setRealPrice(long realPrice) {
         this.realPrice = realPrice;
     }
 
@@ -26,11 +26,11 @@ public class OrderInfoPriceModel {
         this.realPriceText = realPriceText;
     }
 
-    public int getOffPrice() {
+    public long getOffPrice() {
         return offPrice;
     }
 
-    public void setOffPrice(int offPrice) {
+    public void setOffPrice(long offPrice) {
         this.offPrice = offPrice;
     }
 
@@ -42,11 +42,11 @@ public class OrderInfoPriceModel {
         this.offPriceText = offPriceText;
     }
 
-    public int getTotalPrice() {
+    public long getTotalPrice() {
         return totalPrice;
     }
 
-    public void setTotalPrice(int totalPrice) {
+    public void setTotalPrice(long totalPrice) {
         this.totalPrice = totalPrice;
     }
 

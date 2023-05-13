@@ -19,7 +19,8 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FactorSaz"
         android:usesCleartextTraffic="true">
-        <activity android:name=".Activities.Rules.RulesActivity"></activity>
+        <activity android:name=".Activities.PaymentPurchase.PaymentPurchaseActivity"></activity>
+        <activity android:name=".Activities.Rules.RulesActivity" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

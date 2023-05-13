@@ -50,11 +50,12 @@ public class HomeActivity extends AppCompatActivity
     private NavigationView _navigationView;
     Menu _menuMain , _menuNav;
     ViewPager2 _viewPager;
-    LinearLayout _itemTabOnlineFactor, _itemTabOfflineFactor, _itemTabImageFactor , _itemTabBasket , _itemTabProfile;
-    ImageView _imageTabOnlineFactor, _imageTabOfflineFactor , _imageTabImageFactor , _imageTabBasket , _imageTabOProfile;
-    TextView _textTabOnlineFactor, _textTabOfflineFactor , _textTabOImageFactor , _textTabBasket , _textTabProfile;
+    LinearLayout _itemTabOnlineFactor, _itemTabOfflineFactor, _itemTabImageFactor /*, _itemTabBasket*/ , _itemTabProfile;
+    ImageView _imageTabOnlineFactor, _imageTabOfflineFactor , _imageTabImageFactor /*, _imageTabBasket*/ , _imageTabOProfile;
+    TextView _textTabOnlineFactor, _textTabOfflineFactor , _textTabOImageFactor /*, _textTabBasket*/ , _textTabProfile;
 
-    CardView _btnAddFactor;
+    //CardView _btnAddFactor;
+    FloatingActionButton _btnAddFactor;
     PopupWindow _mypopupWindow;
 
     String _tabDefault= Variables.tabOneOfflineFragment;
@@ -116,15 +117,16 @@ public class HomeActivity extends AppCompatActivity
         _imageTabImageFactor = (ImageView) findViewById(R.id.imageView_HomeActivity_itemTabOImageFactor);
         _textTabOImageFactor = (TextView) findViewById(R.id.textView_HomeActivity_itemTabImageFactor);
 
-        _itemTabBasket = (LinearLayout) findViewById(R.id.linearLayout_HomeActivity_itemTabBasket);
+        /*_itemTabBasket = (LinearLayout) findViewById(R.id.linearLayout_HomeActivity_itemTabBasket);
         _imageTabBasket = (ImageView) findViewById(R.id.imageView_HomeActivity_itemTabBasket);
-        _textTabBasket = (TextView) findViewById(R.id.textView_HomeActivity_itemTabBasket);
+        _textTabBasket = (TextView) findViewById(R.id.textView_HomeActivity_itemTabBasket);*/
 
         _itemTabProfile = (LinearLayout) findViewById(R.id.linearLayout_HomeActivity_itemTabProfile);
         _imageTabOProfile = (ImageView) findViewById(R.id.imageView_HomeActivity_itemTabOProfile);
         _textTabProfile = (TextView) findViewById(R.id.textView_HomeActivity_itemTabProfile);
 
-        _btnAddFactor = (CardView) findViewById(R.id.cardView_homeActivity_btnAddFactor);
+        //_btnAddFactor = (CardView) findViewById(R.id.cardView_homeActivity_btnAddFactor);
+        _btnAddFactor = (FloatingActionButton) findViewById(R.id.floatActionButton_homeActivity_btnAddFactor);
 
     }
 
@@ -135,7 +137,7 @@ public class HomeActivity extends AppCompatActivity
         _itemTabOnlineFactor.setOnClickListener(this);
         _itemTabOfflineFactor.setOnClickListener(this);
         _itemTabImageFactor.setOnClickListener(this);
-        _itemTabBasket.setOnClickListener(this);
+        //_itemTabBasket.setOnClickListener(this);
         _itemTabProfile.setOnClickListener(this);
 
         _btnAddFactor.setOnClickListener(this);
@@ -332,14 +334,17 @@ public class HomeActivity extends AppCompatActivity
             case R.id.linearLayout_HomeActivity_itemTabImageFactor:
                 selectedTab(Variables.tabThreeImageFragment);
                 break;
-            case R.id.linearLayout_HomeActivity_itemTabBasket:
+            /*case R.id.linearLayout_HomeActivity_itemTabBasket:
                 selectedTab(Variables.tabFourBasketFragment);
-                break;
+                break;*/
             case R.id.linearLayout_HomeActivity_itemTabProfile:
                 selectedTab(Variables.tabFiveProfileFragment);
                 break;
 
-            case R.id.cardView_homeActivity_btnAddFactor:
+            /*case R.id.cardView_homeActivity_btnAddFactor:
+                _homePresenter.goToAddNewFactor();
+                break;*/
+            case R.id.floatActionButton_homeActivity_btnAddFactor:
                 _homePresenter.goToAddNewFactor();
                 break;
 
@@ -430,9 +435,9 @@ public class HomeActivity extends AppCompatActivity
         else if (_homePresenter.goToImageFactorsFragment()){
             selectedTab(Variables.tabThreeImageFragment);
         }
-        else if (_homePresenter.goToBasketFragment()){
+        /*else if (_homePresenter.goToBasketFragment()){
             selectedTab(Variables.tabFourBasketFragment);
-        }
+        }*/
         else if (_homePresenter.goToProfileFragment()){
             selectedTab(Variables.tabFiveProfileFragment);
         }
@@ -462,13 +467,13 @@ public class HomeActivity extends AppCompatActivity
         _imageTabOnlineFactor.setColorFilter(ColorItemNotSelected);
         _imageTabOfflineFactor.setColorFilter(ColorItemNotSelected);
         _imageTabImageFactor.setColorFilter(ColorItemNotSelected);
-        _imageTabBasket.setColorFilter(ColorItemNotSelected);
+        //_imageTabBasket.setColorFilter(ColorItemNotSelected);
         _imageTabOProfile.setColorFilter(ColorItemNotSelected);
 
         _textTabOfflineFactor.setTextColor(ColorItemNotSelected);
         _textTabOnlineFactor.setTextColor(ColorItemNotSelected);
         _textTabOImageFactor.setTextColor(ColorItemNotSelected);
-        _textTabBasket.setTextColor(ColorItemNotSelected);
+        //_textTabBasket.setTextColor(ColorItemNotSelected);
         _textTabProfile.setTextColor(ColorItemNotSelected);
 
 
@@ -486,10 +491,10 @@ public class HomeActivity extends AppCompatActivity
                 _textTabOImageFactor.setTextColor(ColorItemSelected);
                 _imageTabImageFactor.setColorFilter(ColorItemSelected);
                 break;
-            case Variables.tabFourBasketFragment:
+            /*case Variables.tabFourBasketFragment:
                 _textTabBasket.setTextColor(ColorItemSelected);
                 _imageTabBasket.setColorFilter(ColorItemSelected);
-                break;
+                break;*/
             case Variables.tabFiveProfileFragment:
                 _textTabProfile.setTextColor(ColorItemSelected);
                 _imageTabOProfile.setColorFilter(ColorItemSelected);

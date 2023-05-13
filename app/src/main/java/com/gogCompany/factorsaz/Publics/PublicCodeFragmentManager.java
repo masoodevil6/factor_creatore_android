@@ -29,7 +29,7 @@ public class PublicCodeFragmentManager {
 
     protected void goCommitFragment(Fragment fragment , String titleBackStack , boolean replace){
         FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
-        if (!titleBackStack.equals("")){
+        if (titleBackStack != null && !titleBackStack.equals("")){
             fragmentTransaction.addToBackStack(titleBackStack);
         }
 

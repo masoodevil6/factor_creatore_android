@@ -42,6 +42,7 @@ public class ApiClient {
 
                             newRequest.addHeader("inputLogin" , email);
                             newRequest.addHeader("Authorization" ,"Bearer " +  token);
+                            newRequest.addHeader("Accept" ,"application/json");
 
                             newRequest.method(oldRequest.method(),oldRequest.body());
 

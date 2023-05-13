@@ -22,6 +22,7 @@ import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Tickets
 import com.gogCompany.factorsaz.Activities.Home.HomeActivity;
 import com.gogCompany.factorsaz.Activities.InfoFactor.InfoFactorActivity;
 import com.gogCompany.factorsaz.Activities.Payment.PaymentActivity;
+import com.gogCompany.factorsaz.Activities.PaymentPurchase.PaymentPurchaseActivity;
 import com.gogCompany.factorsaz.Activities.Product.ProductActivity;
 import com.gogCompany.factorsaz.Activities.Rules.RulesActivity;
 import com.gogCompany.factorsaz.Activities.Store.Info.InfoStoreActivity;
@@ -233,6 +234,16 @@ public class IntentBetweenActivity {
     }
     public void goToListFormsActivity(){
         Intent intent = new Intent(context , InfoSubscribeActivity.class);
+        goToActivity(intent);
+    }
+
+
+
+
+
+    public void goToPaymentPurchaseActivity(String subscribeSlug){
+        Intent intent = new Intent(context , PaymentPurchaseActivity.class);
+        intent.putExtra("subscribeSlug" ,  subscribeSlug);
         goToActivity(intent);
     }
 

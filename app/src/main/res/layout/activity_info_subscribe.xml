@@ -46,6 +46,20 @@
             android:layout_margin="@dimen/marginCenterStandard">
 
             <Button
+                android:id="@+id/linearLayout_infoSubscribeActivity_btnPaySubscribe"
+                android:layout_alignParentTop="true"
+                android:layout_alignParentLeft="true"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                android:backgroundTint="@color/lightBlue_600"
+                android:drawableLeft="@drawable/icon_basket_white"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/marginCenterStandard"
+                android:text="@string/button_infoSubscribeActivity_btnPaySubscribe"
+                android:textColor="@color/white" />
+
+            <!--<Button
                 android:id="@+id/linearLayout_infoSubscribeActivity_btnAddToBasket"
                 android:layout_alignParentTop="true"
                 android:layout_alignParentLeft="true"
@@ -58,9 +72,9 @@
                 android:gravity="center"
                 android:layout_marginTop="@dimen/marginCenterStandard"
                 android:text="@string/button_infoSubscribeActivity_btnPaymentSubscribe"
-                android:textColor="@color/white" />
+                android:textColor="@color/white" />-->
 
-            <Button
+            <!--<Button
                 android:id="@+id/button_infoSubscribeActivity_btnGotoBasket"
                 android:layout_alignParentTop="true"
                 android:layout_alignParentLeft="true"
@@ -73,7 +87,7 @@
                 android:gravity="center"
                 android:layout_marginTop="@dimen/marginCenterStandard"
                 android:text="@string/button_infoSubscribeActivity_textExistInBasket"
-                android:textColor="@color/white" />
+                android:textColor="@color/white" />-->
 
         </RelativeLayout>
 

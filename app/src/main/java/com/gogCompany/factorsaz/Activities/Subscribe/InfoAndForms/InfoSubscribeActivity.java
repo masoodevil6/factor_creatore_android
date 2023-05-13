@@ -37,7 +37,7 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
     WebView _describeSubscribe;
     LinearLayout _formRealPriceSubscribe  , _formBtn;
     RelativeLayout _layoutButtonPayment;
-    Button _btnAddToBasket , _btnGotoBasket;
+    Button /*_btnAddToBasket , _btnGotoBasket ,*/ _btnPaySubscribe;
     RecyclerView _listForms;
     View _checkNet;
 
@@ -83,8 +83,9 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
         _layoutButtonPayment = (RelativeLayout) findViewById(R.id.relativeLayout_infoSubscribeActivity_layoutButtonPayment);
         _layoutActiveSubscribe = (CardView) findViewById(R.id.cardView_infoSubscribeActivity_layoutActiveSubscribe);
 
-        _btnAddToBasket = (Button) findViewById(R.id.linearLayout_infoSubscribeActivity_btnAddToBasket);
-        _btnGotoBasket = (Button) findViewById(R.id.button_infoSubscribeActivity_btnGotoBasket);
+        _btnPaySubscribe = (Button) findViewById(R.id.linearLayout_infoSubscribeActivity_btnPaySubscribe);
+        //_btnAddToBasket = (Button) findViewById(R.id.linearLayout_infoSubscribeActivity_btnAddToBasket);
+        //_btnGotoBasket = (Button) findViewById(R.id.button_infoSubscribeActivity_btnGotoBasket);
 
         _listForms = (RecyclerView) findViewById(R.id.recyclerView_infoSubscribeActivity_listForms);
         _checkNet = (View) findViewById(R.id.layout_infoSubscribeActivity_checkNet);
@@ -97,8 +98,9 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
     }
 
     private void actionPage() {
-        _btnAddToBasket.setOnClickListener(this);
-        _btnGotoBasket.setOnClickListener(this);
+        _btnPaySubscribe.setOnClickListener(this);
+        //_btnAddToBasket.setOnClickListener(this);
+        //_btnGotoBasket.setOnClickListener(this);
     }
 
     @Override
@@ -144,20 +146,20 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
         _layoutProgressSubscribe.setVisibility(View.GONE);
     }
 
-    @Override
+    /*@Override
     public void showBtnAddToBasket() {
         _btnAddToBasket.setVisibility(View.VISIBLE);
         _btnGotoBasket.setVisibility(View.GONE);
-    }
+    }*/
 
-    @Override
+    /*@Override
     public void showBtnGoToBasket() {
         _btnAddToBasket.setVisibility(View.GONE);
         _btnGotoBasket.setVisibility(View.VISIBLE);
-    }
+    }*/
 
     @Override
-    public void onGetDataSubscribe(String subscribeTitle, String subscribeDescription, String subscribeDuration, long offPrice, String realPriceText, String totalPriceText, boolean isActive , boolean existInBasket) {
+    public void onGetDataSubscribe(String subscribeTitle, String subscribeDescription, String subscribeDuration, long offPrice, String realPriceText, String totalPriceText, boolean isActive /*, boolean existInBasket*/) {
         _titleSubscribe.setText(subscribeTitle);
         _describeSubscribe.loadDataWithBaseURL(null, subscribeDescription , "text/html", "utf-8", null);
 
@@ -180,12 +182,12 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
             _layoutButtonPayment.setVisibility(View.VISIBLE);
             _layoutActiveSubscribe.setVisibility(View.GONE);
 
-            if (!existInBasket){
+            /*if (!existInBasket){
                 showBtnAddToBasket();
             }
             else {
                 showBtnGoToBasket();
-            }
+            }*/
         }
     }
 
@@ -195,12 +197,15 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
     public void onClick(View v) {
         int itemId = v.getId();
         switch (itemId){
-            case R.id.linearLayout_infoSubscribeActivity_btnAddToBasket:
+            case R.id.linearLayout_infoSubscribeActivity_btnPaySubscribe:
+                _infoSubscribePresenter.goToPaymentPurchase();
+                break;
+            /*case R.id.linearLayout_infoSubscribeActivity_btnAddToBasket:
                 _infoSubscribePresenter.addToBasket();
-                break;
-            case R.id.button_infoSubscribeActivity_btnGotoBasket:
+                break;*/
+            /*case R.id.button_infoSubscribeActivity_btnGotoBasket:
                 _infoSubscribePresenter.goToBaskets();
-                break;
+                break;*/
         }
     }
 

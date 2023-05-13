@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="150dp"
+    android:layout_height="125dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardView_recyclerViewItemFormSelected_itemFormSelected"
+    android:layout_marginHorizontal="@dimen/marginCenterStandard"
+    android:layout_marginVertical="@dimen/marginCenterStandard"
+    android:foreground="?android:selectableItemBackground"
+    android:clickable="true"
+    app:strokeColor="@color/black"
+    app:strokeWidth="2dp">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <TextView
+            android:id="@+id/textView_recyclerViewItemFormSelectedInSubscribe_titleForm"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentRight="true"
+            android:layout_alignParentLeft="true"
+            style="@style/text_white_medium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/PrimaryColor"
+            android:gravity="center_horizontal"
+            tools:text="نام فرم"
+            android:textAlignment="center" />
+
+        <ImageView
+            android:id="@+id/imageView_recyclerViewItemFormSelectedInSubscribe_imgForm"
+            android:layout_below="@+id/textView_recyclerViewItemFormSelectedInSubscribe_titleForm"
+            android:layout_alignParentRight="true"
+            android:layout_alignParentLeft="true"
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:src="@drawable/icon_not_exist_image_gray"/>
+
+        <View
+            android:id="@+id/view_recyclerViewItemFormSelectedInSubscribe"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/imageView_recyclerViewItemFormSelectedInSubscribe_imgForm"/>
+
+        <include
+            layout="@layout/custom_layout_button_zoom"
+            android:id="@+id/layout_recyclerViewItemFormSelectedInSubscribe_btnZoomImage"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_above="@+id/view_recyclerViewItemFormSelectedInSubscribe"
+            android:layout_alignParentLeft="true"
+            android:layout_margin="@dimen/marginCenterStandard"/>
+
+    </RelativeLayout>
+
+
+
+</com.google.android.material.card.MaterialCardView>

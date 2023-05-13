@@ -1,0 +1,101 @@
+package com.gogCompany.factorsaz.Activities.PaymentPurchase;
+
+import android.app.Activity;
+import android.content.Context;
+import android.util.Log;
+
+import androidx.fragment.app.FragmentManager;
+
+import com.gogCompany.factorsaz.Activities.PaymentPurchase.Fragments.BasketPurchaseFragment.BasketPurchaseFragment;
+import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
+import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
+import com.gogCompany.factorsaz.R;
+
+public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IPaymentPurchaseContract.PaymentPurchaseContractPresenter {
+
+    IntentBetweenActivity _intentBetweenActivity;
+
+    int _step = 0;
+    PublicCodeFragmentManager _publicCodeFragmentManager;
+
+    BasketPurchaseFragment _basketPurchaseFragment;
+
+    String _subscribeSlug;
+    Context _context;
+    Activity _activity;
+    FragmentManager _fragmentManager;
+    public PaymentPurchasePresenter(String subscribeSlug , Context context , Activity activity , FragmentManager fragmentManager) {
+        super(context);
+        this._subscribeSlug = subscribeSlug;
+        this._context = context;
+        this._activity = activity;
+        this._fragmentManager = fragmentManager;
+
+
+        _intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
+        _publicCodeFragmentManager = new PublicCodeFragmentManager(fragmentManager , R.id.frameLayout_purchasePaymentActivity_formFragments);
+    }
+
+    @Override
+    public void onAttach(IPaymentPurchaseContract.PaymentPurchaseContractView view) {
+        this._view = view;
+
+        preparationBasketPurchaseFragment();
+    }
+
+    private void preparationBasketPurchaseFragment() {
+        _basketPurchaseFragment = new BasketPurchaseFragment(_subscribeSlug, new BasketPurchaseFragment.OnGetFunc() {
+            @Override
+            public void goToBack() {
+                _view.goToBack();
+            }
+
+            @Override
+            public void gotoLogin(String msg) {
+                _intentBetweenActivity.goToHomeActivityInLoginFragment(msg);
+            }
+
+            @Override
+            public void goToSubscribeActivityWithErrorReasonSubscribeActive() {
+                _intentBetweenActivity.goToInfoSubscribeActivity(_subscribeSlug);
+            }
+
+            @Override
+            public void goToPayment(String subscribeSlug, String codeOff) {
+                preparationPaymentPurchaseFragment(subscribeSlug , codeOff);
+            }
+        });
+        _publicCodeFragmentManager.commitFragment(_basketPurchaseFragment , null , true);
+        _step = 1;
+        showTabSelected();
+    }
+
+
+    private void preparationPaymentPurchaseFragment(String subscribeSlug, String codeOff){
+
+    }
+
+
+
+    public void showTabSelected() {
+        int white = _context.getResources().getColor(R.color.white);
+        int grey = _context.getResources().getColor(R.color.black);
+        int blue = _context.getResources().getColor(R.color.lightBlue_500);
+
+        _view.getDataStepFragment(_step , white , grey , blue);
+    }
+
+
+    @Override
+    public void goToHome() {
+        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+    }
+
+
+    @Override
+    public void onDetach() {
+        this._view = null;
+    }
+
+
+}

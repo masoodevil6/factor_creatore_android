@@ -30,7 +30,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     OfflineFactorsFragment _offlineFactorsFragment;
     OnlineFactorsFragment _onlineFactorsFragment;
     ImageFactorFragment _imageFactorFragment;
-    BasketFragment _basketFragment;
+    //BasketFragment _basketFragment;
     ProfileFragment _profileFragment;
 
     int tabNumSelected=0;
@@ -189,12 +189,12 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
         _imageFactorFragment = new ImageFactorFragment();
 
-        _basketFragment = new BasketFragment(new BasketFragment.OnGetFunc() {
+        /*_basketFragment = new BasketFragment(new BasketFragment.OnGetFunc() {
             @Override
             public void gotoLogin(String msg) {
                 goToLoginFragmentWithError(msg);
             }
-        });
+        });*/
 
         _profileFragment = new ProfileFragment(_orderResNum , _textErrorMsg, new ProfileFragment.OnGetFunc() {
             @Override
@@ -235,7 +235,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
         _homeViewPagerAdapter.addFragmentInList(_offlineFactorsFragment);
         _homeViewPagerAdapter.addFragmentInList(_onlineFactorsFragment);
         _homeViewPagerAdapter.addFragmentInList(_imageFactorFragment);
-        _homeViewPagerAdapter.addFragmentInList(_basketFragment);
+        //_homeViewPagerAdapter.addFragmentInList(_basketFragment);
         _homeViewPagerAdapter.addFragmentInList(_profileFragment);
         ///view
         _view.setupTabLayoutAndPagerAdapter(_homeViewPagerAdapter);
@@ -272,7 +272,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
         return false;
     }
 
-    @Override
+    /*@Override
     public boolean goToBasketFragment() {
         String tabBasket = Variables.tabFourBasketFragment;
         if (_tabDefault.equals(tabBasket)){
@@ -280,7 +280,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
             return true;
         }
         return false;
-    }
+    }*/
 
     @Override
     public boolean goToProfileFragment() {
@@ -371,9 +371,9 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
             case Variables.tabThreeImageFragment:
                 tabNum = 2;
                 break;
-            case Variables.tabFourBasketFragment:
+            /*case Variables.tabFourBasketFragment:
                 tabNum = 3;
-                break;
+                break;*/
             case Variables.tabFiveProfileFragment:
                 tabNum = 4;
                 break;

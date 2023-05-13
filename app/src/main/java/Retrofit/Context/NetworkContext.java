@@ -2,6 +2,7 @@ package Retrofit.Context;
 
 import android.content.Context;
 
+import Retrofit.APIs.IApiCafeBazaarPaymentRequest;
 import Retrofit.APIs.IApiClientMessageRequest;
 import Retrofit.APIs.IApiClientOrderRequest;
 import Retrofit.APIs.IApiClientRequest;
@@ -30,6 +31,7 @@ public class NetworkContext {
     private static IApiSubscribeRequest _apiSubscribeRequest;
     private static IApiCommentRequest _apiCommentRequest;
     private static IApiTicketRequest _apiTicketRequest;
+    private static IApiCafeBazaarPaymentRequest _apiCafeBazaarPaymentRequest;
 
 
     public static IApiClientMessageRequest ApiClientMessageRequest(Context context){
@@ -55,7 +57,6 @@ public class NetworkContext {
         }
         return _apiOrderRequest;
     }
-
 
     public static IApiFactorRequest ApiFactorRequest(Context context){
         if (_apiFactorRequest == null)
@@ -121,6 +122,13 @@ public class NetworkContext {
         return _apiTicketRequest;
     }
 
+    public static IApiCafeBazaarPaymentRequest ApiCafeBazaarPaymentRequest(Context context){
+        if (_apiCafeBazaarPaymentRequest == null)
+        {
+            _apiCafeBazaarPaymentRequest = getRetrofit(context).create(IApiCafeBazaarPaymentRequest.class);
+        }
+        return _apiCafeBazaarPaymentRequest;
+    }
 
     //// ---------------------------------------------------
     private static Retrofit getRetrofit(Context context){
