@@ -5,22 +5,22 @@ import com.google.gson.annotations.SerializedName;
 public class ResultSaveBasketCafeBazaarModel {
 
     @SerializedName("jwt_string")
-    private String jwt;
+    private String jwt = "";
 
     @SerializedName("res_num")
-    private String res;
+    private String res = "";
 
     @SerializedName("sku")
-    private String sku;
+    private String sku = "";
 
     @SerializedName("status")
     private boolean status;
 
     @SerializedName("message")
-    private boolean message;
+    private String message;
 
     @SerializedName("rsa")
-    private boolean rsa;
+    private String rsa = "";
 
 
     public String getJwt() {
@@ -55,19 +55,19 @@ public class ResultSaveBasketCafeBazaarModel {
         this.status = status;
     }
 
-    public boolean isMessage() {
+    public String getMessage() {
         return message;
     }
 
-    public void setMessage(boolean message) {
+    public void setMessage(String message) {
         this.message = message;
     }
 
-    public boolean isRsa() {
+    public String getRsa() {
         return rsa;
     }
 
-    public void setRsa(boolean rsa) {
+    public void setRsa(String rsa) {
         this.rsa = rsa;
     }
 }

@@ -1,9 +1,12 @@
 package Retrofit.APIs;
 
 import Retrofit.Models.CodeOff.ResultCheckCodeOffModel;
+import Retrofit.Models.PhoneStore.PhoneStorePurchaseModel;
 import Retrofit.Models.PhoneStore.ResultSaveBasketCafeBazaarModel;
 import Retrofit.Models.Subscribes.SubscribeAndSelectedFormsModel;
+import ir.cafebazaar.poolakey.entity.PurchaseInfo;
 import retrofit2.Call;
+import retrofit2.http.Body;
 import retrofit2.http.Field;
 import retrofit2.http.FormUrlEncoded;
 import retrofit2.http.POST;
@@ -23,8 +26,8 @@ public interface IApiCafeBazaarPaymentRequest {
     @POST("cafe-bazaar/payment/save-basket")
     Call<ResultSaveBasketCafeBazaarModel> saveBasketCafeBazaar(@Field("subscribeSlug") String subscribeSlug , @Field("codeOff") String codeOff);
 
-   /* @FormUrlEncoded
+    @FormUrlEncoded
     @POST("cafe-bazaar/payment/check-consumption-payment")
-    Call<ResultSaveBasketCafeBazaarModel> checkConsumptionPayment();*/
+    Call<PhoneStorePurchaseModel> checkConsumptionPayment(@Body PurchaseInfo purchaseInfo);
 
 }

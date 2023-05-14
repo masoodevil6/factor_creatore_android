@@ -1,13 +1,20 @@
 package com.gogCompany.factorsaz.Activities.PaymentPurchase;
 
+import androidx.activity.result.ActivityResult;
+import androidx.activity.result.ActivityResultCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.ActivityResultRegistry;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.cardview.widget.CardView;
 
 import android.annotation.SuppressLint;
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -16,6 +23,7 @@ import android.widget.TextView;
 import com.gogCompany.factorsaz.Activities.Payment.PaymentActivity;
 import com.gogCompany.factorsaz.Activities.Payment.PaymentPresenter;
 import com.gogCompany.factorsaz.R;
+import com.google.android.gms.common.internal.constants.ListAppsActivityContract;
 
 public class PaymentPurchaseActivity extends AppCompatActivity implements IPaymentPurchaseContract.PaymentPurchaseContractView {
 
@@ -98,6 +106,8 @@ public class PaymentPurchaseActivity extends AppCompatActivity implements IPayme
         _lineHorizontalBStepThree = (View) findViewById(R.id.view_purchasePaymentActivity_lineHorizontalBStepThree);
         _lineVerticalStepThree = (View) findViewById(R.id.view_purchasePaymentActivity_lineVerticalStepThree);
         _titleStepThree = (TextView) findViewById(R.id.textView_purchasePaymentActivity_titleStepThree);
+
+
     }
 
     private void preparationMVP() {
@@ -165,6 +175,30 @@ public class PaymentPurchaseActivity extends AppCompatActivity implements IPayme
     public void goToBack() {
         onBackPressed();
     }
+
+    @Override
+    public ActivityResultRegistry getActivityResultRegistryForPaymentPurchase() {
+
+        //ActivityResultRegistry activityResultRegistry = registerForActivityResult(ActivityResultRegistry);
+
+        //registerForActivityResult(new )
+        //ActivityResultRegistry activityResultRegistry = registerForActivityResult(ActivityRes)
+        //ActivityResultRegistry activityResultRegistry = getActivityResultRegistry(ActivityRes)
+
+        return this.getActivityResultRegistry();
+    }
+
+
+    ActivityResultLauncher<Intent> activityResultRegistry = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            new ActivityResultCallback<ActivityResult>() {
+                @Override
+                public void onActivityResult(ActivityResult result) {
+                    Log.d("log", "onActivityResult: for purchase payment");
+                }
+            }
+    );
+
 
 
     @Override

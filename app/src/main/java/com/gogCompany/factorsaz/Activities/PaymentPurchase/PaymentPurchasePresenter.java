@@ -12,6 +12,8 @@ import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
 import com.gogCompany.factorsaz.R;
 
+import ir.cafebazaar.poolakey.entity.PurchaseInfo;
+
 public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IPaymentPurchaseContract.PaymentPurchaseContractPresenter {
 
     IntentBetweenActivity _intentBetweenActivity;
@@ -74,12 +76,24 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
 
 
     private void preparationPaymentPurchaseFragment(String subscribeSlug, String codeOff){
-        _paymentPurchaseFragment = new PaymentPurchaseFragment(subscribeSlug, codeOff, new PaymentPurchaseFragment.OnGetFunc() {
+
+        _paymentPurchaseFragment = new PaymentPurchaseFragment(subscribeSlug, codeOff, _view.getActivityResultRegistryForPaymentPurchase(), new PaymentPurchaseFragment.OnGetFunc() {
             @Override
             public void gotoLogin(String msg) {
                 _intentBetweenActivity.goToHomeActivityInLoginFragment(msg);
             }
-        });
+
+            @Override
+            public void cancelPayment() {
+                _view.goToBack();
+            }
+
+            @Override
+            public void completePurchase(PurchaseInfo purchaseInfo) {
+
+            }
+        }
+        );
         _publicCodeFragmentManager.commitFragment(_paymentPurchaseFragment , null , true);
         _step = 2;
         showTabSelected();

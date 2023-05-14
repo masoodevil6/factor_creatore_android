@@ -1,15 +1,17 @@
 plugins {
     id 'com.android.application'
+    id 'kotlin-android'
 }
 
 android {
-    compileSdkVersion 31
-    buildToolsVersion "30.0.0"
+    compileSdkVersion 33
+    buildToolsVersion "30.0.3"
 
     defaultConfig {
         applicationId "com.gogcompany.factorsaz"
         minSdkVersion 16
-        targetSdkVersion 31
+        compileSdkVersion = 31
+        targetSdk 33
         versionCode 1
         versionName "1.0.01"
         multiDexEnabled true
@@ -32,6 +34,9 @@ android {
 }
 
 ext {
+
+    appcompat = "1.3.1"
+
     picasso_version = '2.5.2'
     glide_version = '4.15.1'
 
@@ -50,18 +55,20 @@ ext {
     playServiceAuthApiPhone = '17.5.1'
 
     poolakey = "2.0.0"
-    jjwt = "0.11.1"
 }
 
 dependencies {
 
-    //noinspection GradleDependency
     implementation "com.google.android.gms:play-services-auth:$playServiceAuth"
     implementation "com.google.android.gms:play-services-auth-api-phone:$playServiceAuthApiPhone"
 
-    implementation 'androidx.appcompat:appcompat:1.1.0'
-    implementation 'com.google.android.material:material:1.1.0'
-    implementation 'androidx.constraintlayout:constraintlayout:1.1.3'
+
+    implementation "androidx.lifecycle:lifecycle-runtime:2.5.1"
+    implementation "androidx.lifecycle:lifecycle-runtime:2.5.1"
+
+    implementation "androidx.appcompat:appcompat:$appcompat"
+    implementation 'com.google.android.material:material:1.6.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
 
     implementation "com.squareup.picasso:picasso:$picasso_version"
     implementation "com.github.bumptech.glide:glide:$glide_version"
@@ -88,10 +95,11 @@ dependencies {
     implementation "com.nineoldandroids:library:$nineoldandroids"
 
     testImplementation 'junit:junit:4.+'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.1'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.2.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
 
     implementation "com.github.cafebazaar.Poolakey:poolakey:$poolakey"
-    implementation "io.jsonwebtoken:jjwt-api:$jjwt"
+
+
 
 }

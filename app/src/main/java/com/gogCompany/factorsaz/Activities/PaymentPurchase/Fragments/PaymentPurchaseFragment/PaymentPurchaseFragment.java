@@ -3,6 +3,7 @@ package com.gogCompany.factorsaz.Activities.PaymentPurchase.Fragments.PaymentPur
 import android.os.Build;
 import android.os.Bundle;
 
+import androidx.activity.result.ActivityResultRegistry;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
@@ -16,6 +17,8 @@ import android.widget.TextView;
 
 import com.gogCompany.factorsaz.R;
 
+import ir.cafebazaar.poolakey.entity.PurchaseInfo;
+
 
 public class PaymentPurchaseFragment extends Fragment implements IPaymentPurchaseContract.PaymentPurchaseContractView {
 
@@ -28,9 +31,11 @@ public class PaymentPurchaseFragment extends Fragment implements IPaymentPurchas
     String _subscribeSlug;
     String _codeOff;
     OnGetFunc _onGetFunc;
-    public PaymentPurchaseFragment(String subscribeSlug , String codeOff , OnGetFunc onGetFunc) {
+    ActivityResultRegistry _activityResultRegistry;
+    public PaymentPurchaseFragment(String subscribeSlug , String codeOff , ActivityResultRegistry activityResultRegistry , OnGetFunc onGetFunc ) {
         this._subscribeSlug = subscribeSlug;
         this._codeOff = codeOff;
+        this._activityResultRegistry = activityResultRegistry;
         this._onGetFunc = onGetFunc;
     }
 
@@ -58,7 +63,7 @@ public class PaymentPurchaseFragment extends Fragment implements IPaymentPurchas
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
-        _paymentPurchaseContractPresenter = new PaymentPurchasePresenter(_subscribeSlug , _codeOff , getContext() , getActivity() , _checkNet);
+        _paymentPurchaseContractPresenter = new PaymentPurchasePresenter(_subscribeSlug , _codeOff , getContext() , getActivity() , _checkNet , _activityResultRegistry);
         _paymentPurchaseContractPresenter.onAttach(this);
     }
 
@@ -82,6 +87,16 @@ public class PaymentPurchaseFragment extends Fragment implements IPaymentPurchas
         _onGetFunc.gotoLogin(msg);
     }
 
+    @Override
+    public void cancelPayment() {
+        _onGetFunc.cancelPayment();
+    }
+
+    @Override
+    public void competePurchase(PurchaseInfo purchaseInfo) {
+        _onGetFunc.completePurchase(purchaseInfo);
+    }
+
 
     @Override
     public void onDestroyView() {
@@ -93,6 +108,8 @@ public class PaymentPurchaseFragment extends Fragment implements IPaymentPurchas
 
     public interface OnGetFunc {
         void gotoLogin(String msg);
+        void cancelPayment();
+        void completePurchase(PurchaseInfo purchaseInfo);
     }
 
 

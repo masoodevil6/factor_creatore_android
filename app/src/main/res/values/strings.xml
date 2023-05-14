@@ -64,6 +64,9 @@
     <string name="Errors_notExistProductInFactor"> برای ادامه حداقل باید یک کالا را در فاکتور خود اضافه کنید  </string>
     <string name="Errors_notExistOrderInfo"> سفارشی یافت نشد  </string>
 
+    <string name="Errors_isErrorInConnectPhoneStorePayment"> مشکلی در اتصال به درگاه پیش آمده است، لطفا دوباره تلاش نمایید…  </string>
+    <string name="Error_cancelPhoneStorePayment"> خرید از درگاه لغو شد  </string>
+
     <!--==========================================================================================-->
     <!-- Messages -->
     <!--==========================================================================================-->
