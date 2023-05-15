@@ -114,7 +114,7 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
 
             @Override
             public void onGoToInfoOrder(String orderResNum) {
-                //-----
+                _intentBetweenActivity.goToHomeActivityInOrderInfoSelected(orderResNum);
             }
         });
         _publicCodeFragmentManager.commitFragment(_completePurchaseFragment , null , true);

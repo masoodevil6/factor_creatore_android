@@ -18,6 +18,7 @@ import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Message
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Orders.Fragments.ListOrders.ListOrdersFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Orders.OrderPanelFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Person.PersonPanelFragment;
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Purchases.PurchasePanelFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Subscribe.SubscribePanelFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Tickets.TicketPanelFragment;
 import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
@@ -188,7 +189,7 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
         _publicCodeFragmentManager.commitFragment(_clientFragment);
 
         if (_orderResNum!=null && !_orderResNum.equals("")){
-            preparationOrderPanelFragment();
+            preparationPurchasePanelFragment();
         }
     }
 
@@ -226,7 +227,7 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
                 preparationMessagePanelFragment();
                 break;
             case Variables.profileOrderPanel:
-                preparationOrderPanelFragment();
+                preparationPurchasePanelFragment();
                 break;
         }
     }
@@ -289,7 +290,7 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
         _statusFragmentGroup = 1;
     }
 
-    private void preparationOrderPanelFragment() {
+    /*private void preparationOrderPanelFragment() {
         OrderPanelFragment orderPanelFragment = new OrderPanelFragment(_orderResNum, new OrderPanelFragment.OnGetFunc() {
             @Override
             public void clientIsUnauthenticatedApp() {
@@ -299,6 +300,20 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
         _publicCodeFragmentManager.commitFragment(orderPanelFragment , Variables.BACK_STACK_ORDER_PANEL_FRAGMENT);
         _statusFragmentGroup = 1;
         _orderResNum = null;
+    }*/
+
+
+    private void preparationPurchasePanelFragment() {
+        PurchasePanelFragment purchasePanelFragment = new PurchasePanelFragment(_orderResNum, new PurchasePanelFragment.OnGetFunc() {
+            @Override
+            public void clientIsUnauthenticatedApp() {
+                _view.clientIsUnauthenticatedApp();
+            }
+        });
+        _publicCodeFragmentManager.commitFragment(purchasePanelFragment , Variables.BACK_STACK_PURCHASE_PANEL_FRAGMENT);
+        _statusFragmentGroup = 1;
+        _orderResNum = null;
+
     }
 
 

@@ -1,0 +1,107 @@
+package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Purchases.Fragments.ListPurchases;
+
+import android.app.Activity;
+import android.content.Context;
+import android.os.Build;
+import android.view.View;
+
+import androidx.annotation.RequiresApi;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.gogCompany.factorsaz.Publics.Views.CrazyLoading;
+import com.gogCompany.factorsaz.Publics.Views.IPublicCallBackResponse;
+import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
+import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOrderClient;
+import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemPurchaseClient;
+
+import java.util.List;
+
+public class ListPurchasesPresenter extends ListPurchasesModel implements IListPurchasesContract.ListPurchasePanelPresenter{
+
+    PopUpWindowMassage _popUpWindowMassage;
+    CrazyLoading<RecyclerViewItemPurchaseClient> _crazyLoading;
+
+    String _searchPurchaseResNum = "";
+    Context _context;
+    Activity _activity;
+    View _checkNet;
+    RecyclerView _recyclerView;
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+    public ListPurchasesPresenter(Context context , Activity activity, View checkNet , RecyclerView recyclerView) {
+        super(context);
+
+        this._context = context;
+        this._activity = activity;
+        this._checkNet = checkNet;
+        this._recyclerView = recyclerView;
+
+        _popUpWindowMassage = new PopUpWindowMassage(_context);
+    }
+
+    @Override
+    public void onAttach(IListPurchasesContract.ListPurchasesPanelView view) {
+        this._view = view;
+
+        onGetListOrders();
+    }
+
+    private void onGetListOrders() {
+        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
+
+        _crazyLoading = new CrazyLoading<>(_context, _checkNet, _recyclerView, linearLayoutManager, new CrazyLoading.OnGetStatusLoading<RecyclerViewItemPurchaseClient>() {
+            @Override
+            public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
+
+                setOnGetListPurchaseClient(_searchPurchaseResNum , page , publicCallBackResponse);
+            }
+
+            @Override
+            public RecyclerViewItemPurchaseClient onReadyRecyclerViewItem(List data) {
+                return readyRecyclerViewItemPurchaseClient(data);
+            }
+
+            @Override
+            public void onGetError(String msgError) {
+                _popUpWindowMassage.showMassage(msgError);
+            }
+
+            @Override
+            public void onGetStatusExistRecordForFirst(boolean statusExist) {
+                _view.stateShowExistItemPurchase(statusExist);
+            }
+
+            @Override
+            public void onErrorUnauthenticated(String errorMsg) {
+                _popUpWindowMassage.showMassage(errorMsg);
+                _view.clientIsUnauthenticatedApp();
+            }
+        });
+    }
+
+    private RecyclerViewItemPurchaseClient readyRecyclerViewItemPurchaseClient(List data) {
+        return new RecyclerViewItemPurchaseClient(_context, data, new RecyclerViewItemPurchaseClient.OnClickPurchase() {
+            @Override
+            public void onClickItemPurchase(String PurchaseResNum) {
+                _view.gotoInfoOrderSelected(PurchaseResNum);
+            }
+        });
+    }
+
+
+    @Override
+    public void setItemsSearcher(String purchaseResNum) {
+        _view.startLoading();
+        _searchPurchaseResNum = purchaseResNum;
+        _crazyLoading.resetPagerRecyclerView();
+        //onGetListOrders();
+    }
+
+
+    @Override
+    public void onDetach() {
+        this._view = null;
+    }
+
+
+}

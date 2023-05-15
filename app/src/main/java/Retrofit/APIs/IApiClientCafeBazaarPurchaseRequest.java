@@ -17,6 +17,10 @@ public interface IApiClientCafeBazaarPurchaseRequest {
     Call<ListResultRequestModel<PhoneStorePurchaseModel>> getListPurchase(@Query("page") int page , @Field("resNum") String resNum , @Field("isFinish") int isFinish);
 
     @FormUrlEncoded
+    @POST("user/cafe-bazaar/get-list-purchases")
+    Call<ListResultRequestModel<PhoneStorePurchaseModel>> getListPurchase(@Query("page") int page , @Field("resNum") String resNum );
+
+    @FormUrlEncoded
     @POST("user/orders/get-info-order")
     Call<PhoneStorePurchaseModel> getInfoPurchase(@Field("resNum") String purchaseResNum);
 

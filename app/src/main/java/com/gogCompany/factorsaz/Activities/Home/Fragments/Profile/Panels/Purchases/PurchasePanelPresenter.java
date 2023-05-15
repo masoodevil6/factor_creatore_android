@@ -1,0 +1,80 @@
+package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Purchases;
+
+import android.app.Activity;
+import android.content.Context;
+
+import androidx.fragment.app.FragmentManager;
+
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Purchases.Fragments.ListPurchases.ListPurchasesFragment;
+import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
+import com.gogCompany.factorsaz.R;
+
+import Public.Variables;
+
+public class PurchasePanelPresenter extends PurchasePanelModel implements IPurchasePanelContract.PurchasePanelPresenter{
+
+    PublicCodeFragmentManager _publicCodeFragmentManager;
+
+    ListPurchasesFragment _listPurchasesFragment;
+
+    Context _context;
+    Activity _activity;
+    FragmentManager _fragmentManager;
+    String _purchaseResNum;
+    public PurchasePanelPresenter(String purchaseResNum , Context context , Activity activity , FragmentManager fragmentManager) {
+        super(context);
+        this._purchaseResNum = purchaseResNum;
+        this._context = context;
+        this._activity = activity;
+        this._fragmentManager = fragmentManager;
+
+        _publicCodeFragmentManager = new PublicCodeFragmentManager(fragmentManager , R.id.linearLayout_PurchasePanelFragment_formLayout);
+    }
+
+    @Override
+    public void onAttach(IPurchasePanelContract.PurchasePanelView view) {
+        this._view = view;
+
+        readyFragmentPurchase();
+    }
+
+    private void readyFragmentPurchase() {
+        if (_purchaseResNum != null && !_purchaseResNum.equals("")){
+
+            /*_infoOrderFragment = new InfoOrderFragment(_purchaseResNum, new InfoOrderFragment.OnGetFunc() {
+                @Override
+                public void clientIsUnauthenticatedApp() {
+                    _view.clientIsUnauthenticatedApp();
+                }
+
+                @Override
+                public void notExistOrderSelected() {
+                    _orderResNum = null;
+                    readyFragmentOrder();
+                }
+            });
+            _publicCodeFragmentManager.commitFragment(_infoOrderFragment , Variables.BACK_STACK_INFO_PURCHASE_SELECTED , false);*/
+        }
+        else {
+            _listPurchasesFragment = new ListPurchasesFragment(new ListPurchasesFragment.OnGetFunc() {
+                @Override
+                public void clientIsUnauthenticatedApp() {
+                    _view.clientIsUnauthenticatedApp();
+                }
+
+                @Override
+                public void goToInfoOrderFromResNum(String purchaseResNum) {
+                    _purchaseResNum = purchaseResNum;
+                    readyFragmentPurchase();
+                }
+            });
+
+            _publicCodeFragmentManager.commitFragment(_listPurchasesFragment);
+        }
+    }
+
+    @Override
+    public void onDetach() {
+        this._view = null;
+    }
+}

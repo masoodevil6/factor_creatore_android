@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_margin="@dimen/marginCenterStandard"
+    app:cardCornerRadius="@dimen/cornerRadiusMin"
+    app:cardBackgroundColor="@color/white"
+    app:strokeColor="@color/dark"
+    app:strokeWidth="2dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layoutDirection="ltr">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_alignParentRight="true"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentTop="true"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layoutDirection="rtl">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="60px"
+                android:paddingBottom="20dp"
+                android:background="@color/PrimaryColor"/>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingVertical="@dimen/marginCenterStandard"
+                android:background="@color/grey_300">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_gravity="right"
+                    app:cardBackgroundColor="@color/grey_100"
+                    android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                    app:cardCornerRadius="5dp">
+
+                    <TextView
+                        android:text="@string/textView_listPurchasePanelFragment_recyclerViewItemPurchaseClient_titleResNumPurchase"
+                        android:gravity="center"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/textView_recyclerViewItemPurchaseClient_resNumPurchase"
+                    tools:text="......"
+                    android:gravity="center"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"/>
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/grey_400"/>
+
+
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingVertical="@dimen/marginCenterStandard"
+                android:background="@color/grey_300">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_gravity="right"
+                    app:cardBackgroundColor="@color/grey_100"
+                    android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                    app:cardCornerRadius="5dp">
+
+                    <TextView
+                        android:text="@string/textView_listPurchasePanelFragment_recyclerViewItemPurchaseClient_titleAmountPurchase"
+                        android:gravity="center"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/textView_recyclerViewItemPurchaseClient_amountPurchase"
+                    tools:text="......"
+                    android:gravity="center"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"/>
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/grey_400"/>
+
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingVertical="@dimen/marginCenterStandard"
+                android:background="@color/grey_300">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_gravity="right"
+                    app:cardBackgroundColor="@color/grey_100"
+                    android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                    app:cardCornerRadius="5dp">
+
+                    <TextView
+                        android:text="@string/textView_listPurchasePanelFragment_recyclerViewItemPurchaseClient_titleDateCreatedPurchase"
+                        android:gravity="center"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/textView_recyclerViewItemPurchaseClient_dateCreatedPurchase"
+                    tools:text="......"
+                    android:gravity="center"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"/>
+
+            </LinearLayout>
+
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/white"/>
+
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingVertical="@dimen/marginCenterStandard"
+                android:background="@color/blue_gray_200">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_gravity="right"
+                    app:cardBackgroundColor="@color/blue_gray_300"
+                    android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                    app:cardCornerRadius="5dp">
+
+                    <TextView
+                        android:text="@string/textView_listPurchasePanelFragment_recyclerViewItemPurchaseClient_titleResultPurchase"
+                        android:gravity="center"
+                        android:textColor="@color/white"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/textView_recyclerViewItemPurchaseClient_resultPurchase"
+                    tools:text="......"
+                    android:gravity="center"
+                    android:textColor="@color/white"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"/>
+
+            </LinearLayout>
+
+
+
+
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardView_recyclerViewItemPurchaseClient_formVisitPurchase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_margin="@dimen/marginCenterStandard"
+            app:cardBackgroundColor="@color/SecondaryColor"
+            app:strokeWidth="2dp"
+            app:strokeColor="@color/PrimaryColor"
+            android:clickable="true"
+            android:foreground="?android:selectableItemBackground"
+            app:cardCornerRadius="@dimen/cornerRadiusMin">
+
+            <ImageView
+                app:srcCompat="@drawable/icon_visit_black"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:layout_margin="@dimen/marginCenterStandard"
+                tools:ignore="VectorDrawableCompat" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+
+
+
+    </RelativeLayout>
+
+</com.google.android.material.card.MaterialCardView>

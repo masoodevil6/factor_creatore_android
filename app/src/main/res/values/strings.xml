@@ -442,7 +442,6 @@
     <string name="button_competePurchaseFragment_showInfoOrder"> مشاهده جزپیات سفارش </string>
 
 
-
     <!--==========================================================================================-->
     <!-- order panelClient Home activity -->
     <!--==========================================================================================-->
@@ -463,6 +462,34 @@
     <string name="textView_infoOrderPanelFragment_titleCodeOff"> کد تخفیف </string>
     <string name="textView_infoOrderPanelFragment_titleCode"> بن تخفیف</string>
     <string name="textView_infoOrderPanelFragment_titleCodePrice">مبلغ بن تخفیف </string>
+
+
+
+
+    <!--==========================================================================================-->
+    <!-- Purchase panelClient Home activity -->
+    <!--==========================================================================================-->
+
+    <string name="textView_listPurchasePanelFragment_recyclerViewItemPurchaseClient_titleResNumPurchase"> شماره رزرو سفارش </string>
+    <string name="textView_listPurchasePanelFragment_recyclerViewItemPurchaseClient_titleAmountPurchase"> مبلغ </string>
+    <string name="textView_listPurchasePanelFragment_recyclerViewItemPurchaseClient_titleDateCreatedPurchase"> تاریخ ثبت </string>
+    <string name="textView_listPurchasePanelFragment_recyclerViewItemPurchaseClient_titleResultPurchase"> آخرین نتیجه </string>
+
+    <string name="textView_listPurchasePanelFragment_hintSearchResNumPurchase"> جستجوی شماره سفارش </string>
+    <string name="textView_listPurchasePanelFragment_titleNotExistPurchase"> سفارشی یافت نشد </string>
+    <string name="button_listPurchasePanelFragment_btnNewSubscribe"> اشتراک ها </string>
+
+
+    <string name="textView_infoPurchasePanelFragment_titlePage"> اطلاعات سفارش </string>
+    <string name="textView_infoPurchasePanelFragment_titleListBasket"> لیست سبد خرید </string>
+    <string name="textView_infoPurchasePanelFragment_titleInfoPrice"> جمع بندی  </string>
+
+    <string name="textView_infoPurchasePanelFragment_titleCodeOff"> کد تخفیف </string>
+    <string name="textView_infoPurchasePanelFragment_titleCode"> بن تخفیف</string>
+    <string name="textView_infoPurchasePanelFragment_titleCodePrice">مبلغ بن تخفیف </string>
+
+
+
 
     <!--==========================================================================================-->
     <!-- list subscribes activity -->
