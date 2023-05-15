@@ -42,12 +42,23 @@ public class PhoneStorePurchaseModel {
 
     @SerializedName("real_price")
     private String realPrice;
+    @SerializedName("real_price_int")
+    private long realPriceInt;
+
     @SerializedName("off_price")
     private String offPrice;
+    @SerializedName("off_price_int")
+    private long offPriceInt;
+
     @SerializedName("total_price")
     private String totalPrice;
+    @SerializedName("total_price_int")
+    private long totalPriceInt;
+
     @SerializedName("payment_price")
     private String paymentPrice;
+    @SerializedName("payment_price_int")
+    private long paymentPriceInt;
 
     @SerializedName("basket_info")
     private OrderBasketModel basketInfo;
@@ -189,6 +200,38 @@ public class PhoneStorePurchaseModel {
 
     public void setPaymentPrice(String paymentPrice) {
         this.paymentPrice = paymentPrice;
+    }
+
+    public long getRealPriceInt() {
+        return realPriceInt;
+    }
+
+    public void setRealPriceInt(long realPriceInt) {
+        this.realPriceInt = realPriceInt;
+    }
+
+    public long getOffPriceInt() {
+        return offPriceInt;
+    }
+
+    public void setOffPriceInt(long offPriceInt) {
+        this.offPriceInt = offPriceInt;
+    }
+
+    public long getTotalPriceInt() {
+        return totalPriceInt;
+    }
+
+    public void setTotalPriceInt(long totalPriceInt) {
+        this.totalPriceInt = totalPriceInt;
+    }
+
+    public long getPaymentPriceInt() {
+        return paymentPriceInt;
+    }
+
+    public void setPaymentPriceInt(long paymentPriceInt) {
+        this.paymentPriceInt = paymentPriceInt;
     }
 
     public OrderBasketModel getBasketInfo() {

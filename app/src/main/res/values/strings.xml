@@ -464,8 +464,6 @@
     <string name="textView_infoOrderPanelFragment_titleCodePrice">مبلغ بن تخفیف </string>
 
 
-
-
     <!--==========================================================================================-->
     <!-- Purchase panelClient Home activity -->
     <!--==========================================================================================-->
@@ -487,8 +485,6 @@
     <string name="textView_infoPurchasePanelFragment_titleCodeOff"> کد تخفیف </string>
     <string name="textView_infoPurchasePanelFragment_titleCode"> بن تخفیف</string>
     <string name="textView_infoPurchasePanelFragment_titleCodePrice">مبلغ بن تخفیف </string>
-
-
 
 
     <!--==========================================================================================-->

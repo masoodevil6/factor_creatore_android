@@ -5,6 +5,7 @@ import android.content.Context;
 
 import androidx.fragment.app.FragmentManager;
 
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Purchases.Fragments.InfoPurchase.InfoPurchaseFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Purchases.Fragments.ListPurchases.ListPurchasesFragment;
 import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
 import com.gogCompany.factorsaz.R;
@@ -16,6 +17,7 @@ public class PurchasePanelPresenter extends PurchasePanelModel implements IPurch
     PublicCodeFragmentManager _publicCodeFragmentManager;
 
     ListPurchasesFragment _listPurchasesFragment;
+    InfoPurchaseFragment _infoPurchaseFragment;
 
     Context _context;
     Activity _activity;
@@ -40,20 +42,19 @@ public class PurchasePanelPresenter extends PurchasePanelModel implements IPurch
 
     private void readyFragmentPurchase() {
         if (_purchaseResNum != null && !_purchaseResNum.equals("")){
-
-            /*_infoOrderFragment = new InfoOrderFragment(_purchaseResNum, new InfoOrderFragment.OnGetFunc() {
+            _infoPurchaseFragment = new InfoPurchaseFragment(_purchaseResNum, new InfoPurchaseFragment.OnGetFunc() {
                 @Override
                 public void clientIsUnauthenticatedApp() {
                     _view.clientIsUnauthenticatedApp();
                 }
 
                 @Override
-                public void notExistOrderSelected() {
-                    _orderResNum = null;
-                    readyFragmentOrder();
+                public void notExistPurchaseSelected() {
+                    _purchaseResNum = null;
+                    readyFragmentPurchase();
                 }
             });
-            _publicCodeFragmentManager.commitFragment(_infoOrderFragment , Variables.BACK_STACK_INFO_PURCHASE_SELECTED , false);*/
+            _publicCodeFragmentManager.commitFragment(_infoPurchaseFragment , Variables.BACK_STACK_INFO_PURCHASE_SELECTED , false);
         }
         else {
             _listPurchasesFragment = new ListPurchasesFragment(new ListPurchasesFragment.OnGetFunc() {
