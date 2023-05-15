@@ -88,6 +88,7 @@
                 android:background="@color/white"/>
 
             <LinearLayout
+                android:id="@+id/frameLayout_infoPaymentFragment_formTextMessagePayment"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -131,6 +132,7 @@
                 android:background="@color/grey_400"/>
 
             <LinearLayout
+                android:id="@+id/frameLayout_infoPaymentFragment_formTextPricePayment"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -175,6 +177,7 @@
                 android:background="@color/grey_400"/>
 
             <LinearLayout
+                android:id="@+id/frameLayout_infoPaymentFragment_formTextDescriptionPayment"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -218,6 +221,7 @@
                 android:background="@color/grey_400"/>
 
             <LinearLayout
+                android:id="@+id/frameLayout_infoPaymentFragment_formTextResNumPayment"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -262,6 +266,7 @@
                 android:background="@color/grey_400"/>
 
             <LinearLayout
+                android:id="@+id/frameLayout_infoPaymentFragment_formTextRefNumPayment"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -305,6 +310,7 @@
                 android:background="@color/grey_400"/>
 
             <LinearLayout
+                android:id="@+id/frameLayout_infoPaymentFragment_formTextBankPayment"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"

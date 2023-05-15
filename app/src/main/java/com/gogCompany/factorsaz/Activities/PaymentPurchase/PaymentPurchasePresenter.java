@@ -7,6 +7,7 @@ import android.util.Log;
 import androidx.fragment.app.FragmentManager;
 
 import com.gogCompany.factorsaz.Activities.PaymentPurchase.Fragments.BasketPurchaseFragment.BasketPurchaseFragment;
+import com.gogCompany.factorsaz.Activities.PaymentPurchase.Fragments.CompletePurchaseFragment.CompletePurchaseFragment;
 import com.gogCompany.factorsaz.Activities.PaymentPurchase.Fragments.PaymentPurchaseFragment.PaymentPurchaseFragment;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
@@ -23,7 +24,7 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
 
     BasketPurchaseFragment _basketPurchaseFragment;
     PaymentPurchaseFragment _paymentPurchaseFragment;
-
+    CompletePurchaseFragment _completePurchaseFragment;
     String _subscribeSlug;
     Context _context;
     Activity _activity;
@@ -56,7 +57,7 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
 
             @Override
             public void gotoLogin(String msg) {
-                _intentBetweenActivity.goToHomeActivityInLoginFragment(msg);
+                goToHomeFragmentLoginWithError(msg);
             }
 
             @Override
@@ -80,7 +81,7 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
         _paymentPurchaseFragment = new PaymentPurchaseFragment(subscribeSlug, codeOff, _view.getActivityResultRegistryForPaymentPurchase(), new PaymentPurchaseFragment.OnGetFunc() {
             @Override
             public void gotoLogin(String msg) {
-                _intentBetweenActivity.goToHomeActivityInLoginFragment(msg);
+                goToHomeFragmentLoginWithError(msg);
             }
 
             @Override
@@ -90,7 +91,7 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
 
             @Override
             public void completePurchase(PurchaseInfo purchaseInfo) {
-
+                preparationCompletePurchaseFragment(purchaseInfo);
             }
         }
         );
@@ -99,6 +100,27 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
         showTabSelected();
     }
 
+    private void preparationCompletePurchaseFragment(PurchaseInfo purchaseInfo) {
+        _completePurchaseFragment = new CompletePurchaseFragment(purchaseInfo, new CompletePurchaseFragment.OnGetFun() {
+            @Override
+            public void gotoLogin(String msg) {
+                goToHomeFragmentLoginWithError(msg);
+            }
+
+            @Override
+            public void onGetErrorNotExistPayment() {
+                _view.goToBack();
+            }
+
+            @Override
+            public void onGoToInfoOrder(String orderResNum) {
+                //-----
+            }
+        });
+        _publicCodeFragmentManager.commitFragment(_completePurchaseFragment , null , true);
+        _step = 3;
+        showTabSelected();
+    }
 
 
     public void showTabSelected() {
@@ -113,6 +135,11 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
     @Override
     public void goToHome() {
         _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+    }
+
+
+    private void goToHomeFragmentLoginWithError(String msgError) {
+        _intentBetweenActivity.goToHomeActivityInLoginFragment(msgError);
     }
 
 

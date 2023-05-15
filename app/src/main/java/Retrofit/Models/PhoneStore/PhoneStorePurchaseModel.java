@@ -2,6 +2,10 @@ package Retrofit.Models.PhoneStore;
 
 import com.google.gson.annotations.SerializedName;
 
+import java.util.List;
+
+import Retrofit.Models.Orders.OrderBasketModel;
+
 public class PhoneStorePurchaseModel {
 
     private long id;
@@ -12,16 +16,16 @@ public class PhoneStorePurchaseModel {
     private boolean consumptionStatus;
 
     @SerializedName("purchase_state_title")
-    private boolean purchaseStateTitle;
+    private String purchaseStateTitle;
     @SerializedName("consumption_state_title")
-    private boolean consumptionStateTitle;
+    private String consumptionStateTitle;
 
     @SerializedName("order_id")
     private String orderId;
     @SerializedName("res_num")
     private String resNum;
-    @SerializedName("purchase_time_persian")
-    private String purchaseTimePersian;
+    @SerializedName("purchase_time")
+    private String purchaseTime;
     @SerializedName("phone_store_title")
     private String phoneStoreTitle;
 
@@ -42,6 +46,11 @@ public class PhoneStorePurchaseModel {
     private String offPrice;
     @SerializedName("total_price")
     private String totalPrice;
+    @SerializedName("payment_price")
+    private String paymentPrice;
+
+    @SerializedName("basket_info")
+    private OrderBasketModel basketInfo;
 
 
     public long getId() {
@@ -68,21 +77,23 @@ public class PhoneStorePurchaseModel {
         this.consumptionStatus = consumptionStatus;
     }
 
-    public boolean isPurchaseStateTitle() {
+
+    public String getPurchaseStateTitle() {
         return purchaseStateTitle;
     }
 
-    public void setPurchaseStateTitle(boolean purchaseStateTitle) {
+    public void setPurchaseStateTitle(String purchaseStateTitle) {
         this.purchaseStateTitle = purchaseStateTitle;
     }
 
-    public boolean isConsumptionStateTitle() {
+    public String getConsumptionStateTitle() {
         return consumptionStateTitle;
     }
 
-    public void setConsumptionStateTitle(boolean consumptionStateTitle) {
+    public void setConsumptionStateTitle(String consumptionStateTitle) {
         this.consumptionStateTitle = consumptionStateTitle;
     }
+
 
     public String getOrderId() {
         return orderId;
@@ -100,12 +111,12 @@ public class PhoneStorePurchaseModel {
         this.resNum = resNum;
     }
 
-    public String getPurchaseTimePersian() {
-        return purchaseTimePersian;
+    public String getPurchaseTime() {
+        return purchaseTime;
     }
 
-    public void setPurchaseTimePersian(String purchaseTimePersian) {
-        this.purchaseTimePersian = purchaseTimePersian;
+    public void setPurchaseTime(String purchaseTime) {
+        this.purchaseTime = purchaseTime;
     }
 
     public String getPhoneStoreTitle() {
@@ -170,5 +181,21 @@ public class PhoneStorePurchaseModel {
 
     public void setTotalPrice(String totalPrice) {
         this.totalPrice = totalPrice;
+    }
+
+    public String getPaymentPrice() {
+        return paymentPrice;
+    }
+
+    public void setPaymentPrice(String paymentPrice) {
+        this.paymentPrice = paymentPrice;
+    }
+
+    public OrderBasketModel getBasketInfo() {
+        return basketInfo;
+    }
+
+    public void setBasketInfo(OrderBasketModel basketInfo) {
+        this.basketInfo = basketInfo;
     }
 }

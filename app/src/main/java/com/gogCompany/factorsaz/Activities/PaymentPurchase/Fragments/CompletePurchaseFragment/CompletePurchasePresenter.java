@@ -2,28 +2,122 @@ package com.gogCompany.factorsaz.Activities.PaymentPurchase.Fragments.CompletePu
 
 import android.app.Activity;
 import android.content.Context;
+import android.os.Build;
+import android.os.Handler;
+import android.view.View;
 
+import androidx.annotation.RequiresApi;
+import androidx.fragment.app.FragmentManager;
+
+import com.gogCompany.factorsaz.Activities.Payment.Fragments.Result.ResultModel;
+import com.gogCompany.factorsaz.FragmentComponent.InfoOrder.InfoPaymentFragmentComponent;
+import com.gogCompany.factorsaz.Publics.LoadingDataLayout;
+import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
+import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
+import com.gogCompany.factorsaz.R;
+
+import Public.Helpers;
+import Retrofit.Models.Banks.ResultSubmitFinishPaymentModel;
+import Retrofit.Models.PhoneStore.PhoneStorePurchaseModel;
 import ir.cafebazaar.poolakey.entity.PurchaseInfo;
 
 public class CompletePurchasePresenter extends CompletePurchaseModel implements ICompletePurchasePresenter.CompletePurchaseContractPresenter{
 
+    PopUpWindowMassage _popUpWindowMassage;
+    LoadingDataLayout loadingDataLayout;
+
+    String _orderResNum;
+
     PurchaseInfo _purchaseInfo;
     Context _context;
     Activity _activity;
-    public CompletePurchasePresenter(PurchaseInfo purchaseInfo , Context context , Activity activity) {
+    FragmentManager _fragmentManager;
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+    public CompletePurchasePresenter(PurchaseInfo purchaseInfo , Context context , Activity activity  , FragmentManager fragmentManager , View checkNet) {
         super(context);
         this._purchaseInfo = purchaseInfo;
         this._context = context;
         this._activity = activity;
+        this._fragmentManager = fragmentManager;
+
+        loadingDataLayout=new LoadingDataLayout(context , checkNet);
+        _popUpWindowMassage = new PopUpWindowMassage(_context);
     }
 
     @Override
     public void onAttach(ICompletePurchasePresenter.CompletePurchaseContractView view) {
         this._view = view;
+
+        onGetCompletePurchase();
     }
+
+    private void onGetCompletePurchase() {
+        _view.loadingGetData();
+
+        loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
+            @Override
+            public void onFinish() {
+
+                setOnGetCompletePayment(_purchaseInfo, new OnGetCompletePayment() {
+                    @Override
+                    public void onGetResult(PhoneStorePurchaseModel phoneStorePurchaseModel) {
+                        _orderResNum = phoneStorePurchaseModel.getResNum();
+
+                        _view.stateShowBtnInfoOder(phoneStorePurchaseModel.isPurchaseStatus());
+                        onShowInfoPayment(phoneStorePurchaseModel);
+
+                        loadingDataLayout.finishLoadingData();
+                        _view.finishLoadingData();
+                    }
+
+                    @Override
+                    public void onNotFindPayment(String msg) {
+                        _popUpWindowMassage.showMassage(msg);
+
+                        Helpers.setOnTimeoutAction(new Helpers.OnTimeoutAction() {
+                            @Override
+                            public void run() {
+                                _view.onGetErrorNotExistPayment();
+                            }
+                        });
+                    }
+
+                    @Override
+                    public void onGetError(String msg, boolean Unauthenticated) {
+                        if (Unauthenticated){
+                            _view.gotoLogin(msg);
+                        }
+                        else {
+                            _popUpWindowMassage.showMassage(msg);
+                        }
+                        loadingDataLayout.showErrorLayout();
+                        _view.finishLoadingData();
+                    }
+                });
+
+            }
+        });
+    }
+
+    private void onShowInfoPayment(PhoneStorePurchaseModel phoneStorePurchaseModel) {
+        PublicCodeFragmentManager publicCodeFragmentManager = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_completePurchaseFragment_layoutResultPayment);
+        InfoPaymentFragmentComponent infoPaymentFragmentComponent = new InfoPaymentFragmentComponent(_context , phoneStorePurchaseModel);
+        publicCodeFragmentManager.commitFragment(infoPaymentFragmentComponent);
+    }
+
+
+    @Override
+    public void goToInfoOrder() {
+        if (_orderResNum != null && !_orderResNum.equals("")){
+            _view.onGoToInfoOrder(_orderResNum);
+        }
+    }
+
 
     @Override
     public void onDetach() {
         this._view = null;
     }
+
+
 }

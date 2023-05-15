@@ -18,6 +18,7 @@ import com.gogCompany.factorsaz.payments.cafeBazaar.CafeBazaarPaymentService;
 import com.gogCompany.factorsaz.payments.cafeBazaar.CafeBazaarProductPaymentService;
 import com.gogCompany.factorsaz.payments.cafeBazaar.ICafeBazaarService;
 
+import Public.Helpers;
 import Retrofit.Models.PhoneStore.ResultSaveBasketCafeBazaarModel;
 import ir.cafebazaar.poolakey.entity.PurchaseInfo;
 import ir.cafebazaar.poolakey.request.PurchaseRequest;
@@ -103,7 +104,6 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
             @Override
             public void disconnected() {
                 loadingDataLayout.showErrorLayout();
-                _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_isErrorInConnectPhoneStorePayment));
             }
         });
     }
@@ -134,14 +134,14 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
             @Override
             public void purchaseCanceled() {
                 _popUpWindowMassage.showMassage(_context.getString(R.string.Error_cancelPhoneStorePayment));
-                Handler handler = new Handler();
-                Runnable runnable = new Runnable() {
+
+                Helpers.setOnTimeoutAction(new Helpers.OnTimeoutAction() {
                     @Override
                     public void run() {
                         _view.cancelPayment();
                     }
-                };
-                handler.postDelayed(runnable, 500);
+                });
+
             }
 
             @Override

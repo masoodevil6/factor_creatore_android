@@ -21,6 +21,8 @@ public class ResultSubmitFinishPaymentModel {
     private String refNum;
     private String message;
     private String amount;
+    @SerializedName("payment_price")
+    private String paymentPrice;
 
     public Boolean getStatus() {
         return isStatus;
@@ -108,5 +110,13 @@ public class ResultSubmitFinishPaymentModel {
 
     public void setAmount(String amount) {
         this.amount = amount;
+    }
+
+    public String getPaymentPrice() {
+        return paymentPrice;
+    }
+
+    public void setPaymentPrice(String paymentPrice) {
+        this.paymentPrice = paymentPrice;
     }
 }

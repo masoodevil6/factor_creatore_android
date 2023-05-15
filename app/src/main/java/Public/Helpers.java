@@ -11,6 +11,7 @@ import android.net.NetworkInfo;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
+import android.os.Handler;
 import android.provider.MediaStore;
 import android.provider.OpenableColumns;
 import android.util.Base64;
@@ -276,6 +277,38 @@ public class Helpers {
             return FPath.mkdir();
         }
         return false;
+    }
+
+
+
+
+
+    public static void setOnTimeoutAction(long delayMillis ,OnTimeoutAction onTimeoutAction ){
+        Handler handler = new Handler();
+        Runnable runnable = new Runnable() {
+            @Override
+            public void run() {
+                onTimeoutAction.run();
+            }
+        };
+        handler.postDelayed(runnable, delayMillis);
+    }
+
+
+    public static void setOnTimeoutAction(OnTimeoutAction onTimeoutAction ){
+        Handler handler = new Handler();
+        Runnable runnable = new Runnable() {
+            @Override
+            public void run() {
+                onTimeoutAction.run();
+            }
+        };
+        handler.postDelayed(runnable, 1000);
+    }
+
+
+    public interface OnTimeoutAction {
+        void run();
     }
 
 }

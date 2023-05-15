@@ -17,7 +17,6 @@ public interface IApiCafeBazaarPaymentRequest {
     @POST("cafe-bazaar/payment/check-code-off")
     Call<ResultCheckCodeOffModel> checkCodeOff(@Field("subscribeSlug") String subscribeSlug , @Field("codeOff") String codeOff);
 
-
     @FormUrlEncoded
     @POST("cafe-bazaar/payment/info-subscribe")
     Call<SubscribeAndSelectedFormsModel> subscribeAndSelectedForms(@Field("subscribeSlug") String subscribeSlug);
@@ -26,7 +25,6 @@ public interface IApiCafeBazaarPaymentRequest {
     @POST("cafe-bazaar/payment/save-basket")
     Call<ResultSaveBasketCafeBazaarModel> saveBasketCafeBazaar(@Field("subscribeSlug") String subscribeSlug , @Field("codeOff") String codeOff);
 
-    @FormUrlEncoded
     @POST("cafe-bazaar/payment/check-consumption-payment")
     Call<PhoneStorePurchaseModel> checkConsumptionPayment(@Body PurchaseInfo purchaseInfo);
 

@@ -439,6 +439,9 @@
 
     <string name="textView_purchasePaymentActivity_paymentPurchaseFragment_textLoadingPreparation"> در حال آماده سازی پرداخت </string>
 
+    <string name="button_competePurchaseFragment_showInfoOrder"> مشاهده جزپیات سفارش </string>
+
+
 
     <!--==========================================================================================-->
     <!-- order panelClient Home activity -->
@@ -513,8 +516,6 @@
     <!-- rules activity -->
     <!--==========================================================================================-->
     <string name="textView_rulesActivity_titlePage"> قوانین و مقررات </string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
 
 
 </resources>
