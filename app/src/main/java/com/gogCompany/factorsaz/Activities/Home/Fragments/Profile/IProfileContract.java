@@ -14,8 +14,14 @@ public interface IProfileContract {
 
         void goToImageFragment();
         void goToFactorsFragment();
+        void goToUnitFragment();
         void goToStoresFragment();
         void logoutFromPanel();
+
+        void goToListSubscribe();
+        void goToAboutUs();
+        void goToRules();
+        void goToSite();
 
         void loginSuccessClient();
 

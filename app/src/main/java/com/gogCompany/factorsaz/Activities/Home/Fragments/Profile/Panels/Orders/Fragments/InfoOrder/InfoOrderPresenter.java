@@ -56,68 +56,80 @@ public class InfoOrderPresenter extends InfoOrderModel implements IInfoOrderCont
     }
 
     private void getInfoOrderSelected() {
-        _view.startLoading();
-        _loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
-            @Override
-            public void onFinish() {
-                setOnGetInfoOrder(_orderResNum, new OnGetInfoOrder() {
-                    @Override
-                    public void onGetListSubscribes(ResultInfoOrderModel infoOrderModel) {
-                        readyListBasketsInOrder(infoOrderModel.getListBasket());
-                        readyInfoCodeOffFragmentComponent(infoOrderModel.getCodeOff() , infoOrderModel.getCodeOffPriceTextPass());
-                        readyInfoPriceBasketFragmentComponent(infoOrderModel.getInfoPrice());
-                        readyInfoPaymentFragmentComponent(infoOrderModel.getInfoPayment());
-                        _loadingDataLayout.finishLoadingData();
-                        _view.endLoading();
-                    }
-
-                    @Override
-                    public void onError(String errorMsg, boolean Unauthenticated) {
-                        _popUpWindowMassage.showMassage(errorMsg);
-                        if (Unauthenticated){
-                            _view.clientIsUnauthenticatedApp();
+        if (_view != null){
+            _view.startLoading();
+            _loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
+                @Override
+                public void onFinish() {
+                    setOnGetInfoOrder(_orderResNum, new OnGetInfoOrder() {
+                        @Override
+                        public void onGetListSubscribes(ResultInfoOrderModel infoOrderModel) {
+                            readyListBasketsInOrder(infoOrderModel.getListBasket());
+                            readyInfoCodeOffFragmentComponent(infoOrderModel.getCodeOff() , infoOrderModel.getCodeOffPriceTextPass());
+                            readyInfoPriceBasketFragmentComponent(infoOrderModel.getInfoPrice());
+                            readyInfoPaymentFragmentComponent(infoOrderModel.getInfoPayment());
+                            _loadingDataLayout.finishLoadingData();
+                            _view.endLoading();
                         }
-                        _loadingDataLayout.showErrorLayout();
-                    }
 
-                    @Override
-                    public void notExistOrderError(String errorMsg) {
-                        _popUpWindowMassage.showMassage(errorMsg);
-                        _view.notExistOrderSelected();
-                        _loadingDataLayout.showErrorLayout();
-                    }
-                });
-            }
-        });
+                        @Override
+                        public void onError(String errorMsg, boolean Unauthenticated) {
+                            _popUpWindowMassage.showMassage(errorMsg);
+                            if (Unauthenticated){
+                                _view.clientIsUnauthenticatedApp();
+                            }
+                            _loadingDataLayout.showErrorLayout();
+                        }
+
+                        @Override
+                        public void notExistOrderError(String errorMsg) {
+                            _popUpWindowMassage.showMassage(errorMsg);
+                            _view.notExistOrderSelected();
+                            _loadingDataLayout.showErrorLayout();
+                        }
+                    });
+                }
+            });
+        }
     }
 
     private void readyListBasketsInOrder(List<OrderBasketModel> listBasket){
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
-        RecyclerViewItemBasket recyclerViewItemBasket = new RecyclerViewItemBasket(_context, listBasket);
-        _view.onGetListBasket(recyclerViewItemBasket , linearLayoutManager);
+        if (_view != null){
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
+            RecyclerViewItemBasket recyclerViewItemBasket = new RecyclerViewItemBasket(_context, listBasket);
+            _view.onGetListBasket(recyclerViewItemBasket , linearLayoutManager);
+        }
     }
 
     private void readyInfoCodeOffFragmentComponent(String codeOff , String codeOffPrice){
-        InfoCodeOffFragmentComponent infoCodeOffFragmentComponent = new InfoCodeOffFragmentComponent(_context , codeOff , codeOffPrice);
-        PublicCodeFragmentManager publicCodeFragmentManager_forCodeOff = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_infoOrderPanelFragment_layoutInfoCodeOff);
-        publicCodeFragmentManager_forCodeOff.commitFragment(infoCodeOffFragmentComponent );
+        if (_view != null){
+            InfoCodeOffFragmentComponent infoCodeOffFragmentComponent = new InfoCodeOffFragmentComponent(_context , codeOff , codeOffPrice);
+            PublicCodeFragmentManager publicCodeFragmentManager_forCodeOff = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_infoOrderPanelFragment_layoutInfoCodeOff);
+            publicCodeFragmentManager_forCodeOff.commitFragment(infoCodeOffFragmentComponent );
+        }
     }
 
     private void readyInfoPriceBasketFragmentComponent(OrderInfoPriceModel infoPrice){
-        InfoPriceBasketFragmentComponent infoPriceBasketFragmentComponent = new InfoPriceBasketFragmentComponent(_context , infoPrice);
-        PublicCodeFragmentManager publicCodeFragmentManager_forInfoPrice = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_infoOrderPanelFragment_layoutInfoPrice);
-        publicCodeFragmentManager_forInfoPrice.commitFragment(infoPriceBasketFragmentComponent );
+        if (_view != null){
+            InfoPriceBasketFragmentComponent infoPriceBasketFragmentComponent = new InfoPriceBasketFragmentComponent(_context , infoPrice);
+            PublicCodeFragmentManager publicCodeFragmentManager_forInfoPrice = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_infoOrderPanelFragment_layoutInfoPrice);
+            publicCodeFragmentManager_forInfoPrice.commitFragment(infoPriceBasketFragmentComponent );
+        }
     }
 
     private void readyInfoPaymentFragmentComponent(BankPaymentModel infoPayment){
-        InfoPaymentFragmentComponent infoPaymentFragmentComponent = new InfoPaymentFragmentComponent(_context , infoPayment);
-        PublicCodeFragmentManager publicCodeFragmentManager_forInfoPayment = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_infoOrderPanelFragment_layoutInfoSuccessPayment);
-        publicCodeFragmentManager_forInfoPayment.commitFragment(infoPaymentFragmentComponent );
+        if (_view != null){
+            InfoPaymentFragmentComponent infoPaymentFragmentComponent = new InfoPaymentFragmentComponent(_context , infoPayment);
+            PublicCodeFragmentManager publicCodeFragmentManager_forInfoPayment = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_infoOrderPanelFragment_layoutInfoSuccessPayment);
+            publicCodeFragmentManager_forInfoPayment.commitFragment(infoPaymentFragmentComponent );
+        }
     }
 
 
     @Override
     public void onDetach() {
-        this._view = null;
+        if (_view != null){
+            this._view = null;
+        }
     }
 }

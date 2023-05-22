@@ -33,11 +33,13 @@ public class ResultModel extends BaseModel {
             _apiOrderRequest.resultPayment(resNum).enqueue(new Callback<ResultSubmitFinishPaymentModel>() {
                 @Override
                 public void onResponse(Call<ResultSubmitFinishPaymentModel> call, Response<ResultSubmitFinishPaymentModel> response) {
-                    if (response.code() == 200 && _view != null){
-                        onGetResultPayment.onGetResult(response.body());
-                    }
-                    else{
-                        onGetResultPayment.onGetError(_context.getString(R.string.text_paymentActivity_errorNotExistPayment));
+                    if (_view != null){
+                        if (response.code() == 200){
+                            onGetResultPayment.onGetResult(response.body());
+                        }
+                        else{
+                            onGetResultPayment.onGetError(_context.getString(R.string.text_paymentActivity_errorNotExistPayment));
+                        }
                     }
                 }
 

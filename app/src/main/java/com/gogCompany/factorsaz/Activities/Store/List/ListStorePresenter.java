@@ -43,81 +43,95 @@ public class ListStorePresenter extends ListStoreModel implements IListStoreCont
     }
 
     private void getListStores() {
-        setOnGetListStoresClient(new OnGetListStoresClient() {
-            @Override
-            public void onGetStores(List<UserStoreModel> listStores) {
-                LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
-                RecyclerViewItemStores recyclerViewItemStores = new RecyclerViewItemStores(_context, listStores,
-                        new RecyclerViewItemStores.OnClickItemStore() {
-                            @Override
-                            public void onClickEditIcon(long storeId) {
-                                goToInfoStoreActivity(storeId);
-                            }
+        if (_view != null){
+            setOnGetListStoresClient(new OnGetListStoresClient() {
+                @Override
+                public void onGetStores(List<UserStoreModel> listStores) {
+                    LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
+                    RecyclerViewItemStores recyclerViewItemStores = new RecyclerViewItemStores(_context, listStores,
+                            new RecyclerViewItemStores.OnClickItemStore() {
+                                @Override
+                                public void onClickEditIcon(long storeId) {
+                                    goToInfoStoreActivity(storeId);
+                                }
 
-                            @Override
-                            public void onClickDeleteIcon(long storeId) {
-                                _dialogConfirmDelete.show(
-                                        new DialogConfirmDelete.OnGetResultDeleteConfirm() {
-                                            @Override
-                                            public void doDelete() {
-                                                _dialogConfirmDelete.ShowLoadingDialog();
-                                                set_onDeleteStoreClient(storeId);
-                                            }
-                                        });
-                            }
-                        });
-                _view.onGetListStores(recyclerViewItemStores , linearLayoutManager);
-            }
+                                @Override
+                                public void onClickDeleteIcon(long storeId) {
+                                    _dialogConfirmDelete.show(
+                                            new DialogConfirmDelete.OnGetResultDeleteConfirm() {
+                                                @Override
+                                                public void doDelete() {
+                                                    _dialogConfirmDelete.ShowLoadingDialog();
+                                                    set_onDeleteStoreClient(storeId);
+                                                }
+                                            });
+                                }
+                            });
+                    _view.onGetListStores(recyclerViewItemStores , linearLayoutManager);
+                }
 
-            @Override
-            public void onError(String errorMsg) {
-                _popUpWindowMassage.showMassage(errorMsg);
-            }
-        });
+                @Override
+                public void onError(String errorMsg) {
+                    _popUpWindowMassage.showMassage(errorMsg);
+                }
+            });
+        }
     }
 
     private void set_onDeleteStoreClient(long requestId) {
-        setOnDeleteStoreClient(requestId,
-                new OnDeleteStoreClient() {
-                    @Override
-                    public void onSuccess() {
-                        _dialogConfirmDelete.ShowButtonDialog();
-                        _dialogConfirmDelete.DismisDialog();
-                        getListStores();
-                    }
+        if (_view != null){
+            setOnDeleteStoreClient(requestId,
+                    new OnDeleteStoreClient() {
+                        @Override
+                        public void onSuccess() {
+                            _dialogConfirmDelete.ShowButtonDialog();
+                            _dialogConfirmDelete.DismisDialog();
+                            getListStores();
+                        }
 
-                    @Override
-                    public void onError(String errorMsg) {
-                        _popUpWindowMassage.showMassage(errorMsg);
-                        _dialogConfirmDelete.ShowButtonDialog();
-                    }
-                });
+                        @Override
+                        public void onError(String errorMsg) {
+                            _popUpWindowMassage.showMassage(errorMsg);
+                            _dialogConfirmDelete.ShowButtonDialog();
+                        }
+                    });
+        }
     }
 
 
     @Override
     public void goToInfoStore() {
-        goToInfoStoreActivity(0);
+        if (_view != null){
+            goToInfoStoreActivity(0);
+        }
     }
 
     @Override
     public void goToHome() {
-        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        if (_view != null){
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        }
     }
 
     private void goToInfoStoreActivity(long storeId) {
-        _intentBetweenActivity.goToInfoStoreActivityForResult(storeId , _activity);
+        if (_view != null){
+            _intentBetweenActivity.goToInfoStoreActivityForResult(storeId , _activity);
+        }
     }
 
     @Override
     public void getResultInfoStoreActivity(int requestCode, int resultCode) {
-        if (requestCode == Variables.REQUEST_CODE_ADD_STORE_ACTIVITY && resultCode == Activity.RESULT_OK){
-            getListStores();
+        if (_view != null){
+            if (requestCode == Variables.REQUEST_CODE_ADD_STORE_ACTIVITY && resultCode == Activity.RESULT_OK){
+                getListStores();
+            }
         }
     }
 
     @Override
     public void onDetach() {
-        _view = null;
+        if (_view != null){
+            _view = null;
+        }
     }
 }

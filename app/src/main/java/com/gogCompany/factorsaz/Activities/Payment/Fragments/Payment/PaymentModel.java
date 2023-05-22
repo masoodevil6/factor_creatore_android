@@ -39,11 +39,13 @@ public class PaymentModel extends BaseModel {
             _apiOrderRequest.getListBanks(getCookieBasket()).enqueue(new Callback<ResultReadyForRequestPaymentModel>() {
                 @Override
                 public void onResponse(Call<ResultReadyForRequestPaymentModel> call, Response<ResultReadyForRequestPaymentModel> response) {
-                    if (response.code() == 200 && _view != null){
-                        onGetListPayments.onGetListPayment(response.body());
-                    }
-                    else{
-                        onGetListPayments.onGetError(Helpers.getPublicErrorResponse(_context));
+                    if (_view != null){
+                        if (response.code() == 200){
+                            onGetListPayments.onGetListPayment(response.body());
+                        }
+                        else{
+                            onGetListPayments.onGetError(Helpers.getPublicErrorResponse(_context));
+                        }
                     }
                 }
 
@@ -69,11 +71,13 @@ public class PaymentModel extends BaseModel {
             _apiOrderRequest.checkCodeOff(getCookieBasket() , codeOff).enqueue(new Callback<ResultCheckCodeOffModel>() {
                 @Override
                 public void onResponse(Call<ResultCheckCodeOffModel> call, Response<ResultCheckCodeOffModel> response) {
-                    if (response.code() == 200 && _view != null){
-                        onGetCheckCodeOff.onGetResultCheck(response.body());
-                    }
-                    else{
-                        onGetCheckCodeOff.onGetError(Helpers.getPublicErrorResponse(_context));
+                    if (_view != null){
+                        if (response.code() == 200){
+                            onGetCheckCodeOff.onGetResultCheck(response.body());
+                        }
+                        else{
+                            onGetCheckCodeOff.onGetError(Helpers.getPublicErrorResponse(_context));
+                        }
                     }
                 }
 
@@ -98,11 +102,13 @@ public class PaymentModel extends BaseModel {
             _apiOrderRequest.submitRequestPayment(getCookieBasket() , codeOff ,paymentName).enqueue(new Callback<ResultSubmitRequestPaymentModel>() {
                 @Override
                 public void onResponse(Call<ResultSubmitRequestPaymentModel> call, Response<ResultSubmitRequestPaymentModel> response) {
-                    if (response.code() == 200 && _view != null){
-                        onCheckGoToPayment.onGetResultCheck(response.body());
-                    }
-                    else{
-                        onCheckGoToPayment.onGetError(Helpers.getPublicErrorResponse(_context));
+                    if (_view != null){
+                        if (response.code() == 200){
+                            onCheckGoToPayment.onGetResultCheck(response.body());
+                        }
+                        else{
+                            onCheckGoToPayment.onGetError(Helpers.getPublicErrorResponse(_context));
+                        }
                     }
                 }
 

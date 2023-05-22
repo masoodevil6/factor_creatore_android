@@ -55,68 +55,80 @@ public class InfoTicketPanelPresenter extends InfoTicketPanelModel implements II
 
     @Override
     public void getDataInfoTicket() {
-        setOnGetInfoTicketClient(_ticketFolderId, new OnGetInfoTicketClient() {
-            @Override
-            public void onGetInfoTicket(InfoTicketModel infoTicket) {
-                readyDataParentTicket(infoTicket.getParent());
-                readyRecyclerViewItemAnswerTicket(infoTicket.getChildren());
-                _loadingDataLayout.finishLoadingData();
-            }
-
-            @Override
-            public void onError(String errorMsg, boolean Unauthenticated) {
-                _popUpWindowMassage.showMassage(errorMsg);
-                if (Unauthenticated){
-                    _intentBetweenActivity.goToHomeActivityInLoginFragment(_context.getString(R.string.Errors_notNotLoginForCreateFactor));
+        if (_view != null){
+            setOnGetInfoTicketClient(_ticketFolderId, new OnGetInfoTicketClient() {
+                @Override
+                public void onGetInfoTicket(InfoTicketModel infoTicket) {
+                    readyDataParentTicket(infoTicket.getParent());
+                    readyRecyclerViewItemAnswerTicket(infoTicket.getChildren());
+                    _loadingDataLayout.finishLoadingData();
                 }
-                _loadingDataLayout.showErrorLayout();
-            }
-        });
+
+                @Override
+                public void onError(String errorMsg, boolean Unauthenticated) {
+                    _popUpWindowMassage.showMassage(errorMsg);
+                    if (Unauthenticated){
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(_context.getString(R.string.Errors_notNotLoginForCreateFactor));
+                    }
+                    _loadingDataLayout.showErrorLayout();
+                }
+            });
+        }
     }
 
 
     private void readyDataParentTicket(TicketModel ticketParent) {
-        int colorSelected = _context.getResources().getColor(R.color.red_danger);
-        if (ticketParent.getStatus_id() == 1){
-            colorSelected = _context.getResources().getColor(R.color.green_success);
-        }
+        if (_view != null){
+            int colorSelected = _context.getResources().getColor(R.color.red_danger);
+            if (ticketParent.getStatus_id() == 1){
+                colorSelected = _context.getResources().getColor(R.color.green_success);
+            }
 
-        boolean status = false;
-        if (ticketParent.getStatus_id() == 1){
-            status = true;
-        }
+            boolean status = false;
+            if (ticketParent.getStatus_id() == 1){
+                status = true;
+            }
 
-        _view.onGetDataParentTicket(ticketParent.getTitle() , "[ " + ticketParent.getCategory()+ " ]" , ticketParent.getCreatedAt(), status , colorSelected , ticketParent.getStatusTitle() , ticketParent.getText());
+            _view.onGetDataParentTicket(ticketParent.getTitle() , "[ " + ticketParent.getCategory()+ " ]" , ticketParent.getCreatedAt(), status , colorSelected , ticketParent.getStatusTitle() , ticketParent.getText());
+        }
     }
 
 
     private void readyRecyclerViewItemAnswerTicket(List<TicketModel> ticketAnswers) {
-        boolean existAnswer = false;
-        if (ticketAnswers.size() > 0){
-            existAnswer = true;
-        }
+        if (_view != null){
+            boolean existAnswer = false;
+            if (ticketAnswers.size() > 0){
+                existAnswer = true;
+            }
 
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
-        RecyclerViewItemTicketAnswerClient recyclerViewItemTicketAnswerClient = new RecyclerViewItemTicketAnswerClient(_context , ticketAnswers);
-        _view.onGetListAnswersTicket(recyclerViewItemTicketAnswerClient , linearLayoutManager , existAnswer);
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
+            RecyclerViewItemTicketAnswerClient recyclerViewItemTicketAnswerClient = new RecyclerViewItemTicketAnswerClient(_context , ticketAnswers);
+            _view.onGetListAnswersTicket(recyclerViewItemTicketAnswerClient , linearLayoutManager , existAnswer);
+        }
     }
 
 
     @Override
     public void goToHome() {
-        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        if (_view != null){
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        }
     }
 
 
     @Override
     public void goToAddTicket() {
-        _intentBetweenActivity.goToAddTicketActivity(_ticketFolderId);
+        if (_view != null){
+            _intentBetweenActivity.goToAddTicketActivity(_ticketFolderId);
+        }
     }
 
 
     @Override
     public void onDetach() {
-        _view = null;
+        if (_view != null){
+            _view = null;
+        }
     }
 
 

@@ -44,53 +44,66 @@ public class ListSubscribePresenter extends ListSubscribeModel implements IListS
     public void onAttach(IListSubscribeContract.ListSubscribeView view) {
         _view = view;
 
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
-        crazyLoading = new CrazyLoading<RecyclerViewItemSubscribe>(_context , _checkNet,_recyclerView , linearLayoutManager ,
-                new CrazyLoading.OnGetStatusLoading<RecyclerViewItemSubscribe>() {
-            @Override
-            public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
-                setOnGetMoreSubscribeLoading(page , publicCallBackResponse);
-            }
+        getListSubscribes();
+    }
 
-            @Override
-            public RecyclerViewItemSubscribe onReadyRecyclerViewItem(List data) {
-                return readyRecyclerViewItemSubscribe(data);
-            }
+    private void getListSubscribes() {
+        if (_view != null){
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
+            crazyLoading = new CrazyLoading<RecyclerViewItemSubscribe>(_context , _checkNet,_recyclerView , linearLayoutManager ,
+                    new CrazyLoading.OnGetStatusLoading<RecyclerViewItemSubscribe>() {
+                        @Override
+                        public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
+                            setOnGetMoreSubscribeLoading(page , publicCallBackResponse);
+                        }
 
-            @Override
-            public void onGetError(String msgError) {
-                _popUpWindowMassage.showMassage(msgError);
-            }
+                        @Override
+                        public RecyclerViewItemSubscribe onReadyRecyclerViewItem(List data) {
+                            return readyRecyclerViewItemSubscribe(data);
+                        }
 
-            @Override
-            public void onGetStatusExistRecordForFirst(boolean statusExist) {
+                        @Override
+                        public void onGetError(String msgError) {
+                            _popUpWindowMassage.showMassage(msgError);
+                        }
 
-            }
+                        @Override
+                        public void onGetStatusExistRecordForFirst(boolean statusExist) {
 
-            @Override
-            public void onErrorUnauthenticated(String errorMsg) {
+                        }
 
-            }
-        });
+                        @Override
+                        public void onErrorUnauthenticated(String errorMsg) {
+
+                        }
+                    });
+        }
     }
 
     public RecyclerViewItemSubscribe readyRecyclerViewItemSubscribe(List data){
-        return  new RecyclerViewItemSubscribe(_context, data, new RecyclerViewItemSubscribe.OnClickItemSubscribe() {
-            @Override
-            public void onClickShowForms(String subscribeSlug) {
-                _intentBetweenActivity.goToInfoSubscribeActivity(subscribeSlug);
-            }
-        });
+        if (_view != null){
+            return  new RecyclerViewItemSubscribe(_context, data, new RecyclerViewItemSubscribe.OnClickItemSubscribe() {
+                @Override
+                public void onClickShowForms(String subscribeSlug) {
+                    _intentBetweenActivity.goToInfoSubscribeActivity(subscribeSlug);
+                }
+            });
+        }
+        return null;
     }
 
     @Override
     public void goToHome() {
-        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        if (_view != null){
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        }
     }
 
     @Override
     public void onDetach() {
-        _view = null;
+        if (_view != null){
+            _view = null;
+        }
     }
 
 

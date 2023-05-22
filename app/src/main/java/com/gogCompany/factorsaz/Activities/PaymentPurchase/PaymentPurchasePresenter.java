@@ -49,103 +49,116 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
     }
 
     private void preparationBasketPurchaseFragment() {
-        _basketPurchaseFragment = new BasketPurchaseFragment(_subscribeSlug, new BasketPurchaseFragment.OnGetFunc() {
-            @Override
-            public void goToBack() {
-                _view.goToBack();
-            }
+        if (_view != null){
+            _basketPurchaseFragment = new BasketPurchaseFragment(_subscribeSlug, new BasketPurchaseFragment.OnGetFunc() {
+                @Override
+                public void goToBack() {
+                    _view.goToBack();
+                }
 
-            @Override
-            public void gotoLogin(String msg) {
-                goToHomeFragmentLoginWithError(msg);
-            }
+                @Override
+                public void gotoLogin(String msg) {
+                    goToHomeFragmentLoginWithError(msg);
+                }
 
-            @Override
-            public void goToSubscribeActivityWithErrorReasonSubscribeActive() {
-                _intentBetweenActivity.goToInfoSubscribeActivity(_subscribeSlug);
-            }
+                @Override
+                public void goToSubscribeActivityWithErrorReasonSubscribeActive() {
+                    _intentBetweenActivity.goToInfoSubscribeActivity(_subscribeSlug);
+                }
 
-            @Override
-            public void goToPayment(String subscribeSlug, String codeOff) {
-                preparationPaymentPurchaseFragment(subscribeSlug , codeOff);
-            }
-        });
-        _publicCodeFragmentManager.commitFragment(_basketPurchaseFragment , null , true);
-        _step = 1;
-        showTabSelected();
+                @Override
+                public void goToPayment(String subscribeSlug, String codeOff) {
+                    preparationPaymentPurchaseFragment(subscribeSlug , codeOff);
+                }
+            });
+            _publicCodeFragmentManager.commitFragment(_basketPurchaseFragment , null , true);
+            _step = 1;
+            showTabSelected();
+        }
     }
 
 
     private void preparationPaymentPurchaseFragment(String subscribeSlug, String codeOff){
+        if (_view != null){
+            _paymentPurchaseFragment = new PaymentPurchaseFragment(subscribeSlug, codeOff, _view.getActivityResultRegistryForPaymentPurchase(), new PaymentPurchaseFragment.OnGetFunc() {
+                @Override
+                public void gotoLogin(String msg) {
+                    goToHomeFragmentLoginWithError(msg);
+                }
 
-        _paymentPurchaseFragment = new PaymentPurchaseFragment(subscribeSlug, codeOff, _view.getActivityResultRegistryForPaymentPurchase(), new PaymentPurchaseFragment.OnGetFunc() {
-            @Override
-            public void gotoLogin(String msg) {
-                goToHomeFragmentLoginWithError(msg);
-            }
+                @Override
+                public void cancelPayment() {
+                    _view.goToBack();
+                }
 
-            @Override
-            public void cancelPayment() {
-                _view.goToBack();
+                @Override
+                public void completePurchase(PurchaseInfo purchaseInfo) {
+                    preparationCompletePurchaseFragment(purchaseInfo);
+                }
             }
-
-            @Override
-            public void completePurchase(PurchaseInfo purchaseInfo) {
-                preparationCompletePurchaseFragment(purchaseInfo);
-            }
+            );
+            _publicCodeFragmentManager.commitFragment(_paymentPurchaseFragment , null , true);
+            _step = 2;
+            showTabSelected();
         }
-        );
-        _publicCodeFragmentManager.commitFragment(_paymentPurchaseFragment , null , true);
-        _step = 2;
-        showTabSelected();
     }
 
     private void preparationCompletePurchaseFragment(PurchaseInfo purchaseInfo) {
-        _completePurchaseFragment = new CompletePurchaseFragment(purchaseInfo, new CompletePurchaseFragment.OnGetFun() {
-            @Override
-            public void gotoLogin(String msg) {
-                goToHomeFragmentLoginWithError(msg);
-            }
+        if (_view != null){
+            _completePurchaseFragment = new CompletePurchaseFragment(purchaseInfo, new CompletePurchaseFragment.OnGetFun() {
+                @Override
+                public void gotoLogin(String msg) {
+                    goToHomeFragmentLoginWithError(msg);
+                }
 
-            @Override
-            public void onGetErrorNotExistPayment() {
-                _view.goToBack();
-            }
+                @Override
+                public void onGetErrorNotExistPayment() {
+                    _view.goToBack();
+                }
 
-            @Override
-            public void onGoToInfoOrder(String orderResNum) {
-                _intentBetweenActivity.goToHomeActivityInOrderInfoSelected(orderResNum);
-            }
-        });
-        _publicCodeFragmentManager.commitFragment(_completePurchaseFragment , null , true);
-        _step = 3;
-        showTabSelected();
+                @Override
+                public void onGoToInfoOrder(String orderResNum) {
+                    _intentBetweenActivity.goToHomeActivityInOrderInfoSelected(orderResNum);
+                }
+            });
+            _publicCodeFragmentManager.commitFragment(_completePurchaseFragment , null , true);
+            _step = 3;
+            showTabSelected();
+        }
     }
 
 
     public void showTabSelected() {
-        int white = _context.getResources().getColor(R.color.white);
-        int grey = _context.getResources().getColor(R.color.black);
-        int blue = _context.getResources().getColor(R.color.lightBlue_500);
+        if (_view != null){
+            int white = _context.getResources().getColor(R.color.white);
+            int grey = _context.getResources().getColor(R.color.black);
+            int blue = _context.getResources().getColor(R.color.lightBlue_500);
 
-        _view.getDataStepFragment(_step , white , grey , blue);
+            _view.getDataStepFragment(_step , white , grey , blue);
+        }
     }
 
 
     @Override
     public void goToHome() {
-        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        if (_view != null){
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        }
     }
 
 
     private void goToHomeFragmentLoginWithError(String msgError) {
-        _intentBetweenActivity.goToHomeActivityInLoginFragment(msgError);
+        if (_view != null){
+            _intentBetweenActivity.goToHomeActivityInLoginFragment(msgError);
+        }
     }
 
 
     @Override
     public void onDetach() {
-        this._view = null;
+        if (_view != null){
+            this._view = null;
+        }
     }
 
 

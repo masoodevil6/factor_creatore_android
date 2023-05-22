@@ -44,38 +44,43 @@ public class SplashPresenter extends SplashModel implements ISplashContract.Spla
     }
 
     private void checkStatusLoginClient() {
-        _broadCastCheckInternet = new BroadCastCheckInternet();
-        IntentFilter intentFilter = new IntentFilter();
-        intentFilter.addAction("android.net.conn.CONNECTIVITY_CHANGE");
-        _context.registerReceiver(_broadCastCheckInternet , intentFilter);
-        _broadCastCheckInternet.setOnCheckStateInternet(new BroadCastCheckInternet.OnCheckStateInternet() {
-            @Override
-            public void isConnected() {
-                getStateLoginClient(new OnGetStateLoginClient() {
-                    @Override
-                    public void onCheckedFinish() {
-                        gotoHomeActivity();
-                    }
-                });
-            }
+        if (_view != null){
+            _broadCastCheckInternet = new BroadCastCheckInternet();
+            IntentFilter intentFilter = new IntentFilter();
+            intentFilter.addAction("android.net.conn.CONNECTIVITY_CHANGE");
+            _context.registerReceiver(_broadCastCheckInternet , intentFilter);
+            _broadCastCheckInternet.setOnCheckStateInternet(new BroadCastCheckInternet.OnCheckStateInternet() {
+                @Override
+                public void isConnected() {
+                    getStateLoginClient(new OnGetStateLoginClient() {
+                        @Override
+                        public void onCheckedFinish() {
+                            gotoHomeActivity();
+                        }
+                    });
+                }
 
-            @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
-            @Override
-            public void isDisconnected() {
-                _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_notConnectedToInternet) , false);
-                gotoHomeActivity();
-            }
-        });
+                @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+                @Override
+                public void isDisconnected() {
+                    _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_notConnectedToInternet) , false);
+                    gotoHomeActivity();
+                }
+            });
+        }
     }
 
     private void gotoHomeActivity(){
-        new Handler().postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                IntentBetweenActivity intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
-                intentBetweenActivity.goToHomeActivityWithFinishActivity();
-            }
-        }, 2500);
+        if (_view != null){
+            new Handler().postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    IntentBetweenActivity intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
+                    intentBetweenActivity.goToHomeActivityWithFinishActivity();
+                }
+            }, 2500);
+        }
+
     }
 
 
@@ -84,7 +89,9 @@ public class SplashPresenter extends SplashModel implements ISplashContract.Spla
 
     @Override
     public void onDetach() {
-        _context.unregisterReceiver(_broadCastCheckInternet);
-        _view= null;
+        if (_view != null){
+            _context.unregisterReceiver(_broadCastCheckInternet);
+            _view= null;
+        }
     }
 }

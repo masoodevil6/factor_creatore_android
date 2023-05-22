@@ -31,21 +31,32 @@
     <string name="btnLogoutClient"> خروج </string>
 
 
-    <string name="btnSubscribeClient"> خرید اشتراک </string>
-    <string name="btnCreateFactorClient"> فاکتور جدید </string>
-    <string name="btnAboutUs">درباره ما </string>
-    <string name="btnSite">سایت</string>
-    <string name="btnRules">قوانین و مقررات</string>
+
+
+
+
+
 
     <string name="titlePanelClient"> پنل </string>
     <string name="btnGoPanelClient"> پرفایل کاربری </string>
     <string name="btnGoFactorsClient"> فاکتورها </string>
 
+
+    <string name="titleSubscribeAndFactors"> اشتراک و فاکتورها </string>
+    <string name="btnSubscribeClient"> خرید اشتراک </string>
+    <string name="btnGoToListForms"> فرم ها </string>
+    <string name="btnCreateFactorClient"> فاکتور جدید </string>
+
+
+    <string name="btnSite">سایت</string>
+    <string name="btnAboutUs">درباره ما </string>
+    <string name="btnRules">قوانین و مقررات</string>
+    <string name="btnGoToListComments"> نظرات </string>
+
     <string name="titleDataBase"> اطلاعات </string>
     <string name="btnGoToDataUnits"> واحدها </string>
     <string name="btnGoToDataStores"> فروشگاه ها </string>
-    <string name="btnGoToListForms"> فرم ها </string>
-    <string name="btnGoToListComments"> نظرات </string>
+
 
 
     <!--==========================================================================================-->

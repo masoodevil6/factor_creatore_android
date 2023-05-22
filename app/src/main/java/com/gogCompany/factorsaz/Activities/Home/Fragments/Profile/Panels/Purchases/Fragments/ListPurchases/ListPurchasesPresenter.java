@@ -47,60 +47,69 @@ public class ListPurchasesPresenter extends ListPurchasesModel implements IListP
     }
 
     private void onGetListOrders() {
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
+        if (_view != null){
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
 
-        _crazyLoading = new CrazyLoading<>(_context, _checkNet, _recyclerView, linearLayoutManager, new CrazyLoading.OnGetStatusLoading<RecyclerViewItemPurchaseClient>() {
-            @Override
-            public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
+            _crazyLoading = new CrazyLoading<>(_context, _checkNet, _recyclerView, linearLayoutManager, new CrazyLoading.OnGetStatusLoading<RecyclerViewItemPurchaseClient>() {
+                @Override
+                public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
 
-                setOnGetListPurchaseClient(_searchPurchaseResNum , page , publicCallBackResponse);
-            }
+                    setOnGetListPurchaseClient(_searchPurchaseResNum , page , publicCallBackResponse);
+                }
 
-            @Override
-            public RecyclerViewItemPurchaseClient onReadyRecyclerViewItem(List data) {
-                return readyRecyclerViewItemPurchaseClient(data);
-            }
+                @Override
+                public RecyclerViewItemPurchaseClient onReadyRecyclerViewItem(List data) {
+                    return readyRecyclerViewItemPurchaseClient(data);
+                }
 
-            @Override
-            public void onGetError(String msgError) {
-                _popUpWindowMassage.showMassage(msgError);
-            }
+                @Override
+                public void onGetError(String msgError) {
+                    _popUpWindowMassage.showMassage(msgError);
+                }
 
-            @Override
-            public void onGetStatusExistRecordForFirst(boolean statusExist) {
-                _view.stateShowExistItemPurchase(statusExist);
-            }
+                @Override
+                public void onGetStatusExistRecordForFirst(boolean statusExist) {
+                    _view.stateShowExistItemPurchase(statusExist);
+                }
 
-            @Override
-            public void onErrorUnauthenticated(String errorMsg) {
-                _popUpWindowMassage.showMassage(errorMsg);
-                _view.clientIsUnauthenticatedApp();
-            }
-        });
+                @Override
+                public void onErrorUnauthenticated(String errorMsg) {
+                    _popUpWindowMassage.showMassage(errorMsg);
+                    _view.clientIsUnauthenticatedApp();
+                }
+            });
+        }
     }
 
     private RecyclerViewItemPurchaseClient readyRecyclerViewItemPurchaseClient(List data) {
-        return new RecyclerViewItemPurchaseClient(_context, data, new RecyclerViewItemPurchaseClient.OnClickPurchase() {
-            @Override
-            public void onClickItemPurchase(String PurchaseResNum) {
-                _view.gotoInfoOrderSelected(PurchaseResNum);
-            }
-        });
+        if (_view != null){
+            return new RecyclerViewItemPurchaseClient(_context, data, new RecyclerViewItemPurchaseClient.OnClickPurchase() {
+                @Override
+                public void onClickItemPurchase(String PurchaseResNum) {
+                    _view.gotoInfoOrderSelected(PurchaseResNum);
+                }
+            });
+        }
+        return null;
     }
 
 
     @Override
     public void setItemsSearcher(String purchaseResNum) {
-        _view.startLoading();
-        _searchPurchaseResNum = purchaseResNum;
-        _crazyLoading.resetPagerRecyclerView();
-        //onGetListOrders();
+        if (_view != null){
+            _view.startLoading();
+            _searchPurchaseResNum = purchaseResNum;
+            _crazyLoading.resetPagerRecyclerView();
+            //onGetListOrders();
+        }
     }
 
 
     @Override
     public void onDetach() {
-        this._view = null;
+        if (_view != null){
+            this._view = null;
+        }
     }
 
 

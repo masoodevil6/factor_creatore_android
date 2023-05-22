@@ -84,119 +84,130 @@ public class PaymentPresenter extends PaymentModel implements IPaymentContract.P
 
 
     private void getListPayments() {
-        _view.loadingGetData();
+        if (_view != null){
+            _view.loadingGetData();
 
-        loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
-            @Override
-            public void onFinish() {
-                setOnGetListPayments(new OnGetListPayments() {
-                    @Override
-                    public void onGetListPayment(ResultReadyForRequestPaymentModel resultReadyForRequestPaymentModel) {
-                        readyRecyclerViewItemPayment(resultReadyForRequestPaymentModel.getListPayments() , resultReadyForRequestPaymentModel.getInfoPrice());
+            loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
+                @Override
+                public void onFinish() {
+                    setOnGetListPayments(new OnGetListPayments() {
+                        @Override
+                        public void onGetListPayment(ResultReadyForRequestPaymentModel resultReadyForRequestPaymentModel) {
+                            readyRecyclerViewItemPayment(resultReadyForRequestPaymentModel.getListPayments() , resultReadyForRequestPaymentModel.getInfoPrice());
 
-                        loadingDataLayout.finishLoadingData();
-                        _view.finishLoadingData();
-                    }
+                            loadingDataLayout.finishLoadingData();
+                            _view.finishLoadingData();
+                        }
 
-                    @Override
-                    public void onGetError(String msg) {
-                        _popUpWindowMassage.showMassage(msg);
-                        _view.finishLoadingData();
-                        loadingDataLayout.showErrorLayout();
-                    }
-                });
-            }
-        });
+                        @Override
+                        public void onGetError(String msg) {
+                            _popUpWindowMassage.showMassage(msg);
+                            _view.finishLoadingData();
+                            loadingDataLayout.showErrorLayout();
+                        }
+                    });
+                }
+            });
+        }
     }
 
 
 
     private void readyRecyclerViewItemPayment(List<BankModel> listBanks, OrderInfoPriceModel infoPrice) {
-        boolean existPayment = false;
-        if (listBanks.size() > 0){
-            existPayment = true;
-        }
-
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
-
-        RecyclerViewItemPayment recyclerViewItemPayment = new RecyclerViewItemPayment(_context, listBanks, new RecyclerViewItemPayment.OnClickItemPayment() {
-            @Override
-            public void onclickItemPayment(String paymentName) {
-                _bankName = paymentName;
+        if (_view != null){
+            boolean existPayment = false;
+            if (listBanks.size() > 0){
+                existPayment = true;
             }
-        });
 
-        _view.onGetListPayment(recyclerViewItemPayment , linearLayoutManager , existPayment);
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
 
-        InfoPriceBasketFragmentComponent infoPriceBasketFragmentComponent = new InfoPriceBasketFragmentComponent(_context , infoPrice);
-        PublicCodeFragmentManager publicCodeFragmentManager_forInfoPrice = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_PaymentFragmentPayment_layoutInfoPrice);
-        publicCodeFragmentManager_forInfoPrice.commitFragment(infoPriceBasketFragmentComponent );
+            RecyclerViewItemPayment recyclerViewItemPayment = new RecyclerViewItemPayment(_context, listBanks, new RecyclerViewItemPayment.OnClickItemPayment() {
+                @Override
+                public void onclickItemPayment(String paymentName) {
+                    _bankName = paymentName;
+                }
+            });
+
+            _view.onGetListPayment(recyclerViewItemPayment , linearLayoutManager , existPayment);
+
+            InfoPriceBasketFragmentComponent infoPriceBasketFragmentComponent = new InfoPriceBasketFragmentComponent(_context , infoPrice);
+            PublicCodeFragmentManager publicCodeFragmentManager_forInfoPrice = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_PaymentFragmentPayment_layoutInfoPrice);
+            publicCodeFragmentManager_forInfoPrice.commitFragment(infoPriceBasketFragmentComponent );
+        }
     }
 
 
 
 
     private void checkCodeOff() {
-        _buttonCheckCodeOff.showProgress();
-        _codeOff = _view.onGetInputCodeOff();
-        if (!_codeOff.equals("")){
+        if (_view != null){
+            _buttonCheckCodeOff.showProgress();
+            _codeOff = _view.onGetInputCodeOff();
+            if (!_codeOff.equals("")){
 
-            setOnCheckCodeOff(_codeOff, new OnGetCheckCodeOff() {
+                setOnCheckCodeOff(_codeOff, new OnGetCheckCodeOff() {
+                    @Override
+                    public void onGetResultCheck(ResultCheckCodeOffModel resultCheckCodeOffModel) {
+                        _buttonCheckCodeOff.showButton();
+
+                        int backgroundColor = getBackgroundResultCheckCodeOff(resultCheckCodeOffModel.getStatus());
+
+                        _view.onGetResultCheckCodeOff(backgroundColor , resultCheckCodeOffModel.getTitle());
+                    }
+
+                    @Override
+                    public void onGetError(String msg) {
+                        _popUpWindowMassage.showMassage(msg);
+                        _buttonCheckCodeOff.showButton();
+                    }
+                });
+
+            }
+            else {
+                int backgroundColor = getBackgroundResultCheckCodeOff(false);
+                _view.onGetResultCheckCodeOff(backgroundColor , _context.getString(R.string.textView_paymentActivity_errorEmptyInputCodeOff));
+                _buttonCheckCodeOff.showButton();
+            }
+        }
+    }
+
+    public int getBackgroundResultCheckCodeOff(boolean status){
+        if (_view != null){
+            int backgroundColor = _context.getResources().getColor(R.color.red_danger);
+            if (status){
+                backgroundColor =  _context.getResources().getColor(R.color.green_success);
+            }
+            return backgroundColor;
+        }
+        return 0;
+    }
+
+
+    private void checkForPayment() {
+        if (_view != null){
+            _buttonGoToPayment.showProgress();
+            _codeOff = _view.onGetInputCodeOff();
+            setOnCheckGoToPayment(_codeOff, _bankName, new OnCheckGoToPayment() {
                 @Override
-                public void onGetResultCheck(ResultCheckCodeOffModel resultCheckCodeOffModel) {
-                    _buttonCheckCodeOff.showButton();
+                public void onGetResultCheck(ResultSubmitRequestPaymentModel resultSubmitRequestPaymentModel) {
+                    if (resultSubmitRequestPaymentModel.isStatus()){
+                        _view.goToUrlRequestPayment(resultSubmitRequestPaymentModel.getUrl());
+                    }
+                    else {
+                        _popUpWindowMassage.showMassage(resultSubmitRequestPaymentModel.getTitle());
+                    }
 
-                    int backgroundColor = getBackgroundResultCheckCodeOff(resultCheckCodeOffModel.getStatus());
-
-                    _view.onGetResultCheckCodeOff(backgroundColor , resultCheckCodeOffModel.getTitle());
+                    _buttonGoToPayment.showButton();
                 }
 
                 @Override
                 public void onGetError(String msg) {
                     _popUpWindowMassage.showMassage(msg);
-                    _buttonCheckCodeOff.showButton();
+                    _buttonGoToPayment.showButton();
                 }
             });
-
         }
-        else {
-            int backgroundColor = getBackgroundResultCheckCodeOff(false);
-            _view.onGetResultCheckCodeOff(backgroundColor , _context.getString(R.string.textView_paymentActivity_errorEmptyInputCodeOff));
-            _buttonCheckCodeOff.showButton();
-        }
-    }
-
-    public int getBackgroundResultCheckCodeOff(boolean status){
-        int backgroundColor = _context.getResources().getColor(R.color.red_danger);
-        if (status){
-            backgroundColor =  _context.getResources().getColor(R.color.green_success);
-        }
-        return backgroundColor;
-    }
-
-
-    private void checkForPayment() {
-        _buttonGoToPayment.showProgress();
-        _codeOff = _view.onGetInputCodeOff();
-        setOnCheckGoToPayment(_codeOff, _bankName, new OnCheckGoToPayment() {
-            @Override
-            public void onGetResultCheck(ResultSubmitRequestPaymentModel resultSubmitRequestPaymentModel) {
-                if (resultSubmitRequestPaymentModel.isStatus()){
-                    _view.goToUrlRequestPayment(resultSubmitRequestPaymentModel.getUrl());
-                }
-                else {
-                    _popUpWindowMassage.showMassage(resultSubmitRequestPaymentModel.getTitle());
-                }
-
-                _buttonGoToPayment.showButton();
-            }
-
-            @Override
-            public void onGetError(String msg) {
-                _popUpWindowMassage.showMassage(msg);
-                _buttonGoToPayment.showButton();
-            }
-        });
     }
 
 
@@ -206,6 +217,8 @@ public class PaymentPresenter extends PaymentModel implements IPaymentContract.P
 
     @Override
     public void onDetach() {
-        _view = null;
+        if (_view != null){
+            _view = null;
+        }
     }
 }

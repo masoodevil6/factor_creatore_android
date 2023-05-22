@@ -51,52 +51,58 @@ public class MessagesPanelPresenter extends MessagesPanelModel implements IMessa
     }
 
     private void onGetListMessages() {
+        if (_view != null){
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
 
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
+            crazyLoading = new CrazyLoading<>(_context, _checkNet, _recyclerView, linearLayoutManager, new CrazyLoading.OnGetStatusLoading<RecyclerViewItemMessageClient>() {
+                @Override
+                public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
+                    setOnGetListMessagesClient(page , publicCallBackResponse);
+                }
 
-        crazyLoading = new CrazyLoading<>(_context, _checkNet, _recyclerView, linearLayoutManager, new CrazyLoading.OnGetStatusLoading<RecyclerViewItemMessageClient>() {
-            @Override
-            public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
-                setOnGetListMessagesClient(page , publicCallBackResponse);
-            }
+                @Override
+                public RecyclerViewItemMessageClient onReadyRecyclerViewItem(List data) {
+                    return readyRecyclerViewItemMessageClient(data);
+                }
 
-            @Override
-            public RecyclerViewItemMessageClient onReadyRecyclerViewItem(List data) {
-                return readyRecyclerViewItemMessageClient(data);
-            }
+                @Override
+                public void onGetError(String msgError) {
+                    _popUpWindowMassage.showMassage(msgError);
+                }
 
-            @Override
-            public void onGetError(String msgError) {
-                _popUpWindowMassage.showMassage(msgError);
-            }
+                @Override
+                public void onGetStatusExistRecordForFirst(boolean statusExist) {
 
-            @Override
-            public void onGetStatusExistRecordForFirst(boolean statusExist) {
+                }
 
-            }
-
-            @Override
-            public void onErrorUnauthenticated(String errorMsg) {
-                _popUpWindowMassage.showMassage(errorMsg);
-                _view.clientIsUnauthenticatedApp();
-            }
-        });
+                @Override
+                public void onErrorUnauthenticated(String errorMsg) {
+                    _popUpWindowMassage.showMassage(errorMsg);
+                    _view.clientIsUnauthenticatedApp();
+                }
+            });
+        }
     }
 
     private RecyclerViewItemMessageClient readyRecyclerViewItemMessageClient(List listMessages) {
-        if (listMessages.size() == 0){
-            _view.showNotExistComment();
-        }
-        else {
-            _view.showListComments();
-        }
+        if (_view != null){
+            if (listMessages.size() == 0){
+                _view.showNotExistComment();
+            }
+            else {
+                _view.showListComments();
+            }
 
-        return new RecyclerViewItemMessageClient(_context , listMessages);
+            return new RecyclerViewItemMessageClient(_context , listMessages);
+        }
+        return null;
     }
 
 
     @Override
     public void onDetach() {
-        this._view = null;
+        if (_view != null){
+            this._view = null;
+        }
     }
 }

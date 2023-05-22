@@ -22,9 +22,12 @@ public class ClientFragment extends Fragment implements ClientContract.ClientVie
     ClientContract.ClientPresenter _clientPresenter;
 
     TextView _titlePerson;
-    LinearLayout _btnPersonPanel , _btnSubscribePanel , _btnImagesPanel , _btnFactorsPanel ,
-            _btnStoresPanel , _btnTicketsPanel , _btnCommandsPanel , _btLogoutPanel ,
-            _btnMessagePanel , _btnOrdersPanel;
+    LinearLayout _btnPersonPanel , _btnSubscribePanel  , _btnOrdersPanel ,
+            _btnCommandsPanel , _btnTicketsPanel ,  _btnMessagePanel,
+            _btnFactorsPanel , _btnImagesPanel ,
+            _btnStoresPanel , _btnUnitPanel ,
+            _btLogoutPanel ,
+            _btnBuySubscribe , _btnAboutUs , _btnRules , _btnSite;
 
     View _view;
 
@@ -53,16 +56,24 @@ public class ClientFragment extends Fragment implements ClientContract.ClientVie
         _titlePerson = (TextView) _view.findViewById(R.id.textView_clientProfile_titlePerson);
 
         _btnPersonPanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnPersonPanel);
-        _btnFactorsPanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnFactorsPanel);
-        _btnImagesPanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnImagesPanel);
-        _btnStoresPanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnStoresPanel);
         _btnSubscribePanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnSubscribePanel);
         _btnOrdersPanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnOrdersPanel);
         _btnCommandsPanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnCommandsPanel);
         _btnTicketsPanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnTicketsPanel);
         _btnMessagePanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnMessagePanel);
 
+        _btnFactorsPanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnFactorsPanel);
+        _btnImagesPanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnImagesPanel);
+
+        _btnStoresPanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnStoresPanel);
+        _btnUnitPanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnUnitPanel);
+
         _btLogoutPanel = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btLogoutPanel);
+
+        _btnBuySubscribe = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnBuySubscribe);
+        _btnAboutUs = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnAboutUs);
+        _btnRules = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnRules);
+        _btnSite = (LinearLayout) _view.findViewById(R.id.cardView_clientProfile_btnSite);
     }
 
     private void preparationMVP() {
@@ -72,16 +83,24 @@ public class ClientFragment extends Fragment implements ClientContract.ClientVie
 
     private void actionPage() {
         _btnPersonPanel.setOnClickListener(this);
-        _btnFactorsPanel.setOnClickListener(this);
-        _btnImagesPanel.setOnClickListener(this);
-        _btnStoresPanel.setOnClickListener(this);
         _btnSubscribePanel.setOnClickListener(this);
         _btnOrdersPanel.setOnClickListener(this);
         _btnCommandsPanel.setOnClickListener(this);
         _btnTicketsPanel.setOnClickListener(this);
         _btnMessagePanel.setOnClickListener(this);
 
+        _btnFactorsPanel.setOnClickListener(this);
+        _btnImagesPanel.setOnClickListener(this);
+
+        _btnStoresPanel.setOnClickListener(this);
+        _btnUnitPanel.setOnClickListener(this);
+
         _btLogoutPanel.setOnClickListener(this);
+
+        _btnBuySubscribe.setOnClickListener(this);
+        _btnAboutUs.setOnClickListener(this);
+        _btnRules.setOnClickListener(this);
+        _btnSite.setOnClickListener(this);
     }
 
 
@@ -91,15 +110,6 @@ public class ClientFragment extends Fragment implements ClientContract.ClientVie
         switch (itemId){
             case R.id.cardView_clientProfile_btnPersonPanel:
                 _onGetFunc.goToPanelFragment(Variables.profilePersonPanel);
-                break;
-            case R.id.cardView_clientProfile_btnFactorsPanel:
-                _onGetFunc.goToFactorsFragment();
-                break;
-            case R.id.cardView_clientProfile_btnImagesPanel:
-                _onGetFunc.goToImageFragment();
-                break;
-            case R.id.cardView_clientProfile_btnStoresPanel:
-                _onGetFunc.goToStoresFragment();
                 break;
             case R.id.cardView_clientProfile_btnSubscribePanel:
                 _onGetFunc.goToPanelFragment(Variables.profileSubscribePanel);
@@ -117,8 +127,38 @@ public class ClientFragment extends Fragment implements ClientContract.ClientVie
                 _onGetFunc.goToPanelFragment(Variables.profileMessagePanel);
                 break;
 
+
+            case R.id.cardView_clientProfile_btnFactorsPanel:
+                _onGetFunc.goToFactorsFragment();
+                break;
+            case R.id.cardView_clientProfile_btnImagesPanel:
+                _onGetFunc.goToImageFragment();
+                break;
+
+            case R.id.cardView_clientProfile_btnStoresPanel:
+                _onGetFunc.goToStoresFragment();
+                break;
+            case R.id.cardView_clientProfile_btnUnitPanel:
+                _onGetFunc.goToUnitFragment();
+                break;
+
+
             case R.id.cardView_clientProfile_btLogoutPanel:
                 _onGetFunc.logoutFromPanel();
+                break;
+
+
+            case R.id.cardView_clientProfile_btnBuySubscribe:
+                _onGetFunc.goToListSubscribe();
+                break;
+            case R.id.cardView_clientProfile_btnAboutUs:
+                _onGetFunc.goToAboutUs();
+                break;
+            case R.id.cardView_clientProfile_btnRules:
+                _onGetFunc.goToRules();
+                break;
+            case R.id.cardView_clientProfile_btnSite:
+                _onGetFunc.goToSite();
                 break;
 
         }
@@ -148,7 +188,13 @@ public class ClientFragment extends Fragment implements ClientContract.ClientVie
         void goToImageFragment();
         void goToFactorsFragment();
         void goToStoresFragment();
+        void goToUnitFragment();
         void logoutFromPanel();
+
+        void goToListSubscribe();
+        void goToAboutUs();
+        void goToRules();
+        void goToSite();
     }
 
 }

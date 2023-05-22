@@ -37,7 +37,9 @@ public class AboutUsModel extends BaseModel {
             _apiPublicRequest.AboutUsInfo().enqueue(new Callback<Retrofit.Models.AboutUs.AboutUsModel>() {
                 @Override
                 public void onResponse(Call<Retrofit.Models.AboutUs.AboutUsModel> call, Response<Retrofit.Models.AboutUs.AboutUsModel> response) {
-                    _onGetAboutUs.onGetInfoAboutUs(response.body());
+                    if (_view != null){
+                        _onGetAboutUs.onGetInfoAboutUs(response.body());
+                    }
                 }
 
                 @Override

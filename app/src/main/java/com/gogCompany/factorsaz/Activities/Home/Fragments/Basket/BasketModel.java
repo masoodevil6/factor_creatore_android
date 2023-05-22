@@ -41,11 +41,13 @@ public class BasketModel extends BaseModel {
             _apiOrderRequest.getListBasket(getCookieBasket()).enqueue(new Callback<ResultListBasketModel>() {
                 @Override
                 public void onResponse(Call<ResultListBasketModel> call, Response<ResultListBasketModel> response) {
-                    if (response.code() == 200 && _view != null){
-                        onGetListBasketClient.onGetBasket(response.body());
-                    }
-                    else{
-                        onGetListBasketClient.onError(Helpers.getPublicErrorResponse(_context));
+                    if (_view != null){
+                        if (response.code() == 200){
+                            onGetListBasketClient.onGetBasket(response.body());
+                        }
+                        else{
+                            onGetListBasketClient.onError(Helpers.getPublicErrorResponse(_context));
+                        }
                     }
                 }
 
@@ -70,11 +72,13 @@ public class BasketModel extends BaseModel {
             _apiOrderRequest.deleteFromBasket(getCookieBasket() , itemBasketId).enqueue(new Callback<ResultListBasketModel>() {
                 @Override
                 public void onResponse(Call<ResultListBasketModel> call, Response<ResultListBasketModel> response) {
-                    if (response.code() == 200 && _view != null){
-                        onGetListBasketClient.onGetBasket(response.body());
-                    }
-                    else{
-                        onGetListBasketClient.onError(Helpers.getPublicErrorResponse(_context));
+                    if (_view != null){
+                        if (response.code() == 200){
+                            onGetListBasketClient.onGetBasket(response.body());
+                        }
+                        else{
+                            onGetListBasketClient.onError(Helpers.getPublicErrorResponse(_context));
+                        }
                     }
                 }
 

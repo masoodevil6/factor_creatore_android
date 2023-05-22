@@ -5,6 +5,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/PrimaryColor"
     tools:context=".Activities.Home.Fragments.Offline.OfflineFactorsFragment">
 
     <androidx.cardview.widget.CardView
@@ -36,6 +37,7 @@
                 android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:inputType="number"
+                android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
                 android:hint="@string/textView_homeActivity_hintSearchFactor" />
 
             <com.google.android.material.card.MaterialCardView
@@ -43,7 +45,7 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:layout_margin="@dimen/marginCenterStandard"
-                app:cardCornerRadius="5px">
+                app:cardCornerRadius="10px">
 
                 <ImageView
                     android:layout_width="match_parent"
@@ -66,10 +68,9 @@
         android:layout_alignParentBottom="true"
         android:layout_alignParentRight="true"
         android:layout_alignParentLeft="true"
-        android:layout_marginHorizontal="@dimen/marginCenterStandard"
         android:layout_marginVertical="@dimen/marginCenterStandard"
-        app:strokeWidth="2dp"
-        app:strokeColor="@color/black">
+        app:cardCornerRadius="0dp"
+        android:background="@drawable/drawable_menus">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerView_offlineFactorFragment_listFormSelected"
@@ -79,13 +80,14 @@
     </com.google.android.material.card.MaterialCardView >
 
 
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
+        android:paddingTop="@dimen/marginDoubleSurroundingStandard"
         android:layout_alignParentLeft="true"
         android:layout_alignParentRight="true"
+        android:background="@drawable/drawable_menus"
         android:layout_below="@+id/cardView_offlineFactorFragment_formSearch"
         android:layout_above="@+id/view_offlineFactorFragment_formListFormsSelected">
 

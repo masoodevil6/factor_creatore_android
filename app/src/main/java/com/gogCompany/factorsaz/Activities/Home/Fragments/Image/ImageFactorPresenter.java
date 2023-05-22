@@ -99,148 +99,166 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
 
 
     private void getDefaultImageLogo(){
-        String logoName = getLogoNameSaved();
-        Uri logoUri = Helpers.getPathFileMohrInAppImagesDirectory(_context , logoName);
-        boolean existBtn = false;
-        if (logoUri != null){
-            existBtn = true;
-            _view.showImageSelectedForLogo(logoUri , "");
+        if (_view != null){
+            String logoName = getLogoNameSaved();
+            Uri logoUri = Helpers.getPathFileMohrInAppImagesDirectory(_context , logoName);
+            boolean existBtn = false;
+            if (logoUri != null){
+                existBtn = true;
+                _view.showImageSelectedForLogo(logoUri , "");
+            }
+            else {
+                _view.showNotExistImageForLogo();
+            }
+            _view.showStateBtnDeleteLogoImageClient(existBtn);
         }
-        else {
-            _view.showNotExistImageForLogo();
-        }
-        _view.showStateBtnDeleteLogoImageClient(existBtn);
     }
 
 
     private void getDefaultImageMohr(){
-        String mohrName = getMohrNameSaved();
-        Uri mohrUri = Helpers.getPathFileMohrInAppImagesDirectory(_context , mohrName);
-        boolean existBtn = false;
-        if (mohrUri != null){
-            existBtn = true;
-            _view.showImageSelectedForMohr(mohrUri , "");
+        if (_view != null){
+            String mohrName = getMohrNameSaved();
+            Uri mohrUri = Helpers.getPathFileMohrInAppImagesDirectory(_context , mohrName);
+            boolean existBtn = false;
+            if (mohrUri != null){
+                existBtn = true;
+                _view.showImageSelectedForMohr(mohrUri , "");
+            }
+            else {
+                _view.showNotExistImageForMohr();
+            }
+            _view.showStateBtnDeleteMohrImageClient(existBtn);
         }
-        else {
-            _view.showNotExistImageForMohr();
-        }
-        _view.showStateBtnDeleteMohrImageClient(existBtn);
     }
 
 
     private void SaveImageLogoFile() {
-        if (_requestRunTimePermissionForLogoChoose.checkRequestExist()){
-            if (fileLogo != null && _requestRunTimePermissionForLogoChoose.checkRequestExist()){
-                _buttonSaveLogoImage.showProgress();
-                String destinationDir = Helpers.getImagesAppDirectory();
+        if (_view != null){
+            if (_requestRunTimePermissionForLogoChoose.checkRequestExist()){
+                if (fileLogo != null && _requestRunTimePermissionForLogoChoose.checkRequestExist()){
+                    _buttonSaveLogoImage.showProgress();
+                    String destinationDir = Helpers.getImagesAppDirectory();
 
-                Helpers.saveFile(
-                        _context , fileLogo,
-                        destinationDir, null  , getLogoNameSaved() , ".png" ,
-                        new Helpers.OnCopySaveFile() {
-                            @Override
-                            public void onSaveSuccess(String fileName) {
-                                setNewLogoFileName(fileName);
-                                _buttonSaveLogoImage.showButton();
-                                fileLogo=null;
-                                getDefaultImageLogo();
-                            }
+                    Helpers.saveFile(
+                            _context , fileLogo,
+                            destinationDir, null  , getLogoNameSaved() , ".png" ,
+                            new Helpers.OnCopySaveFile() {
+                                @Override
+                                public void onSaveSuccess(String fileName) {
+                                    setNewLogoFileName(fileName);
+                                    _buttonSaveLogoImage.showButton();
+                                    fileLogo=null;
+                                    getDefaultImageLogo();
+                                }
 
-                            @Override
-                            public void onError() {
-                                _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorInResponse));
-                                _buttonSaveLogoImage.showButton();
-                            }
-                        });
-            }
-            else {
-                _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorNotSelectedFileImage));
+                                @Override
+                                public void onError() {
+                                    _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorInResponse));
+                                    _buttonSaveLogoImage.showButton();
+                                }
+                            });
+                }
+                else {
+                    _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorNotSelectedFileImage));
+                }
             }
         }
     }
 
     private void SaveImageMohrFile() {
-        if (_requestRunTimePermissionForMohrChoose.checkRequestExist()){
-            if (fileMohr != null  ){
-                _buttonSaveMohrImage.showProgress();
-                String destinationDir = Helpers.getImagesAppDirectory();
+        if (_view != null){
+            if (_requestRunTimePermissionForMohrChoose.checkRequestExist()){
+                if (fileMohr != null  ){
+                    _buttonSaveMohrImage.showProgress();
+                    String destinationDir = Helpers.getImagesAppDirectory();
 
-                Helpers.saveFile(
-                        _context , fileMohr,
-                        destinationDir, null , getMohrNameSaved() , ".png" ,
-                        new Helpers.OnCopySaveFile() {
-                            @RequiresApi(api = Build.VERSION_CODES.KITKAT)
-                            @Override
-                            public void onSaveSuccess(String fileName) {
-                                setNewMohrFileName(fileName);
-                                _buttonSaveMohrImage.showButton();
-                                fileMohr = null;
-                                getDefaultImageMohr();
-                            }
+                    Helpers.saveFile(
+                            _context , fileMohr,
+                            destinationDir, null , getMohrNameSaved() , ".png" ,
+                            new Helpers.OnCopySaveFile() {
+                                @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+                                @Override
+                                public void onSaveSuccess(String fileName) {
+                                    setNewMohrFileName(fileName);
+                                    _buttonSaveMohrImage.showButton();
+                                    fileMohr = null;
+                                    getDefaultImageMohr();
+                                }
 
-                            @Override
-                            public void onError() {
-                                _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorInResponse));
-                                _buttonSaveMohrImage.showButton();
-                            }
-                        });
-            }
-            else {
-                _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorNotSelectedFileImage));
+                                @Override
+                                public void onError() {
+                                    _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorInResponse));
+                                    _buttonSaveMohrImage.showButton();
+                                }
+                            });
+                }
+                else {
+                    _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorNotSelectedFileImage));
+                }
             }
         }
     }
 
     @Override
     public void gotoChooseFileImageLogo() {
-        _intentBetweenActivity.goToGalleryForSelectImageFactorForResult(true , _activity);
+        if (_view != null){
+            _intentBetweenActivity.goToGalleryForSelectImageFactorForResult(true , _activity);
+        }
     }
 
     @Override
     public void gotoChooseFileImageMohr() {
-        _intentBetweenActivity.goToGalleryForSelectImageFactorForResult(false , _activity);
+        if (_view != null){
+            _intentBetweenActivity.goToGalleryForSelectImageFactorForResult(false , _activity);
+        }
     }
 
     @Override
     public void requestDeleteImageLogoClient() {
-        _dialogConfirmDelete.show( new DialogConfirmDelete.OnGetResultDeleteConfirm() {
-            @Override
-            public void doDelete() {
-                _dialogConfirmDelete.ShowLoadingDialog();
-                setDeleteLogoFileName();
-                getDefaultImageLogo();
-                _dialogConfirmDelete.DismisDialog();
+        if (_view != null){
+            _dialogConfirmDelete.show( new DialogConfirmDelete.OnGetResultDeleteConfirm() {
+                @Override
+                public void doDelete() {
+                    _dialogConfirmDelete.ShowLoadingDialog();
+                    setDeleteLogoFileName();
+                    getDefaultImageLogo();
+                    _dialogConfirmDelete.DismisDialog();
 
-            }
-        });
+                }
+            });
+        }
     }
 
     @Override
     public void requestDeleteMohrLogoClient() {
-        _dialogConfirmDelete.show( new DialogConfirmDelete.OnGetResultDeleteConfirm() {
-            @Override
-            public void doDelete() {
-                _dialogConfirmDelete.ShowLoadingDialog();
-                setDeleteMohrFileName();
-                getDefaultImageMohr();
-                _dialogConfirmDelete.DismisDialog();
-            }
-        });
+        if (_view != null){
+            _dialogConfirmDelete.show( new DialogConfirmDelete.OnGetResultDeleteConfirm() {
+                @Override
+                public void doDelete() {
+                    _dialogConfirmDelete.ShowLoadingDialog();
+                    setDeleteMohrFileName();
+                    getDefaultImageMohr();
+                    _dialogConfirmDelete.DismisDialog();
+                }
+            });
+        }
     }
 
     @SuppressLint("Range")
     @Override
     public void getResultSelectedImageFactor(int requestCode, int resultCode, @Nullable Intent data) {
-        if (resultCode == Activity.RESULT_OK){
-            if (requestCode == Variables.REQUEST_CODE_CHOOSE_LOGO_FACTOR_FILE){
-                fileLogo = data.getData();
-                String fileName = Helpers.getFileName(_context , fileLogo);
-                _view.showImageSelectedForLogo(fileLogo , fileName);
-            }
-            else if (requestCode == Variables.REQUEST_CODE_CHOOSE_MOHR_FACTOR_FILE){
-                fileMohr = data.getData();
-                String fileName = Helpers.getFileName(_context , fileMohr);
-                _view.showImageSelectedForMohr(fileMohr , fileName);
+        if (_view != null){
+            if (resultCode == Activity.RESULT_OK){
+                if (requestCode == Variables.REQUEST_CODE_CHOOSE_LOGO_FACTOR_FILE){
+                    fileLogo = data.getData();
+                    String fileName = Helpers.getFileName(_context , fileLogo);
+                    _view.showImageSelectedForLogo(fileLogo , fileName);
+                }
+                else if (requestCode == Variables.REQUEST_CODE_CHOOSE_MOHR_FACTOR_FILE){
+                    fileMohr = data.getData();
+                    String fileName = Helpers.getFileName(_context , fileMohr);
+                    _view.showImageSelectedForMohr(fileMohr , fileName);
+                }
             }
         }
     }
@@ -248,17 +266,21 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
 
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
-        if (_requestRunTimePermissionForLogoChoose.onRequestPermissionsResult(requestCode , permissions , grantResults )){
-            SaveImageLogoFile();
-        }
-        else if (_requestRunTimePermissionForMohrChoose.onRequestPermissionsResult(requestCode , permissions , grantResults )){
-            SaveImageMohrFile();
+        if (_view != null){
+            if (_requestRunTimePermissionForLogoChoose.onRequestPermissionsResult(requestCode , permissions , grantResults )){
+                SaveImageLogoFile();
+            }
+            else if (_requestRunTimePermissionForMohrChoose.onRequestPermissionsResult(requestCode , permissions , grantResults )){
+                SaveImageMohrFile();
+            }
         }
     }
 
     @Override
     public void onDetach() {
-        _view = null;
+        if (_view != null){
+            _view = null;
+        }
     }
 
 }

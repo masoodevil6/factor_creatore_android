@@ -81,18 +81,17 @@ public class ListOrderModel extends BaseModel {
             _apiClientOrderRequest.getListOrder(page , resNumSearch , isFinishSearch).enqueue(new Callback<ListResultRequestModel<OrderModel>>() {
                 @Override
                 public void onResponse(Call<ListResultRequestModel<OrderModel>> call, Response<ListResultRequestModel<OrderModel>> response) {
-                    if (response.code() == 200 && _view != null){
-                        if (response.body() != null){
-                            ListResultRequestModel<OrderModel> data = response.body();
-                            publicCallBackResponse.onGetData(data.getData() , data.isExistNextPage());
+                    if (_view != null){
+                        if (response.code() == 200){
+                            if (response.body() != null){
+                                ListResultRequestModel<OrderModel> data = response.body();
+                                publicCallBackResponse.onGetData(data.getData() , data.isExistNextPage());
+                            }
+                            else {
+                                publicCallBackResponse.onGetData(new ArrayList<>(), false);
+                            }
                         }
-                        else {
-                            publicCallBackResponse.onGetData(new ArrayList<>(), false);
-                        }
-                    }
-                    else if (response.code() == 401){
-                        exitFromPanelClient();
-                        if (_view != null){
+                        else if (response.code() == 401){
                             publicCallBackResponse.onErrorUnauthenticated(Helpers.getUnauthenticatedResponse(_context));
                         }
                     }

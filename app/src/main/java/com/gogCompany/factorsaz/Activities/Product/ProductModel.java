@@ -30,13 +30,15 @@ public class ProductModel extends BaseModel {
 
 
     protected void setOnGetListUnitsClient(OnGetListUnitsClient onGetListUnitsClient){
-        _onGetListUnitsClient = onGetListUnitsClient;
+        if (_view != null){
+            _onGetListUnitsClient = onGetListUnitsClient;
 
-        try {
-            _onGetListUnitsClient.onGetUnits(_productUnitRepository.GetAllResult());
-        }
-        catch (Exception e){
-            _onGetListUnitsClient.onError(Helpers.getPublicErrorResponse(_context));
+            try {
+                _onGetListUnitsClient.onGetUnits(_productUnitRepository.GetAllResult());
+            }
+            catch (Exception e){
+                _onGetListUnitsClient.onError(Helpers.getPublicErrorResponse(_context));
+            }
         }
     }
 

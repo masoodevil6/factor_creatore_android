@@ -68,7 +68,7 @@ public class CreateFactorModel extends BaseModel {
                 @Override
                 public void onResponse(Call<String> call, Response<String> response) {
                     if (_view != null){
-                        if (response.code() == 200 && _view != null){
+                        if (response.code() == 200){
                             String resNum = response.body();
                             if (!resNum.equals("")){
                                 _onFinishCreateFactor.onSuccessFactorCreated(resNum);
@@ -78,7 +78,6 @@ public class CreateFactorModel extends BaseModel {
                             }
                         }
                         else if (response.code() == 401){
-                            exitFromPanelClient();
                             _onFinishCreateFactor.onError(Helpers.getUnauthenticatedResponse(_context));
                         }
                     }
@@ -115,56 +114,60 @@ public class CreateFactorModel extends BaseModel {
 
 
     private TemplateDataFactor setTemplateFactorData( FactorModel factor , List<FactorProductModel> products ,String imageLogoEncoded , String imageMohrEncoded , String pageSize ){
+        if (_view != null){
 
-        TemplateDataFactor templateDataFactor = new TemplateDataFactor();
-        templateDataFactor.setLogo(imageLogoEncoded);
-        templateDataFactor.setMohr(imageMohrEncoded);
+            TemplateDataFactor templateDataFactor = new TemplateDataFactor();
+            templateDataFactor.setLogo(imageLogoEncoded);
+            templateDataFactor.setMohr(imageMohrEncoded);
 
-        List<TemplateProductsFactorModel> listProducts =new ArrayList<>();
-        for (FactorProductModel itemProduct: products) {
-            TemplateProductsFactorModel product = new TemplateProductsFactorModel();
-            product.setName(itemProduct.getFactorProductName());
-            product.setNum(itemProduct.getFactorProductNum());
-            product.setUnit(itemProduct.getFactorProductUnit());
-            product.setOff(itemProduct.getFactorProductOff());
-            product.setPrice(itemProduct.getFactorProductPrice());
-            listProducts.add(product);
+            List<TemplateProductsFactorModel> listProducts =new ArrayList<>();
+            for (FactorProductModel itemProduct: products) {
+                TemplateProductsFactorModel product = new TemplateProductsFactorModel();
+                product.setName(itemProduct.getFactorProductName());
+                product.setNum(itemProduct.getFactorProductNum());
+                product.setUnit(itemProduct.getFactorProductUnit());
+                product.setOff(itemProduct.getFactorProductOff());
+                product.setPrice(itemProduct.getFactorProductPrice());
+                listProducts.add(product);
+            }
+
+            TemplateFactorModel templateFactorModel = new TemplateFactorModel();
+            templateFactorModel.setDescription(factor.getFactorDescription());
+            templateFactorModel.setForm_id(factor.getFormId());
+            templateFactorModel.setSize(pageSize);
+
+            if (factor.getFactorStoreName() != null){
+                templateFactorModel.setStore_name(factor.getFactorStoreName());
+            }
+            else {
+                templateFactorModel.setStore_name("");
+            }
+
+            if (factor.getFactorStorePhone() != null){
+                templateFactorModel.setStore_phone(factor.getFactorStorePhone());
+            }
+            else {
+                templateFactorModel.setStore_phone("");
+            }
+
+            if (factor.getFactorStoreAddress() != null){
+                templateFactorModel.setStore_address(factor.getFactorStoreAddress());
+            }
+            else {
+                templateFactorModel.setStore_address("");
+            }
+
+            templateFactorModel.setCustomer_name(factor.getFactorCustomerName());
+            templateFactorModel.setCustomer_phone(factor.getFactorCustomerPhone());
+            templateFactorModel.setCustomer_address(factor.getFactorCustomerAddress());
+            templateFactorModel.setProducts(listProducts);
+
+            templateDataFactor.setFactor_template(templateFactorModel);
+
+            return  templateDataFactor;
         }
 
-        TemplateFactorModel templateFactorModel = new TemplateFactorModel();
-        templateFactorModel.setDescription(factor.getFactorDescription());
-        templateFactorModel.setForm_id(factor.getFormId());
-        templateFactorModel.setSize(pageSize);
-
-        if (factor.getFactorStoreName() != null){
-            templateFactorModel.setStore_name(factor.getFactorStoreName());
-        }
-        else {
-            templateFactorModel.setStore_name("");
-        }
-
-        if (factor.getFactorStorePhone() != null){
-            templateFactorModel.setStore_phone(factor.getFactorStorePhone());
-        }
-        else {
-            templateFactorModel.setStore_phone("");
-        }
-
-        if (factor.getFactorStoreAddress() != null){
-            templateFactorModel.setStore_address(factor.getFactorStoreAddress());
-        }
-        else {
-            templateFactorModel.setStore_address("");
-        }
-
-        templateFactorModel.setCustomer_name(factor.getFactorCustomerName());
-        templateFactorModel.setCustomer_phone(factor.getFactorCustomerPhone());
-        templateFactorModel.setCustomer_address(factor.getFactorCustomerAddress());
-        templateFactorModel.setProducts(listProducts);
-
-        templateDataFactor.setFactor_template(templateFactorModel);
-
-        return  templateDataFactor;
+        return null;
     }
 
 }

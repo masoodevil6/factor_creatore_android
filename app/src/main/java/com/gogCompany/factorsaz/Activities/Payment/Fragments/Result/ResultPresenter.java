@@ -46,56 +46,64 @@ public class ResultPresenter extends ResultModel implements IResultContract.Resu
     }
 
     private void onGetResultCheck() {
-        _view.loadingGetData();
+        if (_view != null){
+            _view.loadingGetData();
 
-        loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
-            @Override
-            public void onFinish() {
-                setOnGetResultPayment(_resNum, new OnGetResultPayment() {
-                    @Override
-                    public void onGetResult(ResultSubmitFinishPaymentModel resultFinishSubmitPaymentModel) {
-                        _view.stateShowBtnInfoOder(resultFinishSubmitPaymentModel.getStatus());
-                        onShowInfoPayment(resultFinishSubmitPaymentModel);
+            loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
+                @Override
+                public void onFinish() {
+                    setOnGetResultPayment(_resNum, new OnGetResultPayment() {
+                        @Override
+                        public void onGetResult(ResultSubmitFinishPaymentModel resultFinishSubmitPaymentModel) {
+                            _view.stateShowBtnInfoOder(resultFinishSubmitPaymentModel.getStatus());
+                            onShowInfoPayment(resultFinishSubmitPaymentModel);
 
-                        loadingDataLayout.finishLoadingData();
-                        _view.finishLoadingData();
-                    }
+                            loadingDataLayout.finishLoadingData();
+                            _view.finishLoadingData();
+                        }
 
-                    @Override
-                    public void onNotFindPayment(String msg) {
-                        _popUpWindowMassage.showMassage(msg);
-                        _view.onGetErrorNotExistPayment();
-                    }
+                        @Override
+                        public void onNotFindPayment(String msg) {
+                            _popUpWindowMassage.showMassage(msg);
+                            _view.onGetErrorNotExistPayment();
+                        }
 
-                    @Override
-                    public void onGetError(String msg) {
-                        loadingDataLayout.showErrorLayout();
-                        _popUpWindowMassage.showMassage(msg);
-                        _view.finishLoadingData();
-                    }
-                });
-            }
-        });
+                        @Override
+                        public void onGetError(String msg) {
+                            loadingDataLayout.showErrorLayout();
+                            _popUpWindowMassage.showMassage(msg);
+                            _view.finishLoadingData();
+                        }
+                    });
+                }
+            });
+        }
     }
 
     private void onShowInfoPayment(ResultSubmitFinishPaymentModel resultFinishSubmitPaymentModel) {
-        PublicCodeFragmentManager publicCodeFragmentManager = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_resultFragment_layoutResultPayment);
-        InfoPaymentFragmentComponent infoPaymentFragmentComponent = new InfoPaymentFragmentComponent(_context , resultFinishSubmitPaymentModel);
-        publicCodeFragmentManager.commitFragment(infoPaymentFragmentComponent);
+        if (_view != null){
+            PublicCodeFragmentManager publicCodeFragmentManager = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_resultFragment_layoutResultPayment);
+            InfoPaymentFragmentComponent infoPaymentFragmentComponent = new InfoPaymentFragmentComponent(_context , resultFinishSubmitPaymentModel);
+            publicCodeFragmentManager.commitFragment(infoPaymentFragmentComponent);
+        }
     }
 
 
     @Override
     public void goToInfoOrder() {
-        if (_orderResNum != null && !_orderResNum.equals("")){
-            _view.onGoToInfoOrder(_orderResNum);
+        if (_view != null){
+            if (_orderResNum != null && !_orderResNum.equals("")){
+                _view.onGoToInfoOrder(_orderResNum);
+            }
         }
     }
 
 
     @Override
     public void onDetach() {
-        this._view = null;
+        if (_view != null){
+            this._view = null;
+        }
     }
 
 

@@ -5,18 +5,22 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/PrimaryColor"
     tools:context=".Activities.Home.Fragments.Online.OnlineFactorsFragment">
 
-    <LinearLayout
+    <RelativeLayout
         android:id="@+id/linearLayout_fragmentOnlineFactors_layoutActive"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_height="match_parent">
 
         <androidx.cardview.widget.CardView
+            android:id="@+id/cardView_onlineFactorsFragment_topMenu"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:cardBackgroundColor="@color/PrimaryColor"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentRight="true"
+            android:layout_alignParentLeft="true"
             app:cardCornerRadius="0dp">
 
             <View
@@ -38,6 +42,7 @@
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
                     android:inputType="number"
+                    android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
                     android:hint="@string/textView_homeActivity_hintSearchFactor" />
 
                 <com.google.android.material.card.MaterialCardView
@@ -45,7 +50,7 @@
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:layout_margin="@dimen/marginCenterStandard"
-                    app:cardCornerRadius="5px">
+                    app:cardCornerRadius="10px">
 
                     <ImageView
                         android:layout_width="match_parent"
@@ -58,22 +63,26 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <FrameLayout
-            android:id="@+id/frameLayout_fragmentOnlineFactors_layoutNotExistFactor"
+
+        <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:visibility="gone"
-            android:layout_marginVertical="@dimen/marginSurroundingStandard"
-            android:layout_marginHorizontal="@dimen/marginCenterStandard"
-            android:orientation="vertical">
+            android:layout_height="match_parent"
+            android:paddingTop="@dimen/marginDoubleSurroundingStandard"
+            android:layout_below="@+id/cardView_onlineFactorsFragment_topMenu"
+            android:layout_alignParentBottom="true"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentRight="true"
+            android:background="@drawable/drawable_menus">
 
             <com.google.android.material.card.MaterialCardView
+                android:id="@+id/frameLayout_fragmentOnlineFactors_layoutNotExistFactor"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
                 android:layout_margin="@dimen/marginCenterStandard"
-                android:layout_gravity="center"
-                app:strokeWidth="2dp" app:strokeColor="@color/red_400" app:cardCornerRadius="5dp">
+                app:strokeWidth="2dp"
+                app:strokeColor="@color/red_400"
+                app:cardCornerRadius="5dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -112,48 +121,48 @@
 
             </com.google.android.material.card.MaterialCardView>
 
-        </FrameLayout>
-
-
-        <LinearLayout
-            android:id="@+id/linearLayout_fragmentOnlineFactors_layoutOnlineFactors"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:visibility="gone"
-            android:layout_marginVertical="@dimen/marginSurroundingStandard"
-            android:layout_marginHorizontal="@dimen/marginCenterStandard"
-            android:orientation="vertical">
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerView_fragmentOnlineFactors_listOnlineFactors"
+            <FrameLayout
+                android:id="@+id/linearLayout_fragmentOnlineFactors_layoutOnlineFactors"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent" />
+                android:layout_height="match_parent"
+                android:visibility="gone"
+                android:layout_marginVertical="@dimen/marginSurroundingStandard"
+                android:layout_marginHorizontal="@dimen/marginCenterStandard">
 
-        </LinearLayout>
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerView_fragmentOnlineFactors_listOnlineFactors"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"/>
 
-        <include
-            android:id="@+id/layout_fragmentOnlineFactors_layoutProgressSearch"
-            layout="@layout/custom_layout_loading_data"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:translationZ="2dp"/>
+            </FrameLayout>
 
-    </LinearLayout>
+            <include
+                android:id="@+id/layout_fragmentOnlineFactors_layoutProgressSearch"
+                layout="@layout/custom_layout_loading_data"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:translationZ="2dp"
+                android:layout_marginTop="@dimen/marginDoubleSurroundingStandard" />
+
+        </RelativeLayout>
+
+    </RelativeLayout>
 
     <FrameLayout
         android:id="@+id/frameLayout_fragmentOnlineFactors_layoutDeactivate"
         android:visibility="gone"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:background="@drawable/drawable_menus">
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/marginCenterStandard"
             android:layout_gravity="center"
-            app:strokeWidth="2dp" app:strokeColor="@color/red_400" app:cardCornerRadius="5dp">
+            app:strokeWidth="2dp"
+            app:strokeColor="@color/red_400"
+            app:cardCornerRadius="5dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -191,7 +200,6 @@
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
-
 
     </FrameLayout>
 

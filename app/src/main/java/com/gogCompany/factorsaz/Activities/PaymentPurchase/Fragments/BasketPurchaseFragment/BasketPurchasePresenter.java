@@ -81,20 +81,96 @@ public class BasketPurchasePresenter extends BasketPurchaseModel implements IBas
     }
 
     private void getInfoSubscribe() {
-        _view.loadingGetData();
+        if (_view != null){
+            _view.loadingGetData();
 
-        loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
-            @Override
-            public void onFinish() {
+            loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
+                @Override
+                public void onFinish() {
 
-                setOnGetSubscribeAndSelectedForms(_subscribeSlug, new OnGetSubscribeAndSelectedForms() {
+                    setOnGetSubscribeAndSelectedForms(_subscribeSlug, new OnGetSubscribeAndSelectedForms() {
+                        @Override
+                        public void onGetData(SubscribeAndSelectedFormsModel subscribeAndSelectedFormsModel) {
+                            readyInfoSubscribe(subscribeAndSelectedFormsModel.getSubscribe());
+                            readyRecyclerViewItemOrderSelectedInSusbscribe(subscribeAndSelectedFormsModel.getForms());
+
+                            loadingDataLayout.finishLoadingData();
+                            _view.finishLoadingData();
+                        }
+
+                        @Override
+                        public void onGetError(String msg , boolean Unauthenticated) {
+                            if (Unauthenticated){
+                                _view.gotoLogin(msg);
+                            }
+                            else {
+                                _popUpWindowMassage.showMassage(msg);
+                                loadingDataLayout.showErrorLayout();
+                            }
+                            _view.finishLoadingData();
+                        }
+                    });
+
+                }
+            });
+        }
+    }
+
+    private void readyInfoSubscribe(SubscribesModel subscribe) {
+        if (_view != null){
+            if (subscribe.getActive()){
+                _view.goToSubscribeActivityWithErrorReasonSubscribeActive();
+            }
+            else {
+                OrderInfoPriceModel infoPrice = new OrderInfoPriceModel();
+                infoPrice.setEmptyBasket(false);
+                infoPrice.setRealPrice(subscribe.getRealPrice());
+                infoPrice.setRealPriceText(subscribe.getRealPriceText());
+                infoPrice.setOffPrice(subscribe.getOffPrice());
+                infoPrice.setOffPriceText(subscribe.getOffPriceText());
+                infoPrice.setTotalPrice(subscribe.getTotalPrice());
+                infoPrice.setTotalPriceText(subscribe.getTotalPriceText());
+
+                InfoPriceBasketFragmentComponent infoPriceBasketFragmentComponent = new InfoPriceBasketFragmentComponent(_context , infoPrice);
+                PublicCodeFragmentManager publicCodeFragmentManager_forInfoPrice = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_purchasePaymentActivity_basketPurchaseFragment_layoutInfoPrice);
+                publicCodeFragmentManager_forInfoPrice.commitFragment(infoPriceBasketFragmentComponent );
+            }
+        }
+    }
+
+    private void readyRecyclerViewItemOrderSelectedInSusbscribe(List<FormModel> forms) {
+        if (_view != null){
+            boolean existForm = false;
+            if (forms.size() > 0){
+                existForm = true;
+            }
+
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.HORIZONTAL , false);
+
+            RecyclerViewItemFormSelectedInSubscribe recyclerViewItemFormSelectedInSubscribe = new RecyclerViewItemFormSelectedInSubscribe(_context, forms, new RecyclerViewItemFormSelectedInSubscribe.OnClickItemForm() {
+                @Override
+                public void onClickZoomForm(String formImageSrc) {
+                    _intentBetweenActivity.goToUrl(formImageSrc);
+                }
+            });
+
+            _view.onGetRecyclerViewItemForms(recyclerViewItemFormSelectedInSubscribe , linearLayoutManager , existForm);
+        }
+    }
+
+    private void checkCodeOff() {
+        if (_view != null){
+            _buttonCheckCodeOff.showProgress();
+            _codeOff = _view.onGetInputCodeOff();
+            if (!_codeOff.equals("")){
+                setOnCheckCodeOff(_subscribeSlug , _codeOff, new OnGetCheckCodeOff() {
                     @Override
-                    public void onGetData(SubscribeAndSelectedFormsModel subscribeAndSelectedFormsModel) {
-                        readyInfoSubscribe(subscribeAndSelectedFormsModel.getSubscribe());
-                        readyRecyclerViewItemOrderSelectedInSusbscribe(subscribeAndSelectedFormsModel.getForms());
+                    public void onGetResultCheck(ResultCheckCodeOffModel resultCheckCodeOffModel) {
+                        _buttonCheckCodeOff.showButton();
 
-                        loadingDataLayout.finishLoadingData();
-                        _view.finishLoadingData();
+                        int backgroundColor = getBackgroundResultCheckCodeOff(resultCheckCodeOffModel.getStatus());
+
+                        _view.onGetResultCheckCodeOff(backgroundColor , resultCheckCodeOffModel.getTitle());
                     }
 
                     @Override
@@ -104,99 +180,34 @@ public class BasketPurchasePresenter extends BasketPurchaseModel implements IBas
                         }
                         else {
                             _popUpWindowMassage.showMassage(msg);
-                            loadingDataLayout.showErrorLayout();
+                            _buttonCheckCodeOff.showButton();
                         }
-                        _view.finishLoadingData();
                     }
                 });
-
             }
-        });
-
-    }
-
-    private void readyInfoSubscribe(SubscribesModel subscribe) {
-        if (subscribe.getActive()){
-            _view.goToSubscribeActivityWithErrorReasonSubscribeActive();
-        }
-        else {
-            OrderInfoPriceModel infoPrice = new OrderInfoPriceModel();
-            infoPrice.setEmptyBasket(false);
-            infoPrice.setRealPrice(subscribe.getRealPrice());
-            infoPrice.setRealPriceText(subscribe.getRealPriceText());
-            infoPrice.setOffPrice(subscribe.getOffPrice());
-            infoPrice.setOffPriceText(subscribe.getOffPriceText());
-            infoPrice.setTotalPrice(subscribe.getTotalPrice());
-            infoPrice.setTotalPriceText(subscribe.getTotalPriceText());
-
-            InfoPriceBasketFragmentComponent infoPriceBasketFragmentComponent = new InfoPriceBasketFragmentComponent(_context , infoPrice);
-            PublicCodeFragmentManager publicCodeFragmentManager_forInfoPrice = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_purchasePaymentActivity_basketPurchaseFragment_layoutInfoPrice);
-            publicCodeFragmentManager_forInfoPrice.commitFragment(infoPriceBasketFragmentComponent );
-        }
-    }
-
-    private void readyRecyclerViewItemOrderSelectedInSusbscribe(List<FormModel> forms) {
-
-        boolean existForm = false;
-        if (forms.size() > 0){
-            existForm = true;
-        }
-
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.HORIZONTAL , false);
-
-        RecyclerViewItemFormSelectedInSubscribe recyclerViewItemFormSelectedInSubscribe = new RecyclerViewItemFormSelectedInSubscribe(_context, forms, new RecyclerViewItemFormSelectedInSubscribe.OnClickItemForm() {
-            @Override
-            public void onClickZoomForm(String formImageSrc) {
-                _intentBetweenActivity.goToUrl(formImageSrc);
+            else {
+                int backgroundColor = getBackgroundResultCheckCodeOff(false);
+                _view.onGetResultCheckCodeOff(backgroundColor , _context.getString(R.string.textView_paymentActivity_errorEmptyInputCodeOff));
+                _buttonCheckCodeOff.showButton();
             }
-        });
-
-        _view.onGetRecyclerViewItemForms(recyclerViewItemFormSelectedInSubscribe , linearLayoutManager , existForm);
-    }
-
-    private void checkCodeOff() {
-        _buttonCheckCodeOff.showProgress();
-        _codeOff = _view.onGetInputCodeOff();
-        if (!_codeOff.equals("")){
-            setOnCheckCodeOff(_subscribeSlug , _codeOff, new OnGetCheckCodeOff() {
-                @Override
-                public void onGetResultCheck(ResultCheckCodeOffModel resultCheckCodeOffModel) {
-                    _buttonCheckCodeOff.showButton();
-
-                    int backgroundColor = getBackgroundResultCheckCodeOff(resultCheckCodeOffModel.getStatus());
-
-                    _view.onGetResultCheckCodeOff(backgroundColor , resultCheckCodeOffModel.getTitle());
-                }
-
-                @Override
-                public void onGetError(String msg , boolean Unauthenticated) {
-                    if (Unauthenticated){
-                        _view.gotoLogin(msg);
-                    }
-                    else {
-                        _popUpWindowMassage.showMassage(msg);
-                        _buttonCheckCodeOff.showButton();
-                    }
-                }
-            });
-        }
-        else {
-            int backgroundColor = getBackgroundResultCheckCodeOff(false);
-            _view.onGetResultCheckCodeOff(backgroundColor , _context.getString(R.string.textView_paymentActivity_errorEmptyInputCodeOff));
-            _buttonCheckCodeOff.showButton();
         }
     }
 
     public int getBackgroundResultCheckCodeOff(boolean status){
-        int backgroundColor = _context.getResources().getColor(R.color.red_danger);
-        if (status){
-            backgroundColor =  _context.getResources().getColor(R.color.green_success);
+        if (_view != null){
+            int backgroundColor = _context.getResources().getColor(R.color.red_danger);
+            if (status){
+                backgroundColor =  _context.getResources().getColor(R.color.green_success);
+            }
+            return backgroundColor;
         }
-        return backgroundColor;
+        return 0;
     }
 
     @Override
     public void onDetach() {
-        this._view = null;
+        if (_view != null){
+            this._view = null;
+        }
     }
 }

@@ -34,12 +34,11 @@ public class AddTicketPanelModel extends BaseModel {
             _apiTicketRequest.formSend(ticketFolderId).enqueue(new Callback<DataTicketModel>() {
                 @Override
                 public void onResponse(Call<DataTicketModel> call, Response<DataTicketModel> response) {
-                    if (response.code() == 200 && _view != null){
-                        onGetFormTicket.onGetSuccess(response.body());
-                    }
-                    else if (response.code() == 401){
-                        exitFromPanelClient();
-                        if (_view != null){
+                    if (_view != null){
+                        if (response.code() == 200){
+                            onGetFormTicket.onGetSuccess(response.body());
+                        }
+                        else if (response.code() == 401){
                             onGetFormTicket.onError(Helpers.getUnauthenticatedResponse(_context) , true);
                         }
                     }
@@ -66,22 +65,21 @@ public class AddTicketPanelModel extends BaseModel {
             _apiTicketRequest.sendTicket(ticketCategoryId , ticketFolderId , title , text).enqueue(new Callback<Integer>() {
                 @Override
                 public void onResponse(Call<Integer> call, Response<Integer> response) {
-                    if (response.code() == 200 && _view != null){
-                        boolean statusSend = false;
-                        if (response.body() == 1){
-                            statusSend = true;
-                        }
+                    if (_view != null){
+                        if (response.code() == 200){
+                            boolean statusSend = false;
+                            if (response.body() == 1){
+                                statusSend = true;
+                            }
 
-                        if (statusSend){
-                            onSendNewTicket.onSend( _context.getString(R.string.Messages_titleSendSuccessTicket) , statusSend );
+                            if (statusSend){
+                                onSendNewTicket.onSend( _context.getString(R.string.Messages_titleSendSuccessTicket) , statusSend );
+                            }
+                            else {
+                                onSendNewTicket.onSend( _context.getString(R.string.Errors_getErrorInResponse) , statusSend );
+                            }
                         }
-                        else {
-                            onSendNewTicket.onSend( _context.getString(R.string.Errors_getErrorInResponse) , statusSend );
-                        }
-                    }
-                    else if (response.code() == 401){
-                        exitFromPanelClient();
-                        if (_view != null){
+                        else if (response.code() == 401){
                             onSendNewTicket.onError(Helpers.getUnauthenticatedResponse(_context) , true);
                         }
                     }

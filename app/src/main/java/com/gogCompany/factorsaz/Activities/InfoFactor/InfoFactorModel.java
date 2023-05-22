@@ -36,49 +36,54 @@ public class InfoFactorModel extends BaseModel {
     }
 
     protected void setOnGetFactorAndProductsClient(long factorId , OnGetFactorAndProductsClient onGetFactorAndProductsClient){
-        _onGetFactorAndProductsClient = onGetFactorAndProductsClient;
-        try {
-            FactorWithProductsModel info = _iFactorRepository.GetInfoFactor(factorId);
-            _onGetFactorAndProductsClient.onGetFactorAndProduct(info.factor , info.products);
-        }
-        catch (Exception e){
-            _onGetFactorAndProductsClient.onError(Helpers.getPublicErrorResponse(_context));
+        if (_view != null){
+            _onGetFactorAndProductsClient = onGetFactorAndProductsClient;
+            try {
+                FactorWithProductsModel info = _iFactorRepository.GetInfoFactor(factorId);
+                _onGetFactorAndProductsClient.onGetFactorAndProduct(info.factor , info.products);
+            }
+            catch (Exception e){
+                _onGetFactorAndProductsClient.onError(Helpers.getPublicErrorResponse(_context));
+            }
         }
     }
 
     protected void setOnGetListStoresClient(OnGetListStoresClient onGetListStoresClient){
-        _onGetListStoresClient = onGetListStoresClient;
-        try {
-            _onGetListStoresClient.onGetStores(_userStoreRepository.GetAllResult());
-        }
-        catch (Exception e){
-            _onGetListStoresClient.onError(Helpers.getPublicErrorResponse(_context));
+        if (_view != null){
+            _onGetListStoresClient = onGetListStoresClient;
+            try {
+                _onGetListStoresClient.onGetStores(_userStoreRepository.GetAllResult());
+            }
+            catch (Exception e){
+                _onGetListStoresClient.onError(Helpers.getPublicErrorResponse(_context));
+            }
         }
     }
 
     protected void setOnSaveFactorAndProductsClient(FactorModel factor, List<FactorProductModel> products , long formId,OnSaveFactorAndProductsClient onSaveFactorAndProductsClient ){
-        _onSaveFactorAndProductsClient = onSaveFactorAndProductsClient;
-        factor.setFormId(formId);
+        if (_view != null){
+            _onSaveFactorAndProductsClient = onSaveFactorAndProductsClient;
+            factor.setFormId(formId);
 
-        if (factor.getFactorId() > 0){
-            try {
-                _iFactorRepository.updateInfoFactor(factor , products);
-                _onSaveFactorAndProductsClient.onSaveFactor(factor.getFactorId());
+            if (factor.getFactorId() > 0){
+                try {
+                    _iFactorRepository.updateInfoFactor(factor , products);
+                    _onSaveFactorAndProductsClient.onSaveFactor(factor.getFactorId());
+                }
+                catch (Exception e){
+                    _onSaveFactorAndProductsClient.onError(Helpers.getPublicErrorResponse(_context));
+                }
             }
-            catch (Exception e){
-                _onSaveFactorAndProductsClient.onError(Helpers.getPublicErrorResponse(_context));
+            else {
+                try {
+                    long factorId = _iFactorRepository.insertInfoFactor(factor , products);
+                    _onSaveFactorAndProductsClient.onSaveFactor(factorId);
+                }
+                catch (Exception e){
+                    _onSaveFactorAndProductsClient.onError(Helpers.getPublicErrorResponse(_context));
+                }
             }
         }
-        else {
-            try {
-                long factorId = _iFactorRepository.insertInfoFactor(factor , products);
-                _onSaveFactorAndProductsClient.onSaveFactor(factorId);
-            }
-            catch (Exception e){
-                _onSaveFactorAndProductsClient.onError(Helpers.getPublicErrorResponse(_context));
-            }
-        }
-
     }
 
 

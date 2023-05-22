@@ -62,7 +62,6 @@ public class FormFactorModel extends BaseModel {
                             _onReadyFormFactorData.onGetData(formCategories , forms , infoFormSelected , formSelected , formCategoryIdSelected);
                         }
                         else if (response.code() == 401){
-                            exitFromPanelClient();
                             _onReadyFormFactorData.onError(Helpers.getUnauthenticatedResponse(_context) , false);
                         }
                     }
@@ -99,7 +98,6 @@ public class FormFactorModel extends BaseModel {
                             _onGetListFormCategoryData.onGetData(forms , infoFormSelected , formSelected , formCategoryIdSelected);
                         }
                         else if (response.code() == 401){
-                            exitFromPanelClient();
                             _onGetListFormCategoryData.onError(Helpers.getUnauthenticatedResponse(_context));
                         }
                     }
@@ -134,7 +132,6 @@ public class FormFactorModel extends BaseModel {
                             _onGetFormCategoryData.onGetData(infoFormSelected , formSelected);
                         }
                         else if (response.code() == 401){
-                            exitFromPanelClient();
                             _onGetFormCategoryData.onError(Helpers.getUnauthenticatedResponse(_context));
                         }
                     }
@@ -172,7 +169,6 @@ public class FormFactorModel extends BaseModel {
                             _onFinishSelectFormCategoryData.onGetData(route  , data.getSlug() , formModel);
                         }
                         else if (response.code() == 401){
-                            exitFromPanelClient();
                             _onFinishSelectFormCategoryData.onError(Helpers.getUnauthenticatedResponse(_context) , false);
                         }
                     }

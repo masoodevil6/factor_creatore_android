@@ -31,11 +31,12 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
     String _subscribeSlug = "";
 
     Toolbar _toolbar;
-    FrameLayout _layoutProgressSubscribe;
-    CardView _layoutInfoSubscribe , _layoutActiveSubscribe;
+
+    FrameLayout _layoutProgressSubscribe , _layoutInfoSubscribe;
+    CardView  _layoutActiveSubscribe;
     TextView _titleSubscribe , _durationSubscribe , _realPriceSubscribe , _totalPriceSubscribe;
     WebView _describeSubscribe;
-    LinearLayout _formRealPriceSubscribe  , _formBtn;
+    LinearLayout _formRealPriceSubscribe  , _layoutDescriptionSubscribe , _formBtn , _layoutData , _layoutForms;
     RelativeLayout _layoutButtonPayment;
     Button /*_btnAddToBasket , _btnGotoBasket ,*/ _btnPaySubscribe;
     RecyclerView _listForms;
@@ -70,11 +71,14 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
         }
         setSupportActionBar(_toolbar);
 
-        _layoutInfoSubscribe = (CardView) findViewById(R.id.cardView_infoSubscribeActivity_layoutInfoSubscribe);
+        _layoutInfoSubscribe = (FrameLayout) findViewById(R.id.cardView_infoSubscribeActivity_layoutInfoSubscribe);
         _layoutProgressSubscribe = (FrameLayout) findViewById(R.id.linearLayout_infoSubscribeActivity_layoutProgressSubscribe);
         _titleSubscribe = (TextView) findViewById(R.id.textView_infoSubscribeActivity_titleSubscribe);
+        _layoutData = (LinearLayout) findViewById(R.id.linearLayout_infoSubscribeActivity_layoutData);
+        _layoutDescriptionSubscribe = (LinearLayout) findViewById(R.id.relativeLayout_infoSubscribeActivity_layoutDescriptionSubscribe);
         _describeSubscribe = (WebView) findViewById(R.id.webView_infoSubscribeActivity_describeSubscribe);
         _durationSubscribe = (TextView) findViewById(R.id.textView_customFormPriceSubscribe_durationSubscribe);
+        _layoutForms = (LinearLayout) findViewById(R.id.linearLayout_infoSubscribeActivity_layoutForms);
         _formRealPriceSubscribe = (LinearLayout) findViewById(R.id.linearLayout_customFormPriceSubscribe_formRealPriceSubscribe);
         _realPriceSubscribe = (TextView) findViewById(R.id.textView_customFormPriceSubscribe_realPriceSubscribe);
         _totalPriceSubscribe = (TextView) findViewById(R.id.textView_customFormPriceSubscribe_totalPriceSubscribe);
@@ -129,21 +133,33 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
 
     @Override
     public void startLoadingFormInfoSubscribe() {
-        _layoutInfoSubscribe.setVisibility(View.GONE);
+        _layoutData.setVisibility(View.GONE);
         _formBtn.setVisibility(View.GONE);
         _layoutProgressSubscribe.setVisibility(View.VISIBLE);
     }
     @Override
     public void finishLoadingFormInfoSubscribe() {
-        _layoutInfoSubscribe.setVisibility(View.VISIBLE);
+
         _formBtn.setVisibility(View.VISIBLE);
         _layoutProgressSubscribe.setVisibility(View.GONE);
 
     }
     @Override
     public void hideFormInfoSubscribe() {
-        _layoutInfoSubscribe.setVisibility(View.GONE);
+        _layoutData.setVisibility(View.GONE);
         _layoutProgressSubscribe.setVisibility(View.GONE);
+    }
+
+    @Override
+    public void hideSectionOutFromFreeForms() {
+        _layoutDescriptionSubscribe.setVisibility(View.GONE);
+        _formBtn.setVisibility(View.GONE);
+        _layoutData.setVisibility(View.GONE);
+    }
+
+    @Override
+    public void finishLoadingFirstForms() {
+        _layoutData.setVisibility(View.VISIBLE);
     }
 
     /*@Override
@@ -161,6 +177,13 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
     @Override
     public void onGetDataSubscribe(String subscribeTitle, String subscribeDescription, String subscribeDuration, long offPrice, String realPriceText, String totalPriceText, boolean isActive /*, boolean existInBasket*/) {
         _titleSubscribe.setText(subscribeTitle);
+
+        if (subscribeDescription == null && subscribeDescription == ""){
+            _layoutDescriptionSubscribe.setVisibility(View.GONE);
+        }
+        else {
+            _layoutDescriptionSubscribe.setVisibility(View.VISIBLE);
+        }
         _describeSubscribe.loadDataWithBaseURL(null, subscribeDescription , "text/html", "utf-8", null);
 
         _durationSubscribe.setText(subscribeDuration);

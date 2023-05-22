@@ -54,47 +54,55 @@ public class InfoUnitPresenter extends InfoUnitModel implements IInfoUnitContrac
     }
 
     private void getDataInfoUnitSelected(){
-        setOnGetInfoProductUnit(_unitId,
-                new OnGetInfoProductUnit() {
-                    @Override
-                    public void onGetInfoProductUnit(ProductUnitModel productUnitModel) {
-                        _view.onGetInfoUnitSelected(productUnitModel.getProductUnitTitle());
-                    }
+        if (_view != null){
+            setOnGetInfoProductUnit(_unitId,
+                    new OnGetInfoProductUnit() {
+                        @Override
+                        public void onGetInfoProductUnit(ProductUnitModel productUnitModel) {
+                            _view.onGetInfoUnitSelected(productUnitModel.getProductUnitTitle());
+                        }
 
-                    @Override
-                    public void onError(String errorMsg) {
-                        _popUpWindowMassage.showMassage(errorMsg);
-                        _intentBetweenActivity.goBackListUnitsFromInfoActivityForResult(_activity , true);
-                    }
-                });
+                        @Override
+                        public void onError(String errorMsg) {
+                            _popUpWindowMassage.showMassage(errorMsg);
+                            _intentBetweenActivity.goBackListUnitsFromInfoActivityForResult(_activity , true);
+                        }
+                    });
+        }
     }
 
 
     @Override
     public void submitInfoUnit(String unitTitle) {
-        setOnAddOrEditInfoProductUnit(_unitId, unitTitle,
-                new OnAddOrEditInfoProductUnit() {
-                    @Override
-                    public void onSuccess() {
-                        _intentBetweenActivity.goBackListUnitsFromInfoActivityForResult(_activity , false);
-                    }
+        if (_view != null){
+            setOnAddOrEditInfoProductUnit(_unitId, unitTitle,
+                    new OnAddOrEditInfoProductUnit() {
+                        @Override
+                        public void onSuccess() {
+                            _intentBetweenActivity.goBackListUnitsFromInfoActivityForResult(_activity , false);
+                        }
 
-                    @Override
-                    public void onError(String errorMsg) {
-                        _popUpWindowMassage.showMassage(errorMsg);
-                    }
-                });
+                        @Override
+                        public void onError(String errorMsg) {
+                            _popUpWindowMassage.showMassage(errorMsg);
+                        }
+                    });
+        }
     }
 
     @Override
     public void goToHome() {
-        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        if (_view != null){
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        }
     }
 
 
     @Override
     public void onDetach() {
-        _view = null;
+        if (_view != null){
+            _view = null;
+        }
     }
 
 

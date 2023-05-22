@@ -39,7 +39,6 @@ public class PaymentPurchaseModel extends BaseModel {
                             onGetRsaPhoneStore.onGetData(response.body());
                         }
                         else if (response.code() == 401){
-                            exitFromPanelClient();
                             onGetRsaPhoneStore.onGetError(Helpers.getUnauthenticatedResponse(_context) , true);
                         }
                         else{

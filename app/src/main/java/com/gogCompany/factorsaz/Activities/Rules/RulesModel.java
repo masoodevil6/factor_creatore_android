@@ -35,11 +35,13 @@ public class RulesModel extends BaseModel {
             _apiPublicRequest.ListRules().enqueue(new Callback<List<RuleModel>>() {
                 @Override
                 public void onResponse(Call<List<RuleModel>> call, Response<List<RuleModel>> response) {
-                    if (_view != null && response.body() != null){
-                        publicCallBackResponse.onGetListRules(response.body());
-                    }
-                    else {
-                        publicCallBackResponse.onGetError(Helpers.getPublicErrorResponse(_context));
+                    if (_view != null){
+                        if (response.body() != null){
+                            publicCallBackResponse.onGetListRules(response.body());
+                        }
+                        else {
+                            publicCallBackResponse.onGetError(Helpers.getPublicErrorResponse(_context));
+                        }
                     }
                 }
 

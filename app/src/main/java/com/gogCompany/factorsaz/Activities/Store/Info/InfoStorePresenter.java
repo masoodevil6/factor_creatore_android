@@ -53,45 +53,53 @@ public class InfoStorePresenter extends InfoStoreModel implements IInfoStoreCont
     }
 
     private void getDataInfoStoreSelected() {
-        setOnGetInfoStore(_storeId,
-                new OnGetInfoStore() {
-                    @Override
-                    public void onGetInfoStore(UserStoreModel userStoreModel) {
-                        _view.onGetInfoStoreSelected(userStoreModel.getStoreName() , userStoreModel.getStorePhone() , userStoreModel.getStoreAddress());
-                    }
+        if (_view != null){
+            setOnGetInfoStore(_storeId,
+                    new OnGetInfoStore() {
+                        @Override
+                        public void onGetInfoStore(UserStoreModel userStoreModel) {
+                            _view.onGetInfoStoreSelected(userStoreModel.getStoreName() , userStoreModel.getStorePhone() , userStoreModel.getStoreAddress());
+                        }
 
-                    @Override
-                    public void onError(String errorMsg) {
-                        _popUpWindowMassage.showMassage(errorMsg);
-                        _intentBetweenActivity.goBackListStoreFromInfoActivityForResult(_activity , true);
-                    }
-                });
+                        @Override
+                        public void onError(String errorMsg) {
+                            _popUpWindowMassage.showMassage(errorMsg);
+                            _intentBetweenActivity.goBackListStoreFromInfoActivityForResult(_activity , true);
+                        }
+                    });
+        }
     }
 
     @Override
     public void submitInfoStore(String storeName, String storePhone, String storeAddress) {
-        setOnAddOrEditInfoStore(_storeId, storeName, storePhone, storeAddress,
-                new OnAddOrEditInfoStore() {
-                    @Override
-                    public void onSuccess() {
-                        _intentBetweenActivity.goBackListStoreFromInfoActivityForResult(_activity , false);
-                    }
+        if (_view != null){
+            setOnAddOrEditInfoStore(_storeId, storeName, storePhone, storeAddress,
+                    new OnAddOrEditInfoStore() {
+                        @Override
+                        public void onSuccess() {
+                            _intentBetweenActivity.goBackListStoreFromInfoActivityForResult(_activity , false);
+                        }
 
-                    @Override
-                    public void onError(String errorMsg) {
-                        _popUpWindowMassage.showMassage(errorMsg);
-                    }
-                });
+                        @Override
+                        public void onError(String errorMsg) {
+                            _popUpWindowMassage.showMassage(errorMsg);
+                        }
+                    });
+        }
     }
 
     @Override
     public void goToHome() {
-        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        if (_view != null){
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        }
     }
 
 
     @Override
     public void onDetach() {
-        _view = null;
+        if (_view != null){
+            _view = null;
+        }
     }
 }

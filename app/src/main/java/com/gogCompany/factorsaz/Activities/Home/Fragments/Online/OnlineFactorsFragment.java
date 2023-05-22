@@ -19,6 +19,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 
 import com.gogCompany.factorsaz.R;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFromSelected;
@@ -32,11 +33,10 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
 
 
     EditText _editTextSearchResNum;
-    CardView _btnSearchFactor;
+    CardView _btnSearchFactor , _layoutNotExistFactor;
     RecyclerView _listOnlineFactors;
-
-    LinearLayout _layoutOnlineFactors , _layoutActive;
-    FrameLayout _layoutDeactivate , _layoutNotExistFactor;
+    RelativeLayout _layoutActive ;
+    FrameLayout _layoutDeactivate , _layoutOnlineFactors;
     Button _btnGoToLogin , _btnGoToAddFactor;
     View _checkNet;
     OnGetFunc _onGetFunc;
@@ -62,8 +62,8 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
     }
 
     private void castViews() {
-        _layoutActive = (LinearLayout) _view.findViewById(R.id.linearLayout_fragmentOnlineFactors_layoutActive);
-        _layoutOnlineFactors = (LinearLayout) _view.findViewById(R.id.linearLayout_fragmentOnlineFactors_layoutOnlineFactors);
+        _layoutActive = (RelativeLayout) _view.findViewById(R.id.linearLayout_fragmentOnlineFactors_layoutActive);
+        _layoutOnlineFactors = (FrameLayout) _view.findViewById(R.id.linearLayout_fragmentOnlineFactors_layoutOnlineFactors);
         _editTextSearchResNum = (EditText) _view.findViewById(R.id.editText_fragmentOnlineFactors_editTextSearchResNum);
         _btnSearchFactor = (CardView) _view.findViewById(R.id.cardView_fragmentOnlineFactors_btnSearchFactor);
         _listOnlineFactors = (RecyclerView) _view.findViewById(R.id.recyclerView_fragmentOnlineFactors_listOnlineFactors);
@@ -72,7 +72,7 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
         _layoutDeactivate = (FrameLayout) _view.findViewById(R.id.frameLayout_fragmentOnlineFactors_layoutDeactivate);
         _btnGoToLogin = (Button) _view.findViewById(R.id.button_fragmentOnlineFactors_btnGoToLogin);
 
-        _layoutNotExistFactor = (FrameLayout) _view.findViewById(R.id.frameLayout_fragmentOnlineFactors_layoutNotExistFactor);
+        _layoutNotExistFactor = (CardView) _view.findViewById(R.id.frameLayout_fragmentOnlineFactors_layoutNotExistFactor);
         _btnGoToAddFactor = (Button) _view.findViewById(R.id.button_fragmentOnlineFactors_btnGoToAddFactor);
 
     }

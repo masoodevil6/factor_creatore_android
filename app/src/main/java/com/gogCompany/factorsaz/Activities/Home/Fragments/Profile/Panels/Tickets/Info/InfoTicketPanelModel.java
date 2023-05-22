@@ -35,12 +35,11 @@ public class InfoTicketPanelModel extends BaseModel {
             _apiTicketRequest.infoTicketSelected(ticketFolderId).enqueue(new Callback<InfoTicketModel>() {
                 @Override
                 public void onResponse(Call<InfoTicketModel> call, Response<InfoTicketModel> response) {
-                    if (response.code() == 200 && _view != null){
-                        onGetInfoTicketClient.onGetInfoTicket(response.body() );
-                    }
-                    else if (response.code() == 401){
-                        exitFromPanelClient();
-                        if (_view != null){
+                    if (_view != null){
+                        if (response.code() == 200){
+                            onGetInfoTicketClient.onGetInfoTicket(response.body() );
+                        }
+                        else if (response.code() == 401){
                             onGetInfoTicketClient.onError(Helpers.getUnauthenticatedResponse(_context) , true);
                         }
                     }

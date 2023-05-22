@@ -6,16 +6,12 @@ import android.os.Build;
 import android.view.View;
 
 import androidx.annotation.RequiresApi;
-import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.gogCompany.factorsaz.Activities.Store.List.ListStoreActivity;
 import com.gogCompany.factorsaz.BuildConfig;
-import com.gogCompany.factorsaz.Core.BaseModel;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.LoadingDataLayout;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
-import com.gogCompany.factorsaz.R;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemSocial;
 
 import java.util.List;
@@ -58,51 +54,64 @@ public class AboutUsPresenter extends AboutUsModel implements IAboutUsContract.A
     }
 
     private void getDataAboutUs() {
-        setOnGetAboutUs(new OnGetAboutUs() {
-            @Override
-            public void onGetInfoAboutUs(Retrofit.Models.AboutUs.AboutUsModel aboutUsModel) {
-                readyDataAboutUs(aboutUsModel);
-                readyRecyclerItemsSocials(aboutUsModel.getSocials());
-                loadingDataLayout.finishLoadingData();
-            }
+        if (_view != null){
+            _view.startLoadingAboutUs();
+            setOnGetAboutUs(new OnGetAboutUs() {
+                @Override
+                public void onGetInfoAboutUs(Retrofit.Models.AboutUs.AboutUsModel aboutUsModel) {
+                    readyDataAboutUs(aboutUsModel);
+                    readyRecyclerItemsSocials(aboutUsModel.getSocials());
+                    loadingDataLayout.finishLoadingData();
+                    _view.finishLoadingAboutUs();
+                }
 
-            @Override
-            public void onError(String errorMsg) {
-                _popUpWindowMassage.showMassage(errorMsg);
-                loadingDataLayout.showErrorLayout();
-            }
-        });
+                @Override
+                public void onError(String errorMsg) {
+                    _popUpWindowMassage.showMassage(errorMsg);
+                    loadingDataLayout.showErrorLayout();
+                    _view.finishLoadingAboutUs();
+                }
+            });
+        }
     }
 
     private void readyRecyclerItemsSocials(List<SocialModel> socials) {
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.HORIZONTAL , false);
-        RecyclerViewItemSocial recyclerViewItemSocial = new RecyclerViewItemSocial(_context, socials, new RecyclerViewItemSocial.OnClickItemSocial() {
-            @Override
-            public void onClickSocial(String url) {
-                _intentBetweenActivity.goToUrl(url);
-            }
-        });
-        _view.onGetListSocials(recyclerViewItemSocial , linearLayoutManager);
+        if (_view != null){
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.HORIZONTAL , false);
+            RecyclerViewItemSocial recyclerViewItemSocial = new RecyclerViewItemSocial(_context, socials, new RecyclerViewItemSocial.OnClickItemSocial() {
+                @Override
+                public void onClickSocial(String url) {
+                    _intentBetweenActivity.goToUrl(url);
+                }
+            });
+            _view.onGetListSocials(recyclerViewItemSocial , linearLayoutManager);
+        }
     }
 
     private void readyDataAboutUs(Retrofit.Models.AboutUs.AboutUsModel aboutUsModel) {
-        _view.getDataAboutUs(
-                aboutUsModel.getSiteName().getAppNameFa() ,
-                aboutUsModel.getAboutUs() ,
-                aboutUsModel.getInfoSite().getAddress() ,
-                aboutUsModel.getInfoSite().getPhone() ,
-                aboutUsModel.getInfoSite().getEmail() ,
-                BuildConfig.VERSION_NAME);
+        if (_view != null){
+            _view.getDataAboutUs(
+                    aboutUsModel.getSiteName().getAppNameFa() ,
+                    aboutUsModel.getAboutUs() ,
+                    aboutUsModel.getInfoSite().getAddress() ,
+                    aboutUsModel.getInfoSite().getPhone() ,
+                    aboutUsModel.getInfoSite().getEmail() ,
+                    BuildConfig.VERSION_NAME);
+        }
     }
 
     @Override
     public void goToHome() {
-        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        if (_view != null){
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        }
     }
 
 
     @Override
     public void onDetach() {
-        _view = null;
+        if (_view != null){
+            _view = null;
+        }
     }
 }

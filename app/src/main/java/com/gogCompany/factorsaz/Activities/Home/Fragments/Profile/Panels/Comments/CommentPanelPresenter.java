@@ -53,91 +53,103 @@ public class CommentPanelPresenter extends CommentPanelModel implements IComment
 
     @Override
     public void readyDataRecyclerView(){
-        _view.showListComments();
+        if (_view != null){
+            _view.showListComments();
 
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
-        crazyLoading = new CrazyLoading<RecyclerViewItemCommentClient>(_context, _checkNet, _recyclerView, linearLayoutManager, new CrazyLoading.OnGetStatusLoading<RecyclerViewItemCommentClient>() {
-            @Override
-            public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
-                setOnGetCommentsClient(page , publicCallBackResponse);
-            }
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
+            crazyLoading = new CrazyLoading<RecyclerViewItemCommentClient>(_context, _checkNet, _recyclerView, linearLayoutManager, new CrazyLoading.OnGetStatusLoading<RecyclerViewItemCommentClient>() {
+                @Override
+                public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
+                    setOnGetCommentsClient(page , publicCallBackResponse);
+                }
 
-            @Override
-            public RecyclerViewItemCommentClient onReadyRecyclerViewItem(List data) {
-                return readyRecyclerViewItemCommentClient(data);
-            }
+                @Override
+                public RecyclerViewItemCommentClient onReadyRecyclerViewItem(List data) {
+                    return readyRecyclerViewItemCommentClient(data);
+                }
 
-            @Override
-            public void onGetError(String msgError) {
-                _popUpWindowMassage.showMassage(msgError);
-            }
+                @Override
+                public void onGetError(String msgError) {
+                    _popUpWindowMassage.showMassage(msgError);
+                }
 
-            @Override
-            public void onGetStatusExistRecordForFirst(boolean statusExist) {
+                @Override
+                public void onGetStatusExistRecordForFirst(boolean statusExist) {
 
-            }
+                }
 
-            @Override
-            public void onErrorUnauthenticated(String errorMsg) {
-                _view.clientIsUnauthenticatedApp();
-            }
-        });
+                @Override
+                public void onErrorUnauthenticated(String errorMsg) {
+                    _view.clientIsUnauthenticatedApp();
+                }
+            });
+
+        }
     }
 
 
     private RecyclerViewItemCommentClient readyRecyclerViewItemCommentClient(List listComments) {
-        if (listComments.size() == 0){
-            _view.showNotExistComment();
-        }
-        else {
-            _view.showListComments();
-        }
-
-        return new RecyclerViewItemCommentClient(_context, listComments, new RecyclerViewItemCommentClient.OnClickItemCommentClient() {
-            @Override
-            public void onClickDelete(long commentId) {
-                _dialogConfirmDelete.show( new DialogConfirmDelete.OnGetResultDeleteConfirm() {
-                    @Override
-                    public void doDelete() {
-                        _dialogConfirmDelete.ShowLoadingDialog();
-                        readyForDeleteCommentClient(commentId);
-                    }
-                });
+        if (_view != null){
+            if (listComments.size() == 0){
+                _view.showNotExistComment();
             }
-        });
+            else {
+                _view.showListComments();
+            }
 
+            return new RecyclerViewItemCommentClient(_context, listComments, new RecyclerViewItemCommentClient.OnClickItemCommentClient() {
+                @Override
+                public void onClickDelete(long commentId) {
+                    _dialogConfirmDelete.show( new DialogConfirmDelete.OnGetResultDeleteConfirm() {
+                        @Override
+                        public void doDelete() {
+                            _dialogConfirmDelete.ShowLoadingDialog();
+                            readyForDeleteCommentClient(commentId);
+                        }
+                    });
+                }
+            });
 
+        }
+
+        return null;
     }
 
     private void readyForDeleteCommentClient(long commentId) {
-        setOnDeleteCommentSelected(commentId, new OnDeleteCommentSelected() {
-            @Override
-            public void onSuccess(String msg) {
-                _dialogConfirmDelete.ShowButtonDialog();
-                _dialogConfirmDelete.DismisDialog();
-                _popUpWindowMassage.showMassage(msg);
-                readyDataRecyclerView();
-            }
-
-            @Override
-            public void onError(String errorMsg, boolean Unauthenticated) {
-                _popUpWindowMassage.showMassage(errorMsg);
-                _dialogConfirmDelete.ShowButtonDialog();
-                if (Unauthenticated){
-                    _view.clientIsUnauthenticatedApp();
+        if (_view != null){
+            setOnDeleteCommentSelected(commentId, new OnDeleteCommentSelected() {
+                @Override
+                public void onSuccess(String msg) {
+                    _dialogConfirmDelete.ShowButtonDialog();
+                    _dialogConfirmDelete.DismisDialog();
+                    _popUpWindowMassage.showMassage(msg);
+                    readyDataRecyclerView();
                 }
-            }
-        });
+
+                @Override
+                public void onError(String errorMsg, boolean Unauthenticated) {
+                    _popUpWindowMassage.showMassage(errorMsg);
+                    _dialogConfirmDelete.ShowButtonDialog();
+                    if (Unauthenticated){
+                        _view.clientIsUnauthenticatedApp();
+                    }
+                }
+            });
+        }
     }
 
     @Override
     public void onGoToAddCommentClient() {
-        _intentBetweenActivity.goToAddCommentActivity();
+        if (_view != null){
+            _intentBetweenActivity.goToAddCommentActivity();
+        }
     }
 
     @Override
     public void onDetach() {
-        _view = null;
+        if (_view != null){
+            _view = null;
+        }
     }
 
 

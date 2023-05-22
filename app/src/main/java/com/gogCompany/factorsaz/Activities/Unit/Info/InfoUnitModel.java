@@ -28,38 +28,42 @@ public class InfoUnitModel extends BaseModel {
     }
 
     protected void setOnGetInfoProductUnit(long unitId , OnGetInfoProductUnit onGetInfoProductUnit){
-        _onGetInfoProductUnit = onGetInfoProductUnit;
-        try {
-            _onGetInfoProductUnit.onGetInfoProductUnit(_productUnitRepository.GetResult(unitId));
-        }
-        catch (Exception e){
-            _onGetInfoProductUnit.onError(Helpers.getPublicErrorResponse(_context));
+        if (_view != null){
+            _onGetInfoProductUnit = onGetInfoProductUnit;
+            try {
+                _onGetInfoProductUnit.onGetInfoProductUnit(_productUnitRepository.GetResult(unitId));
+            }
+            catch (Exception e){
+                _onGetInfoProductUnit.onError(Helpers.getPublicErrorResponse(_context));
+            }
         }
     }
 
     protected void setOnAddOrEditInfoProductUnit(long unitId, String unitTitle, OnAddOrEditInfoProductUnit onAddOrEditInfoProductUnit){
-        _onAddOrEditInfoProductUnit = onAddOrEditInfoProductUnit;
+        if (_view != null){
+            _onAddOrEditInfoProductUnit = onAddOrEditInfoProductUnit;
 
-        if (unitId > 0){
-            try {
-                ProductUnitModel productUnitModel = _productUnitRepository.GetResult(unitId);
-                productUnitModel.setProductUnitTitle(unitTitle);
-                _productUnitRepository.UpdateResult(productUnitModel);
-                _onAddOrEditInfoProductUnit.onSuccess();
+            if (unitId > 0){
+                try {
+                    ProductUnitModel productUnitModel = _productUnitRepository.GetResult(unitId);
+                    productUnitModel.setProductUnitTitle(unitTitle);
+                    _productUnitRepository.UpdateResult(productUnitModel);
+                    _onAddOrEditInfoProductUnit.onSuccess();
+                }
+                catch (Exception e){
+                    _onAddOrEditInfoProductUnit.onError(Helpers.getPublicErrorResponse(_context));
+                }
             }
-            catch (Exception e){
-                _onAddOrEditInfoProductUnit.onError(Helpers.getPublicErrorResponse(_context));
-            }
-        }
-        else {
-            try {
-                ProductUnitModel productUnitModel = new ProductUnitModel();
-                productUnitModel.setProductUnitTitle(unitTitle);
-                _productUnitRepository.InsertResult(productUnitModel);
-                _onAddOrEditInfoProductUnit.onSuccess();
-            }
-            catch (Exception e){
-                _onAddOrEditInfoProductUnit.onError(Helpers.getPublicErrorResponse(_context));
+            else {
+                try {
+                    ProductUnitModel productUnitModel = new ProductUnitModel();
+                    productUnitModel.setProductUnitTitle(unitTitle);
+                    _productUnitRepository.InsertResult(productUnitModel);
+                    _onAddOrEditInfoProductUnit.onSuccess();
+                }
+                catch (Exception e){
+                    _onAddOrEditInfoProductUnit.onError(Helpers.getPublicErrorResponse(_context));
+                }
             }
         }
     }

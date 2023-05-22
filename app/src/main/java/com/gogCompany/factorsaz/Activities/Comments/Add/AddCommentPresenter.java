@@ -60,70 +60,78 @@ public class AddCommentPresenter extends AddCommentModel implements IAddCommentC
     }
 
     private void getFullNameClient(){
-        _view.onHideFormSendComment();
+        if (_view != null){
+            _view.onHideFormSendComment();
 
-        setOnGetFullNameClient(new OnGetFullNameClient() {
-            @Override
-            public void onGet(String fullName) {
-                _view.getFullNameClient(fullName);
-                _view.onShowFormSendComment();
-                _loadingDataLayout.finishLoadingData();
-            }
+            setOnGetFullNameClient(new OnGetFullNameClient() {
+                @Override
+                public void onGet(String fullName) {
+                    _view.getFullNameClient(fullName);
+                    _view.onShowFormSendComment();
+                    _loadingDataLayout.finishLoadingData();
+                }
 
-            @Override
-            public void onError(String errorMsg, boolean Unauthenticated) {
-                if (Unauthenticated){
-                    _intentBetweenActivity.goToHomeActivityInLoginFragment(Helpers.getUnauthenticatedResponse(_context));
+                @Override
+                public void onError(String errorMsg, boolean Unauthenticated) {
+                    if (Unauthenticated){
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(Helpers.getUnauthenticatedResponse(_context));
+                    }
+                    else {
+                        _popUpWindowMassage.showMassage(errorMsg);
+                    }
+                    _loadingDataLayout.showErrorLayout();
                 }
-                else {
-                    _popUpWindowMassage.showMassage(errorMsg);
-                }
-                _loadingDataLayout.showErrorLayout();
-            }
-        });
+            });
+        }
     }
 
     @Override
     public void sendBodyCommentClient(String body) {
-        _buttonSubmitComment.showProgress();
+        if (_view != null){
+            _buttonSubmitComment.showProgress();
 
-        setOnSendBodyComment(body, new OnSendBodyComment() {
-            @Override
-            public void OnSuccess(String msg) {
-                _buttonSubmitComment.showButton();
-                _popUpWindowMassage.showMassage(msg);
+            setOnSendBodyComment(body, new OnSendBodyComment() {
+                @Override
+                public void OnSuccess(String msg) {
+                    _buttonSubmitComment.showButton();
+                    _popUpWindowMassage.showMassage(msg);
 
-                new Handler().postDelayed(new Runnable() {
-                    @Override
-                    public void run() {
-                        _view.goToBackActivity();
+                    new Handler().postDelayed(new Runnable() {
+                        @Override
+                        public void run() {
+                            _view.goToBackActivity();
+                        }
+                    }, 2500);
+                }
+
+                @Override
+                public void onError(String errorMsg, boolean Unauthenticated) {
+                    if (Unauthenticated){
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(Helpers.getUnauthenticatedResponse(_context));
                     }
-                }, 2500);
-            }
-
-            @Override
-            public void onError(String errorMsg, boolean Unauthenticated) {
-                if (Unauthenticated){
-                    _intentBetweenActivity.goToHomeActivityInLoginFragment(Helpers.getUnauthenticatedResponse(_context));
+                    else {
+                        _popUpWindowMassage.showMassage(errorMsg);
+                    }
+                    _buttonSubmitComment.showButton();
                 }
-                else {
-                    _popUpWindowMassage.showMassage(errorMsg);
-                }
-                _buttonSubmitComment.showButton();
-            }
-        });
+            });
+        }
     }
 
 
 
     @Override
     public void goToHome() {
-        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        if (_view != null){
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        }
     }
 
     @Override
     public void onDetach() {
-        _view = null;
+        if (_view != null){
+            _view = null;
+        }
     }
 
 

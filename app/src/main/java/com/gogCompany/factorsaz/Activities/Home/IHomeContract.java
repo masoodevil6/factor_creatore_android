@@ -1,18 +1,12 @@
 package com.gogCompany.factorsaz.Activities.Home;
 
 import android.content.Intent;
-import android.view.animation.Animation;
-import android.widget.ArrayAdapter;
 
 import androidx.annotation.Nullable;
-import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.gogCompany.factorsaz.Activities.Splash.ISplashContract;
 import com.gogCompany.factorsaz.Adapters.HomeViewPagerAdapter;
 import com.gogCompany.factorsaz.Core.BasePresenter;
 import com.gogCompany.factorsaz.Core.BaseView;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFromSelected;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemSocial;
 
 public interface IHomeContract {
 
@@ -38,9 +32,9 @@ public interface IHomeContract {
         void goToListFormsActivity();
         void goToListCommentsActivity();
 
-        void goToAboutUs();
-        void goToSite();
-        void goToRules();
+        void goToAboutUsActivity();
+        void goToSiteUrl();
+        void goToRulesActivity();
 
         void goToAddNewFactor();
 

@@ -57,130 +57,151 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
 
 
     private void preparationInfoFactorFragment() {
-        _infoFactorFragment = new InfoFactorFragment(
-                _factorId ,
-                new InfoFactorFragment.onClickButtons() {
-                    @Override
-                    public void onClickGoNext() {
-                        preparationFormFactorFragment();
-                    }
+        if (_view != null){
+            _infoFactorFragment = new InfoFactorFragment(
+                    _factorId ,
+                    new InfoFactorFragment.onClickButtons() {
+                        @Override
+                        public void onClickGoNext() {
+                            preparationFormFactorFragment();
+                        }
 
-                    @Override
-                    public void onClickCancel() {
-                        _view.cancelExportFactor();
-                    }
-                });
-        _publicCodeFragmentManager.commitFragment(_infoFactorFragment);
-        _step = 1;
-        showTabSelected();
+                        @Override
+                        public void onClickCancel() {
+                            _view.cancelExportFactor();
+                        }
+                    });
+            _publicCodeFragmentManager.commitFragment(_infoFactorFragment);
+            _step = 1;
+            showTabSelected();
+        }
     }
 
     private void preparationFormFactorFragment() {
-        _formFactorFragment = new FormFactorFragment(
-                _factorId ,
-                new FormFactorFragment.onClickButtons() {
-                    @Override
-                    public void onGetNotActiveForm(String subscribeSlug) {
-                        _intentBetweenActivity.goToInfoSubscribeActivity(subscribeSlug);
-                    }
-
-                    @Override
-                    public void onClickGoNext(String pageTitle , long formId) {
-                        preparationCreateFactorFragment(pageTitle , formId);
-                    }
-
-                    @Override
-                    public void onClickGoBack(boolean unauthenticated) {
-                        if (unauthenticated){
-                            onBackPressed();
-                            _publicCodeFragmentManager.deleteBackStackFragment(Variables.BACK_STACK_CHOOSE_FORM_FACTOR);
+        if (_view != null){
+            _formFactorFragment = new FormFactorFragment(
+                    _factorId ,
+                    new FormFactorFragment.onClickButtons() {
+                        @Override
+                        public void onGetNotActiveForm(String subscribeSlug) {
+                            _intentBetweenActivity.goToInfoSubscribeActivity(subscribeSlug);
                         }
-                        else {
-                            _intentBetweenActivity.goToHomeActivityInLoginFragment(_context.getString(R.string.Errors_notNotLoginForCreateFactor));
+
+                        @Override
+                        public void onClickGoNext(String pageTitle , long formId) {
+                            preparationCreateFactorFragment(pageTitle , formId);
                         }
-                    }
-                });
-        _publicCodeFragmentManager.commitFragment(_formFactorFragment , Variables.BACK_STACK_CHOOSE_FORM_FACTOR);
-        _step = 2;
-        showTabSelected();
+
+                        @Override
+                        public void onClickGoBack(boolean unauthenticated) {
+                            if (unauthenticated){
+                                onBackPressed();
+                                _publicCodeFragmentManager.deleteBackStackFragment(Variables.BACK_STACK_CHOOSE_FORM_FACTOR);
+                            }
+                            else {
+                                _intentBetweenActivity.goToHomeActivityInLoginFragment(_context.getString(R.string.Errors_notNotLoginForCreateFactor));
+                            }
+                        }
+                    });
+            _publicCodeFragmentManager.commitFragment(_formFactorFragment , Variables.BACK_STACK_CHOOSE_FORM_FACTOR);
+            _step = 2;
+            showTabSelected();
+        }
     }
 
     private void preparationCreateFactorFragment(String pageTitle , long formId) {
-        _createFactorFragment = new CreateFactorFragment(_factorId, pageTitle, new CreateFactorFragment.onClickButtons() {
-            @Override
-            public void onFinishSuccessCreate(String ResNum) {
-                preparationCompleteFactorFragment("" , ResNum);
-            }
+        if (_view != null){
+            _createFactorFragment = new CreateFactorFragment(_factorId, pageTitle, new CreateFactorFragment.onClickButtons() {
+                @Override
+                public void onFinishSuccessCreate(String ResNum) {
+                    preparationCompleteFactorFragment("" , ResNum);
+                }
 
-            @Override
-            public void onFinishFailedCreator(String msg) {
-                preparationCompleteFactorFragment(msg , "");
-            }
+                @Override
+                public void onFinishFailedCreator(String msg) {
+                    preparationCompleteFactorFragment(msg , "");
+                }
 
-            @Override
-            public void onClickCancel() {
-                closeActivity(true);
-            }
-        });
-        _publicCodeFragmentManager.commitFragment(_createFactorFragment);
-        _step = 3;
-        showTabSelected();
+                @Override
+                public void onClickCancel() {
+                    closeActivity(true);
+                }
+            });
+            _publicCodeFragmentManager.commitFragment(_createFactorFragment);
+            _step = 3;
+            showTabSelected();
+        }
     }
 
     private void preparationCompleteFactorFragment(String msgError , String resNum) {
-        _completeFactorFragment = new CompleteFactorFragment(msgError, resNum, new CompleteFactorFragment.onClickButtons() {
-            @Override
-            public void onClickCancel() {
-                closeActivity(false);
-            }
-        });
-        _publicCodeFragmentManager.commitFragment(_completeFactorFragment);
-        _step = 4;
-        showTabSelected();
+        if (_view != null){
+            _completeFactorFragment = new CompleteFactorFragment(msgError, resNum, new CompleteFactorFragment.onClickButtons() {
+                @Override
+                public void onClickCancel() {
+                    closeActivity(false);
+                }
+            });
+            _publicCodeFragmentManager.commitFragment(_completeFactorFragment);
+            _step = 4;
+            showTabSelected();
+        }
     }
 
     @Override
     public boolean onBackPressed() {
-        if (_step == 2){
-            _step--;
-            showTabSelected();
-            return true;
+        if (_view != null){
+            if (_step == 2){
+                _step--;
+                showTabSelected();
+                return true;
+            }
+            else {
+                closeActivity(true);
+                return false;
+            }
         }
-        else {
-            closeActivity(true);
-            return false;
-        }
+        return false;
     }
 
     @Override
     public void onRequestPermissionsResultInFragmentCompleteFactor(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        if (_completeFactorFragment != null){
-            _completeFactorFragment.onRequestPermissionsResultFroStorageDownload(requestCode , permissions , grantResults);
+        if (_view != null){
+            if (_completeFactorFragment != null){
+                _completeFactorFragment.onRequestPermissionsResultFroStorageDownload(requestCode , permissions , grantResults);
+            }
         }
     }
 
     @Override
     public void goToHome() {
-        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        if (_view != null){
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        }
     }
 
 
     private void closeActivity(boolean withError){
-        _intentBetweenActivity.goBackFromExportActivityForResult(_activity , withError);
+        if (_view != null){
+            _intentBetweenActivity.goBackFromExportActivityForResult(_activity , withError);
+        }
     }
 
 
     public void showTabSelected() {
-        int white = _context.getResources().getColor(R.color.white);
-        int grey = _context.getResources().getColor(R.color.black);
-        int blue = _context.getResources().getColor(R.color.lightBlue_500);
+        if (_view != null){
+            int white = _context.getResources().getColor(R.color.white);
+            int grey = _context.getResources().getColor(R.color.black);
+            int blue = _context.getResources().getColor(R.color.lightBlue_500);
 
-        _view.getDataStepFragment(_step , white , grey , blue);
+            _view.getDataStepFragment(_step , white , grey , blue);
+        }
     }
 
     @Override
     public void onDetach() {
-        _view = null;
+        if (_view != null){
+            _view = null;
+        }
     }
 
 

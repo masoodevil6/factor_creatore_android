@@ -66,128 +66,144 @@ public class OnlineFactorsPresenter extends OnlineFactorModel implements IOnline
 
     @Override
     public void getOnlineFactor(String resNum) {
-        _resNum = resNum;
+        if (_view != null){
+            _resNum = resNum;
 
-        _view.loadingGetData();
-        loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
-            @Override
-            public void onFinish() {
-                setOnGetListFactorClient(resNum,
-                        new OnGetListFactorClient() {
-                            @Override
-                            public void onGetFactor(List<UserFactorModel> factor) {
-                                readyRecyclerViewItemOnlineFactors(factor);
-                                loadingDataLayout.finishLoadingData();
-                            }
-                            @Override
-                            public void onError(String errorMsg, boolean Unauthenticated) {
-                                _popUpWindowMassage.showMassage(errorMsg);
-                                _view.finishLoadingData();
-                                if (Unauthenticated){
-                                    _view.clientIsUnauthenticatedApp();
+            _view.loadingGetData();
+            loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
+                @Override
+                public void onFinish() {
+                    setOnGetListFactorClient(resNum,
+                            new OnGetListFactorClient() {
+                                @Override
+                                public void onGetFactor(List<UserFactorModel> factor) {
+                                    readyRecyclerViewItemOnlineFactors(factor);
+                                    loadingDataLayout.finishLoadingData();
                                 }
-                                loadingDataLayout.showErrorLayout();
-                            }
-                        });
-            }
-        });
+                                @Override
+                                public void onError(String errorMsg, boolean Unauthenticated) {
+                                    _popUpWindowMassage.showMassage(errorMsg);
+                                    _view.finishLoadingData();
+                                    if (Unauthenticated){
+                                        _view.clientIsUnauthenticatedApp();
+                                    }
+                                    loadingDataLayout.showErrorLayout();
+                                }
+                            });
+                }
+            });
+        }
     }
 
     private void readyRecyclerViewItemOnlineFactors(List<UserFactorModel> factor) {
-        boolean existFactor = false;
-        if (factor.size() > 0){
-            existFactor = true;
+        if (_view != null){
+            boolean existFactor = false;
+            if (factor.size() > 0){
+                existFactor = true;
+            }
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
+
+            RecyclerViewItemOnlineFactor recyclerViewItemOnlineFactor = new RecyclerViewItemOnlineFactor(_context, factor,
+                    new RecyclerViewItemOnlineFactor.OnClickItemOnlineFactor() {
+                        @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+                        @Override
+                        public void onClickVisitIcon(String resNum) {
+                            _intentBetweenActivity.openFilePdfFactor(resNum);
+                        }
+
+                        @Override
+                        public void onClickDownloadIcon(String resNum) {
+                            onCheckExistPermissionStorage(resNum);
+                        }
+
+                        @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+                        @Override
+                        public void onClickShareIcon(String resNum) {
+                            _intentBetweenActivity.shareFilePdfFactor(resNum);
+                        }
+
+                        @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+                        @Override
+                        public void onClickFolderIcon() {
+                            _intentBetweenActivity.openFolderStorageDownload();
+                        }
+
+                        @Override
+                        public void onClickDeleteIcon(String resNum) {
+                            _dialogConfirmDelete.show( new DialogConfirmDelete.OnGetResultDeleteConfirm() {
+                                @Override
+                                public void doDelete() {
+                                    _dialogConfirmDelete.ShowLoadingDialog();
+                                    setOnDeleteItemOnlineFactor(resNum);
+                                }
+                            });
+                        }
+                    });
+            _view.finishLoadingData();
+            _view.onGetListOnlineFactors(recyclerViewItemOnlineFactor , linearLayoutManager , existFactor);
         }
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
-
-        RecyclerViewItemOnlineFactor recyclerViewItemOnlineFactor = new RecyclerViewItemOnlineFactor(_context, factor,
-                new RecyclerViewItemOnlineFactor.OnClickItemOnlineFactor() {
-                    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
-                    @Override
-                    public void onClickVisitIcon(String resNum) {
-                        _intentBetweenActivity.openFilePdfFactor(resNum);
-                    }
-
-                    @Override
-                    public void onClickDownloadIcon(String resNum) {
-                        onCheckExistPermissionStorage(resNum);
-                    }
-
-                    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
-                    @Override
-                    public void onClickShareIcon(String resNum) {
-                        _intentBetweenActivity.shareFilePdfFactor(resNum);
-                    }
-
-                    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
-                    @Override
-                    public void onClickFolderIcon() {
-                        _intentBetweenActivity.openFolderStorageDownload();
-                    }
-
-                    @Override
-                    public void onClickDeleteIcon(String resNum) {
-                        _dialogConfirmDelete.show( new DialogConfirmDelete.OnGetResultDeleteConfirm() {
-                            @Override
-                            public void doDelete() {
-                                _dialogConfirmDelete.ShowLoadingDialog();
-                                setOnDeleteItemOnlineFactor(resNum);
-                            }
-                        });
-                    }
-                });
-        _view.finishLoadingData();
-        _view.onGetListOnlineFactors(recyclerViewItemOnlineFactor , linearLayoutManager , existFactor);
     }
 
     private void setOnDeleteItemOnlineFactor(String resNum) {
-
-        setOnDeleteFactorClient(resNum, _resNum, new OnDeleteFactorClient() {
-            @Override
-            public void onGetFactor(List<UserFactorModel> factor) {
-                _dialogConfirmDelete.ShowButtonDialog();
-                _dialogConfirmDelete.DismisDialog();
-                readyRecyclerViewItemOnlineFactors(factor);
-            }
-
-            @Override
-            public void onError(String errorMsg , boolean Unauthenticated) {
-                _popUpWindowMassage.showMassage(errorMsg);
-                _dialogConfirmDelete.ShowButtonDialog();
-                if (Unauthenticated){
-                    _view.clientIsUnauthenticatedApp();
+        if (_view != null){
+            setOnDeleteFactorClient(resNum, _resNum, new OnDeleteFactorClient() {
+                @Override
+                public void onGetFactor(List<UserFactorModel> factor) {
+                    _dialogConfirmDelete.ShowButtonDialog();
+                    _dialogConfirmDelete.DismisDialog();
+                    readyRecyclerViewItemOnlineFactors(factor);
                 }
-            }
-        });
+
+                @Override
+                public void onError(String errorMsg , boolean Unauthenticated) {
+                    _popUpWindowMassage.showMassage(errorMsg);
+                    _dialogConfirmDelete.ShowButtonDialog();
+                    if (Unauthenticated){
+                        _view.clientIsUnauthenticatedApp();
+                    }
+                }
+            });
+        }
     }
 
     public void onCheckExistPermissionStorage(String downloadResNum) {
-        _downloadResNum = downloadResNum;
-        if (_requestRunTimePermission.checkRequestExist()){
-            doDownloadFactorFromResNum();
+        if (_view != null){
+            _downloadResNum = downloadResNum;
+            if (_requestRunTimePermission.checkRequestExist()){
+                doDownloadFactorFromResNum();
+            }
         }
     }
 
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
-        if (_requestRunTimePermission.onRequestPermissionsResult(requestCode , permissions , grantResults )){
-            doDownloadFactorFromResNum();
+        if (_view != null){
+            if (_requestRunTimePermission.onRequestPermissionsResult(requestCode , permissions , grantResults )){
+                doDownloadFactorFromResNum();
+            }
         }
     }
 
     @Override
     public boolean checkLoginClient() {
-        return super.checkLoginClient();
+        if (_view != null){
+            return super.checkLoginClient();
+        }
+        return false;
     }
 
     private void doDownloadFactorFromResNum(){
-        _intentBetweenActivity.startServiceDownloadFactor(_downloadResNum);
+        if (_view != null){
+            _intentBetweenActivity.startServiceDownloadFactor(_downloadResNum);
+        }
     }
 
 
     @Override
     public void onDetach() {
-        _view = null;
+        if (_view != null){
+            _view = null;
+        }
     }
 
 

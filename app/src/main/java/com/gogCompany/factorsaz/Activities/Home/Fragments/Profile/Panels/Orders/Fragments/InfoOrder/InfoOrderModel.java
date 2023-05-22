@@ -36,15 +36,14 @@ public class InfoOrderModel extends BaseModel {
             _apiClientOrderRequest.getInfoOrder(orderResNum).enqueue(new Callback<ResultInfoOrderModel>() {
                 @Override
                 public void onResponse(Call<ResultInfoOrderModel> call, Response<ResultInfoOrderModel> response) {
-                    if (response.code() == 200 && _view != null){
-                        onGetInfoOrder.onGetListSubscribes(response.body() );
-                    }
-                    else if (response.code() == 404){
-                        onGetInfoOrder.notExistOrderError(_context.getString(R.string.Errors_notExistOrderInfo));
-                    }
-                    else if (response.code() == 401){
-                        exitFromPanelClient();
-                        if (_view != null){
+                    if (_view != null){
+                        if (response.code() == 200){
+                            onGetInfoOrder.onGetListSubscribes(response.body() );
+                        }
+                        else if (response.code() == 404){
+                            onGetInfoOrder.notExistOrderError(_context.getString(R.string.Errors_notExistOrderInfo));
+                        }
+                        else if (response.code() == 401){
                             onGetInfoOrder.onError(Helpers.getUnauthenticatedResponse(_context) , true);
                         }
                     }

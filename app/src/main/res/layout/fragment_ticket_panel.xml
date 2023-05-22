@@ -4,14 +4,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/PrimaryColor"
     tools:context=".Activities.Home.Fragments.Profile.Panels.Tickets.TicketPanelFragment">
 
-    <androidx.cardview.widget.CardView
+    <FrameLayout
         android:id="@+id/cardView_ticketPanelFragment_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardBackgroundColor="@color/PrimaryColor"
-        app:cardCornerRadius="0dp"
         android:layout_alignParentTop="true"
         android:layout_alignParentLeft="true"
         android:layout_alignParentRight="true">
@@ -48,7 +47,7 @@
 
         </LinearLayout>
 
-    </androidx.cardview.widget.CardView>
+    </FrameLayout>
 
     <Button
         android:id="@+id/button_ticketPanelFragment_btnGoToAddTicket"
@@ -56,7 +55,7 @@
         android:layout_height="wrap_content"
         android:layout_marginLeft="@dimen/marginCenterStandard"
         android:layout_marginRight="@dimen/marginCenterStandard"
-        android:layout_marginBottom="@dimen/marginDoubleSurroundingStandard"
+        android:layout_marginBottom="@dimen/marginSurroundingStandard"
         android:backgroundTint="@color/lightBlue_600"
         android:drawableLeft="@drawable/icon_command_white"
         android:text="@string/button_ticketPanelFragment_btnGoToAddComment"
@@ -73,8 +72,8 @@
         android:layout_alignParentLeft="true"
         android:layout_below="@+id/cardView_ticketPanelFragment_nav"
         android:layout_above="@+id/button_ticketPanelFragment_btnGoToAddTicket"
-        android:layout_marginHorizontal="@dimen/marginCenterStandard"
-        android:layout_marginTop="@dimen/marginCenterStandard">
+        android:background="@drawable/drawable_menus"
+        android:paddingTop="@dimen/marginDoubleSurroundingStandard">
 
         <FrameLayout
             android:id="@+id/frameLayout_ticketPanelFragment_layoutNotExistTicket"

@@ -41,41 +41,45 @@ public class PurchasePanelPresenter extends PurchasePanelModel implements IPurch
     }
 
     private void readyFragmentPurchase() {
-        if (_purchaseResNum != null && !_purchaseResNum.equals("")){
-            _infoPurchaseFragment = new InfoPurchaseFragment(_purchaseResNum, new InfoPurchaseFragment.OnGetFunc() {
-                @Override
-                public void clientIsUnauthenticatedApp() {
-                    _view.clientIsUnauthenticatedApp();
-                }
+        if (_view != null){
+            if (_purchaseResNum != null && !_purchaseResNum.equals("")){
+                _infoPurchaseFragment = new InfoPurchaseFragment(_purchaseResNum, new InfoPurchaseFragment.OnGetFunc() {
+                    @Override
+                    public void clientIsUnauthenticatedApp() {
+                        _view.clientIsUnauthenticatedApp();
+                    }
 
-                @Override
-                public void notExistPurchaseSelected() {
-                    _purchaseResNum = null;
-                    readyFragmentPurchase();
-                }
-            });
-            _publicCodeFragmentManager.commitFragment(_infoPurchaseFragment , Variables.BACK_STACK_INFO_PURCHASE_SELECTED , false);
-        }
-        else {
-            _listPurchasesFragment = new ListPurchasesFragment(new ListPurchasesFragment.OnGetFunc() {
-                @Override
-                public void clientIsUnauthenticatedApp() {
-                    _view.clientIsUnauthenticatedApp();
-                }
+                    @Override
+                    public void notExistPurchaseSelected() {
+                        _purchaseResNum = null;
+                        readyFragmentPurchase();
+                    }
+                });
+                _publicCodeFragmentManager.commitFragment(_infoPurchaseFragment , Variables.BACK_STACK_INFO_PURCHASE_SELECTED , false);
+            }
+            else {
+                _listPurchasesFragment = new ListPurchasesFragment(new ListPurchasesFragment.OnGetFunc() {
+                    @Override
+                    public void clientIsUnauthenticatedApp() {
+                        _view.clientIsUnauthenticatedApp();
+                    }
 
-                @Override
-                public void goToInfoOrderFromResNum(String purchaseResNum) {
-                    _purchaseResNum = purchaseResNum;
-                    readyFragmentPurchase();
-                }
-            });
+                    @Override
+                    public void goToInfoOrderFromResNum(String purchaseResNum) {
+                        _purchaseResNum = purchaseResNum;
+                        readyFragmentPurchase();
+                    }
+                });
 
-            _publicCodeFragmentManager.commitFragment(_listPurchasesFragment);
+                _publicCodeFragmentManager.commitFragment(_listPurchasesFragment);
+            }
         }
     }
 
     @Override
     public void onDetach() {
-        this._view = null;
+        if (_view != null){
+            this._view = null;
+        }
     }
 }

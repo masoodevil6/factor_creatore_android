@@ -46,33 +46,39 @@ public class RegisterLoginPresenter extends RegisterLoginModel
 
     @Override
     public void submitEmailOrPhoneClient(String emailOrPhone) {
-        _buttonSubmitData.showProgress();
-        sendRegisterDataClient(
-                emailOrPhone,
-                new OnSendRegisterDataClient() {
-                    @Override
-                    public void onRegisterFinish(RegisterEmailOrPhoneClientModel data) {
-                        _buttonSubmitData.showButton();
-                        _view.onFinishRequestRegisterClient(data);
-                    }
+        if (_view != null){
+            _buttonSubmitData.showProgress();
+            sendRegisterDataClient(
+                    emailOrPhone,
+                    new OnSendRegisterDataClient() {
+                        @Override
+                        public void onRegisterFinish(RegisterEmailOrPhoneClientModel data) {
+                            _buttonSubmitData.showButton();
+                            _view.onFinishRequestRegisterClient(data);
+                        }
 
-                    @Override
-                    public void onError(String errorMsg) {
-                        _buttonSubmitData.showButton();
-                        _popUpWindowMassage.showMassage(errorMsg);
-                    }
-                });
+                        @Override
+                        public void onError(String errorMsg) {
+                            _buttonSubmitData.showButton();
+                            _popUpWindowMassage.showMassage(errorMsg);
+                        }
+                    });
+        }
     }
 
     @Override
     public void gotoRulesActivity() {
-        _intentBetweenActivity.goToRuleActivity();
+        if (_view != null){
+            _intentBetweenActivity.goToRuleActivity();
+        }
     }
 
 
     @Override
     public void onDetach() {
-        _view= null;
+        if (_view != null){
+            _view= null;
+        }
     }
 
 

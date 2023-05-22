@@ -51,12 +51,11 @@ public class PersonPanelModel extends BaseModel {
             _apiClientRequest.getUserInfo().enqueue(new Callback<PersonInfo>() {
                 @Override
                 public void onResponse(Call<PersonInfo> call, Response<PersonInfo> response) {
-                    if (response.code() == 200 && _view != null){
-                        _onGetInfoClient.onGetInfo(response.body());
-                    }
-                    else if (response.code() == 401){
-                        exitFromPanelClient();
-                        if (_view != null){
+                    if (_view != null){
+                        if (response.code() == 200){
+                            _onGetInfoClient.onGetInfo(response.body());
+                        }
+                        else if (response.code() == 401){
                             _onGetInfoClient.onError(Helpers.getUnauthenticatedResponse(_context) , true);
                         }
                     }
@@ -88,12 +87,11 @@ public class PersonPanelModel extends BaseModel {
             _apiClientRequest.setUserInfo(personInfo).enqueue(new Callback<String>() {
                 @Override
                 public void onResponse(Call<String> call, Response<String> response) {
-                    if (response.code() == 200 && _view != null){
-                        _onSetInfoClient.onResult(response.body());
-                    }
-                    else if (response.code() == 401){
-                        exitFromPanelClient();
-                        if (_view != null){
+                    if (_view != null){
+                        if (response.code() == 200){
+                            _onSetInfoClient.onResult(response.body());
+                        }
+                        else if (response.code() == 401){
                             _onSetInfoClient.onError(Helpers.getUnauthenticatedResponse(_context) , true);
                         }
                     }
@@ -121,17 +119,16 @@ public class PersonPanelModel extends BaseModel {
             _apiClientRequest.sendCodeVerifyPhone(clientPhone).enqueue(new Callback<String>() {
                 @Override
                 public void onResponse(Call<String> call, Response<String> response) {
-                    if (response.code() == 200 && _view != null){
-                        phone = clientPhone;
-                        phoneToken = response.body();
-                        _onSetClientPhone.onGetSuccess();
-                    }
-                    else if (response.code() == 404){
-                        _onSetClientPhone.onError(_context.getString(R.string.Errors_notNotValidFormatInput) , false );
-                    }
-                    else if (response.code() == 401){
-                        exitFromPanelClient();
-                        if (_view != null){
+                    if (_view != null){
+                        if (response.code() == 200){
+                            phone = clientPhone;
+                            phoneToken = response.body();
+                            _onSetClientPhone.onGetSuccess();
+                        }
+                        else if (response.code() == 404){
+                            _onSetClientPhone.onError(_context.getString(R.string.Errors_notNotValidFormatInput) , false );
+                        }
+                        else if (response.code() == 401){
                             _onSetClientPhone.onError(Helpers.getUnauthenticatedResponse(_context) , true);
                         }
                     }
@@ -158,14 +155,13 @@ public class PersonPanelModel extends BaseModel {
             _apiClientRequest.verifyCode(phoneToken , code).enqueue(new Callback<String>() {
                 @Override
                 public void onResponse(Call<String> call, Response<String> response) {
-                    if (response.code() == 200 && _view != null){
-                        _onSetClientPhoneCode.onGetSuccess(phone , response.body() );
-                        //phone = "";
-                        //phoneToken = "";
-                    }
-                    else if (response.code() == 401){
-                        exitFromPanelClient();
-                        if (_view != null){
+                    if (_view != null){
+                        if (response.code() == 200){
+                            _onSetClientPhoneCode.onGetSuccess(phone , response.body() );
+                            //phone = "";
+                            //phoneToken = "";
+                        }
+                        else if (response.code() == 401){
                             _onSetClientPhoneCode.onError(Helpers.getUnauthenticatedResponse(_context) , true);
                         }
                     }
@@ -192,17 +188,16 @@ public class PersonPanelModel extends BaseModel {
             _apiClientRequest.sendCodeVerifyEmail(clientEmail).enqueue(new Callback<String>() {
                 @Override
                 public void onResponse(Call<String> call, Response<String> response) {
-                    if (response.code() == 200 && _view != null ){
-                        email = clientEmail;
-                        emailToken = response.body();
-                        _onSetClientEmail.onGetSuccess();
-                    }
-                    else if (response.code() == 404){
-                        _onSetClientEmail.onError(_context.getString(R.string.Errors_notNotValidFormatInput) , false );
-                    }
-                    else if (response.code() == 401){
-                        exitFromPanelClient();
-                        if (_view != null){
+                    if (_view != null){
+                        if (response.code() == 200 ){
+                            email = clientEmail;
+                            emailToken = response.body();
+                            _onSetClientEmail.onGetSuccess();
+                        }
+                        else if (response.code() == 404){
+                            _onSetClientEmail.onError(_context.getString(R.string.Errors_notNotValidFormatInput) , false );
+                        }
+                        else if (response.code() == 401){
                             _onSetClientEmail.onError(Helpers.getUnauthenticatedResponse(_context) , true);
                         }
                     }
@@ -229,14 +224,13 @@ public class PersonPanelModel extends BaseModel {
             _apiClientRequest.verifyCode(emailToken , code).enqueue(new Callback<String>() {
                 @Override
                 public void onResponse(Call<String> call, Response<String> response) {
-                    if (response.code() == 200 && _view != null){
-                        _onSetClientEmailCode.onGetSuccess(email , response.body() );
-                        email = "";
-                        emailToken = "";
-                    }
-                    else if (response.code() == 401){
-                        exitFromPanelClient();
-                        if (_view != null){
+                    if (_view != null){
+                        if (response.code() == 200){
+                            _onSetClientEmailCode.onGetSuccess(email , response.body() );
+                            email = "";
+                            emailToken = "";
+                        }
+                        else if (response.code() == 401){
                             _onSetClientEmailCode.onError(Helpers.getUnauthenticatedResponse(_context) , true);
                         }
                     }

@@ -29,7 +29,9 @@ public class ClientPresenter extends ClientModel implements ClientContract.Clien
 
     @Override
     public void onDetach() {
-        _view = null;
+        if (_view != null){
+            _view = null;
+        }
     }
 
 

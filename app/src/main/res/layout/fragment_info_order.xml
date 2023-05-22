@@ -4,15 +4,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@color/white"
+    android:background="@color/PrimaryColor"
     tools:context=".Activities.Home.Fragments.Profile.Panels.Orders.Fragments.InfoOrder.InfoOrderFragment">
 
-    <androidx.cardview.widget.CardView
+    <FrameLayout
         android:id="@+id/cardView_infoOrderPanelFragment_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardBackgroundColor="@color/PrimaryColor"
-        app:cardCornerRadius="0dp"
         android:layout_alignParentTop="true"
         android:layout_alignParentLeft="true"
         android:layout_alignParentRight="true">
@@ -51,18 +49,18 @@
         </LinearLayout>
 
 
-    </androidx.cardview.widget.CardView>
+    </FrameLayout>
 
     <LinearLayout
         android:layout_alignParentRight="true"
         android:layout_alignParentLeft="true"
         android:layout_below="@+id/cardView_infoOrderPanelFragment_nav"
         android:layout_alignParentBottom="true"
-        android:layout_marginHorizontal="@dimen/marginCenterStandard"
-        android:layout_marginTop="@dimen/marginCenterStandard"
+        android:background="@drawable/drawable_menus"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:paddingTop="@dimen/marginDoubleSurroundingStandard">
 
 
         <androidx.core.widget.NestedScrollView

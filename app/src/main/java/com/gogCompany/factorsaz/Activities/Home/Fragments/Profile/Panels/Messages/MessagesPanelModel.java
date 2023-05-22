@@ -38,19 +38,17 @@ public class MessagesPanelModel extends BaseModel {
             _apiClientMessageRequest.getListMessage(page).enqueue(new Callback<ListResultRequestModel<MessageModel>>() {
                 @Override
                 public void onResponse(Call<ListResultRequestModel<MessageModel>> call, Response<ListResultRequestModel<MessageModel>> response) {
-
-                    if (response.code() == 200 && _view != null){
-                        if (response.body() != null){
-                            ListResultRequestModel<MessageModel> data = response.body();
-                            publicCallBackResponse.onGetData(data.getData() , data.isExistNextPage());
+                    if (_view != null){
+                        if (response.code() == 200){
+                            if (response.body() != null){
+                                ListResultRequestModel<MessageModel> data = response.body();
+                                publicCallBackResponse.onGetData(data.getData() , data.isExistNextPage());
+                            }
+                            else {
+                                publicCallBackResponse.onGetData(new ArrayList<>(), false);
+                            }
                         }
-                        else {
-                            publicCallBackResponse.onGetData(new ArrayList<>(), false);
-                        }
-                    }
-                    else if (response.code() == 401){
-                        exitFromPanelClient();
-                        if (_view != null){
+                        else if (response.code() == 401){
                             publicCallBackResponse.onErrorUnauthenticated(Helpers.getUnauthenticatedResponse(_context));
                         }
                     }

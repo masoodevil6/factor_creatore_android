@@ -37,12 +37,11 @@ public class SubscribePanelModel extends BaseModel {
             _apiSubscribeRequest.ListSubscribesActive().enqueue(new Callback<List<SubscribesModel>>() {
                 @Override
                 public void onResponse(Call<List<SubscribesModel>> call, Response<List<SubscribesModel>> response) {
-                    if (response.code() == 200 && _view != null){
-                        _onGetSubscribesActiveClient.onGetListSubscribes(response.body() );
-                    }
-                    else if (response.code() == 401){
-                        exitFromPanelClient();
-                        if (_view != null){
+                    if (_view != null){
+                        if (response.code() == 200){
+                            _onGetSubscribesActiveClient.onGetListSubscribes(response.body() );
+                        }
+                        else if (response.code() == 401){
                             _onGetSubscribesActiveClient.onError(Helpers.getUnauthenticatedResponse(_context) , true);
                         }
                     }

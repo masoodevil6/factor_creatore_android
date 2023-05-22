@@ -28,42 +28,46 @@ public class InfoStoreModel extends BaseModel {
     }
 
     protected void setOnGetInfoStore(long storeId , OnGetInfoStore onGetInfoStore){
-        _onGetInfoStore = onGetInfoStore;
-        try {
-            _onGetInfoStore.onGetInfoStore(_userStoreRepository.GetResult(storeId));
-        }
-        catch (Exception e){
-            _onGetInfoStore.onError(Helpers.getPublicErrorResponse(_context));
+        if (_view != null){
+            _onGetInfoStore = onGetInfoStore;
+            try {
+                _onGetInfoStore.onGetInfoStore(_userStoreRepository.GetResult(storeId));
+            }
+            catch (Exception e){
+                _onGetInfoStore.onError(Helpers.getPublicErrorResponse(_context));
+            }
         }
     }
 
     protected void setOnAddOrEditInfoStore(long storeId, String storeName, String storePhone,String storeAddress, OnAddOrEditInfoStore onAddOrEditInfoStore){
-        _onAddOrEditInfoStore = onAddOrEditInfoStore;
+        if (_view != null){
+            _onAddOrEditInfoStore = onAddOrEditInfoStore;
 
-        if (storeId > 0){
-            try {
-                UserStoreModel userStoreModel = _userStoreRepository.GetResult(storeId);
-                userStoreModel.setStoreName(storeName);
-                userStoreModel.setStoreAddress(storeAddress);
-                userStoreModel.setStorePhone(storePhone);
-                _userStoreRepository.UpdateResult(userStoreModel);
-                _onAddOrEditInfoStore.onSuccess();
+            if (storeId > 0){
+                try {
+                    UserStoreModel userStoreModel = _userStoreRepository.GetResult(storeId);
+                    userStoreModel.setStoreName(storeName);
+                    userStoreModel.setStoreAddress(storeAddress);
+                    userStoreModel.setStorePhone(storePhone);
+                    _userStoreRepository.UpdateResult(userStoreModel);
+                    _onAddOrEditInfoStore.onSuccess();
+                }
+                catch (Exception e){
+                    _onAddOrEditInfoStore.onError(Helpers.getPublicErrorResponse(_context));
+                }
             }
-            catch (Exception e){
-                _onAddOrEditInfoStore.onError(Helpers.getPublicErrorResponse(_context));
-            }
-        }
-        else {
-            try {
-                UserStoreModel userStoreModel = new UserStoreModel();
-                userStoreModel.setStoreName(storeName);
-                userStoreModel.setStoreAddress(storeAddress);
-                userStoreModel.setStorePhone(storePhone);
-                _userStoreRepository.InsertResult(userStoreModel);
-                _onAddOrEditInfoStore.onSuccess();
-            }
-            catch (Exception e){
-                _onAddOrEditInfoStore.onError(Helpers.getPublicErrorResponse(_context));
+            else {
+                try {
+                    UserStoreModel userStoreModel = new UserStoreModel();
+                    userStoreModel.setStoreName(storeName);
+                    userStoreModel.setStoreAddress(storeAddress);
+                    userStoreModel.setStorePhone(storePhone);
+                    _userStoreRepository.InsertResult(userStoreModel);
+                    _onAddOrEditInfoStore.onSuccess();
+                }
+                catch (Exception e){
+                    _onAddOrEditInfoStore.onError(Helpers.getPublicErrorResponse(_context));
+                }
             }
         }
     }

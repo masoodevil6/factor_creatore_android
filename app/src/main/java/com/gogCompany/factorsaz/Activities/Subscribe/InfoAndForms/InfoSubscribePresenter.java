@@ -49,86 +49,98 @@ public class InfoSubscribePresenter extends InfoSubscribeModel implements IInfoS
 
     @Override
     public void onAttach(IInfoSubscribeContract.InfoSubscribeView view) {
-        _view = view;
+        this._view = view;
 
         if (!_subscribeSlug.equals("")){
             getDataSubscribeInfo();
         }
         else {
-            _view.hideFormInfoSubscribe();
-            getListFormsInSubscribe();
+            getListFormsInSubscribe(true);
         }
     }
 
 
     private void getDataSubscribeInfo(){
-        _view.startLoadingFormInfoSubscribe();
-        setOnGetSubscribe(_subscribeSlug, new OnGetSubscribe() {
-            @Override
-            public void onGetInfoSubscribe(SubscribesModel subscribe) {
-                _view.onGetDataSubscribe(
-                        subscribe.getTitle() , subscribe.getDescriptionHtml() , subscribe.getDurationText() ,
-                        subscribe.getOffPrice() , subscribe.getRealPriceText() , subscribe.getTotalPriceText() ,
-                        subscribe.getActive() /*, subscribe.isExistInBasket()*/
-                );
-                _view.finishLoadingFormInfoSubscribe();
-                getListFormsInSubscribe();
-            }
+        if (_view != null){
+            _view.startLoadingFormInfoSubscribe();
+            setOnGetSubscribe(_subscribeSlug, new OnGetSubscribe() {
+                @Override
+                public void onGetInfoSubscribe(SubscribesModel subscribe) {
+                    _view.onGetDataSubscribe(
+                            subscribe.getTitle() , subscribe.getDescriptionHtml() , subscribe.getDurationText() ,
+                            subscribe.getOffPrice() , subscribe.getRealPriceText() , subscribe.getTotalPriceText() ,
+                            subscribe.getActive() /*, subscribe.isExistInBasket()*/
+                    );
+                    _view.finishLoadingFormInfoSubscribe();
+                    getListFormsInSubscribe(false);
+                }
 
-            @Override
-            public void onError(String errorMsg) {
-                _popUpWindowMassage.showMassage(errorMsg);
-                _view.hideFormInfoSubscribe();
-                getListFormsInSubscribe();
-            }
-        });
+                @Override
+                public void onError(String errorMsg) {
+                    _popUpWindowMassage.showMassage(errorMsg);
+                    _view.hideFormInfoSubscribe();
+                    getListFormsInSubscribe(false);
+                }
+            });
+        }
     }
 
 
-    private void getListFormsInSubscribe() {
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
-
-        crazyLoading = new CrazyLoading<RecyclerViewItemForm>(_context, _checkNet, _listForms, linearLayoutManager,
-                new CrazyLoading.OnGetStatusLoading<RecyclerViewItemForm>() {
-            @Override
-            public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
-                setOnGetMoreFormLoading(_subscribeSlug , page , publicCallBackResponse);
+    private void getListFormsInSubscribe(boolean hideSectionOutFromFreeForms) {
+        if (_view != null){
+            if (hideSectionOutFromFreeForms){
+                _view.hideSectionOutFromFreeForms();
             }
 
-            @Override
-            public RecyclerViewItemForm onReadyRecyclerViewItem(List data) {
-                return readyRecyclerViewItemForm(data);
-            }
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
 
-            @Override
-            public void onGetError(String msgError) {
-                _popUpWindowMassage.showMassage(msgError);
-            }
+            crazyLoading = new CrazyLoading<RecyclerViewItemForm>(_context, _checkNet, _listForms, linearLayoutManager,
+                    new CrazyLoading.OnGetStatusLoading<RecyclerViewItemForm>() {
+                        @Override
+                        public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
+                            setOnGetMoreFormLoading(_subscribeSlug , page , publicCallBackResponse);
 
-                    @Override
-                    public void onGetStatusExistRecordForFirst(boolean statusExist) {
+                        }
 
-                    }
+                        @Override
+                        public RecyclerViewItemForm onReadyRecyclerViewItem(List data) {
+                            _view.finishLoadingFirstForms();
+                            return readyRecyclerViewItemForm(data);
+                        }
 
-                    @Override
-            public void onErrorUnauthenticated(String errorMsg) {
+                        @Override
+                        public void onGetError(String msgError) {
+                            _popUpWindowMassage.showMassage(msgError);
+                            _view.finishLoadingFirstForms();
+                        }
 
-            }
-        });
+                        @Override
+                        public void onGetStatusExistRecordForFirst(boolean statusExist) {
+                        }
+
+                        @Override
+                        public void onErrorUnauthenticated(String errorMsg) {
+
+                        }
+                    });
+        }
     }
 
     public RecyclerViewItemForm readyRecyclerViewItemForm(List data){
-        return  new RecyclerViewItemForm(_context, data, new RecyclerViewItemForm.OnClickItemForm() {
-            @Override
-            public void onClickNewFactor(long formId) {
-                _intentBetweenActivity.goToAddFactorActivityForResult(0 , formId , _activity);
-            }
+        if (_view != null){
+            return  new RecyclerViewItemForm(_context, data, new RecyclerViewItemForm.OnClickItemForm() {
+                @Override
+                public void onClickNewFactor(long formId) {
+                    _intentBetweenActivity.goToAddFactorActivityForResult(0 , formId , _activity);
+                }
 
-            @Override
-            public void onClickZoomForm(String formImageSrc) {
-                _intentBetweenActivity.goToUrl(formImageSrc);
-            }
-        });
+                @Override
+                public void onClickZoomForm(String formImageSrc) {
+                    _intentBetweenActivity.goToUrl(formImageSrc);
+                }
+            });
+        }
+        return null;
     }
 
 
@@ -159,25 +171,33 @@ public class InfoSubscribePresenter extends InfoSubscribeModel implements IInfoS
 
     @Override
     public void goToPaymentPurchase() {
-        _intentBetweenActivity.goToPaymentPurchaseActivity(_subscribeSlug);
+        if (_view != null){
+            _intentBetweenActivity.goToPaymentPurchaseActivity(_subscribeSlug);
+        }
     }
 
     @Override
     public void getResultNewFactorActivity(int requestCode, int resultCode, @Nullable Intent data) {
-        if (requestCode == Variables.REQUEST_CODE_ADD_FACTOR_ACTIVITY && resultCode == Activity.RESULT_OK){
-            _intentBetweenActivity.goToAddFactorActivityForResult(data.getExtras().getLong("factorId") , 0 , _activity);
+        if (_view != null){
+            if (requestCode == Variables.REQUEST_CODE_ADD_FACTOR_ACTIVITY && resultCode == Activity.RESULT_OK){
+                _intentBetweenActivity.goToAddFactorActivityForResult(data.getExtras().getLong("factorId") , 0 , _activity);
+            }
         }
     }
 
     @Override
     public void goToHome() {
-        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        if (_view != null){
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        }
     }
 
 
     @Override
     public void onDetach() {
-        _view = null;
+        if (_view != null){
+            _view = null;
+        }
     }
 
 

@@ -21,7 +21,7 @@ import Room.Models.UserStoreModel;
 
 public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorContract.InfoFactorPresenter {
 
-    IInfoFactorContract.InfoFactorView _view;
+
     PopUpWindowMassage _popUpWindowMassage;
 
     Context _context;
@@ -47,49 +47,55 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
     }
 
     private void getDefaultImageLogo(){
-        String logoName = getLogoNameSaved();
-        Uri logoUri = Helpers.getPathFileMohrInAppImagesDirectory(_context , logoName);
-        if (logoUri != null){
-            _view.showImageLogo(logoUri);
-        }
-        else {
-            _view.showImageLogo(null);
+        if (_view != null){
+            String logoName = getLogoNameSaved();
+            Uri logoUri = Helpers.getPathFileMohrInAppImagesDirectory(_context , logoName);
+            if (logoUri != null){
+                _view.showImageLogo(logoUri);
+            }
+            else {
+                _view.showImageLogo(null);
+            }
         }
     }
 
 
     private void getInfoFactorAndProduct() {
-        setOnGetFactorAndProductsClient(_factorId, new OnGetFactorAndProductsClient() {
-            @Override
-            public void onGetFactorAndProduct(FactorModel factor, List<FactorProductModel> products) {
-                readyRecyclerViewProduct(factor , products);
-            }
+        if (_view != null){
+            setOnGetFactorAndProductsClient(_factorId, new OnGetFactorAndProductsClient() {
+                @Override
+                public void onGetFactorAndProduct(FactorModel factor, List<FactorProductModel> products) {
+                    readyRecyclerViewProduct(factor , products);
+                }
 
-            @Override
-            public void onError(String errorMsg) {
-                _popUpWindowMassage.showMassage(errorMsg);
-                _view.onGetErrorFactor();
-            }
-        });
+                @Override
+                public void onError(String errorMsg) {
+                    _popUpWindowMassage.showMassage(errorMsg);
+                    _view.onGetErrorFactor();
+                }
+            });
+        }
     }
 
 
     private void readyRecyclerViewProduct(FactorModel factor , List<FactorProductModel> products){
-        if (!factor.getFactorResNum().equals("")){
-            _view.finishLoadingData();
+        if (_view != null){
+            if (!factor.getFactorResNum().equals("")){
+                _view.finishLoadingData();
+            }
+
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
+            RecyclerViewItemProductsInfoFactor recyclerViewItemProductsInfoFactor = new RecyclerViewItemProductsInfoFactor(_context , products);
+            _view.onGetListProductsFactor(recyclerViewItemProductsInfoFactor , linearLayoutManager);
+
+            long totalPrice = recyclerViewItemProductsInfoFactor.calculateTotalPrice();
+            _view.onGetDataInfoFactor(
+                    factor.getFactorResNum() , factor.getFactorDateCreate() ,
+                    factor.getFactorStoreName() , factor.getFactorStorePhone() , factor.getFactorStoreAddress() ,
+                    factor.getFactorCustomerName() , factor.getFactorCustomerPhone() , factor.getFactorCustomerAddress() ,
+                    factor.getFactorDescription() , Helpers.numberFormat(totalPrice)
+            );
         }
-
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
-        RecyclerViewItemProductsInfoFactor recyclerViewItemProductsInfoFactor = new RecyclerViewItemProductsInfoFactor(_context , products);
-        _view.onGetListProductsFactor(recyclerViewItemProductsInfoFactor , linearLayoutManager);
-
-        long totalPrice = recyclerViewItemProductsInfoFactor.calculateTotalPrice();
-        _view.onGetDataInfoFactor(
-                factor.getFactorResNum() , factor.getFactorDateCreate() ,
-                factor.getFactorStoreName() , factor.getFactorStorePhone() , factor.getFactorStoreAddress() ,
-                factor.getFactorCustomerName() , factor.getFactorCustomerPhone() , factor.getFactorCustomerAddress() ,
-                factor.getFactorDescription() , Helpers.numberFormat(totalPrice)
-        );
     }
 
 
@@ -99,6 +105,8 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
 
     @Override
     public void onDetach() {
-        _view = null;
+        if (_view != null){
+            _view = null;
+        }
     }
 }

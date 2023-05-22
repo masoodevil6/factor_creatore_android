@@ -43,7 +43,6 @@ public class BasketPurchaseModel extends BaseModel {
                             onGetSubscribeAndSelectedForms.onGetData(response.body());
                         }
                         else if (response.code() == 401){
-                            exitFromPanelClient();
                             onGetSubscribeAndSelectedForms.onGetError(Helpers.getUnauthenticatedResponse(_context) , true);
                         }
                         else{
@@ -78,7 +77,6 @@ public class BasketPurchaseModel extends BaseModel {
                             onGetCheckCodeOff.onGetResultCheck(response.body());
                         }
                         else if (response.code() == 401){
-                            exitFromPanelClient();
                             onGetCheckCodeOff.onGetError(Helpers.getUnauthenticatedResponse(_context) , true);
                         }
                         else{

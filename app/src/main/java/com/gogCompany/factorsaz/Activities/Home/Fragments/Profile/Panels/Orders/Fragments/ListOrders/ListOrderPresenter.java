@@ -51,61 +51,70 @@ public class ListOrderPresenter extends ListOrderModel implements IListOrderCont
     }
 
     private void readyItemsSpinnerIsFinish() {
-        ArrayAdapter arrayAdapter = new ArrayAdapter(_context , android.R.layout.simple_spinner_item , ListIsFinishSearchTitles);
-        arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        _view.readyItemsSpinnerIsFinish(arrayAdapter);
+        if (_view != null){
+            ArrayAdapter arrayAdapter = new ArrayAdapter(_context , android.R.layout.simple_spinner_item , ListIsFinishSearchTitles);
+            arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            _view.readyItemsSpinnerIsFinish(arrayAdapter);
+        }
     }
 
     private void onGetListOrders() {
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
+        if (_view != null){
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
 
-        _crazyLoading = new CrazyLoading<>(_context, _checkNet, _recyclerView, linearLayoutManager, new CrazyLoading.OnGetStatusLoading<RecyclerViewItemOrderClient>() {
-            @Override
-            public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
+            _crazyLoading = new CrazyLoading<>(_context, _checkNet, _recyclerView, linearLayoutManager, new CrazyLoading.OnGetStatusLoading<RecyclerViewItemOrderClient>() {
+                @Override
+                public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
 
-                setOnGetListOrdersClient(_searchOrderResNum , _searchIsFinish , page , publicCallBackResponse);
-            }
+                    setOnGetListOrdersClient(_searchOrderResNum , _searchIsFinish , page , publicCallBackResponse);
+                }
 
-            @Override
-            public RecyclerViewItemOrderClient onReadyRecyclerViewItem(List data) {
-                return readyRecyclerViewItemOrderClient(data);
-            }
+                @Override
+                public RecyclerViewItemOrderClient onReadyRecyclerViewItem(List data) {
+                    return readyRecyclerViewItemOrderClient(data);
+                }
 
-            @Override
-            public void onGetError(String msgError) {
-                _popUpWindowMassage.showMassage(msgError);
-            }
+                @Override
+                public void onGetError(String msgError) {
+                    _popUpWindowMassage.showMassage(msgError);
+                }
 
-            @Override
-            public void onGetStatusExistRecordForFirst(boolean statusExist) {
-                _view.stateShowExistItemOrder(statusExist);
-            }
+                @Override
+                public void onGetStatusExistRecordForFirst(boolean statusExist) {
+                    _view.stateShowExistItemOrder(statusExist);
+                }
 
-            @Override
-            public void onErrorUnauthenticated(String errorMsg) {
-                _popUpWindowMassage.showMassage(errorMsg);
-                _view.clientIsUnauthenticatedApp();
-            }
-        });
+                @Override
+                public void onErrorUnauthenticated(String errorMsg) {
+                    _popUpWindowMassage.showMassage(errorMsg);
+                    _view.clientIsUnauthenticatedApp();
+                }
+            });
+        }
     }
 
     private RecyclerViewItemOrderClient readyRecyclerViewItemOrderClient(List data) {
-        return new RecyclerViewItemOrderClient(_context, data, new RecyclerViewItemOrderClient.OnClickOrder() {
-            @Override
-            public void onClickItemOrder(String orderResNum) {
-                _view.gotoInfoOrderSelected(orderResNum);
-            }
-        });
+        if (_view != null){
+            return new RecyclerViewItemOrderClient(_context, data, new RecyclerViewItemOrderClient.OnClickOrder() {
+                @Override
+                public void onClickItemOrder(String orderResNum) {
+                    _view.gotoInfoOrderSelected(orderResNum);
+                }
+            });
+        }
+        return null;
     }
 
 
     @Override
     public void setItemsSearcher(String OrderResNum, String isFinish) {
-        _view.startLoading();
-        _searchOrderResNum = OrderResNum;
-        _searchIsFinish = getItemIdIsFinishedSearchOrder(isFinish);
-        _crazyLoading.resetPagerRecyclerView();
-        //onGetListOrders();
+        if (_view != null){
+            _view.startLoading();
+            _searchOrderResNum = OrderResNum;
+            _searchIsFinish = getItemIdIsFinishedSearchOrder(isFinish);
+            _crazyLoading.resetPagerRecyclerView();
+            //onGetListOrders();
+        }
     }
 
 
@@ -113,7 +122,9 @@ public class ListOrderPresenter extends ListOrderModel implements IListOrderCont
 
     @Override
     public void onDetach() {
-        this._view =null;
+        if (_view != null){
+            this._view =null;
+        }
     }
 
 

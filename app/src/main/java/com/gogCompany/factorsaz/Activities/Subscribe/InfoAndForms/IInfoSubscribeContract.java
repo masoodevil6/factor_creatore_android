@@ -14,6 +14,9 @@ public interface IInfoSubscribeContract {
         void finishLoadingFormInfoSubscribe();
         void hideFormInfoSubscribe();
 
+        void hideSectionOutFromFreeForms();
+        void finishLoadingFirstForms();
+
         /*void showBtnAddToBasket();
         void showBtnGoToBasket();*/
 

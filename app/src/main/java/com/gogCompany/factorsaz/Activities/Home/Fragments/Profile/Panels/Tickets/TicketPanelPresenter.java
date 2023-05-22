@@ -46,54 +46,62 @@ public class TicketPanelPresenter extends TicketPanelModel implements ITicketPan
     }
 
     private void onGetListTickets() {
-        _loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
-            @Override
-            public void onFinish() {
-                setOnGetListTicketsClient(new OnGetListTicketsClient() {
-                    @Override
-                    public void onGetListTickets(List<TicketModel> listTickets) {
-                        readyRecyclerViewItemTicketActive(listTickets);
-                        _loadingDataLayout.finishLoadingData();
-                    }
-
-                    @Override
-                    public void onError(String errorMsg, boolean Unauthenticated) {
-                        _popUpWindowMassage.showMassage(errorMsg);
-                        if (Unauthenticated){
-                            _view.clientIsUnauthenticatedApp();
+        if (_view != null){
+            _loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
+                @Override
+                public void onFinish() {
+                    setOnGetListTicketsClient(new OnGetListTicketsClient() {
+                        @Override
+                        public void onGetListTickets(List<TicketModel> listTickets) {
+                            readyRecyclerViewItemTicketActive(listTickets);
+                            _loadingDataLayout.finishLoadingData();
                         }
-                        _loadingDataLayout.showErrorLayout();
-                    }
-                });
-            }
-        });
+
+                        @Override
+                        public void onError(String errorMsg, boolean Unauthenticated) {
+                            _popUpWindowMassage.showMassage(errorMsg);
+                            if (Unauthenticated){
+                                _view.clientIsUnauthenticatedApp();
+                            }
+                            _loadingDataLayout.showErrorLayout();
+                        }
+                    });
+                }
+            });
+        }
     }
 
 
 
     private void readyRecyclerViewItemTicketActive(List<TicketModel> listTickets) {
-        boolean existTicket = false;
-        if (listTickets.size() > 0){
-            existTicket = true;
-        }
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
-
-        RecyclerViewItemTicketClient recyclerViewItemTicketClient = new RecyclerViewItemTicketClient(_context, listTickets, new RecyclerViewItemTicketClient.OnClickItemTicket() {
-            @Override
-            public void onClickItem(long ticketFolderId) {
-                _intentBetweenActivity.goToInfoTicketActivity(ticketFolderId);
+        if (_view != null){
+            boolean existTicket = false;
+            if (listTickets.size() > 0){
+                existTicket = true;
             }
-        });
-        _view.onGetListTicket(recyclerViewItemTicketClient , linearLayoutManager, existTicket);
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
+
+            RecyclerViewItemTicketClient recyclerViewItemTicketClient = new RecyclerViewItemTicketClient(_context, listTickets, new RecyclerViewItemTicketClient.OnClickItemTicket() {
+                @Override
+                public void onClickItem(long ticketFolderId) {
+                    _intentBetweenActivity.goToInfoTicketActivity(ticketFolderId);
+                }
+            });
+            _view.onGetListTicket(recyclerViewItemTicketClient , linearLayoutManager, existTicket);
+        }
     }
 
     @Override
     public void gotoAddTicket() {
-        _intentBetweenActivity.goToAddTicketActivity();
+        if (_view != null){
+            _intentBetweenActivity.goToAddTicketActivity();
+        }
     }
 
     @Override
     public void onDetach() {
-        _view = null;
+        if (_view != null){
+            _view = null;
+        }
     }
 }

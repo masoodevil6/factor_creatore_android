@@ -47,91 +47,107 @@ public class ListCommentPresenter extends ListCommentModel implements IListComme
     public void onAttach(IListCommentContract.ListCommentView view) {
         _view = view;
 
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
-        crazyLoading = new CrazyLoading<RecyclerViewItemComment>(_context , _checkNet, _recyclerView , linearLayoutManager ,
-                new CrazyLoading.OnGetStatusLoading<RecyclerViewItemComment>() {
-                    @Override
-                    public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
-                        setOnGetComments(page , publicCallBackResponse);
-                    }
+        onGetListComments();
+    }
 
-                    @Override
-                    public RecyclerViewItemComment onReadyRecyclerViewItem(List data) {
-                        return readyRecyclerViewItemComment(data);
-                    }
+    private void onGetListComments() {
+        if (_view != null){
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
 
-                    @Override
-                    public void onGetError(String msgError) {
-                        _popUpWindowMassage.showMassage(msgError);
-                    }
+            crazyLoading = new CrazyLoading<RecyclerViewItemComment>(_context , _checkNet, _recyclerView , linearLayoutManager ,
+                    new CrazyLoading.OnGetStatusLoading<RecyclerViewItemComment>() {
+                        @Override
+                        public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
+                            setOnGetComments(page , publicCallBackResponse);
+                        }
 
-                    @Override
-                    public void onGetStatusExistRecordForFirst(boolean statusExist) {
+                        @Override
+                        public RecyclerViewItemComment onReadyRecyclerViewItem(List data) {
+                            return readyRecyclerViewItemComment(data);
+                        }
 
-                    }
+                        @Override
+                        public void onGetError(String msgError) {
+                            _popUpWindowMassage.showMassage(msgError);
+                        }
 
-                    @Override
-                    public void onErrorUnauthenticated(String errorMsg) {
+                        @Override
+                        public void onGetStatusExistRecordForFirst(boolean statusExist) {
 
-                    }
-                });
+                        }
+
+                        @Override
+                        public void onErrorUnauthenticated(String errorMsg) {
+
+                        }
+                    });
+        }
     }
 
     private RecyclerViewItemComment readyRecyclerViewItemComment(List listComments) {
-        return new RecyclerViewItemComment(_context, listComments, new RecyclerViewItemComment.OnClickItemComment() {
-            @Override
-            public void onClickLike(long commentId, IOnCompleteResponse<ResultLikeOrDislikeComment> response) {
-               setLikeOrDislikeComment(commentId , 1 , response);
-            }
+        if (_view != null){
+            return new RecyclerViewItemComment(_context, listComments, new RecyclerViewItemComment.OnClickItemComment() {
+                @Override
+                public void onClickLike(long commentId, IOnCompleteResponse<ResultLikeOrDislikeComment> response) {
+                    setLikeOrDislikeComment(commentId , 1 , response);
+                }
 
-            @Override
-            public void onClickDislike(long commentId, IOnCompleteResponse<ResultLikeOrDislikeComment> response) {
-                setLikeOrDislikeComment(commentId , -1 , response);
-            }
-        });
+                @Override
+                public void onClickDislike(long commentId, IOnCompleteResponse<ResultLikeOrDislikeComment> response) {
+                    setLikeOrDislikeComment(commentId , -1 , response);
+                }
+            });
+        }
+        return null;
     }
 
     private void setLikeOrDislikeComment(long commentId , int likeOrDislike , IOnCompleteResponse<ResultLikeOrDislikeComment> response){
-
-        setOnSetLikeOrDislikeComment(commentId, likeOrDislike, new OnSetLikeOrDislikeComment() {
-            @Override
-            public void onResult(ResultLikeOrDislikeComment result) {
-                response.onGetResponse(result);
-            }
-
-            @Override
-            public void onError(String errorMsg, boolean Unauthenticated) {
-                if (Unauthenticated){
-                    _popUpWindowMassage.showMassage(Helpers.getUnauthenticatedResponse(_context));
+        if (_view != null){
+            setOnSetLikeOrDislikeComment(commentId, likeOrDislike, new OnSetLikeOrDislikeComment() {
+                @Override
+                public void onResult(ResultLikeOrDislikeComment result) {
+                    response.onGetResponse(result);
                 }
-                else {
-                    _popUpWindowMassage.showMassage(errorMsg);
-                }
-            }
-        });
 
+                @Override
+                public void onError(String errorMsg, boolean Unauthenticated) {
+                    if (Unauthenticated){
+                        _popUpWindowMassage.showMassage(Helpers.getUnauthenticatedResponse(_context));
+                    }
+                    else {
+                        _popUpWindowMassage.showMassage(errorMsg);
+                    }
+                }
+            });
+        }
     }
 
 
 
     @Override
     public void goToHome() {
-        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        if (_view != null){
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        }
     }
 
     @Override
     public void goToAddCommentActivity() {
-        if (checkLoginClient()){
-            _intentBetweenActivity.goToAddCommentActivity();
-        }
-        else {
-            _intentBetweenActivity.goToHomeActivityInLoginFragment(Helpers.getUnauthenticatedResponse(_context));
+        if (_view != null){
+            if (checkLoginClient()){
+                _intentBetweenActivity.goToAddCommentActivity();
+            }
+            else {
+                _intentBetweenActivity.goToHomeActivityInLoginFragment(Helpers.getUnauthenticatedResponse(_context));
+            }
         }
     }
 
     @Override
     public void onDetach() {
-        _view = null;
+        if (_view != null){
+            _view = null;
+        }
     }
 
 

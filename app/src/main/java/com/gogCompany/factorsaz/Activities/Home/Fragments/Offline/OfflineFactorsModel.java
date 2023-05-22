@@ -71,34 +71,38 @@ public class OfflineFactorsModel extends BaseModel {
 
 
     protected void setOnGetListFactorClient(String resNum , OnGetListFactorClient onGetListFactorClient){
-        _onGetListFactorClient = onGetListFactorClient;
+        if (_view != null){
+            _onGetListFactorClient = onGetListFactorClient;
 
-        if (resNum.equals("")){
-            try {
-                _onGetListFactorClient.onGetFactorAndProduct(_iFactorRepository.GetAllResult());
+            if (resNum.equals("")){
+                try {
+                    _onGetListFactorClient.onGetFactorAndProduct(_iFactorRepository.GetAllResult());
+                }
+                catch (Exception e){
+                    _onGetListFactorClient.onError(Helpers.getPublicErrorResponse(_context));
+                }
             }
-            catch (Exception e){
-                _onGetListFactorClient.onError(Helpers.getPublicErrorResponse(_context));
-            }
-        }
-        else {
-            try {
-                _onGetListFactorClient.onGetFactorAndProduct(_iFactorRepository.SearchFactorByResNum(resNum));
-            }
-            catch (Exception e){
-                _onGetListFactorClient.onError(Helpers.getPublicErrorResponse(_context));
+            else {
+                try {
+                    _onGetListFactorClient.onGetFactorAndProduct(_iFactorRepository.SearchFactorByResNum(resNum));
+                }
+                catch (Exception e){
+                    _onGetListFactorClient.onError(Helpers.getPublicErrorResponse(_context));
+                }
             }
         }
     }
 
     protected void setOnDeleteFactorClient(long factorId, OnDeleteFactorClient onDeleteFactorClient){
-        _onDeleteFactorClient = onDeleteFactorClient;
-        try {
-            _iFactorRepository.DeleteResult(factorId);
-            _onDeleteFactorClient.OnSuccess();
-        }
-        catch (Exception e){
-            _onDeleteFactorClient.onError(Helpers.getPublicErrorResponse(_context));
+        if (_view != null){
+            _onDeleteFactorClient = onDeleteFactorClient;
+            try {
+                _iFactorRepository.DeleteResult(factorId);
+                _onDeleteFactorClient.OnSuccess();
+            }
+            catch (Exception e){
+                _onDeleteFactorClient.onError(Helpers.getPublicErrorResponse(_context));
+            }
         }
     }
 

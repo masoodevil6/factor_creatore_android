@@ -75,115 +75,123 @@ public class BasketPresenter extends BasketModel implements IBasketContract.Bask
 
     @Override
     public void getListBasketClient() {
-        _view.loadingGetData();
+        if (_view != null){
+            _view.loadingGetData();
 
-        loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
-            @Override
-            public void onFinish() {
-                setOnGetListBasketClient(new OnGetListBasketClient() {
-                    @Override
-                    public void onGetBasket(ResultListBasketModel resultListBasketModel) {
-                        readyRecyclerViewItemBasket(resultListBasketModel);
-                        loadingDataLayout.finishLoadingData();
-                        _view.finishLoadingData();
-                    }
+            loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
+                @Override
+                public void onFinish() {
+                    setOnGetListBasketClient(new OnGetListBasketClient() {
+                        @Override
+                        public void onGetBasket(ResultListBasketModel resultListBasketModel) {
+                            readyRecyclerViewItemBasket(resultListBasketModel);
+                            loadingDataLayout.finishLoadingData();
+                            _view.finishLoadingData();
+                        }
 
-                    @Override
-                    public void onError(String errorMsg) {
-                        _popUpWindowMassage.showMassage(errorMsg);
-                        _view.finishLoadingData();
-                        loadingDataLayout.showErrorLayout();
-                    }
-                });
-            }
-        });
+                        @Override
+                        public void onError(String errorMsg) {
+                            _popUpWindowMassage.showMassage(errorMsg);
+                            _view.finishLoadingData();
+                            loadingDataLayout.showErrorLayout();
+                        }
+                    });
+                }
+            });
+        }
     }
 
     private void readyRecyclerViewItemBasket(ResultListBasketModel resultListBasketModel) {
-        boolean existBaskets = !resultListBasketModel.getInfoPrice().isEmptyBasket();
+        if (_view != null){
+            boolean existBaskets = !resultListBasketModel.getInfoPrice().isEmptyBasket();
 
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
 
-        RecyclerViewItemBasket recyclerViewItemBasket = new RecyclerViewItemBasket(_context, resultListBasketModel.getListBasket() , new RecyclerViewItemBasket.OnClickItemBasket() {
-            @Override
-            public void onClickDelete(long itemBasketId) {
+            RecyclerViewItemBasket recyclerViewItemBasket = new RecyclerViewItemBasket(_context, resultListBasketModel.getListBasket() , new RecyclerViewItemBasket.OnClickItemBasket() {
+                @Override
+                public void onClickDelete(long itemBasketId) {
 
-                _dialogConfirmDelete.show( new DialogConfirmDelete.OnGetResultDeleteConfirm() {
-                    @Override
-                    public void doDelete() {
-                        _dialogConfirmDelete.ShowLoadingDialog();
-                        onDeleteItemBasket(itemBasketId);
-                    }
-                });
+                    _dialogConfirmDelete.show( new DialogConfirmDelete.OnGetResultDeleteConfirm() {
+                        @Override
+                        public void doDelete() {
+                            _dialogConfirmDelete.ShowLoadingDialog();
+                            onDeleteItemBasket(itemBasketId);
+                        }
+                    });
 
-            }
-        });
+                }
+            });
 
-        _view.onGetListBasket(recyclerViewItemBasket , linearLayoutManager , existBaskets);
+            _view.onGetListBasket(recyclerViewItemBasket , linearLayoutManager , existBaskets);
 
 
-        InfoPriceBasketFragmentComponent infoPriceBasketFragmentComponent = new InfoPriceBasketFragmentComponent(_context , resultListBasketModel.getInfoPrice());
-        PublicCodeFragmentManager publicCodeFragmentManager_forInfoPrice = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_basketFragmentHome_layoutInfoPrice);
-        publicCodeFragmentManager_forInfoPrice.commitFragment(infoPriceBasketFragmentComponent );
+            InfoPriceBasketFragmentComponent infoPriceBasketFragmentComponent = new InfoPriceBasketFragmentComponent(_context , resultListBasketModel.getInfoPrice());
+            PublicCodeFragmentManager publicCodeFragmentManager_forInfoPrice = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_basketFragmentHome_layoutInfoPrice);
+            publicCodeFragmentManager_forInfoPrice.commitFragment(infoPriceBasketFragmentComponent );
+
+        }
     }
 
 
     private void onDeleteItemBasket(long itemBasketId){
-        _view.loadingGetData();
+        if (_view != null){
+            _view.loadingGetData();
 
-        setOnDeleteItemBasketClient(itemBasketId, new OnGetListBasketClient() {
-            @Override
-            public void onGetBasket(ResultListBasketModel resultListBasketModel) {
-                readyRecyclerViewItemBasket(resultListBasketModel);
-                loadingDataLayout.finishLoadingData();
-                _view.finishLoadingData();
-                _dialogConfirmDelete.ShowButtonDialog();
-                _dialogConfirmDelete.DismisDialog();
-            }
+            setOnDeleteItemBasketClient(itemBasketId, new OnGetListBasketClient() {
+                @Override
+                public void onGetBasket(ResultListBasketModel resultListBasketModel) {
+                    readyRecyclerViewItemBasket(resultListBasketModel);
+                    loadingDataLayout.finishLoadingData();
+                    _view.finishLoadingData();
+                    _dialogConfirmDelete.ShowButtonDialog();
+                    _dialogConfirmDelete.DismisDialog();
+                }
 
-            @Override
-            public void onError(String errorMsg) {
-                _popUpWindowMassage.showMassage(errorMsg);
-                _dialogConfirmDelete.ShowButtonDialog();
-                _view.finishLoadingData();
-                loadingDataLayout.showErrorLayout();
-            }
-        });
-
+                @Override
+                public void onError(String errorMsg) {
+                    _popUpWindowMassage.showMassage(errorMsg);
+                    _dialogConfirmDelete.ShowButtonDialog();
+                    _view.finishLoadingData();
+                    loadingDataLayout.showErrorLayout();
+                }
+            });
+        }
     }
 
 
     private void CheckForGoToPaymentBasket() {
-        _buttonGoToPayment.showProgress();
+        if (_view != null){
+            _buttonGoToPayment.showProgress();
 
-        setOnCheckLoginClient(new OnCheckLoginClient() {
+            setOnCheckLoginClient(new OnCheckLoginClient() {
 
-            @Override
-            public void onLoginSuccessClient() {
-                _buttonGoToPayment.showButton();
-                _intentBetweenActivity.goToPaymentActivity(_activity);
-            }
+                @Override
+                public void onLoginSuccessClient() {
+                    _buttonGoToPayment.showButton();
+                    _intentBetweenActivity.goToPaymentActivity(_activity);
+                }
 
-            @Override
-            public void onLoginFailedClient(String msg) {
-                _view.clientNotLogin(msg);
-                _buttonGoToPayment.showButton();
-            }
+                @Override
+                public void onLoginFailedClient(String msg) {
+                    _view.clientNotLogin(msg);
+                    _buttonGoToPayment.showButton();
+                }
 
-            @Override
-            public void onGetError(String errorMsg) {
-                _popUpWindowMassage.showMassage(errorMsg);
-                _buttonGoToPayment.showButton();
-            }
-        });
-
-
+                @Override
+                public void onGetError(String errorMsg) {
+                    _popUpWindowMassage.showMassage(errorMsg);
+                    _buttonGoToPayment.showButton();
+                }
+            });
+        }
     }
 
 
     @Override
     public void GoToListSubscribeLayout() {
-        _intentBetweenActivity.goToListSubscribesActivity();
+        if (_view != null){
+            _intentBetweenActivity.goToListSubscribesActivity();
+        }
     }
 
 
@@ -192,6 +200,8 @@ public class BasketPresenter extends BasketModel implements IBasketContract.Bask
 
     @Override
     public void onDetach() {
-        _view = null;
+        if (_view != null){
+            _view = null;
+        }
     }
 }

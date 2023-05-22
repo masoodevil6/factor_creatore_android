@@ -6,6 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:background="@color/PrimaryColor"
     tools:context=".Activities.Subscribe.List.ListSubscribeActivity">
 
     <androidx.appcompat.widget.Toolbar
@@ -20,25 +21,35 @@
         android:layout_alignParentRight="true"
         android:layout_alignParentLeft="true"/>
 
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerView_listSubscribeActivity_listSubscribe"
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_alignParentRight="true"
-        android:layout_alignParentLeft="true"
         android:layout_below="@+id/toolbar_listSubscribeActivity"
-        android:layout_alignParentBottom="true"/>
-
-    <include
-        android:id="@+id/layout_listSubscribeActivity_checkNet"
-        layout="@layout/custom_layout_loading_data"
-        android:layout_width="match_parent"
-        android:translationZ="2dp"
-        android:layout_height="match_parent"
         android:layout_alignParentRight="true"
         android:layout_alignParentLeft="true"
         android:layout_alignParentBottom="true"
-        android:layout_below="@+id/toolbar_listSubscribeActivity"/>
+        android:background="@drawable/drawable_menus"
+        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+        android:paddingTop="@dimen/marginDoubleSurroundingStandard">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView_listSubscribeActivity_listSubscribe"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_alignParentRight="true"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentBottom="true"/>
+
+        <include
+            android:id="@+id/layout_listSubscribeActivity_checkNet"
+            layout="@layout/custom_layout_loading_data"
+            android:layout_width="match_parent"
+            android:translationZ="2dp"
+            android:layout_height="match_parent"
+            android:layout_alignParentRight="true"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentBottom="true"/>
+
+    </RelativeLayout>
 
 </RelativeLayout>

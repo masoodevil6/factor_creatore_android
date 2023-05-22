@@ -72,85 +72,103 @@ public class ProductPresenter extends ProductModel implements IProductContract.P
     }
 
     private void getListUnitsClient() {
-        setOnGetListUnitsClient(new OnGetListUnitsClient() {
-            @Override
-            public void onGetUnits(List<ProductUnitModel> listUnits) {
-                _listUnits = listUnits;
-                readyListUnits();
-            }
+        if (_view != null){
+            setOnGetListUnitsClient(new OnGetListUnitsClient() {
+                @Override
+                public void onGetUnits(List<ProductUnitModel> listUnits) {
+                    _listUnits = listUnits;
+                    readyListUnits();
+                }
 
-            @Override
-            public void onError(String errorMsg) {
-                _popUpWindowMassage.showMassage(errorMsg);
-            }
-        });
+                @Override
+                public void onError(String errorMsg) {
+                    _popUpWindowMassage.showMassage(errorMsg);
+                }
+            });
+        }
     }
 
     private void readyListUnits() {
-        List<String> listTitleUnit = new ArrayList<>();
-        if (_productKey > -1){
-            listTitleUnit.add(_productModel.getFactorProductUnit());
-        }
-        for (ProductUnitModel itemUnit: _listUnits ) {
-            listTitleUnit.add(itemUnit.getProductUnitTitle());
-        }
+        if (_view != null){
+            List<String> listTitleUnit = new ArrayList<>();
+            if (_productKey > -1){
+                listTitleUnit.add(_productModel.getFactorProductUnit());
+            }
+            for (ProductUnitModel itemUnit: _listUnits ) {
+                listTitleUnit.add(itemUnit.getProductUnitTitle());
+            }
 
-        ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(_context , android.R.layout.simple_spinner_item , listTitleUnit);
-        arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        _view.onGetListUnitClient(arrayAdapter);
+            ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(_context , android.R.layout.simple_spinner_item , listTitleUnit);
+            arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            _view.onGetListUnitClient(arrayAdapter);
 
-        if (listTitleUnit.size() > 0){
-            OnChangeTextUnitProduct(_productModel.getFactorProductNum() , listTitleUnit.get(0));
+            if (listTitleUnit.size() > 0){
+                OnChangeTextUnitProduct(_productModel.getFactorProductNum() , listTitleUnit.get(0));
+            }
         }
     }
 
 
     @Override
     public void onGoToAddUnitFroResult() {
-        _intentBetweenActivity.goToInfoUnitActivityForResult(0 , _activity);
+        if (_view != null){
+            _intentBetweenActivity.goToInfoUnitActivityForResult(0 , _activity);
+        }
     }
 
     @Override
     public void getResultInfoUnitActivity(int requestCode, int resultCode) {
-        if (requestCode == Variables.REQUEST_CODE_ADD_UNIT_ACTIVITY && resultCode == Activity.RESULT_OK){
-            getListUnitsClient();
+        if (_view != null){
+            if (requestCode == Variables.REQUEST_CODE_ADD_UNIT_ACTIVITY && resultCode == Activity.RESULT_OK){
+                getListUnitsClient();
+            }
         }
     }
 
     @Override
     public void OnChangeTextUnitProduct(double Num, String Unit) {
-        _view.OnGetTextNumAndUnit(Num +" " + Unit);
+        if (_view != null){
+            _view.OnGetTextNumAndUnit(Num +" " + Unit);
+        }
     }
 
     @Override
     public void OnChangeTextNumOrOneOrOffOrTotalProduct(double Num, String Unit, long onePrice, long offPrice) {
-        OnChangeTextUnitProduct(Num , Unit);
+        if (_view != null){
+            OnChangeTextUnitProduct(Num , Unit);
 
-        _view.OnGetTextOnePriceProduct(Helpers.numberFormat(onePrice));
-        _view.OnGetTextOffPriceProduct(Helpers.numberFormat(offPrice));
-        _view.OnGetTextTotalPriceProduct(Helpers.numberFormat((long) ((onePrice - offPrice)*Num)));
+            _view.OnGetTextOnePriceProduct(Helpers.numberFormat(onePrice));
+            _view.OnGetTextOffPriceProduct(Helpers.numberFormat(offPrice));
+            _view.OnGetTextTotalPriceProduct(Helpers.numberFormat((long) ((onePrice - offPrice)*Num)));
+        }
     }
 
     @Override
     public void OnFinishAllDataProduct(String productName, double Num, String Unit, long onePrice, long offPrice) {
-        _productModel.setFactorProductName(productName);
-        _productModel.setFactorProductNum(Num);
-        _productModel.setFactorProductUnit(Unit);
-        _productModel.setFactorProductPrice(onePrice);
-        _productModel.setFactorProductOff(offPrice);
+        if (_view != null){
+            _productModel.setFactorProductName(productName);
+            _productModel.setFactorProductNum(Num);
+            _productModel.setFactorProductUnit(Unit);
+            _productModel.setFactorProductPrice(onePrice);
+            _productModel.setFactorProductOff(offPrice);
 
-        _intentBetweenActivity.goBackInfoFactorFromProductActivityForResultSuccess(_productModel , _productKey , _activity);
+            _intentBetweenActivity.goBackInfoFactorFromProductActivityForResultSuccess(_productModel , _productKey , _activity);
+        }
     }
 
     @Override
     public void goToHome() {
-        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        if (_view != null){
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        }
     }
 
 
     @Override
     public void onDetach() {
-        _view = null;
+        if (_view != null){
+            _view = null;
+        }
     }
 
 

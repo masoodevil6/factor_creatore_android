@@ -34,12 +34,11 @@ public class TicketPanelModel extends BaseModel {
             _apiTicketRequest.listTickets().enqueue(new Callback<List<TicketModel>>() {
                 @Override
                 public void onResponse(Call<List<TicketModel>> call, Response<List<TicketModel>> response) {
-                    if (response.code() == 200 && _view != null){
-                        onGetListTicketsClient.onGetListTickets(response.body() );
-                    }
-                    else if (response.code() == 401){
-                        exitFromPanelClient();
-                        if (_view != null){
+                    if (_view != null){
+                        if (response.code() == 200){
+                            onGetListTicketsClient.onGetListTickets(response.body() );
+                        }
+                        else if (response.code() == 401){
                             onGetListTicketsClient.onError(Helpers.getUnauthenticatedResponse(_context) , true);
                         }
                     }

@@ -42,40 +42,44 @@ public class OrderPanelPresenter extends OrderPanelModel implements IOrderPanelC
     }
 
     private void readyFragmentOrder() {
-        if (_orderResNum != null && !_orderResNum.equals("")){
-            _infoOrderFragment = new InfoOrderFragment(_orderResNum, new InfoOrderFragment.OnGetFunc() {
-                @Override
-                public void clientIsUnauthenticatedApp() {
-                    _view.clientIsUnauthenticatedApp();
-                }
+        if (_view != null){
+            if (_orderResNum != null && !_orderResNum.equals("")){
+                _infoOrderFragment = new InfoOrderFragment(_orderResNum, new InfoOrderFragment.OnGetFunc() {
+                    @Override
+                    public void clientIsUnauthenticatedApp() {
+                        _view.clientIsUnauthenticatedApp();
+                    }
 
-                @Override
-                public void notExistOrderSelected() {
-                    _orderResNum = null;
-                    readyFragmentOrder();
-                }
-            });
-            _publicCodeFragmentManager.commitFragment(_infoOrderFragment , Variables.BACK_STACK_INFO_ORDER_SELECTED , false);
-        }
-        else {
-            _listOrdersFragment = new ListOrdersFragment(new ListOrdersFragment.OnGetFunc() {
-                @Override
-                public void clientIsUnauthenticatedApp() {
-                    _view.clientIsUnauthenticatedApp();
-                }
+                    @Override
+                    public void notExistOrderSelected() {
+                        _orderResNum = null;
+                        readyFragmentOrder();
+                    }
+                });
+                _publicCodeFragmentManager.commitFragment(_infoOrderFragment , Variables.BACK_STACK_INFO_ORDER_SELECTED , false);
+            }
+            else {
+                _listOrdersFragment = new ListOrdersFragment(new ListOrdersFragment.OnGetFunc() {
+                    @Override
+                    public void clientIsUnauthenticatedApp() {
+                        _view.clientIsUnauthenticatedApp();
+                    }
 
-                @Override
-                public void goToInfoOrderFromResNum(String orderResNum) {
-                    _orderResNum = orderResNum;
-                    readyFragmentOrder();
-                }
-            });
-            _publicCodeFragmentManager.commitFragment(_listOrdersFragment);
+                    @Override
+                    public void goToInfoOrderFromResNum(String orderResNum) {
+                        _orderResNum = orderResNum;
+                        readyFragmentOrder();
+                    }
+                });
+                _publicCodeFragmentManager.commitFragment(_listOrdersFragment);
+            }
         }
     }
 
     @Override
     public void onDetach() {
-        this._view = null;
+        if (_view != null){
+            this._view = null;
+        }
     }
 }

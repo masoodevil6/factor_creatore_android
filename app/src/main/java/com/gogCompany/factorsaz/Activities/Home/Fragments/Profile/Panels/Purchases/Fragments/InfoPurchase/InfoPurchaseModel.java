@@ -41,7 +41,6 @@ public class InfoPurchaseModel extends BaseModel {
                             onGetInfoPurchase.notExistOrderError(_context.getString(R.string.Errors_notExistOrderInfo));
                         }
                         else if (response.code() == 401){
-                            exitFromPanelClient();
                             onGetInfoPurchase.onError(Helpers.getUnauthenticatedResponse(_context) , true);
                         }
                     }

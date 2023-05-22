@@ -42,30 +42,40 @@ public class CompleteFactorPresenter extends CompleteFactorModel implements ICom
 
     @Override
     public void onRequestDownloadFactorCreated() {
-        onCheckExistPermissionStorage();
+        if (_view != null){
+            onCheckExistPermissionStorage();
+        }
     }
 
     public void onCheckExistPermissionStorage() {
-        if (_requestRunTimePermission.checkRequestExist()){
-            doDownloadFactorFromResNum();
+        if (_view != null){
+            if (_requestRunTimePermission.checkRequestExist()){
+                doDownloadFactorFromResNum();
+            }
         }
     }
 
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
-        if (_requestRunTimePermission.onRequestPermissionsResult(requestCode , permissions , grantResults )){
-            doDownloadFactorFromResNum();
+        if (_view != null){
+            if (_requestRunTimePermission.onRequestPermissionsResult(requestCode , permissions , grantResults )){
+                doDownloadFactorFromResNum();
+            }
         }
     }
 
     private void doDownloadFactorFromResNum(){
-        _intentBetweenActivity.startServiceDownloadFactor(_resNum);
+        if (_view != null){
+            _intentBetweenActivity.startServiceDownloadFactor(_resNum);
+        }
     }
 
 
     @Override
     public void onDetach() {
-        _view = null;
+        if (_view != null){
+            _view = null;
+        }
     }
 
 

@@ -34,23 +34,27 @@ public class ListUnitModel extends BaseModel {
     }
 
     protected void setOnGetProductUnitClient(OnGetListProductUnitClient onGetProductUnitClient){
-        _onGetListProductUnitClient = onGetProductUnitClient;
-        try {
-            _onGetListProductUnitClient.onGetProductUnit(_productUnitRepository.GetAllResult());
-        }
-        catch (Exception e){
-            _onGetListProductUnitClient.onError(Helpers.getPublicErrorResponse(_context));
+        if (_view != null){
+            _onGetListProductUnitClient = onGetProductUnitClient;
+            try {
+                _onGetListProductUnitClient.onGetProductUnit(_productUnitRepository.GetAllResult());
+            }
+            catch (Exception e){
+                _onGetListProductUnitClient.onError(Helpers.getPublicErrorResponse(_context));
+            }
         }
     }
 
     protected void setOnDeleteProductUnitClient(long unitId ,OnDeleteProductUnitClient onDeleteProductUnitClient){
-        _onDeleteProductUnitClient = onDeleteProductUnitClient;
-        try {
-            _productUnitRepository.DeleteResult(unitId);
-            _onDeleteProductUnitClient.onSuccess();
-        }
-        catch (Exception e){
-            _onDeleteProductUnitClient.onError(Helpers.getPublicErrorResponse(_context));
+        if (_view != null){
+            _onDeleteProductUnitClient = onDeleteProductUnitClient;
+            try {
+                _productUnitRepository.DeleteResult(unitId);
+                _onDeleteProductUnitClient.onSuccess();
+            }
+            catch (Exception e){
+                _onDeleteProductUnitClient.onError(Helpers.getPublicErrorResponse(_context));
+            }
         }
     }
 

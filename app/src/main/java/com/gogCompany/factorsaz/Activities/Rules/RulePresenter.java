@@ -46,45 +46,53 @@ public class RulePresenter extends RulesModel implements IRulesContract.RulesPre
     }
 
     private void getListRules() {
-        _view.startLoadingFormInfoSubscribe();
+        if (_view != null){
+            _view.startLoadingFormInfoSubscribe();
 
-        loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
-            @Override
-            public void onFinish() {
-                setOnGetMoreSubscribeLoading(new OnGetListRules() {
-                    @Override
-                    public void onGetListRules(List<RuleModel> listRules) {
-                        readyRecyclerViewItemRules(listRules);
-                        loadingDataLayout.finishLoadingData();
-                        _view.finishLoadingFormInfoSubscribe();
-                    }
+            loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
+                @Override
+                public void onFinish() {
+                    setOnGetMoreSubscribeLoading(new OnGetListRules() {
+                        @Override
+                        public void onGetListRules(List<RuleModel> listRules) {
+                            readyRecyclerViewItemRules(listRules);
+                            loadingDataLayout.finishLoadingData();
+                            _view.finishLoadingFormInfoSubscribe();
+                        }
 
-                    @Override
-                    public void onGetError(String msgError) {
-                        _popUpWindowMassage.showMassage(msgError);
-                        _view.hideFormInfoSubscribe();
-                        loadingDataLayout.showErrorLayout();
-                    }
-                });
-            }
-        });
+                        @Override
+                        public void onGetError(String msgError) {
+                            _popUpWindowMassage.showMassage(msgError);
+                            _view.hideFormInfoSubscribe();
+                            loadingDataLayout.showErrorLayout();
+                        }
+                    });
+                }
+            });
+        }
     }
 
     private void readyRecyclerViewItemRules(List<RuleModel> listRules) {
-        RecyclerViewItemRule recyclerViewItemRule = new RecyclerViewItemRule(_context , listRules);
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
-        _view.onGetListRules(recyclerViewItemRule , linearLayoutManager);
+        if (_view != null){
+            RecyclerViewItemRule recyclerViewItemRule = new RecyclerViewItemRule(_context , listRules);
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
+            _view.onGetListRules(recyclerViewItemRule , linearLayoutManager);
+        }
     }
 
 
     @Override
     public void goToHome() {
-        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        if (_view != null){
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        }
     }
 
 
     @Override
     public void onDetach() {
-        this._view = null;
+        if (_view != null){
+            this._view = null;
+        }
     }
 }

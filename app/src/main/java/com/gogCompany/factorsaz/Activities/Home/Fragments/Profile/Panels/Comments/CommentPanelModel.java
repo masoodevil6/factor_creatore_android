@@ -44,19 +44,17 @@ public class CommentPanelModel extends BaseModel {
             _apiCommentRequest.listComments(page).enqueue(new Callback<ListResultRequestModel<CommentModel>>() {
                 @Override
                 public void onResponse(Call<ListResultRequestModel<CommentModel>> call, Response<ListResultRequestModel<CommentModel>> response) {
-
-                    if (response.code() == 200 && _view != null){
-                        if (response.body() != null){
-                            ListResultRequestModel<CommentModel> data = response.body();
-                            publicCallBackResponse.onGetData(data.getData() , data.isExistNextPage());
+                    if (_view != null){
+                        if (response.code() == 200){
+                            if (response.body() != null){
+                                ListResultRequestModel<CommentModel> data = response.body();
+                                publicCallBackResponse.onGetData(data.getData() , data.isExistNextPage());
+                            }
+                            else {
+                                publicCallBackResponse.onGetData(new ArrayList<>(), false);
+                            }
                         }
-                        else {
-                            publicCallBackResponse.onGetData(new ArrayList<>(), false);
-                        }
-                    }
-                    else if (response.code() == 401){
-                        exitFromPanelClient();
-                        if (_view != null){
+                        else if (response.code() == 401){
                             publicCallBackResponse.onErrorUnauthenticated(Helpers.getUnauthenticatedResponse(_context));
                         }
                     }
@@ -83,12 +81,11 @@ public class CommentPanelModel extends BaseModel {
             _apiCommentRequest.deleteComment(commentId).enqueue(new Callback<String>() {
                 @Override
                 public void onResponse(Call<String> call, Response<String> response) {
-                    if (response.code() == 200 && _view != null){
-                        onDeleteCommentSelected.onSuccess(response.body());
-                    }
-                    else if (response.code() == 401){
-                        exitFromPanelClient();
-                        if (_view != null){
+                    if (_view != null){
+                        if (response.code() == 200){
+                            onDeleteCommentSelected.onSuccess(response.body());
+                        }
+                        else if (response.code() == 401){
                             onDeleteCommentSelected.onError(Helpers.getUnauthenticatedResponse(_context) , true);
                         }
                     }

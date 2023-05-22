@@ -25,7 +25,6 @@ public class HomeModel extends BaseModel {
     public HomeModel(Context context) {
         super(context);
         _context = context;
-
     }
 
 

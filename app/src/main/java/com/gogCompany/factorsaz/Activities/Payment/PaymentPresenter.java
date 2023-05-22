@@ -43,63 +43,73 @@ public class PaymentPresenter extends PaymentModel implements IPaymentContract.P
     }
 
     private void preparationPaymentFragment() {
-        if (_resNum == null || _resNum.equals("")){
-            _paymentFragment = new PaymentFragment(new PaymentFragment.OnGoToFoPayment() {
-                @Override
-                public void goToPayment(String urlPayment) {
-                    goToUrlRequestPayment(urlPayment);
-                }
-            });
-            _publicCodeFragmentManager.commitFragment(_paymentFragment);
-            _step = 1;
-            showTabSelected();
-        }
-        else {
-            _resultFragment = new ResultFragment(_resNum, new ResultFragment.OnGetFun() {
-                @Override
-                public void onGetErrorNotExistPayment() {
-                    _publicCodeFragmentManager.deleteAllFragments();
-                    _resNum = null;
-                    preparationPaymentFragment();
-                }
+        if (_view != null){
+            if (_resNum == null || _resNum.equals("")){
+                _paymentFragment = new PaymentFragment(new PaymentFragment.OnGoToFoPayment() {
+                    @Override
+                    public void goToPayment(String urlPayment) {
+                        goToUrlRequestPayment(urlPayment);
+                    }
+                });
+                _publicCodeFragmentManager.commitFragment(_paymentFragment);
+                _step = 1;
+                showTabSelected();
+            }
+            else {
+                _resultFragment = new ResultFragment(_resNum, new ResultFragment.OnGetFun() {
+                    @Override
+                    public void onGetErrorNotExistPayment() {
+                        _publicCodeFragmentManager.deleteAllFragments();
+                        _resNum = null;
+                        preparationPaymentFragment();
+                    }
 
-                @Override
-                public void onGoToInfoOrder(String orderResNum) {
-                    _intentBetweenActivity.goToHomeActivityInOrderInfoSelected(orderResNum);
-                }
-            });
-            _publicCodeFragmentManager.commitFragment(_resultFragment);
-            _step = 2;
-            showTabSelected();
+                    @Override
+                    public void onGoToInfoOrder(String orderResNum) {
+                        _intentBetweenActivity.goToHomeActivityInOrderInfoSelected(orderResNum);
+                    }
+                });
+                _publicCodeFragmentManager.commitFragment(_resultFragment);
+                _step = 2;
+                showTabSelected();
+            }
         }
     }
 
 
     private void goToUrlRequestPayment(String urlPayment) {
-        _publicCodeFragmentManager.deleteAllFragments();
-        _intentBetweenActivity.goToUrlSubmitPayment(_activity , urlPayment);
+        if (_view != null){
+            _publicCodeFragmentManager.deleteAllFragments();
+            _intentBetweenActivity.goToUrlSubmitPayment(_activity , urlPayment);
+        }
     }
 
 
 
     public void showTabSelected() {
-        int white = _context.getResources().getColor(R.color.white);
-        int grey = _context.getResources().getColor(R.color.black);
-        int blue = _context.getResources().getColor(R.color.lightBlue_500);
+        if (_view != null){
+            int white = _context.getResources().getColor(R.color.white);
+            int grey = _context.getResources().getColor(R.color.black);
+            int blue = _context.getResources().getColor(R.color.lightBlue_500);
 
-        _view.getDataStepFragment(_step , white , grey , blue);
+            _view.getDataStepFragment(_step , white , grey , blue);
+        }
     }
 
 
     @Override
     public void goToHome() {
-        _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        if (_view != null){
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+        }
     }
 
 
     @Override
     public void onDetach() {
-        this._view = null;
+        if (_view != null){
+            this._view = null;
+        }
     }
 
 

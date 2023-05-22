@@ -4,7 +4,10 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:background="@drawable/drawable_popup_window"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:elevation="10dp"
+    android:layout_margin="@dimen/marginCenterStandard">
+
 
     <LinearLayout
         android:id="@+id/linearLayout_customPopupMenuProfile_personProfile"
@@ -12,137 +15,40 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:layoutDirection="rtl"
-        android:paddingHorizontal="@dimen/marginCenterStandard"
-        android:paddingVertical="@dimen/marginCenterStandard"
         android:clickable="true"
         android:foreground="?android:selectableItemBackground">
 
-        <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="@dimen/marginCenterStandard"
-            android:src="@drawable/icon_person_white"/>
+        <FrameLayout
+            android:background="@color/black"
+            android:layout_width="40dp"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginVertical="@dimen/marginCenterStandard"
+                android:src="@drawable/icon_person_white"/>
+
+        </FrameLayout>
+
 
         <TextView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:text="@string/btnPersonPanel"
-            android:textColor="@color/white"
-            android:layout_gravity="center"
+            android:textColor="@color/black"
+            android:gravity="center_vertical"
             android:paddingHorizontal="@dimen/marginCenterStandard"/>
 
     </LinearLayout>
 
-
-
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/white"/>
-
-    <LinearLayout
-        android:id="@+id/linearLayout_customPopupMenuProfile_factorsProfile"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layoutDirection="rtl"
-        android:paddingHorizontal="@dimen/marginCenterStandard"
-        android:paddingVertical="@dimen/marginCenterStandard"
-        android:clickable="true"
-        android:foreground="?android:selectableItemBackground">
-
-        <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="@dimen/marginCenterStandard"
-            android:src="@drawable/icon_print_white"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/btnFactorsPanel"
-            android:textColor="@color/white"
-            android:layout_gravity="center"
-            android:paddingHorizontal="@dimen/marginCenterStandard"/>
-
-    </LinearLayout>
+        android:background="@color/black"/>
 
 
-
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/white"/>
-
-    <LinearLayout
-        android:id="@+id/linearLayout_customPopupMenuProfile_imagesProfile"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layoutDirection="rtl"
-        android:paddingHorizontal="@dimen/marginCenterStandard"
-        android:paddingVertical="@dimen/marginCenterStandard"
-        android:clickable="true"
-        android:foreground="?android:selectableItemBackground">
-
-        <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="@dimen/marginCenterStandard"
-            android:src="@drawable/icon_image_white"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/btnImagesPanel"
-            android:textColor="@color/white"
-            android:layout_gravity="center"
-            android:paddingHorizontal="@dimen/marginCenterStandard"/>
-
-    </LinearLayout>
-
-
-
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/white"/>
-
-    <LinearLayout
-        android:id="@+id/linearLayout_customPopupMenuProfile_storsProfile"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layoutDirection="rtl"
-        android:paddingHorizontal="@dimen/marginCenterStandard"
-        android:paddingVertical="@dimen/marginCenterStandard"
-        android:clickable="true"
-        android:foreground="?android:selectableItemBackground">
-
-        <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="@dimen/marginCenterStandard"
-            android:src="@drawable/icon_store_white"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/btnStoresPanel"
-            android:textColor="@color/white"
-            android:layout_gravity="center"
-            android:paddingHorizontal="@dimen/marginCenterStandard"/>
-
-    </LinearLayout>
-
-
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/white"/>
 
     <LinearLayout
         android:id="@+id/linearLayout_customPopupMenuProfile_subscribeProfile"
@@ -150,35 +56,42 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:layoutDirection="rtl"
-        android:paddingHorizontal="@dimen/marginCenterStandard"
-        android:paddingVertical="@dimen/marginCenterStandard"
         android:clickable="true"
         android:foreground="?android:selectableItemBackground">
 
-        <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="@dimen/marginCenterStandard"
-            android:src="@drawable/icon_payment_white"/>
+        <FrameLayout
+            android:background="@color/black"
+            android:layout_width="40dp"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginVertical="@dimen/marginCenterStandard"
+                android:src="@drawable/icon_payment_white"/>
+
+        </FrameLayout>
+
 
         <TextView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:text="@string/btnSubscribePanel"
-            android:textColor="@color/white"
-            android:layout_gravity="center"
+            android:textColor="@color/black"
+            android:gravity="center_vertical"
             android:paddingHorizontal="@dimen/marginCenterStandard"/>
 
     </LinearLayout>
 
-
-
-
-
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/white"/>
+        android:background="@color/black"/>
+
+
+
+
 
     <LinearLayout
         android:id="@+id/linearLayout_customPopupMenuProfile_ordersProfile"
@@ -186,36 +99,42 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:layoutDirection="rtl"
-        android:paddingHorizontal="@dimen/marginCenterStandard"
-        android:paddingVertical="@dimen/marginCenterStandard"
         android:clickable="true"
         android:foreground="?android:selectableItemBackground">
 
-        <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="@dimen/marginCenterStandard"
-            android:src="@drawable/icon_basket_white"/>
+        <FrameLayout
+            android:background="@color/black"
+            android:layout_width="40dp"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginVertical="@dimen/marginCenterStandard"
+                android:src="@drawable/icon_basket_white"/>
+
+        </FrameLayout>
 
         <TextView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:text="@string/btnOrdersPanel"
-            android:textColor="@color/white"
-            android:layout_gravity="center"
+            android:textColor="@color/black"
+            android:gravity="center_vertical"
             android:paddingHorizontal="@dimen/marginCenterStandard"/>
 
     </LinearLayout>
 
-
-
-
-
-
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/white"/>
+        android:background="@color/black"/>
+
+
+
+
+
 
     <LinearLayout
         android:id="@+id/linearLayout_customPopupMenuProfile_commentProfile"
@@ -223,35 +142,44 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:layoutDirection="rtl"
-        android:paddingHorizontal="@dimen/marginCenterStandard"
-        android:paddingVertical="@dimen/marginCenterStandard"
         android:clickable="true"
         android:foreground="?android:selectableItemBackground">
 
-        <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="@dimen/marginCenterStandard"
-            android:src="@drawable/icon_command_white"/>
+        <FrameLayout
+            android:background="@color/black"
+            android:layout_width="40dp"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginVertical="@dimen/marginCenterStandard"
+                android:src="@drawable/icon_command_white"/>
+
+        </FrameLayout>
+
+
 
         <TextView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:text="@string/btnCommandPanel"
-            android:textColor="@color/white"
-            android:layout_gravity="center"
+            android:textColor="@color/black"
+            android:gravity="center_vertical"
             android:paddingHorizontal="@dimen/marginCenterStandard"/>
 
     </LinearLayout>
 
-
-
-
-
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/white"/>
+        android:background="@color/black"/>
+
+
+
+
+
 
     <LinearLayout
         android:id="@+id/linearLayout_customPopupMenuProfile_ticketProfile"
@@ -259,36 +187,42 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:layoutDirection="rtl"
-        android:paddingHorizontal="@dimen/marginCenterStandard"
-        android:paddingVertical="@dimen/marginCenterStandard"
         android:clickable="true"
         android:foreground="?android:selectableItemBackground">
 
-        <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="@dimen/marginCenterStandard"
-            android:src="@drawable/icon_ticket_white"/>
+        <FrameLayout
+            android:background="@color/black"
+            android:layout_width="40dp"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginVertical="@dimen/marginCenterStandard"
+                android:src="@drawable/icon_ticket_white"/>
+
+        </FrameLayout>
 
         <TextView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:text="@string/btnTicketPanel"
-            android:textColor="@color/white"
-            android:layout_gravity="center"
+            android:textColor="@color/black"
+            android:gravity="center_vertical"
             android:paddingHorizontal="@dimen/marginCenterStandard"/>
 
     </LinearLayout>
 
-
-
-
-
-
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/white"/>
+        android:background="@color/black"/>
+
+
+
+
+
 
     <LinearLayout
         android:id="@+id/linearLayout_customPopupMenuProfile_messageProfile"
@@ -296,37 +230,42 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:layoutDirection="rtl"
-        android:paddingHorizontal="@dimen/marginCenterStandard"
-        android:paddingVertical="@dimen/marginCenterStandard"
         android:clickable="true"
         android:foreground="?android:selectableItemBackground">
 
-        <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="@dimen/marginCenterStandard"
-            android:src="@drawable/icon_message_white"/>
+        <FrameLayout
+            android:background="@color/black"
+            android:layout_width="40dp"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginVertical="@dimen/marginCenterStandard"
+                android:src="@drawable/icon_message_white"/>
+
+        </FrameLayout>
+
+
 
         <TextView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:text="@string/btnMessagesPanel"
-            android:textColor="@color/white"
-            android:layout_gravity="center"
+            android:textColor="@color/black"
+            android:gravity="center_vertical"
             android:paddingHorizontal="@dimen/marginCenterStandard"/>
 
     </LinearLayout>
 
 
 
-
-
-
-
     <View
         android:layout_width="match_parent"
         android:layout_height="5dp"
-        android:background="@color/white"/>
+        android:background="@color/black"/>
+
 
     <LinearLayout
         android:id="@+id/linearLayout_customPopupMenuProfile_logoutProfile"
@@ -334,23 +273,30 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:layoutDirection="rtl"
-        android:paddingHorizontal="@dimen/marginCenterStandard"
-        android:paddingVertical="@dimen/marginCenterStandard"
         android:clickable="true"
         android:foreground="?android:selectableItemBackground">
 
-        <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="@dimen/marginCenterStandard"
-            android:src="@drawable/icon_logout_white"/>
+        <FrameLayout
+            android:background="@color/black"
+            android:layout_width="40dp"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginVertical="@dimen/marginCenterStandard"
+                android:src="@drawable/icon_logout_white"/>
+
+        </FrameLayout>
+
 
         <TextView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:text="@string/btnLogoutClient"
-            android:textColor="@color/white"
-            android:layout_gravity="center"
+            android:textColor="@color/black"
+            android:gravity="center_vertical"
             android:paddingHorizontal="@dimen/marginCenterStandard"/>
 
     </LinearLayout>

@@ -2,55 +2,30 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <item android:id="@+id/menu_drawer_buySubscribe"
-        android:title="@string/btnSubscribeClient"
-        android:icon="@drawable/icon_basket_black" />
-
-    <item android:id="@+id/menu_drawer_createFactor"
-        android:title="@string/btnCreateFactorClient"
-        android:icon="@drawable/icon_text_black"/>
-
-    <item android:id="@+id/menu_drawer_aboutUs"
-        android:title="@string/btnAboutUs"
-        android:icon="@drawable/icon_info_black"/>
-
-    <item android:id="@+id/menu_drawer_site"
-        android:title="@string/btnSite"
-        android:icon="@drawable/icon_web_black"/>
-
-    <item android:id="@+id/menu_drawer_rules"
-        android:title="@string/btnRules"
-        android:icon="@drawable/icon_web_black"/>
-
 
     <group
         android:checkableBehavior="single">
         <item
-            android:title="@string/titleDataBase">
+            android:title="@string/titleSubscribeAndFactors">
             <menu>
-                <item
-                    android:id="@+id/menu_drawer_goToAddUnit"
-                    android:icon="@drawable/icon_hash_number_black"
-                    android:title="@string/btnGoToDataUnits" />
 
-                <item
-                    android:id="@+id/menu_drawer_goToAddStores"
-                    android:icon="@drawable/icon_store_black"
-                    android:title="@string/btnGoToDataStores" />
+                <item android:id="@+id/menu_drawer_createFactor"
+                    android:title="@string/btnCreateFactorClient"
+                    android:icon="@drawable/icon_text_black"/>
 
                 <item
                     android:id="@+id/menu_drawer_goToListForms"
                     android:icon="@drawable/icon_form_black"
                     android:title="@string/btnGoToListForms" />
 
-                <item
-                    android:id="@+id/menu_drawer_goToCommentActivity"
-                    android:icon="@drawable/icon_command_black"
-                    android:title="@string/btnGoToListComments" />
+                <item android:id="@+id/menu_drawer_buySubscribe"
+                    android:title="@string/btnSubscribeClient"
+                    android:icon="@drawable/icon_basket_black" />
 
             </menu>
         </item>
     </group>
+
 
 
     <group
@@ -66,7 +41,6 @@
             </menu>
         </item>
     </group>
-
 
     <group
         android:id="@+id/menu_drawer_groupPanelClient"
@@ -93,6 +67,55 @@
         </item>
     </group>
 
+
+
+    <group
+        android:checkableBehavior="single">
+        <item
+            android:title="@string/titleDataBase">
+            <menu>
+                <item
+                    android:id="@+id/menu_drawer_goToAddUnit"
+                    android:icon="@drawable/icon_hash_number_black"
+                    android:title="@string/btnGoToDataUnits" />
+
+                <item
+                    android:id="@+id/menu_drawer_goToAddStores"
+                    android:icon="@drawable/icon_store_black"
+                    android:title="@string/btnGoToDataStores" />
+
+            </menu>
+        </item>
+    </group>
+
+
+
+    <group
+        android:checkableBehavior="single">
+        <item
+            android:title="@string/app_name">
+            <menu>
+
+                <item android:id="@+id/menu_drawer_site"
+                    android:title="@string/btnSite"
+                    android:icon="@drawable/icon_web_black"/>
+
+                <item
+                    android:id="@+id/menu_drawer_goToCommentActivity"
+                    android:icon="@drawable/icon_command_black"
+                    android:title="@string/btnGoToListComments" />
+
+                <item android:id="@+id/menu_drawer_aboutUs"
+                    android:title="@string/btnAboutUs"
+                    android:icon="@drawable/icon_info_black"/>
+
+                <item android:id="@+id/menu_drawer_rules"
+                    android:title="@string/btnRules"
+                    android:icon="@drawable/icon_shield_black"/>
+
+            </menu>
+        </item>
+    </group>
 
 
 </menu>

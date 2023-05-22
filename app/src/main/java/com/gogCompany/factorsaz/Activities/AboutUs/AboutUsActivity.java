@@ -14,6 +14,8 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.webkit.WebView;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.gogCompany.factorsaz.Activities.Export.ExportActivity;
@@ -27,6 +29,7 @@ public class AboutUsActivity extends AppCompatActivity implements IAboutUsContra
     IAboutUsContract.AboutUsPresenter _aboutUsPresenter;
 
     Toolbar _toolbar;
+    FrameLayout _layoutData;
     View _checkNet;
     TextView _titleAppName , _txtAddress , _txtEmail , _txtPhone , _txtVersion;
     WebView _textAboutUs;
@@ -49,6 +52,7 @@ public class AboutUsActivity extends AppCompatActivity implements IAboutUsContra
         setSupportActionBar(_toolbar);
 
         _checkNet = (View) findViewById(R.id.layout_aboutUsActivity_layoutProgress);
+        _layoutData = (FrameLayout) findViewById(R.id.frameLayout_aboutUsActivity_layoutData);
         _titleAppName = (TextView) findViewById(R.id.textView_aboutUsActivity_titleAppName);
         _textAboutUs = (WebView) findViewById(R.id.webView_aboutUsActivity_textAboutUs);
         _txtAddress = (TextView) findViewById(R.id.textView_aboutUsActivity_txtAddress);
@@ -88,6 +92,16 @@ public class AboutUsActivity extends AppCompatActivity implements IAboutUsContra
 
     private void actionPage() {
 
+    }
+
+    @Override
+    public void startLoadingAboutUs() {
+        _layoutData.setVisibility(View.GONE);
+    }
+
+    @Override
+    public void finishLoadingAboutUs() {
+        _layoutData.setVisibility(View.VISIBLE);
     }
 
     @Override

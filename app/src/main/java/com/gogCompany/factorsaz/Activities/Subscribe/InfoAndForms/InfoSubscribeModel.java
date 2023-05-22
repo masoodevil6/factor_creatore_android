@@ -48,12 +48,14 @@ public class InfoSubscribeModel extends BaseModel {
             _apiPublicRequest.Subscribe(subscribeSlug , getCookieBasket()).enqueue(new Callback<SubscribesModel>() {
                 @Override
                 public void onResponse(Call<SubscribesModel> call, Response<SubscribesModel> response) {
-                    if (_view != null && response.body() != null){
-                        _onGetSubscribe.onGetInfoSubscribe(response.body());
-                    }
+                    if (_view != null){
+                        if (response.body() != null){
+                            _onGetSubscribe.onGetInfoSubscribe(response.body());
+                        }
 
-                    else {
-                        _onGetSubscribe.onError(Helpers.getPublicErrorResponse(_context));
+                        else {
+                            _onGetSubscribe.onError(Helpers.getPublicErrorResponse(_context));
+                        }
                     }
                 }
 
@@ -67,7 +69,7 @@ public class InfoSubscribeModel extends BaseModel {
         }
         else {
             if (_view != null){
-                _publicCallBackResponse.onGetError(Helpers.getPublicErrorNotExistInternet(_context));
+                onGetSubscribe.onError(Helpers.getPublicErrorNotExistInternet(_context));
             }
         }
     }
@@ -80,12 +82,14 @@ public class InfoSubscribeModel extends BaseModel {
             _apiPublicRequest.Forms(subscribeSlug , page).enqueue(new Callback<ListResultRequestModel<FormModel>>() {
                 @Override
                 public void onResponse(Call<ListResultRequestModel<FormModel>> call, Response<ListResultRequestModel<FormModel>> response) {
-                    if (_view != null && response.body() != null){
-                        ListResultRequestModel<FormModel> data = response.body();
-                        _publicCallBackResponse.onGetData(data.getData() , data.isExistNextPage());
-                    }
-                    else {
-                        _publicCallBackResponse.onGetData(new ArrayList<>(), false);
+                    if (_view != null){
+                        if (response.body() != null){
+                            ListResultRequestModel<FormModel> data = response.body();
+                            _publicCallBackResponse.onGetData(data.getData() , data.isExistNextPage());
+                        }
+                        else {
+                            _publicCallBackResponse.onGetData(new ArrayList<>(), false);
+                        }
                     }
                 }
 

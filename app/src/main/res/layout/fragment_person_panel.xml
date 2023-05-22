@@ -5,9 +5,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/PrimaryColor"
     tools:context=".Activities.Home.Fragments.Profile.Panels.Person.PersonPanelFragment">
 
-    <androidx.cardview.widget.CardView
+    <FrameLayout
         android:id="@+id/cardView_personPanelFragment_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -49,8 +50,7 @@
 
         </LinearLayout>
 
-    </androidx.cardview.widget.CardView>
-
+    </FrameLayout>
 
 
     <FrameLayout
@@ -61,6 +61,8 @@
         android:layout_alignParentLeft="true"
         android:layout_alignParentRight="true"
         android:layout_alignParentBottom="true"
+        android:background="@drawable/drawable_menus"
+        android:paddingTop="@dimen/marginDoubleSurroundingStandard"
         android:layout_below="@+id/cardView_personPanelFragment_nav">
 
         <ProgressBar
@@ -82,7 +84,9 @@
         android:layout_alignParentLeft="true"
         android:layout_alignParentRight="true"
         android:layout_alignParentBottom="true"
-        android:layout_below="@+id/cardView_personPanelFragment_nav">
+        android:background="@drawable/drawable_menus"
+        android:layout_below="@+id/cardView_personPanelFragment_nav"
+        android:paddingTop="@dimen/marginDoubleSurroundingStandard">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -122,7 +126,7 @@
                         android:paddingLeft="@dimen/marginSurroundingStandard"
                         android:paddingTop="@dimen/marginCenterStandard"
                         android:paddingRight="@dimen/marginSurroundingStandard"
-                        android:text="@string/textView_personPanelFragment_titlePerson"
+                        android:text="@string/textView_personPanelFragment_titlePersonName"
                         android:textColor="@color/white" />
 
                     <EditText
@@ -130,7 +134,7 @@
                         android:textColor="@color/black"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="@string/textView_personPanelFragment_titlePerson" />
+                        android:hint="@string/textView_personPanelFragment_titlePersonName" />
 
 
 

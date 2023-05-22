@@ -57,90 +57,103 @@ public class InfoPurchasePresenter extends InfoPurchaseModel implements IInfoPur
     }
 
     private void getInfoPurchaseSelected() {
-        _view.startLoading();
-        _loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
-            @Override
-            public void onFinish() {
-                setOnGetInfoPurchase(_purchaseResNum, new OnGetInfoPurchase() {
-                    @Override
-                    public void onGetInfoPurchase(PhoneStorePurchaseModel phoneStorePurchaseModel) {
-                        readyListBasketsInPurchase(phoneStorePurchaseModel.getBasketInfo());
-                        readyInfoCodeOffFragmentComponent(phoneStorePurchaseModel.getCodeOff() , phoneStorePurchaseModel.getOffPrice());
-                        readyInfoPriceBasketFragmentComponent(phoneStorePurchaseModel);
-                        readyInfoPaymentFragmentComponent(phoneStorePurchaseModel);
-                        _loadingDataLayout.finishLoadingData();
-                        _view.endLoading();
-                    }
-
-                    @Override
-                    public void onError(String errorMsg, boolean Unauthenticated) {
-                        _popUpWindowMassage.showMassage(errorMsg);
-                        if (Unauthenticated){
-                            _view.clientIsUnauthenticatedApp();
+        if (_view != null){
+            _view.startLoading();
+            _loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
+                @Override
+                public void onFinish() {
+                    setOnGetInfoPurchase(_purchaseResNum, new OnGetInfoPurchase() {
+                        @Override
+                        public void onGetInfoPurchase(PhoneStorePurchaseModel phoneStorePurchaseModel) {
+                            readyListBasketsInPurchase(phoneStorePurchaseModel.getBasketInfo());
+                            readyInfoCodeOffFragmentComponent(phoneStorePurchaseModel.getCodeOff() , phoneStorePurchaseModel.getOffPrice());
+                            readyInfoPriceBasketFragmentComponent(phoneStorePurchaseModel);
+                            readyInfoPaymentFragmentComponent(phoneStorePurchaseModel);
+                            _loadingDataLayout.finishLoadingData();
+                            _view.endLoading();
                         }
-                        _loadingDataLayout.showErrorLayout();
-                    }
 
-                    @Override
-                    public void notExistOrderError(String errorMsg) {
-                        _popUpWindowMassage.showMassage(errorMsg);
-                        _view.notExistPurchaseSelected();
-                        _loadingDataLayout.showErrorLayout();
-                    }
-                });
-            }
-        });
+                        @Override
+                        public void onError(String errorMsg, boolean Unauthenticated) {
+                            _popUpWindowMassage.showMassage(errorMsg);
+                            if (Unauthenticated){
+                                _view.clientIsUnauthenticatedApp();
+                            }
+                            _loadingDataLayout.showErrorLayout();
+                        }
+
+                        @Override
+                        public void notExistOrderError(String errorMsg) {
+                            _popUpWindowMassage.showMassage(errorMsg);
+                            _view.notExistPurchaseSelected();
+                            _loadingDataLayout.showErrorLayout();
+                        }
+                    });
+                }
+            });
+        }
     }
 
 
 
     private void readyListBasketsInPurchase(OrderBasketModel orderBasketModel) {
-        List<OrderBasketModel> listBasket = new ArrayList<>();
-        listBasket.add(orderBasketModel);
+        if (_view != null){
+            List<OrderBasketModel> listBasket = new ArrayList<>();
+            listBasket.add(orderBasketModel);
 
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
-        RecyclerViewItemBasket recyclerViewItemBasket = new RecyclerViewItemBasket(_context, listBasket);
-        _view.onGetListBasket(recyclerViewItemBasket , linearLayoutManager);
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
+            RecyclerViewItemBasket recyclerViewItemBasket = new RecyclerViewItemBasket(_context, listBasket);
+            _view.onGetListBasket(recyclerViewItemBasket , linearLayoutManager);
+        }
     }
 
     private void readyInfoCodeOffFragmentComponent(String codeOff, String offPrice) {
-        InfoCodeOffFragmentComponent infoCodeOffFragmentComponent = new InfoCodeOffFragmentComponent(_context , codeOff , offPrice);
-        PublicCodeFragmentManager publicCodeFragmentManager_forCodeOff = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_infoPurchasePanelFragment_layoutInfoCodeOff);
-        publicCodeFragmentManager_forCodeOff.commitFragment(infoCodeOffFragmentComponent );
+        if (_view != null){
+            InfoCodeOffFragmentComponent infoCodeOffFragmentComponent = new InfoCodeOffFragmentComponent(_context , codeOff , offPrice);
+            PublicCodeFragmentManager publicCodeFragmentManager_forCodeOff = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_infoPurchasePanelFragment_layoutInfoCodeOff);
+            publicCodeFragmentManager_forCodeOff.commitFragment(infoCodeOffFragmentComponent );
+        }
     }
 
     private void readyInfoPriceBasketFragmentComponent(PhoneStorePurchaseModel phoneStorePurchaseModel) {
-        OrderInfoPriceModel orderInfoPriceModel = new OrderInfoPriceModel();
+        if (_view != null){
+            OrderInfoPriceModel orderInfoPriceModel = new OrderInfoPriceModel();
 
-        orderInfoPriceModel.setOffPrice(phoneStorePurchaseModel.getOffPriceInt());
-        orderInfoPriceModel.setOffPriceText(phoneStorePurchaseModel.getOffPrice());
+            orderInfoPriceModel.setOffPrice(phoneStorePurchaseModel.getOffPriceInt());
+            orderInfoPriceModel.setOffPriceText(phoneStorePurchaseModel.getOffPrice());
 
-        orderInfoPriceModel.setRealPrice(phoneStorePurchaseModel.getRealPriceInt());
-        orderInfoPriceModel.setRealPriceText(phoneStorePurchaseModel.getRealPrice());
+            orderInfoPriceModel.setRealPrice(phoneStorePurchaseModel.getRealPriceInt());
+            orderInfoPriceModel.setRealPriceText(phoneStorePurchaseModel.getRealPrice());
 
-        orderInfoPriceModel.setTotalPrice(phoneStorePurchaseModel.getTotalPriceInt());
-        orderInfoPriceModel.setTotalPriceText(phoneStorePurchaseModel.getTotalPrice());
+            orderInfoPriceModel.setTotalPrice(phoneStorePurchaseModel.getTotalPriceInt());
+            orderInfoPriceModel.setTotalPriceText(phoneStorePurchaseModel.getTotalPrice());
 
-        if (phoneStorePurchaseModel.getBasketInfo() != null){
-            orderInfoPriceModel.setEmptyBasket(false);
+            if (phoneStorePurchaseModel.getBasketInfo() != null){
+                orderInfoPriceModel.setEmptyBasket(false);
+            }
+
+            InfoPriceBasketFragmentComponent infoPriceBasketFragmentComponent = new InfoPriceBasketFragmentComponent(_context , orderInfoPriceModel);
+            PublicCodeFragmentManager publicCodeFragmentManager_forInfoPrice = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_infoPurchasePanelFragment_layoutInfoPrice);
+            publicCodeFragmentManager_forInfoPrice.commitFragment(infoPriceBasketFragmentComponent );
+
         }
-
-        InfoPriceBasketFragmentComponent infoPriceBasketFragmentComponent = new InfoPriceBasketFragmentComponent(_context , orderInfoPriceModel);
-        PublicCodeFragmentManager publicCodeFragmentManager_forInfoPrice = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_infoPurchasePanelFragment_layoutInfoPrice);
-        publicCodeFragmentManager_forInfoPrice.commitFragment(infoPriceBasketFragmentComponent );
     }
 
 
     private void readyInfoPaymentFragmentComponent(PhoneStorePurchaseModel phoneStorePurchaseModel) {
-        InfoPaymentFragmentComponent infoPaymentFragmentComponent = new InfoPaymentFragmentComponent(_context , phoneStorePurchaseModel);
-        PublicCodeFragmentManager publicCodeFragmentManager_forInfoPayment = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_infoPurchasePanelFragment_layoutInfoSuccessPayment);
-        publicCodeFragmentManager_forInfoPayment.commitFragment(infoPaymentFragmentComponent );
+        if (_view != null){
+            InfoPaymentFragmentComponent infoPaymentFragmentComponent = new InfoPaymentFragmentComponent(_context , phoneStorePurchaseModel);
+            PublicCodeFragmentManager publicCodeFragmentManager_forInfoPayment = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_infoPurchasePanelFragment_layoutInfoSuccessPayment);
+            publicCodeFragmentManager_forInfoPayment.commitFragment(infoPaymentFragmentComponent );
+        }
     }
 
 
     @Override
     public void onDetach() {
-        this._view = null;
+        if (_view != null){
+            this._view = null;
+        }
     }
 
 

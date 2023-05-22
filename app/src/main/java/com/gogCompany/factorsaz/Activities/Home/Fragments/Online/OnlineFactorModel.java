@@ -44,12 +44,13 @@ public class OnlineFactorModel extends BaseModel {
             _apiFactorRequest.SearchUserFactors(searchResNum).enqueue(new Callback<List<UserFactorModel>>() {
                 @Override
                 public void onResponse(Call<List<UserFactorModel>> call, Response<List<UserFactorModel>> response) {
-                    if (response.code() == 200 && _view != null){
-                        _onGetListFactorClient.onGetFactor(response.body());
-                    }
-                    else if (response.code() == 401){
-                        exitFromPanelClient();
-                        _onGetListFactorClient.onError(Helpers.getUnauthenticatedResponse(_context) , true);
+                    if (_view != null){
+                        if (response.code() == 200){
+                            _onGetListFactorClient.onGetFactor(response.body());
+                        }
+                        else if (response.code() == 401){
+                            _onGetListFactorClient.onError(Helpers.getUnauthenticatedResponse(_context) , true);
+                        }
                     }
                 }
 
@@ -75,14 +76,14 @@ public class OnlineFactorModel extends BaseModel {
             _apiFactorRequest.DeleteUserFactor(deleteResNum , searchResNum).enqueue(new Callback<List<UserFactorModel>>() {
                 @Override
                 public void onResponse(Call<List<UserFactorModel>> call, Response<List<UserFactorModel>> response) {
-                    if (response.code() == 200 && _view != null){
-                        _onDeleteFactorClient.onGetFactor(response.body());
+                    if (_view != null){
+                        if (response.code() == 200){
+                            _onDeleteFactorClient.onGetFactor(response.body());
+                        }
+                        else if (response.code() == 401){
+                            _onDeleteFactorClient.onError(Helpers.getUnauthenticatedResponse(_context) , true);
+                        }
                     }
-                    else if (response.code() == 401){
-                        exitFromPanelClient();
-                        _onDeleteFactorClient.onError(Helpers.getUnauthenticatedResponse(_context) , true);
-                    }
-
                 }
 
                 @Override

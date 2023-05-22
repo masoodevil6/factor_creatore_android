@@ -29,24 +29,28 @@ public class ListStoreModel extends BaseModel {
     }
 
     protected void setOnGetListStoresClient(OnGetListStoresClient onGetListStoresClient){
-        _onGetListStoresClient = onGetListStoresClient;
+        if (_view != null){
+            _onGetListStoresClient = onGetListStoresClient;
 
-        try {
-            _onGetListStoresClient.onGetStores(_userStoreRepository.GetAllResult());
-        }
-        catch (Exception e){
-            _onGetListStoresClient.onError(Helpers.getPublicErrorResponse(_context));
+            try {
+                _onGetListStoresClient.onGetStores(_userStoreRepository.GetAllResult());
+            }
+            catch (Exception e){
+                _onGetListStoresClient.onError(Helpers.getPublicErrorResponse(_context));
+            }
         }
     }
 
     protected void setOnDeleteStoreClient(long storeId , OnDeleteStoreClient onDeleteStoreClient){
-        _onDeleteStoreClient = onDeleteStoreClient;
-        try {
-            _userStoreRepository.DeleteResult(storeId);
-            _onDeleteStoreClient.onSuccess();
-        }
-        catch (Exception e){
-            _onDeleteStoreClient.onError(Helpers.getPublicErrorResponse(_context));
+        if (_view != null){
+            _onDeleteStoreClient = onDeleteStoreClient;
+            try {
+                _userStoreRepository.DeleteResult(storeId);
+                _onDeleteStoreClient.onSuccess();
+            }
+            catch (Exception e){
+                _onDeleteStoreClient.onError(Helpers.getPublicErrorResponse(_context));
+            }
         }
     }
 

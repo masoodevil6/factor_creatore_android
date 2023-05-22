@@ -42,12 +42,11 @@ public class AddCommentModel extends BaseModel {
             _apiClientRequest.getFullNameClient().enqueue(new Callback<String>() {
                 @Override
                 public void onResponse(Call<String> call, Response<String> response) {
-                    if (response.code() == 200 && _view != null){
-                        _onGetFullNameClient.onGet(response.body());
-                    }
-                    else if (response.code() == 401){
-                        exitFromPanelClient();
-                        if (_view != null){
+                    if (_view != null){
+                        if (response.code() == 200){
+                            _onGetFullNameClient.onGet(response.body());
+                        }
+                        else if (response.code() == 401){
                             _onGetFullNameClient.onError(Helpers.getUnauthenticatedResponse(_context) , true);
                         }
                     }
@@ -75,12 +74,11 @@ public class AddCommentModel extends BaseModel {
             _apiCommentRequest.sendComment(body).enqueue(new Callback<String>() {
                 @Override
                 public void onResponse(Call<String> call, Response<String> response) {
-                    if (response.code() == 200 && _view != null){
-                        _onSendBodyComment.OnSuccess(response.body());
-                    }
-                    else if (response.code() == 401){
-                        exitFromPanelClient();
-                        if (_view != null){
+                    if (_view != null){
+                        if (response.code() == 200){
+                            _onSendBodyComment.OnSuccess(response.body());
+                        }
+                        else if (response.code() == 401){
                             _onSendBodyComment.onError(Helpers.getUnauthenticatedResponse(_context) , true);
                         }
                     }

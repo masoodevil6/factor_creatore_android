@@ -49,45 +49,53 @@ public class SubscribePanelPresenter extends SubscribePanelModel implements ISub
     }
 
     private void getListSubscribesActive() {
-        setOnGetSubscribesActiveClient(new OnGetSubscribesActiveClient() {
-            @Override
-            public void onGetListSubscribes(List<SubscribesModel> listSubscribes) {
-                readyRecyclerViewItemSubscribeActive(listSubscribes);
-                _loadingDataLayout.finishLoadingData();
-            }
-
-            @Override
-            public void onError(String errorMsg, boolean Unauthenticated) {
-                _popUpWindowMassage.showMassage(errorMsg);
-                if (Unauthenticated){
-                    _view.clientIsUnauthenticatedApp();
+        if (_view != null){
+            setOnGetSubscribesActiveClient(new OnGetSubscribesActiveClient() {
+                @Override
+                public void onGetListSubscribes(List<SubscribesModel> listSubscribes) {
+                    readyRecyclerViewItemSubscribeActive(listSubscribes);
+                    _loadingDataLayout.finishLoadingData();
                 }
-                _loadingDataLayout.showErrorLayout();
-            }
-        });
+
+                @Override
+                public void onError(String errorMsg, boolean Unauthenticated) {
+                    _popUpWindowMassage.showMassage(errorMsg);
+                    if (Unauthenticated){
+                        _view.clientIsUnauthenticatedApp();
+                    }
+                    _loadingDataLayout.showErrorLayout();
+                }
+            });
+        }
     }
 
     private void readyRecyclerViewItemSubscribeActive(List<SubscribesModel> listSubscribes) {
-        boolean existSubscribe = false;
-        if (listSubscribes.size() > 0){
-            existSubscribe = true;
-        }
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
-        RecyclerViewItemSubscribeActive recyclerViewItemSubscribeActive = new RecyclerViewItemSubscribeActive(_context , listSubscribes);
+        if (_view != null){
+            boolean existSubscribe = false;
+            if (listSubscribes.size() > 0){
+                existSubscribe = true;
+            }
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
+            RecyclerViewItemSubscribeActive recyclerViewItemSubscribeActive = new RecyclerViewItemSubscribeActive(_context , listSubscribes);
 
-        _view.onGetListSubscribeActive(recyclerViewItemSubscribeActive , linearLayoutManager , existSubscribe);
+            _view.onGetListSubscribeActive(recyclerViewItemSubscribeActive , linearLayoutManager , existSubscribe);
+        }
     }
 
 
     @Override
     public void gotoListSubscribesActivity() {
-        _intentBetweenActivity.goToListSubscribesActivity();
+        if (_view != null){
+            _intentBetweenActivity.goToListSubscribesActivity();
+        }
     }
 
 
     @Override
     public void onDetach() {
-        _view = null;
+        if (_view != null){
+            _view = null;
+        }
     }
 
 

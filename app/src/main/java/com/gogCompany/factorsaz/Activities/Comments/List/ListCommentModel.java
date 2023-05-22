@@ -45,12 +45,14 @@ public class ListCommentModel extends BaseModel {
             _apiPublicRequest.Comments(page).enqueue(new Callback<ListResultRequestModel<CommentModel>>() {
                 @Override
                 public void onResponse(Call<ListResultRequestModel<CommentModel>> call, Response<ListResultRequestModel<CommentModel>> response) {
-                    if (_view != null && response.body() != null){
-                        ListResultRequestModel<CommentModel> data = response.body();
-                        _publicCallBackResponse.onGetData(data.getData() , data.isExistNextPage());
-                    }
-                    else {
-                        _publicCallBackResponse.onGetData(new ArrayList<>(), false);
+                    if (_view != null){
+                        if (response.body() != null){
+                            ListResultRequestModel<CommentModel> data = response.body();
+                            _publicCallBackResponse.onGetData(data.getData() , data.isExistNextPage());
+                        }
+                        else {
+                            _publicCallBackResponse.onGetData(new ArrayList<>(), false);
+                        }
                     }
                 }
 
@@ -77,12 +79,11 @@ public class ListCommentModel extends BaseModel {
             _apiCommentRequest.likeOrDislikeComment(CommentId , likeOrDislike).enqueue(new Callback<ResultLikeOrDislikeComment>() {
                 @Override
                 public void onResponse(Call<ResultLikeOrDislikeComment> call, Response<ResultLikeOrDislikeComment> response) {
-                    if (response.code() == 200 && _view != null){
-                        _onSetLikeOrDislikeComment.onResult(response.body());
-                    }
-                    else if (response.code() == 401){
-                        exitFromPanelClient();
-                        if (_view != null){
+                    if (_view != null){
+                        if (response.code() == 200){
+                            _onSetLikeOrDislikeComment.onResult(response.body());
+                        }
+                        else if (response.code() == 401){
                             _onSetLikeOrDislikeComment.onError(Helpers.getUnauthenticatedResponse(_context) , true);
                         }
                     }

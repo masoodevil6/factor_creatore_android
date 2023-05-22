@@ -117,6 +117,11 @@ public class ProfileFragment extends Fragment implements IProfileContract.Profil
     }
 
     @Override
+    public void goToUnitFragment() {
+        _onGetFunc.goToUnitFragment();
+    }
+
+    @Override
     public void goToStoresFragment() {
         _onGetFunc.goToStoresFragment();
     }
@@ -124,6 +129,26 @@ public class ProfileFragment extends Fragment implements IProfileContract.Profil
     @Override
     public void logoutFromPanel() {
         _onGetFunc.logoutFromPanel();
+    }
+
+    @Override
+    public void goToListSubscribe() {
+        _onGetFunc.goToListSubscribe();
+    }
+
+    @Override
+    public void goToAboutUs() {
+        _onGetFunc.goToAboutUs();
+    }
+
+    @Override
+    public void goToRules() {
+        _onGetFunc.goToRules();
+    }
+
+    @Override
+    public void goToSite() {
+        _onGetFunc.goToSite();
     }
 
     @Override
@@ -166,7 +191,13 @@ public class ProfileFragment extends Fragment implements IProfileContract.Profil
         void goToImageFragment();
         void goToFactorsFragment();
         void goToStoresFragment();
+        void goToUnitFragment();
         void logoutFromPanel();
+
+        void goToListSubscribe();
+        void goToAboutUs();
+        void goToRules();
+        void goToSite();
     }
 
 }

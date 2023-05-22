@@ -58,106 +58,112 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
     }
 
     private void getRsaPhoneStore() {
-        _view.showLoadingText();
+        if (_view != null){
+            _view.showLoadingText();
 
-        loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
-            @Override
-            public void onFinish() {
+            loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
+                @Override
+                public void onFinish() {
 
-                setOnGetRsaPhoneStore(_subscribeSlug , _codeOff , new OnGetRsaPhoneStore() {
-                    @Override
-                    public void onGetData(ResultSaveBasketCafeBazaarModel resultSaveBasketCafeBazaarModel) {
-                        preparationPaymentPhoneStore(resultSaveBasketCafeBazaarModel);
-                    }
-
-                    @Override
-                    public void onGetError(String errorMsg, boolean Unauthenticated) {
-                        if (Unauthenticated){
-                            _view.gotoLogin(errorMsg);
+                    setOnGetRsaPhoneStore(_subscribeSlug , _codeOff , new OnGetRsaPhoneStore() {
+                        @Override
+                        public void onGetData(ResultSaveBasketCafeBazaarModel resultSaveBasketCafeBazaarModel) {
+                            preparationPaymentPhoneStore(resultSaveBasketCafeBazaarModel);
                         }
-                        else {
-                            _popUpWindowMassage.showMassage(errorMsg);
-                        }
-                        _view.hideLoadingText();
-                    }
-                });
 
-            }
-        });
+                        @Override
+                        public void onGetError(String errorMsg, boolean Unauthenticated) {
+                            if (Unauthenticated){
+                                _view.gotoLogin(errorMsg);
+                            }
+                            else {
+                                _popUpWindowMassage.showMassage(errorMsg);
+                            }
+                            _view.hideLoadingText();
+                        }
+                    });
+
+                }
+            });
+        }
     }
 
 
     private void preparationPaymentPhoneStore(ResultSaveBasketCafeBazaarModel resultSaveBasketCafeBazaarModel) {
+        if (_view != null){
+            _cafeBazaarPaymentService.startService(resultSaveBasketCafeBazaarModel.getRsa(), new ICafeBazaarService.IStartConnection() {
+                @Override
+                public void connectionSucceed() {
+                    startPaymentPurchase(resultSaveBasketCafeBazaarModel);
+                }
 
-        _cafeBazaarPaymentService.startService(resultSaveBasketCafeBazaarModel.getRsa(), new ICafeBazaarService.IStartConnection() {
-            @Override
-            public void connectionSucceed() {
-                startPaymentPurchase(resultSaveBasketCafeBazaarModel);
-            }
+                @Override
+                public void connectionFailed(Throwable throwable) {
+                    loadingDataLayout.showErrorLayout();
+                    _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_isErrorInConnectPhoneStorePayment));
+                }
 
-            @Override
-            public void connectionFailed(Throwable throwable) {
-                loadingDataLayout.showErrorLayout();
-                _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_isErrorInConnectPhoneStorePayment));
-            }
-
-            @Override
-            public void disconnected() {
-                loadingDataLayout.showErrorLayout();
-            }
-        });
+                @Override
+                public void disconnected() {
+                    loadingDataLayout.showErrorLayout();
+                }
+            });
+        }
     }
 
     private void startPaymentPurchase(ResultSaveBasketCafeBazaarModel resultSaveBasketCafeBazaarModel) {
-        PurchaseRequest purchaseRequest = _cafeBazaarPaymentService.getPurchaseRequest(
-                resultSaveBasketCafeBazaarModel.getSku() ,
-                resultSaveBasketCafeBazaarModel.getRes() ,
-                resultSaveBasketCafeBazaarModel.getJwt()
-        );
-        _cafeBazaarPaymentService.gotoProductPayment(purchaseRequest, _activityResultRegistry, new ICafeBazaarService.IStartPayment() {
-            @Override
-            public void purchaseFlowBegan() {
+        if (_view != null){
+            PurchaseRequest purchaseRequest = _cafeBazaarPaymentService.getPurchaseRequest(
+                    resultSaveBasketCafeBazaarModel.getSku() ,
+                    resultSaveBasketCafeBazaarModel.getRes() ,
+                    resultSaveBasketCafeBazaarModel.getJwt()
+            );
+            _cafeBazaarPaymentService.gotoProductPayment(purchaseRequest, _activityResultRegistry, new ICafeBazaarService.IStartPayment() {
+                @Override
+                public void purchaseFlowBegan() {
 
-            }
+                }
 
-            @Override
-            public void failedToBeginFlow(Throwable throwable) {
-                loadingDataLayout.showErrorLayout();
-                _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_isErrorInConnectPhoneStorePayment));
-            }
+                @Override
+                public void failedToBeginFlow(Throwable throwable) {
+                    loadingDataLayout.showErrorLayout();
+                    _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_isErrorInConnectPhoneStorePayment));
+                }
 
-            @Override
-            public void purchaseSucceed(PurchaseInfo purchaseInfo) {
-                _view.competePurchase(purchaseInfo);
-            }
+                @Override
+                public void purchaseSucceed(PurchaseInfo purchaseInfo) {
+                    _view.competePurchase(purchaseInfo);
+                }
 
-            @Override
-            public void purchaseCanceled() {
-                _popUpWindowMassage.showMassage(_context.getString(R.string.Error_cancelPhoneStorePayment));
+                @Override
+                public void purchaseCanceled() {
+                    _popUpWindowMassage.showMassage(_context.getString(R.string.Error_cancelPhoneStorePayment));
 
-                Helpers.setOnTimeoutAction(new Helpers.OnTimeoutAction() {
-                    @Override
-                    public void run() {
-                        _view.cancelPayment();
-                    }
-                });
+                    Helpers.setOnTimeoutAction(new Helpers.OnTimeoutAction() {
+                        @Override
+                        public void run() {
+                            _view.cancelPayment();
+                        }
+                    });
 
-            }
+                }
 
-            @Override
-            public void purchaseFailed(Throwable throwable) {
-                loadingDataLayout.showErrorLayout();
-                _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_isErrorInConnectPhoneStorePayment));
-            }
-        });
-
+                @Override
+                public void purchaseFailed(Throwable throwable) {
+                    loadingDataLayout.showErrorLayout();
+                    _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_isErrorInConnectPhoneStorePayment));
+                }
+            });
+        }
     }
 
     @Override
     public void onDetach() {
+        if (_view != null){
+            this._view = null;
+        }
         if (_cafeBazaarPaymentService != null){
             _cafeBazaarPaymentService.onStopService();
         }
-        this._view = null;
     }
 }

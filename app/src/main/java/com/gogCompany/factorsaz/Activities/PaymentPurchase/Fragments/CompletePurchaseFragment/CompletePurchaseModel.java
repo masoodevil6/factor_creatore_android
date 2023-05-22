@@ -40,7 +40,6 @@ public class CompletePurchaseModel extends BaseModel {
                             onGetCompletePayment.onGetResult(response.body());
                         }
                         else if (response.code() == 401){
-                            exitFromPanelClient();
                             onGetCompletePayment.onGetError(Helpers.getUnauthenticatedResponse(_context) , true);
                         }
                         else{

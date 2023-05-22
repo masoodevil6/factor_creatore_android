@@ -52,71 +52,79 @@ public class CompletePurchasePresenter extends CompletePurchaseModel implements 
     }
 
     private void onGetCompletePurchase() {
-        _view.loadingGetData();
+        if (_view != null){
+            _view.loadingGetData();
 
-        loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
-            @Override
-            public void onFinish() {
+            loadingDataLayout.startLoadingData(new LoadingDataLayout.OnFinishCheckNetLoadingData() {
+                @Override
+                public void onFinish() {
 
-                setOnGetCompletePayment(_purchaseInfo, new OnGetCompletePayment() {
-                    @Override
-                    public void onGetResult(PhoneStorePurchaseModel phoneStorePurchaseModel) {
-                        _orderResNum = phoneStorePurchaseModel.getResNum();
+                    setOnGetCompletePayment(_purchaseInfo, new OnGetCompletePayment() {
+                        @Override
+                        public void onGetResult(PhoneStorePurchaseModel phoneStorePurchaseModel) {
+                            _orderResNum = phoneStorePurchaseModel.getResNum();
 
-                        _view.stateShowBtnInfoOder(phoneStorePurchaseModel.isPurchaseStatus());
-                        onShowInfoPayment(phoneStorePurchaseModel);
+                            _view.stateShowBtnInfoOder(phoneStorePurchaseModel.isPurchaseStatus());
+                            onShowInfoPayment(phoneStorePurchaseModel);
 
-                        loadingDataLayout.finishLoadingData();
-                        _view.finishLoadingData();
-                    }
-
-                    @Override
-                    public void onNotFindPayment(String msg) {
-                        _popUpWindowMassage.showMassage(msg);
-
-                        Helpers.setOnTimeoutAction(new Helpers.OnTimeoutAction() {
-                            @Override
-                            public void run() {
-                                _view.onGetErrorNotExistPayment();
-                            }
-                        });
-                    }
-
-                    @Override
-                    public void onGetError(String msg, boolean Unauthenticated) {
-                        if (Unauthenticated){
-                            _view.gotoLogin(msg);
+                            loadingDataLayout.finishLoadingData();
+                            _view.finishLoadingData();
                         }
-                        else {
+
+                        @Override
+                        public void onNotFindPayment(String msg) {
                             _popUpWindowMassage.showMassage(msg);
-                        }
-                        loadingDataLayout.showErrorLayout();
-                        _view.finishLoadingData();
-                    }
-                });
 
-            }
-        });
+                            Helpers.setOnTimeoutAction(new Helpers.OnTimeoutAction() {
+                                @Override
+                                public void run() {
+                                    _view.onGetErrorNotExistPayment();
+                                }
+                            });
+                        }
+
+                        @Override
+                        public void onGetError(String msg, boolean Unauthenticated) {
+                            if (Unauthenticated){
+                                _view.gotoLogin(msg);
+                            }
+                            else {
+                                _popUpWindowMassage.showMassage(msg);
+                            }
+                            loadingDataLayout.showErrorLayout();
+                            _view.finishLoadingData();
+                        }
+                    });
+
+                }
+            });
+        }
     }
 
     private void onShowInfoPayment(PhoneStorePurchaseModel phoneStorePurchaseModel) {
-        PublicCodeFragmentManager publicCodeFragmentManager = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_completePurchaseFragment_layoutResultPayment);
-        InfoPaymentFragmentComponent infoPaymentFragmentComponent = new InfoPaymentFragmentComponent(_context , phoneStorePurchaseModel);
-        publicCodeFragmentManager.commitFragment(infoPaymentFragmentComponent);
+        if (_view != null){
+            PublicCodeFragmentManager publicCodeFragmentManager = new PublicCodeFragmentManager(_fragmentManager , R.id.frameLayout_completePurchaseFragment_layoutResultPayment);
+            InfoPaymentFragmentComponent infoPaymentFragmentComponent = new InfoPaymentFragmentComponent(_context , phoneStorePurchaseModel);
+            publicCodeFragmentManager.commitFragment(infoPaymentFragmentComponent);
+        }
     }
 
 
     @Override
     public void goToInfoOrder() {
-        if (_orderResNum != null && !_orderResNum.equals("")){
-            _view.onGoToInfoOrder(_orderResNum);
+        if (_view != null){
+            if (_orderResNum != null && !_orderResNum.equals("")){
+                _view.onGoToInfoOrder(_orderResNum);
+            }
         }
     }
 
 
     @Override
     public void onDetach() {
-        this._view = null;
+        if (_view != null){
+            this._view = null;
+        }
     }
 
 

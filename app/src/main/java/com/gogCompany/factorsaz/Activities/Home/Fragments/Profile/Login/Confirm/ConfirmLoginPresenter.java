@@ -90,76 +90,79 @@ public class ConfirmLoginPresenter extends ConfirmLoginModel implements IConfirm
     }
 
     private void readyInfoTitleOtpView() {
-        int otyType = _dataRegister.getOtpType();
-        String otpTitle = "";
-        String inputLogin = _dataRegister.getInputLogin();
-        if (otyType == 0){
-            otpTitle = _context.getString(R.string.textView_loginActivity_stateInputLoginPhone);
+        if (_view != null){
+            int otyType = _dataRegister.getOtpType();
+            String otpTitle = "";
+            String inputLogin = _dataRegister.getInputLogin();
+            if (otyType == 0){
+                otpTitle = _context.getString(R.string.textView_loginActivity_stateInputLoginPhone);
+            }
+            else if (otyType == 1){
+                otpTitle = _context.getString(R.string.textView_loginActivity_stateInputLoginEmail);
+            }
+            _view.onReadyRegisterClient(otpTitle+" "+inputLogin);
         }
-        else if (otyType == 1){
-            otpTitle = _context.getString(R.string.textView_loginActivity_stateInputLoginEmail);
-        }
-        _view.onReadyRegisterClient(otpTitle+" "+inputLogin);
     }
 
     private void readyTimerView() {
-        _timer = new Timer();
-        long timeNow = System.currentTimeMillis();
-        long timeEnd = timeNow + _dataRegister.getTimerDown();
+        if (_view != null){
+            _timer = new Timer();
+            long timeNow = System.currentTimeMillis();
+            long timeEnd = timeNow + _dataRegister.getTimerDown();
 
-        _timer.schedule(new TimerTask() {
-            @Override
-            public void run() {
+            _timer.schedule(new TimerTask() {
+                @Override
+                public void run() {
 
-                long timeNow = System.currentTimeMillis();
-                String otpTimer = "";
-                String otpTimerTitle = _context.getString(R.string.textView_loginActivity_stateTimerOtpCode);
-                String otpTimerMinute = _context.getString(R.string.textView_loginActivity_stateTimerMinuteOtpCode)+ " ";
-                String otpTimerSecond = _context.getString(R.string.textView_loginActivity_stateTimerSecondOtpCode)+ " ";
+                    long timeNow = System.currentTimeMillis();
+                    String otpTimer = "";
+                    String otpTimerTitle = _context.getString(R.string.textView_loginActivity_stateTimerOtpCode);
+                    String otpTimerMinute = _context.getString(R.string.textView_loginActivity_stateTimerMinuteOtpCode)+ " ";
+                    String otpTimerSecond = _context.getString(R.string.textView_loginActivity_stateTimerSecondOtpCode)+ " ";
 
-                long distance = timeEnd - timeNow;
+                    long distance = timeEnd - timeNow;
 
-                if (distance > 0)
-                {
-                    int minutes = (int) Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                    int seconds = (int) Math.floor((distance % (1000 * 60)) / 1000);
-
-                    if (minutes == 0)
+                    if (distance > 0)
                     {
-                        otpTimer = otpTimerTitle  + " " + seconds + " " + otpTimerSecond ;
+                        int minutes = (int) Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                        int seconds = (int) Math.floor((distance % (1000 * 60)) / 1000);
+
+                        if (minutes == 0)
+                        {
+                            otpTimer = otpTimerTitle  + " " + seconds + " " + otpTimerSecond ;
+                        }
+                        else
+                        {
+                            otpTimer = otpTimerTitle  + " " + minutes + " " + otpTimerMinute  + " " + seconds  + " " + otpTimerSecond;
+                        }
+
+                        String finalOtpTimer = otpTimer;
+                        ((Activity) _context).runOnUiThread(new TimerTask() {
+                            @Override
+                            public void run() {
+                                if (_view != null){
+                                    _view.onGetTimerConfirm(finalOtpTimer);
+                                }
+                            }
+                        });
+
                     }
+
                     else
                     {
-                        otpTimer = otpTimerTitle  + " " + minutes + " " + otpTimerMinute  + " " + seconds  + " " + otpTimerSecond;
+                        ((Activity) _context).runOnUiThread(new TimerTask() {
+                            @Override
+                            public void run() {
+                                if (_view != null){
+                                    _view.onFinishTimerConfirm();
+                                }
+                            }
+                        });
+                        _timer.cancel();
                     }
-
-                    String finalOtpTimer = otpTimer;
-                    ((Activity) _context).runOnUiThread(new TimerTask() {
-                        @Override
-                        public void run() {
-                            if (_view != null){
-                                _view.onGetTimerConfirm(finalOtpTimer);
-                            }
-                        }
-                    });
-
                 }
-
-                else
-                {
-                    ((Activity) _context).runOnUiThread(new TimerTask() {
-                        @Override
-                        public void run() {
-                            if (_view != null){
-                                _view.onFinishTimerConfirm();
-                            }
-                        }
-                    });
-                    _timer.cancel();
-                }
-            }
-        } , 0 , 1000);
-
+            } , 0 , 1000);
+        }
     }
 
 
@@ -167,99 +170,113 @@ public class ConfirmLoginPresenter extends ConfirmLoginModel implements IConfirm
 
     @Override
     public void submitOtpCodeClient(String otpCode) {
-        _buttonSubmitData.showProgress();
-        setOnSendConfirmDataClient(_dataRegister.getToken(), otpCode,
-                new OnSendConfirmDataClient() {
-                    @Override
-                    public void onRegisterFinish() {
-                        _view.onFinishConfirmClient();
-                        _buttonSubmitData.showButton();
-                    }
+        if (_view != null){
+            _buttonSubmitData.showProgress();
+            setOnSendConfirmDataClient(_dataRegister.getToken(), otpCode,
+                    new OnSendConfirmDataClient() {
+                        @Override
+                        public void onRegisterFinish() {
+                            _view.onFinishConfirmClient();
+                            _buttonSubmitData.showButton();
+                        }
 
-                    @Override
-                    public void onError(String errorMsg) {
-                        _buttonSubmitData.showButton();
-                        _popUpWindowMassage.showMassage(errorMsg);
-                    }
-                });
+                        @Override
+                        public void onError(String errorMsg) {
+                            _buttonSubmitData.showButton();
+                            _popUpWindowMassage.showMassage(errorMsg);
+                        }
+                    });
+        }
     }
 
 
 
 
     private void resendOtpCodeToClient() {
-        _buttonResendOtpCodeData.showProgress();
-        setOnReSendOtpCodeClient(_dataRegister.getToken(),
-                new OnReSendOtpCodeClient() {
-                    @Override
-                    public void onRegisterFinish(RegisterEmailOrPhoneClientModel dataRegister) {
-                        _dataRegister = dataRegister;
-                        readyTimerView();
-                        _view.onFinishResendOtpConfirm();
-                        startServiceSmsReceiver();
-                    }
+        if (_view != null){
+            _buttonResendOtpCodeData.showProgress();
+            setOnReSendOtpCodeClient(_dataRegister.getToken(),
+                    new OnReSendOtpCodeClient() {
+                        @Override
+                        public void onRegisterFinish(RegisterEmailOrPhoneClientModel dataRegister) {
+                            _dataRegister = dataRegister;
+                            readyTimerView();
+                            _view.onFinishResendOtpConfirm();
+                            startServiceSmsReceiver();
+                        }
 
-                    @Override
-                    public void onError(String errorMsg) {
-                        _buttonSubmitData.showButton();
-                        _popUpWindowMassage.showMassage(errorMsg);
-                    }
-                });
+                        @Override
+                        public void onError(String errorMsg) {
+                            _buttonSubmitData.showButton();
+                            _popUpWindowMassage.showMassage(errorMsg);
+                        }
+                    });
+        }
     }
 
 
     @Override
     public void onDetach() {
-        _timer.cancel();
-        _view= null;
+        if (_view != null){
+            _view= null;
+        }
+        if (_timer != null){
+            _timer.cancel();
+        }
         if (_smsReceiver != null){
             _activity.unregisterReceiver(_smsReceiver);
         }
     }
 
     private void startServiceSmsReceiver() {
-        SmsRetrieverClient client = SmsRetriever.getClient(Objects.requireNonNull(_context));
-        client.startSmsUserConsent(_dataRegister.getOtpSend())
-                .addOnSuccessListener(new OnSuccessListener<Void>() {
-                    @Override
-                    public void onSuccess(Void aVoid) {
-                        Log.d("log", "onSuccess: startServiceSmsReceiver ");
-                    }
-                })
-                .addOnFailureListener(new OnFailureListener() {
-                    @Override
-                    public void onFailure(@NonNull Exception e) {
-                        Log.d("log", "onFailure: startServiceSmsReceiver ");
-                    }
-                });
+        if (_view != null){
+            SmsRetrieverClient client = SmsRetriever.getClient(Objects.requireNonNull(_context));
+            client.startSmsUserConsent(_dataRegister.getOtpSend())
+                    .addOnSuccessListener(new OnSuccessListener<Void>() {
+                        @Override
+                        public void onSuccess(Void aVoid) {
+                            Log.d("log", "onSuccess: startServiceSmsReceiver ");
+                        }
+                    })
+                    .addOnFailureListener(new OnFailureListener() {
+                        @Override
+                        public void onFailure(@NonNull Exception e) {
+                            Log.d("log", "onFailure: startServiceSmsReceiver ");
+                        }
+                    });
+        }
     }
 
 
     private void onStartBroadcastRetrieverSms(){
-        _smsReceiver = new SmsReceiver();
-        _smsReceiver._smsBroadcastListener = new SmsReceiver.SmsBroadcastListener() {
-            @Override
-            public void onSuccess(Intent intent) {
-                _intentBetweenActivity.startActivityForResultSmsReceiver(intent , _activity);
-            }
+        if (_view != null){
+            _smsReceiver = new SmsReceiver();
+            _smsReceiver._smsBroadcastListener = new SmsReceiver.SmsBroadcastListener() {
+                @Override
+                public void onSuccess(Intent intent) {
+                    _intentBetweenActivity.startActivityForResultSmsReceiver(intent , _activity);
+                }
 
-            @Override
-            public void error() {
-                Log.d("log", "error: onStartBroadcastRetrieverSms");
-            }
-        };
+                @Override
+                public void error() {
+                    Log.d("log", "error: onStartBroadcastRetrieverSms");
+                }
+            };
 
-        IntentFilter intentFilter = new IntentFilter(SmsRetriever.SMS_RETRIEVED_ACTION);
-        _activity.registerReceiver(_smsReceiver , intentFilter);
+            IntentFilter intentFilter = new IntentFilter(SmsRetriever.SMS_RETRIEVED_ACTION);
+            _activity.registerReceiver(_smsReceiver , intentFilter);
+        }
     }
 
 
     @Override
     public void getOnActivityResultSmsReceiver(int requestCode, int resultCode, @Nullable Intent data){
-        if (requestCode == Variables.ResultSmsBroadcastReceiver && resultCode == _activity.RESULT_OK && data != null){
-            String msg = data.getStringExtra(SmsRetriever.EXTRA_SMS_MESSAGE);
-            String otp = Helpers.getOtpCodeFromMessage(msg , 6);
-            _view.setOtpSmsToEditText(otp);
+        if (_view != null){
+            if (requestCode == Variables.ResultSmsBroadcastReceiver && resultCode == _activity.RESULT_OK && data != null){
+                String msg = data.getStringExtra(SmsRetriever.EXTRA_SMS_MESSAGE);
+                String otp = Helpers.getOtpCodeFromMessage(msg , 6);
+                _view.setOtpSmsToEditText(otp);
+            }
         }
     }
 

@@ -38,12 +38,14 @@ public class ListSubscribeModel extends BaseModel {
             _apiPublicRequest.Subscribes(page).enqueue(new Callback<ListResultRequestModel<SubscribesModel>>() {
                 @Override
                 public void onResponse(Call<ListResultRequestModel<SubscribesModel>> call, Response<ListResultRequestModel<SubscribesModel>> response) {
-                    if (_view != null && response.body() != null){
-                        ListResultRequestModel<SubscribesModel> data = response.body();
-                        _publicCallBackResponse.onGetData(data.getData() , data.isExistNextPage());
-                    }
-                    else {
-                        _publicCallBackResponse.onGetData(new ArrayList<>(), false);
+                    if (_view != null){
+                        if (response.body() != null){
+                            ListResultRequestModel<SubscribesModel> data = response.body();
+                            _publicCallBackResponse.onGetData(data.getData() , data.isExistNextPage());
+                        }
+                        else {
+                            _publicCallBackResponse.onGetData(new ArrayList<>(), false);
+                        }
                     }
                 }
 

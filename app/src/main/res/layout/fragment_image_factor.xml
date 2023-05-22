@@ -6,16 +6,21 @@
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/PrimaryColor"
     tools:context=".Activities.Home.Fragments.Image.ImageFactorFragment">
 
-    <com.google.android.material.card.MaterialCardView
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        style="@style/line_horizontal_table_white_separately"/>
+
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_margin="@dimen/marginCenterStandard"
+        android:layout_marginVertical="@dimen/marginCenterStandard"
         android:layout_gravity="center"
         app:strokeWidth="2dp"
-        app:strokeColor="@color/grey_400"
         app:cardCornerRadius="5dp">
 
         <LinearLayout
@@ -28,105 +33,123 @@
                 android:layout_height="wrap_content"
                 android:text="@string/textView_homeActivity_titleChooseImageLogoFactor"
                 android:gravity="center"
-                android:textColor="@color/black"
-                android:background="@color/grey_400"
+                android:textColor="@color/white"
                 style="@style/text_grey_large"
                 android:paddingVertical="@dimen/marginCenterStandard"/>
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1">
-
-                <ImageView
-                    android:id="@+id/imageView_imageFragmentHome_imageLogoNotExitImage"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_margin="@dimen/marginCenterStandard"
-                    android:src="@drawable/icon_not_exist_image_gray"/>
-
-                <ImageView
-                    android:id="@+id/imageView_imageFragmentHome_imageLogoImage"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:visibility="gone"
-                    android:layout_margin="@dimen/marginCenterStandard"
-                    android:src="@drawable/icon_not_exist_image_gray"/>
-
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/imageView_imageFragmentHome_btnDeleteLogoImage"
-                    android:layout_alignParentLeft="true"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentTop="true"
-                    android:layout_margin="@dimen/marginCenterStandard"
-                    app:cardBackgroundColor="@color/SecondaryColor"
-                    app:strokeWidth="2dp"
-                    app:strokeColor="@color/PrimaryColor"
-                    android:clickable="true"
-                    android:foreground="?android:selectableItemBackground"
-                    app:cardCornerRadius="@dimen/cornerRadiusMin">
-
-                    <ImageView
-                        app:srcCompat="@drawable/icon_delete_black"
-                        android:layout_width="25dp"
-                        android:layout_height="25dp"
-                        android:layout_margin="@dimen/marginCenterStandard"
-                        tools:ignore="VectorDrawableCompat" />
-
-                </com.google.android.material.card.MaterialCardView>
-
-            </RelativeLayout>
-
-
-            <TextView
-                android:id="@+id/textView_imageFragmentHome_textImageLogoImage"
-                tools:text="عنوان فایل لوگو"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"/>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginHorizontal="@dimen/marginCenterStandard">
+                android:orientation="vertical"
+                android:background="@drawable/drawable_menus">
 
-                <Button
-                    android:id="@+id/button_imageFragmentHome_chooseLogoImage"
-                    android:layout_width="0dp"
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:text="@string/textView_homeActivity_btnChooseImageLogoFactor"/>
+                    android:layout_marginTop="@dimen/marginDoubleSurroundingStandard">
 
-                <View
-                    android:layout_width="0dp"
-                    android:layout_weight="0.5"
-                    android:layout_height="match_parent"/>
 
-                <include
-                    android:id="@+id/layout_imageFragmentHome_layoutBtnSaveLogo"
-                    layout="@layout/custom_layout_button_submit"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
+                <ImageView
+                        android:id="@+id/imageView_imageFragmentHome_imageLogoNotExitImage"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="@dimen/marginCenterStandard"
+                        android:layout_marginLeft="@dimen/marginCenterStandard"
+                        android:layout_marginTop="@dimen/marginCenterStandard"
+                        android:layout_marginEnd="@dimen/marginCenterStandard"
+                        android:layout_marginRight="@dimen/marginCenterStandard"
+                        android:layout_marginBottom="@dimen/marginCenterStandard"
+                        android:src="@drawable/icon_not_exist_image_gray" />
+
+                    <ImageView
+                        android:id="@+id/imageView_imageFragmentHome_imageLogoImage"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:visibility="gone"
+                        android:layout_margin="@dimen/marginCenterStandard"
+                        android:src="@drawable/icon_not_exist_image_gray"/>
+
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/imageView_imageFragmentHome_btnDeleteLogoImage"
+                        android:layout_alignParentLeft="true"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentTop="true"
+                        android:layout_marginTop="@dimen/marginDoubleSurroundingStandard"
+                        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+                        app:cardBackgroundColor="@color/SecondaryColor"
+                        app:strokeWidth="2dp"
+                        app:strokeColor="@color/PrimaryColor"
+                        android:clickable="true"
+                        android:foreground="?android:selectableItemBackground"
+                        app:cardCornerRadius="@dimen/cornerRadiusMin">
+
+                        <ImageView
+                            app:srcCompat="@drawable/icon_delete_black"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_margin="@dimen/marginCenterStandard"
+                            tools:ignore="VectorDrawableCompat" />
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/textView_imageFragmentHome_textImageLogoImage"
+                    tools:text="عنوان فایل لوگو"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginVertical="@dimen/marginCenterStandard"/>
+                    android:gravity="center"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginHorizontal="@dimen/marginCenterStandard">
+
+                    <Button
+                        android:id="@+id/button_imageFragmentHome_chooseLogoImage"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="@string/textView_homeActivity_btnChooseImageLogoFactor"/>
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_weight="0.5"
+                        android:layout_height="match_parent"/>
+
+                    <include
+                        android:id="@+id/layout_imageFragmentHome_layoutBtnSaveLogo"
+                        layout="@layout/custom_layout_button_submit"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="@dimen/marginCenterStandard"/>
+
+                </LinearLayout>
 
             </LinearLayout>
 
         </LinearLayout>
 
-    </com.google.android.material.card.MaterialCardView>
+    </FrameLayout>
 
-    <com.google.android.material.card.MaterialCardView
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        style="@style/line_horizontal_table_white_separately"/>
+
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_margin="@dimen/marginCenterStandard"
+        android:layout_marginVertical="@dimen/marginCenterStandard"
         android:layout_gravity="center"
         app:strokeWidth="2dp"
-        app:strokeColor="@color/grey_400"
         app:cardCornerRadius="5dp">
 
         <LinearLayout
@@ -139,96 +162,113 @@
                 android:layout_height="wrap_content"
                 android:text="@string/textView_homeActivity_titleChooseImageMohrFactor"
                 android:gravity="center"
-                android:textColor="@color/black"
-                android:background="@color/grey_400"
+                android:textColor="@color/white"
                 style="@style/text_grey_large"
                 android:paddingVertical="@dimen/marginCenterStandard"/>
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1">
-
-
-                <ImageView
-                    android:id="@+id/imageView_imageFragmentHome_imageMohrNotExitImage"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_margin="@dimen/marginCenterStandard"
-                    android:src="@drawable/icon_not_exist_image_gray"/>
-
-                <ImageView
-                    android:id="@+id/imageView_imageFragmentHome_imageMohrImage"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_margin="@dimen/marginCenterStandard"
-                    android:visibility="gone"
-                    android:src="@drawable/icon_not_exist_image_gray"/>
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/imageView_imageFragmentHome_btnDeleteLogoMohr"
-                    android:layout_alignParentLeft="true"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentTop="true"
-                    android:layout_margin="@dimen/marginCenterStandard"
-                    app:cardBackgroundColor="@color/SecondaryColor"
-                    app:strokeWidth="2dp"
-                    app:strokeColor="@color/PrimaryColor"
-                    android:clickable="true"
-                    android:foreground="?android:selectableItemBackground"
-                    app:cardCornerRadius="@dimen/cornerRadiusMin">
-
-                    <ImageView
-                        app:srcCompat="@drawable/icon_delete_black"
-                        android:layout_width="25dp"
-                        android:layout_height="25dp"
-                        android:layout_margin="@dimen/marginCenterStandard"
-                        tools:ignore="VectorDrawableCompat" />
-
-                </com.google.android.material.card.MaterialCardView>
-
-            </RelativeLayout>
-
-
-            <TextView
-                android:id="@+id/textView_imageFragmentHome_textImageMohrImage"
-                tools:text="عنوان فایل مهر"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"/>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginHorizontal="@dimen/marginCenterStandard">
+                android:orientation="vertical"
+                android:background="@drawable/drawable_menus">
 
-                <Button
-                    android:id="@+id/button_imageFragmentHome_chooseMohrImage"
-                    android:layout_width="0dp"
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:text="@string/textView_homeActivity_btnChooseImageMohrFactor"/>
+                    android:layout_marginTop="@dimen/marginDoubleSurroundingStandard">
 
-                <View
-                    android:layout_width="0dp"
-                    android:layout_weight="0.5"
-                    android:layout_height="match_parent"/>
 
-                <include
-                    android:id="@+id/layout_imageFragmentHome_layoutBtnSaveMohr"
-                    layout="@layout/custom_layout_button_submit"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
+                    <ImageView
+                        android:id="@+id/imageView_imageFragmentHome_imageMohrNotExitImage"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="@dimen/marginCenterStandard"
+                        android:layout_marginLeft="@dimen/marginCenterStandard"
+                        android:layout_marginTop="@dimen/marginCenterStandard"
+                        android:layout_marginEnd="@dimen/marginCenterStandard"
+                        android:layout_marginRight="@dimen/marginCenterStandard"
+                        android:layout_marginBottom="@dimen/marginCenterStandard"
+                        android:src="@drawable/icon_not_exist_image_gray" />
+
+                    <ImageView
+                        android:id="@+id/imageView_imageFragmentHome_imageMohrImage"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="@dimen/marginCenterStandard"
+                        android:visibility="gone"
+                        android:src="@drawable/icon_not_exist_image_gray"/>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/imageView_imageFragmentHome_btnDeleteLogoMohr"
+                        android:layout_alignParentLeft="true"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentTop="true"
+                        android:layout_marginTop="@dimen/marginDoubleSurroundingStandard"
+                        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+
+                        app:cardBackgroundColor="@color/SecondaryColor"
+                        app:strokeWidth="2dp"
+                        app:strokeColor="@color/PrimaryColor"
+                        android:clickable="true"
+                        android:foreground="?android:selectableItemBackground"
+                        app:cardCornerRadius="@dimen/cornerRadiusMin">
+
+                        <ImageView
+                            app:srcCompat="@drawable/icon_delete_black"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_margin="@dimen/marginCenterStandard"
+                            tools:ignore="VectorDrawableCompat" />
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/textView_imageFragmentHome_textImageMohrImage"
+                    tools:text="عنوان فایل مهر"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginVertical="@dimen/marginCenterStandard"/>
+                    android:gravity="center"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginHorizontal="@dimen/marginCenterStandard">
+
+                    <Button
+                        android:id="@+id/button_imageFragmentHome_chooseMohrImage"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="@string/textView_homeActivity_btnChooseImageMohrFactor"/>
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_weight="0.5"
+                        android:layout_height="match_parent"/>
+
+                    <include
+                        android:id="@+id/layout_imageFragmentHome_layoutBtnSaveMohr"
+                        layout="@layout/custom_layout_button_submit"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="@dimen/marginCenterStandard"/>
+
+                </LinearLayout>
 
             </LinearLayout>
+
+
 
         </LinearLayout>
 
 
-    </com.google.android.material.card.MaterialCardView>
+    </FrameLayout>
 
 </LinearLayout>

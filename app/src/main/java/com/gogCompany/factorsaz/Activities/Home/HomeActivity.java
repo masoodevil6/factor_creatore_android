@@ -9,25 +9,19 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.cardview.widget.CardView;
 import androidx.drawerlayout.widget.DrawerLayout;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.Menu;
-import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.PopupMenu;
 import android.widget.PopupWindow;
 import android.widget.TextView;
 
@@ -35,7 +29,6 @@ import static com.gogCompany.factorsaz.Core.G.ClientEmail;
 
 import com.gogCompany.factorsaz.Adapters.HomeViewPagerAdapter;
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFromSelected;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
 
@@ -226,9 +219,6 @@ public class HomeActivity extends AppCompatActivity
         _mypopupWindow.getContentView().setOnClickListener(this);
 
         view.findViewById(R.id.linearLayout_customPopupMenuProfile_personProfile).setOnClickListener(this);
-        view.findViewById(R.id.linearLayout_customPopupMenuProfile_factorsProfile).setOnClickListener(this);
-        view.findViewById(R.id.linearLayout_customPopupMenuProfile_imagesProfile).setOnClickListener(this);
-        view.findViewById(R.id.linearLayout_customPopupMenuProfile_storsProfile).setOnClickListener(this);
         view.findViewById(R.id.linearLayout_customPopupMenuProfile_subscribeProfile).setOnClickListener(this);
         view.findViewById(R.id.linearLayout_customPopupMenuProfile_ordersProfile).setOnClickListener(this);
         view.findViewById(R.id.linearLayout_customPopupMenuProfile_commentProfile).setOnClickListener(this);
@@ -271,15 +261,15 @@ public class HomeActivity extends AppCompatActivity
                 break;
 
             case R.id.menu_drawer_aboutUs:
-                _homePresenter.goToAboutUs();
+                _homePresenter.goToAboutUsActivity();
                 break;
 
             case R.id.menu_drawer_site:
-                _homePresenter.goToSite();
+                _homePresenter.goToSiteUrl();
                 break;
 
             case R.id.menu_drawer_rules:
-                _homePresenter.goToRules();
+                _homePresenter.goToRulesActivity();
                 break;
 
             case R.id.menu_drawer_goToAddUnit:
@@ -351,18 +341,6 @@ public class HomeActivity extends AppCompatActivity
 
             case R.id.linearLayout_customPopupMenuProfile_personProfile:
                 _homePresenter.goToPanelClient(Variables.profilePersonPanel);
-                _mypopupWindow.dismiss();
-                break;
-            case R.id.linearLayout_customPopupMenuProfile_factorsProfile:
-                selectedTab(Variables.tabTwoOnlineFragment);
-                _mypopupWindow.dismiss();
-                break;
-            case R.id.linearLayout_customPopupMenuProfile_imagesProfile:
-                selectedTab(Variables.tabThreeImageFragment);
-                _mypopupWindow.dismiss();
-                break;
-            case R.id.linearLayout_customPopupMenuProfile_storsProfile:
-                _homePresenter.goToListStoresActivity();
                 _mypopupWindow.dismiss();
                 break;
             case R.id.linearLayout_customPopupMenuProfile_subscribeProfile:

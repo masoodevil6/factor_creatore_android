@@ -17,6 +17,8 @@ import Room.Models.FactorWithProductsModel;
 
 public class InfoFactorModel extends BaseModel {
 
+    IInfoFactorContract.InfoFactorView _view;
+
     IFactorRepository _iFactorRepository;
     OnGetFactorAndProductsClient _onGetFactorAndProductsClient;
 
@@ -30,13 +32,15 @@ public class InfoFactorModel extends BaseModel {
 
 
     protected void setOnGetFactorAndProductsClient(long factorId , OnGetFactorAndProductsClient onGetFactorAndProductsClient){
-        _onGetFactorAndProductsClient = onGetFactorAndProductsClient;
-        try {
-            FactorWithProductsModel info = _iFactorRepository.GetInfoFactor(factorId);
-            _onGetFactorAndProductsClient.onGetFactorAndProduct(info.factor , info.products);
-        }
-        catch (Exception e){
-            _onGetFactorAndProductsClient.onError(Helpers.getPublicErrorResponse(_context));
+        if (_view != null){
+            _onGetFactorAndProductsClient = onGetFactorAndProductsClient;
+            try {
+                FactorWithProductsModel info = _iFactorRepository.GetInfoFactor(factorId);
+                _onGetFactorAndProductsClient.onGetFactorAndProduct(info.factor , info.products);
+            }
+            catch (Exception e){
+                _onGetFactorAndProductsClient.onError(Helpers.getPublicErrorResponse(_context));
+            }
         }
     }
 
