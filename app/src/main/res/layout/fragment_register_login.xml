@@ -1,27 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/PrimaryColor"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     tools:context=".Activities.Home.Fragments.Profile.Login.Register.RegisterLoginFragment">
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/white"
-        android:layout_alignParentTop="true"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentRight="true"/>
 
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentRight="true"
-        android:layout_alignParentTop="true"
-        android:layout_above="@+id/linearLayout_registerLoginFragment_layoutFormData">
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/white"/>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -66,24 +62,20 @@
     </FrameLayout>
 
 
-
-
     <LinearLayout
         android:id="@+id/linearLayout_registerLoginFragment_layoutFormData"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentRight="true"
-        android:layout_alignParentBottom="true"
-        android:orientation="vertical"
-        android:paddingBottom="40dp"
-        android:layout_marginRight="16dp"
-        android:layout_marginLeft="16dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@drawable/drawable_menus"
+        android:orientation="vertical"
+        android:paddingBottom="40dp">
 
         <TextView
-            style="@style/text_white_x_large"
+            style="@style/text_grey_medium"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/marginCenterStandard"
             android:gravity="center"
             android:justificationMode="inter_word"
             android:text="@string/textView_loginActivity_insertEmailOrPhone" />
@@ -100,36 +92,29 @@
             android:drawableLeft="@drawable/icon_email_black"
             android:hint="@string/editText_loginActivity_hintInsertEmailOrPhone" />
 
-
         <include
             android:id="@+id/layout_registerLoginFragment_layoutBtnSubmit"
-            layout="@layout/custom_layout_button_submit"/>
+            layout="@layout/custom_layout_button_submit" />
 
         <View
-            android:background="@color/white"
+            style="@style/line_separately"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginTop="@dimen/marginSurroundingStandard"
-            style="@style/line_separately"/>
+            android:layout_marginTop="@dimen/marginSurroundingStandard" />
 
         <TextView
-            android:textAlignment="center"
-            android:textColorLink="@color/lightBlue_500"
-            android:text="@string/textView_loginActivity_stateLogin"
             android:id="@+id/TextView_registerLoginFragment_textStateLogin"
-            android:textDirection="rtl"
-            style="@style/text_white_medium"
+            style="@style/text_black_medium"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/marginSurroundingStandard"
-            android:layout_marginLeft="@dimen/marginDoubleSurroundingStandard"
-            android:layout_marginRight="@dimen/marginDoubleSurroundingStandard"
-            android:gravity="center_horizontal" />
+            android:gravity="center_horizontal"
+            android:text="@string/textView_loginActivity_stateLogin"
+            android:textAlignment="center"
+            android:textColorLink="@color/lightBlue_500"
+            android:textDirection="rtl" />
 
     </LinearLayout>
-
-
-
 
     <View
         android:layout_width="match_parent"
@@ -139,4 +124,4 @@
         android:layout_alignParentLeft="true"
         android:layout_alignParentRight="true"/>
 
-</RelativeLayout>
+</LinearLayout>

@@ -1,5 +1,6 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Purchases.Fragments.ListPurchases;
 
+import android.media.Image;
 import android.os.Build;
 import android.os.Bundle;
 
@@ -15,6 +16,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.Spinner;
 
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Orders.Fragments.ListOrders.ListOrderPresenter;
@@ -27,6 +29,7 @@ public class ListPurchasesFragment extends Fragment implements IListPurchasesCon
 
     View _view;
 
+    ImageView _iconBack;
     EditText _editTextSearchResNum;
     CardView _btnSearchOrder;
     FrameLayout _layoutNotExistOrder;
@@ -57,6 +60,8 @@ public class ListPurchasesFragment extends Fragment implements IListPurchasesCon
     }
 
     private void castViews() {
+        _iconBack = (ImageView) _view.findViewById(R.id.imageView_listPurchasePanelFragment_iconBack);
+
         _editTextSearchResNum = (EditText) _view.findViewById(R.id.editText_listPurchasePanelFragment_editTextSearchResNum);
         _btnSearchOrder = (CardView) _view.findViewById(R.id.cardView_listPurchasePanelFragment_btnSearchPurchase);
 
@@ -74,6 +79,7 @@ public class ListPurchasesFragment extends Fragment implements IListPurchasesCon
     }
 
     private void actionPage() {
+        _iconBack.setOnClickListener(this);
         _btnSearchOrder.setOnClickListener(this);
     }
 
@@ -81,6 +87,9 @@ public class ListPurchasesFragment extends Fragment implements IListPurchasesCon
     public void onClick(View v) {
         int itemId = v.getId();
         switch (itemId) {
+            case R.id.imageView_listPurchasePanelFragment_iconBack:
+                getActivity().onBackPressed();
+                break;
             case R.id.cardView_listOrderPanelFragment_btnSearchOrder:
                 _listPurchasePanelPresenter.setItemsSearcher(_editTextSearchResNum.getText().toString());
                 break;
@@ -90,8 +99,8 @@ public class ListPurchasesFragment extends Fragment implements IListPurchasesCon
 
 
     @Override
-    public void clientIsUnauthenticatedApp() {
-        _onGetFunc.clientIsUnauthenticatedApp();
+    public void clientIsUnauthenticatedApp(String errorMsg) {
+        _onGetFunc.clientIsUnauthenticatedApp(errorMsg);
     }
 
     @Override
@@ -126,7 +135,7 @@ public class ListPurchasesFragment extends Fragment implements IListPurchasesCon
     }
     //// =================================
     public interface OnGetFunc {
-        void clientIsUnauthenticatedApp();
+        void clientIsUnauthenticatedApp(String errorMsg);
         void goToInfoOrderFromResNum(String purchaseResNum);
     }
 }

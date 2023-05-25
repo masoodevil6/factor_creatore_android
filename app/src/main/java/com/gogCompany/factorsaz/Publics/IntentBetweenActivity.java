@@ -17,8 +17,14 @@ import com.gogCompany.factorsaz.Activities.AboutUs.AboutUsActivity;
 import com.gogCompany.factorsaz.Activities.Comments.Add.AddCommentActivity;
 import com.gogCompany.factorsaz.Activities.Comments.List.ListCommentActivity;
 import com.gogCompany.factorsaz.Activities.Export.ExportActivity;
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Comments.CommentPanelActivity;
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Messages.MessagePanelActivity;
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Person.PersonPanelActivity;
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Purchases.PurchasePanelActivity;
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Subscribe.SubscribePanelActivity;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Tickets.Add.AddTicketPanelActivity;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Tickets.Info.InfoTicketPanelActivity;
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Tickets.TicketPanelActivity;
 import com.gogCompany.factorsaz.Activities.Home.HomeActivity;
 import com.gogCompany.factorsaz.Activities.InfoFactor.InfoFactorActivity;
 import com.gogCompany.factorsaz.Activities.Payment.PaymentActivity;
@@ -65,6 +71,48 @@ public class IntentBetweenActivity {
         finishActivity();
     }
 
+
+    public void goToCommentPanelActivity(){
+        Intent intent = new Intent(context , CommentPanelActivity.class);
+        goToActivity(intent);
+    }
+
+    public void goToMessagePanelActivity(){
+        Intent intent = new Intent(context , MessagePanelActivity.class);
+        goToActivity(intent);
+    }
+
+    public void goToPersonPanelActivity(){
+        Intent intent = new Intent(context , PersonPanelActivity.class);
+        goToActivity(intent);
+    }
+
+
+    public void goToPurchasePanelActivity(String purchaseResNum){
+        Intent intent = new Intent(context , PurchasePanelActivity.class);
+        intent.putExtra("purchaseResNum" , purchaseResNum);
+        goToActivity(intent);
+    }
+    public void goToPurchasePanelActivity(){
+        Intent intent = new Intent(context , PurchasePanelActivity.class);
+        goToActivity(intent);
+    }
+
+    public void goToSubscribePanelActivity(){
+        Intent intent = new Intent(context , SubscribePanelActivity.class);
+        goToActivity(intent);
+    }
+
+    public void goToTicketPanelActivity(){
+        Intent intent = new Intent(context , TicketPanelActivity.class);
+        goToActivity(intent);
+    }
+
+
+
+
+
+
     //* =========================
     //* Activity = Home
     //* Fragment = tab profile [register fragment]
@@ -78,13 +126,6 @@ public class IntentBetweenActivity {
         finishActivity();
     }
 
-    public void goToHomeActivityInOrderInfoSelected(String orderResNum){
-        Intent intent = new Intent(context , HomeActivity.class);
-        intent.putExtra("tab" , Variables.tabFiveProfileFragment);
-        intent.putExtra("orderResNum" , orderResNum);
-        goToActivity(intent);
-        finishActivity();
-    }
 
     public void goToHomeActivityInBasketFragment(){
         Intent intent = new Intent(context , HomeActivity.class);

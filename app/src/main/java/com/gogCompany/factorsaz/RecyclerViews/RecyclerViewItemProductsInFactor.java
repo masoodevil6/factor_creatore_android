@@ -50,9 +50,8 @@ public class RecyclerViewItemProductsInFactor extends RecyclerView.Adapter<Recyc
         return new ItemProductInFactorViewHolder(view);
     }
 
-
     @Override
-    public void onBindViewHolder(@NonNull ItemProductInFactorViewHolder holder, int position) {
+    public void onBindViewHolder(@NonNull ItemProductInFactorViewHolder holder, @SuppressLint("RecyclerView") int position) {
         FactorProductModel productModel = _listProducts.get(position);
 
         //int keyRow = position + 1;
@@ -77,6 +76,9 @@ public class RecyclerViewItemProductsInFactor extends RecyclerView.Adapter<Recyc
             }
         });
     }
+
+
+
 
     @Override
     public int getItemCount() {

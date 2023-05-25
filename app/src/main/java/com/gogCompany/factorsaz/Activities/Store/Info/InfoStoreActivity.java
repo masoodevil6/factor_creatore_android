@@ -24,9 +24,8 @@ public class InfoStoreActivity extends AppCompatActivity implements IInfoStoreCo
     long _storeId = 0;
 
     Toolbar _toolbar;
-    View _btnSubmitInfoStore;
+    View _btnSubmitInfoStore , _btnCancelAddStore;
     EditText _nameStore , _phoneStore , _addressStore;
-    RelativeLayout _btnCancelAddStore;
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
@@ -51,11 +50,10 @@ public class InfoStoreActivity extends AppCompatActivity implements IInfoStoreCo
         setSupportActionBar(_toolbar);
 
         _btnSubmitInfoStore = (View) findViewById(R.id.button_infoStoreActivity_btnSubmitInfoStore);
+        _btnCancelAddStore = (View) findViewById(R.id.button_infoStoreActivity_btnCancelAddStore);
         _nameStore = (EditText) findViewById(R.id.editText_infoStoreActivity_nameStore);
         _phoneStore = (EditText) findViewById(R.id.editText_infoStoreActivity_phoneStore);
         _addressStore = (EditText) findViewById(R.id.editText_infoStoreActivity_addressStore);
-
-        _btnCancelAddStore = (RelativeLayout) findViewById(R.id.relativeLayout_infoStoreActivity_btnCancelAddStore);
     }
 
     @Override

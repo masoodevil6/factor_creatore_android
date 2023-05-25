@@ -6,9 +6,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     app:cardCornerRadius="5dp"
-    android:layout_margin="@dimen/marginCenterStandard"
-    app:strokeColor="@color/PrimaryColor"
-    app:strokeWidth="2dp">
+    android:layout_margin="@dimen/marginCenterStandard">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -67,7 +65,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/button_SubscribePanelFragment_partPeriod"
+                    android:text="@string/button_SubscribePanelActivity_partPeriod"
                     android:layout_marginRight="@dimen/marginSurroundingStandard"
                     android:layout_gravity="center"
                     android:textColor="@color/black"
@@ -93,7 +91,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/button_SubscribePanelFragment_totalPeriod"
+                    android:text="@string/button_SubscribePanelActivity_totalPeriod"
                     android:layout_marginRight="@dimen/marginSurroundingStandard"
                     android:layout_gravity="center"
                     android:textColor="@color/black"

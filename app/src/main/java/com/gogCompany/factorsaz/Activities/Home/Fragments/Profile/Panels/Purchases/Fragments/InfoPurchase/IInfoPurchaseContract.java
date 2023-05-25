@@ -12,7 +12,7 @@ public interface IInfoPurchaseContract {
     interface InfoPurchasePanelView extends BaseView {
         void startLoading();
         void endLoading();
-        void clientIsUnauthenticatedApp();
+        void clientIsUnauthenticatedApp(String errorMsg);
         void notExistPurchaseSelected();
         void onGetListBasket(RecyclerViewItemBasket recyclerViewItemBasket , LinearLayoutManager linearLayoutManager);
     }

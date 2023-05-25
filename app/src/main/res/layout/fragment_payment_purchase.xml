@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:layout_marginTop="@dimen/marginSurroundingStandard"
     tools:context=".Activities.PaymentPurchase.Fragments.PaymentPurchaseFragment.PaymentPurchaseFragment">
 
     <include
@@ -11,7 +12,7 @@
         layout="@layout/custom_layout_loading_data"
         android:layout_alignParentRight="true"
         android:layout_alignParentLeft="true"
-        android:layout_alignParentBottom="true"
+        android:layout_above="@+id/textView_purchasePaymentActivity_paymentPurchaseFragment_textLoadingPayment"
         android:layout_alignParentTop="true"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

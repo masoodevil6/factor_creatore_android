@@ -12,6 +12,14 @@ public interface IProfileContract {
     interface ProfileView extends BaseView {
         void clientIsUnauthenticatedApp();
 
+        void goToCommentPanelActivity();
+        void goToMessagePanelActivity();
+        void goToPersonPanelActivity();
+        void goToPurchasePanelActivity();
+        void goToSubscribePanelActivity();
+        void goToTicketPanelActivity();
+
+
         void goToImageFragment();
         void goToFactorsFragment();
         void goToUnitFragment();
@@ -25,7 +33,6 @@ public interface IProfileContract {
 
         void loginSuccessClient();
 
-        void gotoPanelSelectedInClientFragment();
     }
 
     interface ProfilePresenter extends BasePresenter<IProfileContract.ProfileView> {

@@ -1,16 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/PrimaryColor"
-    tools:context=".Activities.Home.Fragments.Profile.Panels.Tickets.TicketPanelFragment">
+    tools:context=".Activities.Home.Fragments.Profile.Panels.Comments.CommentPanelActivity">
+
 
     <FrameLayout
-        android:id="@+id/cardView_ticketPanelFragment_nav"
+        android:id="@+id/cardView_commentPanelActivity_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        app:cardCornerRadius="0dp"
         android:layout_alignParentTop="true"
         android:layout_alignParentLeft="true"
         android:layout_alignParentRight="true">
@@ -28,7 +31,7 @@
             android:layout_margin="@dimen/marginCenterStandard">
 
             <ImageView
-                android:id="@+id/imageView_ticketPanelFragment_iconBack"
+                android:id="@+id/imageView_commentPanelActivity_iconBack"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:src="@drawable/icon_back_white"
@@ -43,40 +46,39 @@
                 style="@style/text_white_large"
                 android:gravity="center"
                 android:layout_gravity="center"
-                android:text="@string/btnTicketPanel"/>
+                android:text="@string/btnCommandPanel"/>
 
         </LinearLayout>
 
     </FrameLayout>
 
     <Button
-        android:id="@+id/button_ticketPanelFragment_btnGoToAddTicket"
+        android:id="@+id/button_commentPanelActivity_btnGoToAddComment"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginLeft="@dimen/marginCenterStandard"
         android:layout_marginRight="@dimen/marginCenterStandard"
-        android:layout_marginBottom="@dimen/marginSurroundingStandard"
+        android:layout_marginBottom="@dimen/marginCenterStandard"
         android:backgroundTint="@color/lightBlue_600"
         android:drawableLeft="@drawable/icon_command_white"
-        android:text="@string/button_ticketPanelFragment_btnGoToAddComment"
+        android:text="@string/button_commentPanelActivity_btnGoToAddComment"
         android:textColor="@color/white"
         android:layout_alignParentBottom="true"
         android:layout_alignParentRight="true"
         android:layout_alignParentLeft="true"/>
-
 
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_alignParentRight="true"
         android:layout_alignParentLeft="true"
-        android:layout_below="@+id/cardView_ticketPanelFragment_nav"
-        android:layout_above="@+id/button_ticketPanelFragment_btnGoToAddTicket"
+        android:layout_below="@+id/cardView_commentPanelActivity_nav"
+        android:layout_above="@+id/button_commentPanelActivity_btnGoToAddComment"
         android:background="@drawable/drawable_menus"
         android:paddingTop="@dimen/marginDoubleSurroundingStandard">
 
         <FrameLayout
-            android:id="@+id/frameLayout_ticketPanelFragment_layoutNotExistTicket"
+            android:id="@+id/frameLayout_commentPanelActivity_layoutNotExistComment"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="gone">
@@ -104,7 +106,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/textView_ticketPanelFragment_titleNotExistTicket"
+                        android:text="@string/button_commentPanelActivity_titleNotExistComment"
                         style="@style/text_red_medium"
                         android:textStyle="bold"/>
 
@@ -115,24 +117,22 @@
         </FrameLayout>
 
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerView_ticketPanelFragment_listTickets"
+            android:id="@+id/recyclerView_commentPanelActivity_listComments"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_alignParentRight="true"
             android:layout_alignParentLeft="true"
-            android:layout_alignParentBottom="true"
-            android:layout_alignParentTop="true"/>
+            android:layout_alignParentBottom="true"/>
 
         <include
-            android:id="@+id/layout_ticketPanelFragment_checkNet"
+            android:id="@+id/layout_commentPanelActivity_checkNet"
             layout="@layout/custom_layout_loading_data"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:translationZ="2dp"
             android:layout_alignParentRight="true"
             android:layout_alignParentLeft="true"
-            android:layout_alignParentBottom="true"
-            android:layout_alignParentTop="true"/>
+            android:layout_alignParentBottom="true"/>
 
     </RelativeLayout>
 

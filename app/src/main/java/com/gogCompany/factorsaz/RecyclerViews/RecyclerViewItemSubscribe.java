@@ -11,12 +11,15 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.cardview.widget.CardView;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.gogCompany.factorsaz.R;
 
 import java.util.List;
 
+import Retrofit.Models.CategoryAndForm.Forms.FormModel;
+import Retrofit.Models.CategoryAndForm.Forms.FormSelectedModel;
 import Retrofit.Models.Subscribes.SubscribesModel;
 
 public class RecyclerViewItemSubscribe extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
@@ -74,7 +77,7 @@ public class RecyclerViewItemSubscribe extends RecyclerView.Adapter<RecyclerView
             holder._titleActive.setVisibility(View.VISIBLE);
         }
         else{
-            holder._titleActive.setVisibility(View.GONE);
+            holder._titleActive.setVisibility(View.INVISIBLE);
         }
 
         holder._realPriceSubscribe.setText(itemSubscribe.getRealPriceText());
@@ -86,6 +89,22 @@ public class RecyclerViewItemSubscribe extends RecyclerView.Adapter<RecyclerView
                 _onClickItemSubscribe.onClickShowForms(itemSubscribe.getSlug());
             }
         });
+
+
+        List<FormSelectedModel> listForms = itemSubscribe.getForms();
+        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.HORIZONTAL , false);
+
+        RecyclerViewItemFormSelected recyclerViewItemFormSelected = new RecyclerViewItemFormSelected(_context, listForms, new RecyclerViewItemFormSelected.OnClickItemForm() {
+            @Override
+            public void onClickImageForm(String imageSrc) {
+                if (imageSrc != null && !imageSrc.equals("")){
+                    _onClickItemSubscribe.onClickImageForm(imageSrc);
+                }
+            }
+        });
+
+        holder._ListForms.setLayoutManager(linearLayoutManager);
+        holder._ListForms.setAdapter(recyclerViewItemFormSelected);
     }
 
     private void prepareHolderLoadingMoreData(ItemProgressViewHolder holder) {
@@ -121,6 +140,7 @@ public class RecyclerViewItemSubscribe extends RecyclerView.Adapter<RecyclerView
         LinearLayout _formRealPriceSubscribe;
         Button _btnFormsSubscribe;
         CardView _titleActive;
+        RecyclerView _ListForms;
 
         public ItemSubscribeViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -131,7 +151,8 @@ public class RecyclerViewItemSubscribe extends RecyclerView.Adapter<RecyclerView
             _realPriceSubscribe = (TextView) itemView.findViewById(R.id.textView_customFormPriceSubscribe_realPriceSubscribe);
             _totalPriceSubscribe = (TextView) itemView.findViewById(R.id.textView_customFormPriceSubscribe_totalPriceSubscribe);
             _btnFormsSubscribe = (Button) itemView.findViewById(R.id.button_recyclerViewItemSubscribe_btnFormsSubscribe);
-            _titleActive = (CardView) itemView.findViewById(R.id.cardView__recyclerViewItemSubscribe_titleActive);
+            _titleActive = (CardView) itemView.findViewById(R.id.cardView_recyclerViewItemSubscribe_titleActive);
+            _ListForms = (RecyclerView) itemView.findViewById(R.id.recyclerView_recyclerViewItemSubscribe_ListForms);
         }
     }
 
@@ -144,5 +165,6 @@ public class RecyclerViewItemSubscribe extends RecyclerView.Adapter<RecyclerView
 
     public interface OnClickItemSubscribe {
         void onClickShowForms(String subscribeSlug);
+        void onClickImageForm(String imageSrc);
     }
 }

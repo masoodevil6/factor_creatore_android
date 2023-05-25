@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/PrimaryColor"
-    tools:context=".Activities.Home.Fragments.Profile.Panels.Person.PersonPanelFragment">
+    tools:context=".Activities.Home.Fragments.Profile.Panels.Person.PersonPanelActivity">
 
     <FrameLayout
-        android:id="@+id/cardView_personPanelFragment_nav"
+        android:id="@+id/cardView_personPanelActivity_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:cardBackgroundColor="@color/PrimaryColor"
@@ -31,7 +31,7 @@
             android:layout_margin="@dimen/marginCenterStandard">
 
             <ImageView
-                android:id="@+id/imageView_personPanelFragment_iconBack"
+                android:id="@+id/imageView_personPanelActivity_iconBack"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:src="@drawable/icon_back_white"
@@ -54,7 +54,7 @@
 
 
     <FrameLayout
-        android:id="@+id/frameLayout_personPanelFragment_layoutProgressInfo"
+        android:id="@+id/frameLayout_personPanelActivity_layoutProgressInfo"
         android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -63,7 +63,7 @@
         android:layout_alignParentBottom="true"
         android:background="@drawable/drawable_menus"
         android:paddingTop="@dimen/marginDoubleSurroundingStandard"
-        android:layout_below="@+id/cardView_personPanelFragment_nav">
+        android:layout_below="@+id/cardView_personPanelActivity_nav">
 
         <ProgressBar
             android:layout_centerVertical="true"
@@ -78,14 +78,14 @@
 
 
     <ScrollView
-        android:id="@+id/scrollView_personPanelFragment_layoutInfoClient"
+        android:id="@+id/scrollView_personPanelActivity_layoutInfoClient"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_alignParentLeft="true"
         android:layout_alignParentRight="true"
         android:layout_alignParentBottom="true"
         android:background="@drawable/drawable_menus"
-        android:layout_below="@+id/cardView_personPanelFragment_nav"
+        android:layout_below="@+id/cardView_personPanelActivity_nav"
         android:paddingTop="@dimen/marginDoubleSurroundingStandard">
 
         <LinearLayout
@@ -96,8 +96,6 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:strokeColor="@color/black"
-                app:strokeWidth="2dp"
                 app:cardCornerRadius="0dp"
                 android:layout_margin="@dimen/marginCenterStandard">
 
@@ -114,7 +112,7 @@
                         android:layout_marginBottom="@dimen/marginCenterStandard"
                         android:background="@color/PrimaryColor"
                         android:gravity="center_horizontal"
-                        android:text="@string/textView_personPanelFragment_titlePerson"
+                        android:text="@string/textView_personPanelActivity_titlePerson"
                         android:textAlignment="center" />
 
 
@@ -126,15 +124,15 @@
                         android:paddingLeft="@dimen/marginSurroundingStandard"
                         android:paddingTop="@dimen/marginCenterStandard"
                         android:paddingRight="@dimen/marginSurroundingStandard"
-                        android:text="@string/textView_personPanelFragment_titlePersonName"
+                        android:text="@string/textView_personPanelActivity_titlePersonName"
                         android:textColor="@color/white" />
 
                     <EditText
-                        android:id="@+id/editText_personPanelFragment_clientName"
+                        android:id="@+id/editText_personPanelActivity_clientName"
                         android:textColor="@color/black"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="@string/textView_personPanelFragment_titlePersonName" />
+                        android:hint="@string/textView_personPanelActivity_titlePersonName" />
 
 
 
@@ -145,15 +143,15 @@
                         android:paddingLeft="@dimen/marginSurroundingStandard"
                         android:paddingTop="@dimen/marginCenterStandard"
                         android:paddingRight="@dimen/marginSurroundingStandard"
-                        android:text="@string/textView_personPanelFragment_titlePersonFamily"
+                        android:text="@string/textView_personPanelActivity_titlePersonFamily"
                         android:textColor="@color/white" />
 
                     <EditText
-                        android:id="@+id/editText_personPanelFragment_clientFamily"
+                        android:id="@+id/editText_personPanelActivity_clientFamily"
                         android:textColor="@color/black"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="@string/textView_personPanelFragment_titlePersonFamily" />
+                        android:hint="@string/textView_personPanelActivity_titlePersonFamily" />
 
 
 
@@ -171,7 +169,7 @@
                             android:layout_height="wrap_content"/>
 
                         <include
-                            android:id="@+id/layout_personPanelFragment_layoutBtnSubmitClient"
+                            android:id="@+id/layout_personPanelActivity_layoutBtnSubmitClient"
                             layout="@layout/custom_layout_button_submit"
                             android:layout_width="0dp"
                             android:layout_weight="1"
@@ -183,17 +181,9 @@
 
             </com.google.android.material.card.MaterialCardView>
 
-
-
-
-
-
-
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:strokeColor="@color/black"
-                app:strokeWidth="2dp"
                 app:cardCornerRadius="0dp"
                 android:layout_margin="@dimen/marginCenterStandard">
 
@@ -203,7 +193,7 @@
                     android:orientation="vertical">
 
                     <LinearLayout
-                        android:id="@+id/linearLayout_personPanelFragment_layoutFormVerifyPhone"
+                        android:id="@+id/linearLayout_personPanelActivity_layoutFormVerifyPhone"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical">
@@ -215,11 +205,11 @@
                             android:layout_marginBottom="@dimen/marginCenterStandard"
                             android:background="@color/PrimaryColor"
                             android:gravity="center_horizontal"
-                            android:text="@string/textView_personPanelFragment_titlePersonVerifyPhone"
+                            android:text="@string/textView_personPanelActivity_titlePersonVerifyPhone"
                             android:textAlignment="center" />
 
                         <LinearLayout
-                            android:id="@+id/linearLayout_personPanelFragment_layoutFormInputPhone"
+                            android:id="@+id/linearLayout_personPanelActivity_layoutFormInputPhone"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
@@ -233,16 +223,16 @@
                                 android:paddingLeft="@dimen/marginSurroundingStandard"
                                 android:paddingTop="@dimen/marginCenterStandard"
                                 android:paddingRight="@dimen/marginSurroundingStandard"
-                                android:text="@string/textView_personPanelFragment_titlePersonPhone"
+                                android:text="@string/textView_personPanelActivity_titlePersonPhone"
                                 android:textColor="@color/white" />
 
                             <EditText
-                                android:id="@+id/editText_personPanelFragment_clientPhone"
+                                android:id="@+id/editText_personPanelActivity_clientPhone"
                                 android:textColor="@color/black"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:inputType="phone"
-                                android:hint="@string/textView_personPanelFragment_titlePersonPhone" />
+                                android:hint="@string/textView_personPanelActivity_titlePersonPhone" />
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -256,7 +246,7 @@
                                     android:layout_height="wrap_content"/>
 
                                 <include
-                                    android:id="@+id/layout_personPanelFragment_layoutBtnSubmitPhone"
+                                    android:id="@+id/layout_personPanelActivity_layoutBtnSubmitPhone"
                                     layout="@layout/custom_layout_button_submit"
                                     android:layout_width="0dp"
                                     android:layout_weight="1"
@@ -267,7 +257,7 @@
                         </LinearLayout>
 
                         <LinearLayout
-                            android:id="@+id/linearLayout_personPanelFragment_layoutFormInputPhoneCode"
+                            android:id="@+id/linearLayout_personPanelActivity_layoutFormInputPhoneCode"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:visibility="gone"
@@ -276,7 +266,7 @@
                             android:layout_margin="@dimen/marginCenterStandard">
 
                             <ImageView
-                                android:id="@+id/imageView_personPanelFragment_iconBackFromInputPhoneCode"
+                                android:id="@+id/imageView_personPanelActivity_iconBackFromInputPhoneCode"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:src="@drawable/icon_back_black"
@@ -289,16 +279,16 @@
                                 android:paddingLeft="@dimen/marginSurroundingStandard"
                                 android:paddingTop="@dimen/marginCenterStandard"
                                 android:paddingRight="@dimen/marginSurroundingStandard"
-                                android:text="@string/textView_personPanelFragment_titlePersonCode"
+                                android:text="@string/textView_personPanelActivity_titlePersonCode"
                                 android:textColor="@color/white" />
 
                             <EditText
-                                android:id="@+id/editText_personPanelFragment_clientCodePhone"
+                                android:id="@+id/editText_personPanelActivity_clientCodePhone"
                                 android:textColor="@color/black"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:inputType="number"
-                                android:hint="@string/textView_personPanelFragment_titlePersonCode" />
+                                android:hint="@string/textView_personPanelActivity_titlePersonCode" />
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -312,7 +302,7 @@
                                     android:layout_height="wrap_content"/>
 
                                 <include
-                                    android:id="@+id/layout_personPanelFragment_layoutBtnSubmitCodePhone"
+                                    android:id="@+id/layout_personPanelActivity_layoutBtnSubmitCodePhone"
                                     layout="@layout/custom_layout_button_submit"
                                     android:layout_width="0dp"
                                     android:layout_weight="1"
@@ -326,7 +316,7 @@
 
 
                     <LinearLayout
-                        android:id="@+id/linearLayout_personPanelFragment_layoutSuccessVerifyPhone"
+                        android:id="@+id/linearLayout_personPanelActivity_layoutSuccessVerifyPhone"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:visibility="gone"
@@ -339,11 +329,11 @@
                             android:layout_marginBottom="@dimen/marginCenterStandard"
                             android:background="@color/PrimaryColor"
                             android:gravity="center_horizontal"
-                            android:text="@string/textView_personPanelFragment_titlePersonVerifyPhoneSuccess"
+                            android:text="@string/textView_personPanelActivity_titlePersonVerifyPhoneSuccess"
                             android:textAlignment="center" />
 
                         <TextView
-                            android:id="@+id/textView_personPanelFragment_txtPhone"
+                            android:id="@+id/textView_personPanelActivity_txtPhone"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="@color/grey_500"
@@ -360,19 +350,9 @@
 
             </com.google.android.material.card.MaterialCardView>
 
-
-
-
-
-
-
-
-
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:strokeColor="@color/black"
-                app:strokeWidth="2dp"
                 app:cardCornerRadius="0dp"
                 android:layout_margin="@dimen/marginCenterStandard">
 
@@ -383,7 +363,7 @@
                     android:orientation="vertical">
 
                     <LinearLayout
-                        android:id="@+id/linearLayout_personPanelFragment_layoutFormVerifyEmail"
+                        android:id="@+id/linearLayout_personPanelActivity_layoutFormVerifyEmail"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical">
@@ -395,11 +375,11 @@
                             android:layout_marginBottom="@dimen/marginCenterStandard"
                             android:background="@color/PrimaryColor"
                             android:gravity="center_horizontal"
-                            android:text="@string/textView_personPanelFragment_titlePersonVerifyEmail"
+                            android:text="@string/textView_personPanelActivity_titlePersonVerifyEmail"
                             android:textAlignment="center" />
 
                         <LinearLayout
-                            android:id="@+id/linearLayout_personPanelFragment_layoutFormInputEmail"
+                            android:id="@+id/linearLayout_personPanelActivity_layoutFormInputEmail"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
@@ -412,15 +392,15 @@
                                 android:paddingLeft="@dimen/marginSurroundingStandard"
                                 android:paddingTop="@dimen/marginCenterStandard"
                                 android:paddingRight="@dimen/marginSurroundingStandard"
-                                android:text="@string/textView_personPanelFragment_titlePersonEmail"
+                                android:text="@string/textView_personPanelActivity_titlePersonEmail"
                                 android:textColor="@color/white" />
 
                             <EditText
-                                android:id="@+id/editText_personPanelFragment_clientEmail"
+                                android:id="@+id/editText_personPanelActivity_clientEmail"
                                 android:textColor="@color/black"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:hint="@string/textView_personPanelFragment_titlePersonEmail" />
+                                android:hint="@string/textView_personPanelActivity_titlePersonEmail" />
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -434,7 +414,7 @@
                                     android:layout_height="wrap_content"/>
 
                                 <include
-                                    android:id="@+id/layout_personPanelFragment_layoutBtnSubmitEmail"
+                                    android:id="@+id/layout_personPanelActivity_layoutBtnSubmitEmail"
                                     layout="@layout/custom_layout_button_submit"
                                     android:layout_width="0dp"
                                     android:layout_weight="1"
@@ -445,7 +425,7 @@
                         </LinearLayout>
 
                         <LinearLayout
-                            android:id="@+id/linearLayout_personPanelFragment_layoutFormInputEmailCode"
+                            android:id="@+id/linearLayout_personPanelActivity_layoutFormInputEmailCode"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:visibility="gone"
@@ -454,7 +434,7 @@
                             android:layout_margin="@dimen/marginCenterStandard">
 
                             <ImageView
-                                android:id="@+id/imageView_personPanelFragment_iconBackFromInputEmailCode"
+                                android:id="@+id/imageView_personPanelActivity_iconBackFromInputEmailCode"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:src="@drawable/icon_back_black"
@@ -467,16 +447,16 @@
                                 android:paddingLeft="@dimen/marginSurroundingStandard"
                                 android:paddingTop="@dimen/marginCenterStandard"
                                 android:paddingRight="@dimen/marginSurroundingStandard"
-                                android:text="@string/textView_personPanelFragment_titlePersonCode"
+                                android:text="@string/textView_personPanelActivity_titlePersonCode"
                                 android:textColor="@color/white" />
 
                             <EditText
-                                android:id="@+id/editText_personPanelFragment_clientCodeEmail"
+                                android:id="@+id/editText_personPanelActivity_clientCodeEmail"
                                 android:textColor="@color/black"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:inputType="number"
-                                android:hint="@string/textView_personPanelFragment_titlePersonCode" />
+                                android:hint="@string/textView_personPanelActivity_titlePersonCode" />
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -490,7 +470,7 @@
                                     android:layout_height="wrap_content"/>
 
                                 <include
-                                    android:id="@+id/layout_personPanelFragment_layoutBtnSubmitCodeEmail"
+                                    android:id="@+id/layout_personPanelActivity_layoutBtnSubmitCodeEmail"
                                     layout="@layout/custom_layout_button_submit"
                                     android:layout_width="0dp"
                                     android:layout_weight="1"
@@ -503,7 +483,7 @@
                     </LinearLayout>
 
                     <LinearLayout
-                        android:id="@+id/linearLayout_personPanelFragment_layoutSuccessVerifyEmail"
+                        android:id="@+id/linearLayout_personPanelActivity_layoutSuccessVerifyEmail"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:visibility="gone"
@@ -516,11 +496,11 @@
                             android:layout_marginBottom="@dimen/marginCenterStandard"
                             android:background="@color/PrimaryColor"
                             android:gravity="center_horizontal"
-                            android:text="@string/textView_personPanelFragment_titlePersonVerifyEmailSuccess"
+                            android:text="@string/textView_personPanelActivity_titlePersonVerifyEmailSuccess"
                             android:textAlignment="center" />
 
                         <TextView
-                            android:id="@+id/textView_personPanelFragment_txtEmail"
+                            android:id="@+id/textView_personPanelActivity_txtEmail"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="@color/grey_500"
@@ -537,9 +517,9 @@
 
             </com.google.android.material.card.MaterialCardView>
 
-
         </LinearLayout>
 
     </ScrollView>
+
 
 </RelativeLayout>

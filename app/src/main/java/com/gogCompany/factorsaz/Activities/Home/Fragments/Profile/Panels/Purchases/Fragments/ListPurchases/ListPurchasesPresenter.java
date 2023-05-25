@@ -74,8 +74,7 @@ public class ListPurchasesPresenter extends ListPurchasesModel implements IListP
 
                 @Override
                 public void onErrorUnauthenticated(String errorMsg) {
-                    _popUpWindowMassage.showMassage(errorMsg);
-                    _view.clientIsUnauthenticatedApp();
+                    _view.clientIsUnauthenticatedApp(errorMsg);
                 }
             });
         }

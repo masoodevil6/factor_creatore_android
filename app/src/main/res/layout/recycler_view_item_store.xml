@@ -6,8 +6,6 @@
     android:layout_margin="@dimen/marginCenterStandard"
     app:cardCornerRadius="@dimen/cornerRadiusMin"
     app:cardBackgroundColor="@color/white"
-    app:strokeColor="@color/dark"
-    app:strokeWidth="2dp"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layoutDirection="ltr">
@@ -27,7 +25,7 @@
 
             <View
                 android:layout_width="match_parent"
-                android:layout_height="60px"
+                android:layout_height="32dp"
                 android:paddingBottom="20dp"
                 android:background="@color/PrimaryColor"/>
 
@@ -71,7 +69,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/grey_400"/>
+                android:background="@color/white"/>
 
 
 
@@ -113,7 +111,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/grey_400"/>
+                android:background="@color/white"/>
 
 
             <LinearLayout
@@ -155,8 +153,8 @@
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/imageView_recyclerViewItemStore_btnEdit"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
             android:layout_alignParentTop="true"
             android:layout_margin="@dimen/marginCenterStandard"
             app:cardBackgroundColor="@color/SecondaryColor"
@@ -168,8 +166,8 @@
 
             <ImageView
                 app:srcCompat="@drawable/icon_edit_black"
-                android:layout_width="25dp"
-                android:layout_height="25dp"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
                 android:layout_margin="@dimen/marginCenterStandard"
                 tools:ignore="VectorDrawableCompat" />
 
@@ -179,8 +177,8 @@
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/imageView_recyclerViewItemStore_btnDelete"
             android:layout_toRightOf="@+id/imageView_recyclerViewItemStore_btnEdit"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
             android:layout_alignParentTop="true"
             android:layout_margin="@dimen/marginCenterStandard"
             app:cardBackgroundColor="@color/SecondaryColor"
@@ -192,8 +190,8 @@
 
             <ImageView
                 app:srcCompat="@drawable/icon_delete_black"
-                android:layout_width="25dp"
-                android:layout_height="25dp"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
                 android:layout_margin="@dimen/marginCenterStandard"
                 tools:ignore="VectorDrawableCompat" />
 

@@ -13,7 +13,7 @@
         android:layout_alignParentLeft="true"
         android:layout_alignParentRight="true"
         android:layout_alignParentBottom="true"
-        android:layout_marginHorizontal="@dimen/marginCenterStandard"
+        android:background="@color/PrimaryColor"
         android:orientation="horizontal">
 
         <Button
@@ -22,7 +22,8 @@
             android:layout_weight="1"
             android:layout_height="wrap_content"
             android:drawableLeft="@drawable/icon_cancel_white"
-            android:text="@string/button_exportActivity_titleBtnCancel" />
+            android:backgroundTint="@color/red_danger"
+            android:text="@string/button_exportActivity_titleBtnFinish" />
 
         <View
             android:layout_width="0dp"
@@ -41,12 +42,9 @@
 
     </LinearLayout>
 
-    <com.google.android.material.card.MaterialCardView
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:strokeColor="@color/black"
-        app:strokeWidth="2dp"
-        android:layout_margin="@dimen/marginCenterStandard"
         android:layout_above="@+id/linearLayout_completeFactorFragment_layoutButtons"
         android:layout_alignParentTop="true"
         android:layout_alignParentLeft="true"
@@ -63,7 +61,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:layout_gravity="center"
-                android:layout_marginHorizontal="@dimen/marginSurroundingStandard">
+                android:layout_marginHorizontal="@dimen/marginCenterStandard">
 
 
                 <TextView
@@ -162,6 +160,6 @@
 
         </FrameLayout>
 
-    </com.google.android.material.card.MaterialCardView>
+    </FrameLayout>
 
 </RelativeLayout>

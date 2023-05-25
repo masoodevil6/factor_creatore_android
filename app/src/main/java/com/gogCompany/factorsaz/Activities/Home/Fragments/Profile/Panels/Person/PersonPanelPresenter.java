@@ -7,6 +7,7 @@ import android.view.View;
 
 import androidx.annotation.RequiresApi;
 
+import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
@@ -17,6 +18,7 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
 
     PopUpWindowMassage _popUpWindowMassage;
     ButtonSubmitData _buttonSubmitDataClient;
+    IntentBetweenActivity _intentBetweenActivity;
 
     ButtonSubmitData _buttonSubmitDataPhone;
     ButtonSubmitData _buttonSubmitDataCodePhone;
@@ -35,14 +37,14 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
         _activity = activity;
 
         _popUpWindowMassage = new PopUpWindowMassage(_context);
-
+        _intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
 
         ///// =================================
         /// submit info client
         ///// =================================
         _buttonSubmitDataClient = new ButtonSubmitData(
                 layoutBtnSubmitClient,
-                context.getString(R.string.button_personPanelFragment_btnSubmitClient),
+                context.getString(R.string.button_personPanelActivity_btnSubmitClient),
                 new ButtonSubmitData.OnClickButtonSubmit() {
                     @Override
                     public void onclick() {
@@ -57,7 +59,7 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
         ///// =================================
         _buttonSubmitDataPhone = new ButtonSubmitData(
                 layoutBtnSubmitPhone,
-                context.getString(R.string.button_personPanelFragment_btnSubmitPhone),
+                context.getString(R.string.button_personPanelActivity_btnSubmitPhone),
                 new ButtonSubmitData.OnClickButtonSubmit() {
                     @Override
                     public void onclick() {
@@ -67,7 +69,7 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
 
         _buttonSubmitDataCodePhone = new ButtonSubmitData(
                 layoutBtnSubmitCodePhone,
-                context.getString(R.string.button_personPanelFragment_btnSubmitCode),
+                context.getString(R.string.button_personPanelActivity_btnSubmitCode),
                 new ButtonSubmitData.OnClickButtonSubmit() {
                     @Override
                     public void onclick() {
@@ -82,7 +84,7 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
         ///// =================================
         _buttonSubmitDataEmail = new ButtonSubmitData(
                 layoutBtnSubmitEmail,
-                context.getString(R.string.button_personPanelFragment_btnSubmitEmail),
+                context.getString(R.string.button_personPanelActivity_btnSubmitEmail),
                 new ButtonSubmitData.OnClickButtonSubmit() {
                     @Override
                     public void onclick() {
@@ -92,7 +94,7 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
 
         _buttonSubmitDataCodeEmail = new ButtonSubmitData(
                 layoutBtnSubmitCodeEmail,
-                context.getString(R.string.button_personPanelFragment_btnSubmitCode),
+                context.getString(R.string.button_personPanelActivity_btnSubmitCode),
                 new ButtonSubmitData.OnClickButtonSubmit() {
                     @Override
                     public void onclick() {
@@ -124,9 +126,11 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
 
                 @Override
                 public void onError(String errorMsg, boolean Unauthenticated) {
-                    _popUpWindowMassage.showMassage(errorMsg);
                     if (Unauthenticated){
-                        _view.clientIsUnauthenticatedApp();
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
+                    }
+                    else {
+                        _popUpWindowMassage.showMassage(errorMsg);
                     }
                     _view.endLoadingInfoClient();
                 }
@@ -148,11 +152,13 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
 
                 @Override
                 public void onError(String errorMsg, boolean Unauthenticated) {
-                    _popUpWindowMassage.showMassage(errorMsg);
-                    _buttonSubmitDataClient.showButton();
                     if (Unauthenticated){
-                        _view.clientIsUnauthenticatedApp();
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
                     }
+                    else {
+                        _popUpWindowMassage.showMassage(errorMsg);
+                    }
+                    _buttonSubmitDataClient.showButton();
                 }
             });
         }
@@ -187,11 +193,13 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
 
                 @Override
                 public void onError(String errorMsg, boolean Unauthenticated) {
-                    _popUpWindowMassage.showMassage(errorMsg);
-                    _buttonSubmitDataPhone.showButton();
                     if (Unauthenticated){
-                        _view.clientIsUnauthenticatedApp();
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
                     }
+                    else {
+                        _popUpWindowMassage.showMassage(errorMsg);
+                    }
+                    _buttonSubmitDataPhone.showButton();
                 }
             });
         }
@@ -214,11 +222,13 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
 
                 @Override
                 public void onError(String errorMsg, boolean Unauthenticated) {
-                    _popUpWindowMassage.showMassage(errorMsg);
-                    _buttonSubmitDataCodeEmail.showButton();
                     if (Unauthenticated){
-                        _view.clientIsUnauthenticatedApp();
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
                     }
+                    else {
+                        _popUpWindowMassage.showMassage(errorMsg);
+                    }
+                    _buttonSubmitDataCodeEmail.showButton();
                 }
             });
         }
@@ -262,11 +272,13 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
 
                 @Override
                 public void onError(String errorMsg, boolean Unauthenticated) {
-                    _popUpWindowMassage.showMassage(errorMsg);
-                    _buttonSubmitDataEmail.showButton();
                     if (Unauthenticated){
-                        _view.clientIsUnauthenticatedApp();
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
                     }
+                    else {
+                        _popUpWindowMassage.showMassage(errorMsg);
+                    }
+                    _buttonSubmitDataEmail.showButton();
                 }
             });
         }
@@ -288,11 +300,13 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
 
                 @Override
                 public void onError(String errorMsg, boolean Unauthenticated) {
-                    _popUpWindowMassage.showMassage(errorMsg);
-                    _buttonSubmitDataCodeEmail.showButton();
                     if (Unauthenticated){
-                        _view.clientIsUnauthenticatedApp();
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
                     }
+                    else {
+                        _popUpWindowMassage.showMassage(errorMsg);
+                    }
+                    _buttonSubmitDataCodeEmail.showButton();
                 }
             });
         }

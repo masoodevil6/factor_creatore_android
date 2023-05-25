@@ -7,6 +7,7 @@ import androidx.fragment.app.FragmentManager;
 
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Purchases.Fragments.InfoPurchase.InfoPurchaseFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Purchases.Fragments.ListPurchases.ListPurchasesFragment;
+import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
 import com.gogCompany.factorsaz.R;
 
@@ -15,6 +16,7 @@ import Public.Variables;
 public class PurchasePanelPresenter extends PurchasePanelModel implements IPurchasePanelContract.PurchasePanelPresenter{
 
     PublicCodeFragmentManager _publicCodeFragmentManager;
+    IntentBetweenActivity _intentBetweenActivity;
 
     ListPurchasesFragment _listPurchasesFragment;
     InfoPurchaseFragment _infoPurchaseFragment;
@@ -30,7 +32,8 @@ public class PurchasePanelPresenter extends PurchasePanelModel implements IPurch
         this._activity = activity;
         this._fragmentManager = fragmentManager;
 
-        _publicCodeFragmentManager = new PublicCodeFragmentManager(fragmentManager , R.id.linearLayout_PurchasePanelFragment_formLayout);
+        _publicCodeFragmentManager = new PublicCodeFragmentManager(fragmentManager , R.id.linearLayout_PurchasePanelActivity_formLayout);
+        _intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
     }
 
     @Override
@@ -45,8 +48,8 @@ public class PurchasePanelPresenter extends PurchasePanelModel implements IPurch
             if (_purchaseResNum != null && !_purchaseResNum.equals("")){
                 _infoPurchaseFragment = new InfoPurchaseFragment(_purchaseResNum, new InfoPurchaseFragment.OnGetFunc() {
                     @Override
-                    public void clientIsUnauthenticatedApp() {
-                        _view.clientIsUnauthenticatedApp();
+                    public void clientIsUnauthenticatedApp(String errorMsg) {
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
                     }
 
                     @Override
@@ -60,8 +63,8 @@ public class PurchasePanelPresenter extends PurchasePanelModel implements IPurch
             else {
                 _listPurchasesFragment = new ListPurchasesFragment(new ListPurchasesFragment.OnGetFunc() {
                     @Override
-                    public void clientIsUnauthenticatedApp() {
-                        _view.clientIsUnauthenticatedApp();
+                    public void clientIsUnauthenticatedApp(String errorMsg) {
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
                     }
 
                     @Override

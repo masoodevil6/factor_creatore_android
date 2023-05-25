@@ -87,6 +87,11 @@ public class ListSubscribePresenter extends ListSubscribeModel implements IListS
                 public void onClickShowForms(String subscribeSlug) {
                     _intentBetweenActivity.goToInfoSubscribeActivity(subscribeSlug);
                 }
+
+                @Override
+                public void onClickImageForm(String imageSrc) {
+                    _intentBetweenActivity.goToUrl(imageSrc);
+                }
             });
         }
         return null;

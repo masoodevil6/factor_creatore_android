@@ -5,8 +5,6 @@
     android:layout_margin="@dimen/marginCenterStandard"
     app:cardCornerRadius="@dimen/cornerRadiusMin"
     app:cardBackgroundColor="@color/white"
-    app:strokeColor="@color/dark"
-    app:strokeWidth="2dp"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 

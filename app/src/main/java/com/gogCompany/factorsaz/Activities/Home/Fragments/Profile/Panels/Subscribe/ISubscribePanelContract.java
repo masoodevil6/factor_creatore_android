@@ -10,7 +10,6 @@ import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemSubscribeActive;
 public interface ISubscribePanelContract {
 
     interface SubscribePanelView extends BaseView {
-        void clientIsUnauthenticatedApp();
         void onGetListSubscribeActive(RecyclerViewItemSubscribeActive recyclerViewItemSubscribeActive , LinearLayoutManager linearLayoutManager, boolean existSubscribe);
     }
 

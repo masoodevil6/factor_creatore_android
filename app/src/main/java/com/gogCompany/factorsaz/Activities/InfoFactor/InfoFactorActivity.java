@@ -43,8 +43,8 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
 
 
     Toolbar _toolbar;
-    View _btnAddFactor;
-    RelativeLayout _btnAddProduct , _btnCancelAddFactor;
+    View _btnAddFactor , _btnCancelAddFactor;
+    RelativeLayout _btnAddProduct;
     CardView _btnAddStore;
     Button _btnExportFactor;
 
@@ -100,7 +100,7 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
 
 
         _btnAddFactor = (View) findViewById(R.id.button_infoFactorActivity_btnAddFactor);
-        _btnCancelAddFactor = (RelativeLayout) findViewById(R.id.relativeLayout_infoFactorActivity_btnCancelAddFactor);
+        _btnCancelAddFactor = (View) findViewById(R.id.button_infoFactorActivity_btnCancelAddFactor);
 
 
         _layoutExportFactor = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_layoutExportFactor);
@@ -215,13 +215,12 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
         _itemTabDescriptionFactor.setOnClickListener(this);
         _itemTabProductsFactor.setOnClickListener(this);
 
-
         _btnCancelAddFactor.setOnClickListener(this);
         _btnAddProduct.setOnClickListener(this);
         _btnAddStore.setOnClickListener(this);
         _btnExportFactor.setOnClickListener(this);
 
-        _infoFactorPresenter.selectedTab(Variables.tabFourInfoFactor);
+        _infoFactorPresenter.selectedTab(Variables.tabOneInfoFactor);
     }
 
 
@@ -248,7 +247,7 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
 
 
 
-            case R.id.relativeLayout_infoFactorActivity_btnCancelAddFactor:
+            case R.id.button_infoFactorActivity_btnCancelAddFactor:
                 onBackPressed();
                 break;
             case R.id.relativeLayout_infoFactorActivity_btnAddProduct:

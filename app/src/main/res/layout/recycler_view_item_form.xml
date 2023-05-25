@@ -5,10 +5,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_marginHorizontal="@dimen/marginCenterStandard"
-    android:layout_marginVertical="@dimen/marginCenterStandard"
-    app:strokeColor="@color/black"
-    app:strokeWidth="2dp">
-
+    android:layout_marginVertical="@dimen/marginCenterStandard">
 
     <RelativeLayout
         android:layout_width="match_parent"

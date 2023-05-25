@@ -5,6 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/PrimaryColor"
     tools:context=".Activities.Store.List.ListStoreActivity">
 
     <androidx.appcompat.widget.Toolbar
@@ -38,6 +39,9 @@
         android:layout_below="@+id/toolbar_listStoreActivity"
         android:layout_alignParentLeft="true"
         android:layout_alignParentRight="true"
-        android:layout_above="@+id/button_listStoreActivity_btnAddUnit"/>
+        android:layout_above="@+id/button_listStoreActivity_btnAddUnit"
+        android:background="@drawable/drawable_menus"
+        android:paddingTop="@dimen/marginDoubleSurroundingStandard"
+        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"/>
 
 </RelativeLayout>

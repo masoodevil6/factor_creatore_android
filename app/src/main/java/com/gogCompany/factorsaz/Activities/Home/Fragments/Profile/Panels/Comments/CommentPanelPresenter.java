@@ -51,7 +51,6 @@ public class CommentPanelPresenter extends CommentPanelModel implements IComment
         readyDataRecyclerView();
     }
 
-    @Override
     public void readyDataRecyclerView(){
         if (_view != null){
             _view.showListComments();
@@ -80,7 +79,7 @@ public class CommentPanelPresenter extends CommentPanelModel implements IComment
 
                 @Override
                 public void onErrorUnauthenticated(String errorMsg) {
-                    _view.clientIsUnauthenticatedApp();
+                    _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
                 }
             });
 
@@ -128,10 +127,12 @@ public class CommentPanelPresenter extends CommentPanelModel implements IComment
 
                 @Override
                 public void onError(String errorMsg, boolean Unauthenticated) {
-                    _popUpWindowMassage.showMassage(errorMsg);
                     _dialogConfirmDelete.ShowButtonDialog();
                     if (Unauthenticated){
-                        _view.clientIsUnauthenticatedApp();
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
+                    }
+                    else {
+                        _popUpWindowMassage.showMassage(errorMsg);
                     }
                 }
             });

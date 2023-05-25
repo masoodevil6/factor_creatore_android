@@ -6,190 +6,199 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".Activities.PaymentPurchase.Fragments.BasketPurchaseFragment.BasketPurchaseFragment">
 
-
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardView_purchasePaymentActivity_basketPurchaseFragment_layoutInfoPayment"
+    <RelativeLayout
+        android:id="@+id/relativeLayout_purchasePaymentActivity_basketPurchaseFragment_layoutInfoPayment"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_alignParentRight="true"
         android:layout_alignParentLeft="true"
         android:layout_alignParentBottom="true"
-        android:layout_alignParentTop="true"
-        android:layout_margin="@dimen/marginCenterStandard"
-        app:strokeWidth="2dp"
-        app:strokeColor="@color/grey_400"
-        app:cardCornerRadius="5dp">
+        android:layout_alignParentTop="true">
 
-        <RelativeLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentRight="true"
+            android:background="@color/PrimaryColor"
+            android:layout_above="@+id/linearLayout_purchasePaymentActivity_basketPurchaseFragment_layoutFormBtns">
 
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardView_purchasePaymentActivity_basketPurchaseFragment_formCheckCodeOff"
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                style="@style/line_horizontal_table_white_separately"/>
+
+            <FrameLayout
+                android:id="@+id/frameLayout_purchasePaymentActivity_basketPurchaseFragment_formCheckCodeOff"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="5dp"
-                android:layout_margin="@dimen/marginCenterStandard">
+                android:layout_gravity="center"
+                app:strokeWidth="2dp"
+                app:cardCornerRadius="5dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/PrimaryColor"
-                    android:padding="@dimen/marginCenterStandard"
                     android:orientation="vertical">
 
                     <TextView
-                        style="@style/text_white_x_large"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:text="@string/editText_purchasePaymentActivity_basketPurchaseFragment_titleCodeOff"
                         android:gravity="center"
-                        android:text="@string/editText_purchasePaymentActivity_basketPurchaseFragment_titleCodeOff" />
+                        android:textColor="@color/white"
+                        style="@style/text_grey_large"
+                        android:paddingVertical="@dimen/marginCenterStandard"/>
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/white"/>
-
-                    <EditText
-                        android:id="@+id/editText_purchasePaymentActivity_basketPurchaseFragment_inputCodeOff"
-                        style="@style/editText_gray"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_margin="@dimen/marginCenterStandard"
-                        android:drawableLeft="@drawable/icon_percent_black"
-                        android:hint="@string/editText_purchasePaymentActivity_basketPurchaseFragment_titleCodeOff"
-                        android:autofillHints="" />
+                        android:orientation="vertical"
+                        android:background="@drawable/drawable_menus"
+                        android:paddingVertical="@dimen/marginSurroundingStandard">
 
-                    <include
-                        android:id="@+id/layout_purchasePaymentActivity_basketPurchaseFragment_layoutBtnCheckCodeOff"
-                        layout="@layout/custom_layout_button_submit"
-                        android:layout_width="150dp"
-                        android:layout_margin="@dimen/marginCenterStandard"
-                        android:layout_height="wrap_content"
-                        android:layout_marginVertical="@dimen/marginCenterStandard"/>
-
-                    <com.google.android.material.card.MaterialCardView
-                        android:id="@+id/cardView_purchasePaymentActivity_basketPurchaseFragment_cardViewResultCheckCodeOff"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/marginSurroundingStandard"
-                        android:visibility="gone"
-                        app:cardBackgroundColor="@color/green_success"
-                        app:cardCornerRadius="5dp">
-
-                        <TextView
-                            android:id="@+id/textView_purchasePaymentActivity_basketPurchaseFragment_textResultCheckCodeOff"
-                            style="@style/text_red_medium"
+                        <EditText
+                            android:id="@+id/editText_purchasePaymentActivity_basketPurchaseFragment_inputCodeOff"
+                            style="@style/editText_gray"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:paddingHorizontal="@dimen/marginCenterStandard"
-                            android:textColor="@color/white"
-                            android:gravity="right"
-                            android:justificationMode="inter_word"
-                            tools:text="@string/textView_purchasePaymentActivity_basketPurchaseFragment_errorEmptyInputCodeOff" />
+                            android:gravity="center"
+                            android:layout_margin="@dimen/marginCenterStandard"
+                            android:drawableLeft="@drawable/icon_percent_black"
+                            android:hint="@string/editText_purchasePaymentActivity_basketPurchaseFragment_titleCodeOff"
+                            android:autofillHints="" />
 
-                    </com.google.android.material.card.MaterialCardView>
+                        <include
+                            android:id="@+id/layout_purchasePaymentActivity_basketPurchaseFragment_layoutBtnCheckCodeOff"
+                            layout="@layout/custom_layout_button_submit"
+                            android:layout_width="150dp"
+                            android:layout_margin="@dimen/marginCenterStandard"
+                            android:layout_height="wrap_content"
+                            android:layout_marginVertical="@dimen/marginCenterStandard"/>
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardView_purchasePaymentActivity_basketPurchaseFragment_cardViewResultCheckCodeOff"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/marginSurroundingStandard"
+                            android:visibility="gone"
+                            android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+                            app:cardBackgroundColor="@color/green_success"
+                            app:cardCornerRadius="5dp">
+
+                            <TextView
+                                android:id="@+id/textView_purchasePaymentActivity_basketPurchaseFragment_textResultCheckCodeOff"
+                                style="@style/text_red_medium"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:paddingHorizontal="@dimen/marginCenterStandard"
+                                android:textColor="@color/white"
+                                android:gravity="right"
+                                android:justificationMode="inter_word"
+                                tools:text="@string/textView_purchasePaymentActivity_basketPurchaseFragment_errorEmptyInputCodeOff" />
+
+                        </com.google.android.material.card.MaterialCardView>
+
+                    </LinearLayout>
 
                 </LinearLayout>
 
-            </com.google.android.material.card.MaterialCardView>
+            </FrameLayout>
 
-
-
-
-
-            <com.google.android.material.card.MaterialCardView
-                android:layout_below="@+id/cardView_purchasePaymentActivity_basketPurchaseFragment_formCheckCodeOff"
+            <View
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardCornerRadius="5dp"
-                app:cardBackgroundColor="@color/PrimaryColor"
-                android:layout_margin="@dimen/marginCenterStandard">
+                android:layout_height="1dp"
+                style="@style/line_horizontal_table_white_separately"
+                android:layout_marginTop="@dimen/marginSurroundingStandard"/>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_gravity="center"
+                app:strokeWidth="2dp"
+                app:cardCornerRadius="5dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:padding="@dimen/marginCenterStandard"
                     android:orientation="vertical">
 
                     <TextView
-                        style="@style/text_white_x_large"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:text="@string/textView_purchasePaymentActivity_basketPurchaseFragment_titleListFormsInSubscribe"
                         android:gravity="center"
-                        android:justificationMode="inter_word"
-                        android:text="@string/textView_purchasePaymentActivity_basketPurchaseFragment_titleListFormsInSubscribe" />
+                        android:textColor="@color/white"
+                        style="@style/text_grey_large"
+                        android:paddingVertical="@dimen/marginCenterStandard"/>
 
-                    <View
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/white"/>
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:background="@drawable/drawable_menus"
+                        android:paddingVertical="@dimen/marginDoubleSurroundingStandard">
 
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/recyclerView_purchasePaymentActivity_basketPurchaseFragment_listSelectedFormsInSubscribe"
-                        android:background="@color/white"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"/>
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/recyclerView_purchasePaymentActivity_basketPurchaseFragment_listSelectedFormsInSubscribe"
+                            android:background="@color/white"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"/>
 
+                    </LinearLayout>
 
                 </LinearLayout>
 
-            </com.google.android.material.card.MaterialCardView>
+            </FrameLayout>
 
-
-            <LinearLayout
-                android:id="@+id/linearLayout_purchasePaymentActivity_basketPurchaseFragment_layoutFormBtns"
+            <FrameLayout
+                android:id="@+id/frameLayout_purchasePaymentActivity_basketPurchaseFragment_layoutInfoPrice"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_alignParentLeft="true"
-                android:layout_alignParentRight="true"
-                android:layout_alignParentBottom="true"
-                android:orientation="vertical">
+                />
 
-                <FrameLayout
-                    android:id="@+id/frameLayout_purchasePaymentActivity_basketPurchaseFragment_layoutInfoPrice"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
-
-                <LinearLayout
-                    android:id="@+id/linearLayout_purchasePaymentActivity_basketPurchaseFragment_formBtns"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginHorizontal="@dimen/marginCenterStandard">
-
-                    <Button
-                        android:id="@+id/button_purchasePaymentActivity_basketPurchaseFragment_btnCancelPayment"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="wrap_content"
-                        android:drawableLeft="@drawable/icon_cancel_white"
-                        android:text="@string/button_purchasePaymentActivity_basketPurchaseFragment_btnCancelPayment"/>
-
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_weight="0.5"
-                        android:layout_height="match_parent"/>
-
-                    <include
-                        android:id="@+id/layout_purchasePaymentActivity_basketPurchaseFragment_layoutBtnGoToPayment"
-                        layout="@layout/custom_layout_button_submit"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="wrap_content"
-                        android:layout_marginVertical="@dimen/marginCenterStandard"/>
-
-                </LinearLayout>
-
-            </LinearLayout>
+        </LinearLayout>
 
 
-        </RelativeLayout>
+        <LinearLayout
+            android:id="@+id/linearLayout_purchasePaymentActivity_basketPurchaseFragment_layoutFormBtns"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentRight="true"
+            android:layout_alignParentBottom="true"
+            android:background="@color/PrimaryColor"
+            android:orientation="horizontal">
 
-    </com.google.android.material.card.MaterialCardView>
+            <Button
+                android:id="@+id/button_purchasePaymentActivity_basketPurchaseFragment_btnCancelPayment"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:drawableLeft="@drawable/icon_cancel_white"
+                android:backgroundTint="@color/red_danger"
+                android:text="@string/button_purchasePaymentActivity_basketPurchaseFragment_btnCancelPayment"/>
 
+            <View
+                android:layout_width="0dp"
+                android:layout_weight="0.5"
+                android:layout_height="match_parent"/>
+
+            <include
+                android:id="@+id/layout_purchasePaymentActivity_basketPurchaseFragment_layoutBtnGoToPayment"
+                layout="@layout/custom_layout_button_submit"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="@dimen/marginCenterStandard"/>
+
+        </LinearLayout>
+
+    </RelativeLayout>
 
 
 
@@ -202,6 +211,7 @@
         android:layout_alignParentTop="true"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/marginDoubleSurroundingStandard"
         android:translationZ="2dp"/>
 
 

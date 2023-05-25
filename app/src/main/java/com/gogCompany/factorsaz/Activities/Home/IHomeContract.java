@@ -26,6 +26,16 @@ public interface IHomeContract {
         void goToLoginActivity();
         void getResultLoginActivity();
 
+
+        void goToCommentPanelActivity();
+        void goToMessagePanelActivity();
+        void goToPersonPanelActivity();
+        void goToPurchasePanelActivity();
+        void goToSubscribePanelActivity();
+        void goToTicketPanelActivity();
+
+
+
         void goToListSubscribeActivity();
         void goToListUnitsActivity();
         void goToListStoresActivity();
@@ -38,7 +48,6 @@ public interface IHomeContract {
 
         void goToAddNewFactor();
 
-        void goToPanelClient(String panelName);
         void logoutClient();
 
 
@@ -66,11 +75,6 @@ public interface IHomeContract {
     }
 
 
-
-    /////////////==============================
-    public interface onRunViewFragmentSelected{
-        void onCompleteView();
-    }
 
 
 }

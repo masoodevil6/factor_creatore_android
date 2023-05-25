@@ -83,7 +83,7 @@ public class InfoFactorFragment extends Fragment implements IInfoFactorContract.
         _phoneCustomer = (TextView) _view.findViewById(R.id.textView_infoFactorActivity_phoneCustomer);
         _addressCustomer = (TextView) _view.findViewById(R.id.textView_infoFactorActivity_addressCustomer);
         _description = (TextView) _view.findViewById(R.id.textView_infoFactorActivity_description);
-        _totalPriceProduct = (TextView) _view.findViewById(R.id.textView_footerCustomLayoutInfo_totalPriceProduct);
+        _totalPriceProduct = (TextView) _view.findViewById(R.id.textView_footerCustomLayout_totalPriceProduct);
         _listProducts = (RecyclerView) _view.findViewById(R.id.recyclerView_infoFactorActivity_listProducts);
     }
 

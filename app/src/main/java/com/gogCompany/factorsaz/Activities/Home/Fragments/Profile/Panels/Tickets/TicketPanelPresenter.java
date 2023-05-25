@@ -59,9 +59,11 @@ public class TicketPanelPresenter extends TicketPanelModel implements ITicketPan
 
                         @Override
                         public void onError(String errorMsg, boolean Unauthenticated) {
-                            _popUpWindowMassage.showMassage(errorMsg);
                             if (Unauthenticated){
-                                _view.clientIsUnauthenticatedApp();
+                                _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
+                            }
+                            else {
+                                _popUpWindowMassage.showMassage(errorMsg);
                             }
                             _loadingDataLayout.showErrorLayout();
                         }

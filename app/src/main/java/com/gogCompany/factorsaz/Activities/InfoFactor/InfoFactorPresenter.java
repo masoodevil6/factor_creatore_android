@@ -320,7 +320,7 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
                 }
             }
             else {
-                _intentBetweenActivity.goToLoginActivityForResult(_activity);
+                _intentBetweenActivity.goToHomeActivityInLoginFragment(Helpers.getUnauthenticatedResponse(_context));
             }
         }
     }

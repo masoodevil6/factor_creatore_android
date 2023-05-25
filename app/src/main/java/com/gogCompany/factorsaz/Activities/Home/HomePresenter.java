@@ -37,19 +37,17 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
 
     Context _context;
-    String _orderResNum;
     Activity _activity;
     FragmentManager _fragmentManager;
     String _tabDefault;
     String _textErrorMsg;
-    public HomePresenter(Context context , Activity activity, FragmentManager fragmentManager , Lifecycle lifecycle ,  String tabDefault ,  String textErrorMsg , String orderResNum){
+    public HomePresenter(Context context , Activity activity, FragmentManager fragmentManager , Lifecycle lifecycle ,  String tabDefault ,  String textErrorMsg){
         super(context);
         _context = context;
         _activity = activity;
         _fragmentManager = fragmentManager;
         _tabDefault = tabDefault;
         _textErrorMsg = textErrorMsg;
-        _orderResNum = orderResNum;
 
         _intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
         _homeViewPagerAdapter = new HomeViewPagerAdapter(_fragmentManager , lifecycle);
@@ -64,6 +62,44 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     }
 
 
+
+    @Override
+    public void goToCommentPanelActivity() {
+        if (_view != null){
+            _intentBetweenActivity.goToCommentPanelActivity();
+        }
+    }
+    @Override
+    public void goToMessagePanelActivity() {
+        if (_view != null){
+            _intentBetweenActivity.goToMessagePanelActivity();
+        }
+    }
+    @Override
+    public void goToPersonPanelActivity() {
+        if (_view != null){
+            _intentBetweenActivity.goToPersonPanelActivity();
+        }
+    }
+    @Override
+    public void goToPurchasePanelActivity() {
+        if (_view != null){
+            _intentBetweenActivity.goToPurchasePanelActivity();
+        }
+    }
+    @Override
+    public void goToSubscribePanelActivity() {
+        if (_view != null){
+            _intentBetweenActivity.goToSubscribePanelActivity();
+        }
+    }
+
+    @Override
+    public void goToTicketPanelActivity() {
+        if (_view != null){
+            _intentBetweenActivity.goToTicketPanelActivity();
+        }
+    }
 
 
 
@@ -173,13 +209,6 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
 
 
-    @Override
-    public void goToPanelClient(String panelName) {
-        if (_view != null){
-            gotoPanelFragmentClient(panelName);
-        }
-    }
-
 
     private void readyFragmentsTab() {
         if (_view != null){
@@ -223,7 +252,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
             }
         });*/
 
-            _profileFragment = new ProfileFragment(_orderResNum , _textErrorMsg, new ProfileFragment.OnGetFunc() {
+            _profileFragment = new ProfileFragment(_textErrorMsg, new ProfileFragment.OnGetFunc() {
                 @Override
                 public void clientIsUnauthenticatedApp() {
                     _view.readyItemDrawerMenus();
@@ -233,6 +262,36 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
                 @Override
                 public void loginSuccessClient() {
                     getResultLoginActivity();
+                }
+
+                @Override
+                public void goToCommentPanel() {
+                    goToCommentPanelActivity();
+                }
+
+                @Override
+                public void goToMessagePanel() {
+                    goToMessagePanelActivity();
+                }
+
+                @Override
+                public void goToPersonPanel() {
+                    goToPersonPanelActivity();
+                }
+
+                @Override
+                public void goToPurchasePanel() {
+                    goToPurchasePanelActivity();
+                }
+
+                @Override
+                public void goToSubscribePanel() {
+                    goToSubscribePanelActivity();
+                }
+
+                @Override
+                public void goToTicketPanel() {
+                    goToTicketPanelActivity();
                 }
 
                 @Override
@@ -293,6 +352,8 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
             _view.setupTabLayoutAndPagerAdapter(_homeViewPagerAdapter);
         }
     }
+
+
 
 
     @Override
@@ -375,66 +436,20 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
 
     private void checkAttachFragment(){
         if (_view != null){
-            if (checkTabSelected()){
-                _view.selectedTab(Variables.tabFiveProfileFragment);
-                _profileFragment.checkAttachFragment();
-            }
-            else {
-                _view.selectedTab(Variables.tabFiveProfileFragment);
-                _profileFragment.setOnRunViewFragmentSelected(new IHomeContract.onRunViewFragmentSelected() {
-                    @Override
-                    public void onCompleteView() {
-                        _profileFragment.checkAttachFragment();
-                    }
-                });
-            }
+            _view.selectedTab(Variables.tabFiveProfileFragment);
+            _profileFragment.checkAttachFragment();
         }
     }
 
     private void goToLoginFragmentWithError(String msgError){
         if (_view != null){
-            if (checkTabSelected() ){
-                _view.selectedTab(Variables.tabFiveProfileFragment);
-                _profileFragment.resetLoginFragment(msgError);
-            }
-            else {
-                _view.selectedTab(Variables.tabFiveProfileFragment);
-                _profileFragment.setOnRunViewFragmentSelected(new IHomeContract.onRunViewFragmentSelected() {
-                    @Override
-                    public void onCompleteView() {
-                        _profileFragment.resetLoginFragment(msgError);
-                    }
-                });
-            }
-        }
-    }
-
-    private void gotoPanelFragmentClient(String panelName){
-        if (_view != null){
-            if (checkTabSelected() ){
-                _view.selectedTab(Variables.tabFiveProfileFragment);
-                _profileFragment.gotoFragmentPanelSelected(panelName);
-            }
-            else {
-                _view.selectedTab(Variables.tabFiveProfileFragment);
-                _profileFragment.setOnRunViewFragmentSelected(new IHomeContract.onRunViewFragmentSelected() {
-                    @Override
-                    public void onCompleteView() {
-                        _profileFragment.gotoFragmentPanelSelected(panelName);
-                    }
-                });
-            }
+            _view.selectedTab(Variables.tabFiveProfileFragment);
+            _profileFragment.resetLoginFragment(msgError);
         }
     }
 
 
 
-    public boolean checkTabSelected(){
-        if (_view != null){
-            return tabNumSelected == getTabNumSelected(Variables.tabFiveProfileFragment);
-        }
-        return false;
-    }
 
     @Override
     public int getTabNumSelected(String tabName){

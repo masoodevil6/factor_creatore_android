@@ -8,7 +8,6 @@ public interface IMessagesPanelContract {
     interface MessagesPanelView extends BaseView {
         void showNotExistComment();
         void showListComments();
-        void  clientIsUnauthenticatedApp();
     }
 
     interface MessagesPanelPresenter extends BasePresenter<MessagesPanelView> {

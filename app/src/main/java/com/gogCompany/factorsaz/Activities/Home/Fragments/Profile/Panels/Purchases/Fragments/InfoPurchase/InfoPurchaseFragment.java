@@ -103,8 +103,8 @@ public class InfoPurchaseFragment extends Fragment implements IInfoPurchaseContr
     }
 
     @Override
-    public void clientIsUnauthenticatedApp() {
-        _onGetFunc.clientIsUnauthenticatedApp();
+    public void clientIsUnauthenticatedApp(String errorMsg) {
+        _onGetFunc.clientIsUnauthenticatedApp(errorMsg);
     }
 
     @Override
@@ -128,7 +128,7 @@ public class InfoPurchaseFragment extends Fragment implements IInfoPurchaseContr
 
     //// =================================
     public interface OnGetFunc {
-        void clientIsUnauthenticatedApp();
+        void clientIsUnauthenticatedApp(String errorMsg);
         void notExistPurchaseSelected();
     }
 }

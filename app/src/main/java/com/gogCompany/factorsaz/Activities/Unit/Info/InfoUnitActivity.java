@@ -25,9 +25,8 @@ public class InfoUnitActivity extends AppCompatActivity implements IInfoUnitCont
     long _unitId = 0;
 
     Toolbar _toolbar;
-    View _btnSubmitInfoUnit;
+    View _btnSubmitInfoUnit , _btnCancelAddUnit;
     EditText _titleUnit;
-    RelativeLayout _btnCancelAddUnit;
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
@@ -53,7 +52,7 @@ public class InfoUnitActivity extends AppCompatActivity implements IInfoUnitCont
         _btnSubmitInfoUnit = (View) findViewById(R.id.button_infoUnitActivity_btnSubmitInfoUnit);
         _titleUnit = (EditText) findViewById(R.id.editText_infoUnitActivity_titleUnit);
 
-        _btnCancelAddUnit = (RelativeLayout) findViewById(R.id.relativeLayout_infoUnitActivity_btnCancelAddUnit);
+        _btnCancelAddUnit = (View) findViewById(R.id.button_infoUnitActivity_btnCancelAddUnit);
     }
 
     @Override

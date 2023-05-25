@@ -13,14 +13,6 @@ import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Login.Confirm.
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Login.Register.RegisterLoginFragment;
 
 
-import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Comments.CommentPanelFragment;
-import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Messages.MessagesPanelFragment;
-import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Orders.Fragments.ListOrders.ListOrdersFragment;
-import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Orders.OrderPanelFragment;
-import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Person.PersonPanelFragment;
-import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Purchases.PurchasePanelFragment;
-import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Subscribe.SubscribePanelFragment;
-import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Tickets.TicketPanelFragment;
 import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
 import com.gogCompany.factorsaz.R;
 
@@ -31,8 +23,6 @@ import Retrofit.Models.Login.RegisterEmailOrPhoneClientModel;
 public class ProfilePresenter extends ProfileModel implements IProfileContract.ProfilePresenter {
 
     PublicCodeFragmentManager _publicCodeFragmentManager;
-    /*boolean _changeStatusLogin = false;
-    boolean _changeStatusProfile = false;*/
 
     RegisterLoginFragment _registerLoginFragment;
     ConfirmLoginFragment _confirmLoginFragment;
@@ -44,12 +34,12 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
     Context _context;
     Activity _activity;
     String _textErrorMsg;
-    String _orderResNum;
-    public ProfilePresenter(Context context, Activity activity, FragmentManager fragmentManager , String textErrorMsg , String orderResNum) {
+
+    public ProfilePresenter(Context context, Activity activity, FragmentManager fragmentManager , String textErrorMsg) {
         super(context);
         _context = context;
         _activity = activity;
-        _orderResNum = orderResNum;
+
         setTextError(textErrorMsg);
 
         _publicCodeFragmentManager = new PublicCodeFragmentManager(fragmentManager , R.id.frameLayout_profileFragment_formFragment);
@@ -178,7 +168,6 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
             _clientFragment = new ClientFragment(new ClientFragment.OnGetFunc() {
                 @Override
                 public void goToPanelFragment(String panelName) {
-                    _view.gotoPanelSelectedInClientFragment();
                     gotoFragmentPanelSelected(panelName);
                 }
 
@@ -224,12 +213,7 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
                 }
             });
 
-            //_publicCodeFragmentManager.commitFragment(_clientFragment , Variables.BACK_STACK_CLIENT_FRAGMENT);
             _publicCodeFragmentManager.commitFragment(_clientFragment);
-
-            if (_orderResNum!=null && !_orderResNum.equals("")){
-                preparationPurchasePanelFragment();
-            }
         }
     }
 
@@ -255,123 +239,27 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
         if (_view != null){
             switch (panelName){
                 case Variables.profilePersonPanel:
-                    preparationPersonPanelFragment();
+                    _view.goToPersonPanelActivity();
                     break;
                 case Variables.profileSubscribePanel:
-                    preparationSubscribePanelFragment();
+                    _view.goToSubscribePanelActivity();
                     break;
                 case Variables.profileTicketPanel:
-                    preparationTicketPanelFragment();
+                    _view.goToTicketPanelActivity();
                     break;
                 case Variables.profileCommandPanel:
-                    preparationCommentPanelFragment();
+                    _view.goToCommentPanelActivity();
                     break;
                 case Variables.profileMessagePanel:
-                    preparationMessagePanelFragment();
+                    _view.goToMessagePanelActivity();
                     break;
                 case Variables.profileOrderPanel:
-                    preparationPurchasePanelFragment();
+                    _view.goToPurchasePanelActivity();
                     break;
             }
         }
     }
 
-
-
-
-    private void preparationPersonPanelFragment(){
-        if (_view != null){
-            PersonPanelFragment personPanelFragment = new PersonPanelFragment(new PersonPanelFragment.OnGetFunc() {
-                @Override
-                public void clientIsUnauthenticatedApp() {
-                    _view.clientIsUnauthenticatedApp();
-                }
-            });
-            _publicCodeFragmentManager.commitFragment(personPanelFragment , Variables.BACK_STACK_PERSON_PANEL_FRAGMENT , true);
-            _statusFragmentGroup = 1;
-        }
-    }
-
-    private void preparationSubscribePanelFragment(){
-        if (_view != null){
-            SubscribePanelFragment subscribePanelFragment = new SubscribePanelFragment(new SubscribePanelFragment.OnGetFunc() {
-                @Override
-                public void clientIsUnauthenticatedApp() {
-                    _view.clientIsUnauthenticatedApp();
-                }
-            });
-            _publicCodeFragmentManager.commitFragment(subscribePanelFragment , Variables.BACK_STACK_SUBSCRIBE_PANEL_FRAGMENT);
-            _statusFragmentGroup = 1;
-        }
-    }
-
-    private void preparationTicketPanelFragment(){
-        if (_view != null){
-            TicketPanelFragment ticketPanelFragment = new TicketPanelFragment(new TicketPanelFragment.OnGetFunc() {
-                @Override
-                public void clientIsUnauthenticatedApp() {
-                    _view.clientIsUnauthenticatedApp();
-                }
-            });
-            _publicCodeFragmentManager.commitFragment(ticketPanelFragment , Variables.BACK_STACK_TICKET_PANEL_FRAGMENT);
-            _statusFragmentGroup = 1;
-        }
-    }
-
-    private void preparationCommentPanelFragment(){
-        if (_view != null){
-            CommentPanelFragment commentPanelFragment = new CommentPanelFragment(new CommentPanelFragment.OnGetFunc() {
-                @Override
-                public void clientIsUnauthenticatedApp() {
-                    _view.clientIsUnauthenticatedApp();
-                }
-            });
-            _publicCodeFragmentManager.commitFragment(commentPanelFragment , Variables.BACK_STACK_COMMENT_PANEL_FRAGMENT);
-            _statusFragmentGroup = 1;
-        }
-    }
-
-    private void preparationMessagePanelFragment(){
-        if (_view != null){
-            MessagesPanelFragment messagesPanelFragment = new MessagesPanelFragment(new MessagesPanelFragment.OnGetFunc() {
-                @Override
-                public void clientIsUnauthenticatedApp() {
-                    _view.clientIsUnauthenticatedApp();
-                }
-            });
-            _publicCodeFragmentManager.commitFragment(messagesPanelFragment , Variables.BACK_STACK_MESSAGE_PANEL_FRAGMENT);
-            _statusFragmentGroup = 1;
-        }
-    }
-
-    /*private void preparationOrderPanelFragment() {
-        if (_view != null){
-            OrderPanelFragment orderPanelFragment = new OrderPanelFragment(_orderResNum, new OrderPanelFragment.OnGetFunc() {
-                @Override
-                public void clientIsUnauthenticatedApp() {
-                    _view.clientIsUnauthenticatedApp();
-                }
-            });
-            _publicCodeFragmentManager.commitFragment(orderPanelFragment , Variables.BACK_STACK_ORDER_PANEL_FRAGMENT);
-            _statusFragmentGroup = 1;
-            _orderResNum = null;
-        }
-    }*/
-
-
-    private void preparationPurchasePanelFragment() {
-        if (_view != null){
-            PurchasePanelFragment purchasePanelFragment = new PurchasePanelFragment(_orderResNum, new PurchasePanelFragment.OnGetFunc() {
-                @Override
-                public void clientIsUnauthenticatedApp() {
-                    _view.clientIsUnauthenticatedApp();
-                }
-            });
-            _publicCodeFragmentManager.commitFragment(purchasePanelFragment , Variables.BACK_STACK_PURCHASE_PANEL_FRAGMENT);
-            _statusFragmentGroup = 1;
-            _orderResNum = null;
-        }
-    }
 
 
 

@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Tickets.TicketPanelModel;
+import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.LoadingDataLayout;
 import com.gogCompany.factorsaz.Publics.Views.CrazyLoading;
 import com.gogCompany.factorsaz.Publics.Views.IPublicCallBackResponse;
@@ -27,6 +28,7 @@ public class MessagesPanelPresenter extends MessagesPanelModel implements IMessa
 
     PopUpWindowMassage _popUpWindowMassage;
     CrazyLoading<RecyclerViewItemMessageClient> crazyLoading;
+    IntentBetweenActivity _intentBetweenActivity;
 
     Context _context;
     Activity _activity;
@@ -40,6 +42,7 @@ public class MessagesPanelPresenter extends MessagesPanelModel implements IMessa
         this._checkNet = checkNet;
         this._recyclerView = recyclerView;
 
+        _intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
         _popUpWindowMassage = new PopUpWindowMassage(_context);
     }
 
@@ -77,8 +80,7 @@ public class MessagesPanelPresenter extends MessagesPanelModel implements IMessa
 
                 @Override
                 public void onErrorUnauthenticated(String errorMsg) {
-                    _popUpWindowMassage.showMassage(errorMsg);
-                    _view.clientIsUnauthenticatedApp();
+                    _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
                 }
             });
         }

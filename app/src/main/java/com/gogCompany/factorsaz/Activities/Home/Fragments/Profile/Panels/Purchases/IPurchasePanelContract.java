@@ -6,7 +6,7 @@ import com.gogCompany.factorsaz.Core.BaseView;
 public interface IPurchasePanelContract {
 
     interface PurchasePanelView extends BaseView {
-        void clientIsUnauthenticatedApp();
+
     }
 
     interface PurchasePanelPresenter extends BasePresenter<PurchasePanelView> {

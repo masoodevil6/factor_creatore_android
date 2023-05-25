@@ -27,6 +27,14 @@
             android:orientation="horizontal"
             android:layoutDirection="rtl">
 
+            <ImageView
+                android:id="@+id/imageView_listPurchasePanelFragment_iconBack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/icon_back_white"
+                android:layout_gravity="center"
+                android:layout_marginHorizontal="@dimen/marginCenterStandard"/>
+
             <EditText
                 android:id="@+id/editText_listPurchasePanelFragment_editTextSearchResNum"
                 style="@style/editText_email_gray_large"

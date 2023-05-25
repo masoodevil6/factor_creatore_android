@@ -75,9 +75,11 @@ public class InfoPurchasePresenter extends InfoPurchaseModel implements IInfoPur
 
                         @Override
                         public void onError(String errorMsg, boolean Unauthenticated) {
-                            _popUpWindowMassage.showMassage(errorMsg);
                             if (Unauthenticated){
-                                _view.clientIsUnauthenticatedApp();
+                                _view.clientIsUnauthenticatedApp(errorMsg);
+                            }
+                            else {
+                                _popUpWindowMassage.showMassage(errorMsg);
                             }
                             _loadingDataLayout.showErrorLayout();
                         }

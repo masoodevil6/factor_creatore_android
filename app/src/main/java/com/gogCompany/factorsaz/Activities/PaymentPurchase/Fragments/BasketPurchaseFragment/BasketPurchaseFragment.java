@@ -31,10 +31,11 @@ public class BasketPurchaseFragment extends Fragment implements IBasketPurchaseC
 
     View _view;
 
-    CardView _layoutInfoPayment;
+    RelativeLayout _layoutInfoPayment;
     EditText _inputCodeOff;
     View _layoutBtnCheckCodeOff , _layoutBtnGoToPayment , _checkNet;
-    CardView _cardViewResultCheckCodeOff , _formCheckCodeOff;
+    CardView _cardViewResultCheckCodeOff ;
+    FrameLayout _formCheckCodeOff;
     TextView _textResultCheckCodeOff;
     RecyclerView _listSelectedFormsInSubscribe;
     FrameLayout _layoutInfoPrice;
@@ -66,12 +67,12 @@ public class BasketPurchaseFragment extends Fragment implements IBasketPurchaseC
     }
 
     private void castViews() {
-        _layoutInfoPayment = (CardView) _view.findViewById(R.id.cardView_purchasePaymentActivity_basketPurchaseFragment_layoutInfoPayment);
+        _layoutInfoPayment = (RelativeLayout) _view.findViewById(R.id.relativeLayout_purchasePaymentActivity_basketPurchaseFragment_layoutInfoPayment);
         _inputCodeOff = (EditText) _view.findViewById(R.id.editText_purchasePaymentActivity_basketPurchaseFragment_inputCodeOff);
         _layoutBtnCheckCodeOff = (CardView) _view.findViewById(R.id.layout_purchasePaymentActivity_basketPurchaseFragment_layoutBtnCheckCodeOff);
         _cardViewResultCheckCodeOff = (CardView) _view.findViewById(R.id.cardView_purchasePaymentActivity_basketPurchaseFragment_cardViewResultCheckCodeOff);
         _textResultCheckCodeOff = (TextView) _view.findViewById(R.id.textView_purchasePaymentActivity_basketPurchaseFragment_textResultCheckCodeOff);
-        _formCheckCodeOff = (CardView) _view.findViewById(R.id.cardView_purchasePaymentActivity_basketPurchaseFragment_formCheckCodeOff);
+        _formCheckCodeOff = (FrameLayout) _view.findViewById(R.id.frameLayout_purchasePaymentActivity_basketPurchaseFragment_formCheckCodeOff);
         _listSelectedFormsInSubscribe = (RecyclerView) _view.findViewById(R.id.recyclerView_purchasePaymentActivity_basketPurchaseFragment_listSelectedFormsInSubscribe);
         _layoutInfoPrice = (FrameLayout) _view.findViewById(R.id.frameLayout_purchasePaymentActivity_basketPurchaseFragment_layoutInfoPrice);
         _btnCancelPayment = (Button) _view.findViewById(R.id.button_purchasePaymentActivity_basketPurchaseFragment_btnCancelPayment);

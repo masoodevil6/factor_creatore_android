@@ -8,6 +8,8 @@
     <!--==========================================================================================-->
     <!-- public -->
     <!--==========================================================================================-->
+    <string name="btnCancel"> لغو </string>
+
     <string name="btnBack"> برگشت </string>
     <string name="btnAddComment"> ثبت نظر </string>
 
@@ -31,12 +33,6 @@
     <string name="btnLogoutClient"> خروج </string>
 
 
-
-
-
-
-
-
     <string name="titlePanelClient"> پنل </string>
     <string name="btnGoPanelClient"> پرفایل کاربری </string>
     <string name="btnGoFactorsClient"> فاکتورها </string>
@@ -56,7 +52,6 @@
     <string name="titleDataBase"> اطلاعات </string>
     <string name="btnGoToDataUnits"> واحدها </string>
     <string name="btnGoToDataStores"> فروشگاه ها </string>
-
 
 
     <!--==========================================================================================-->
@@ -146,40 +141,40 @@
     <string name="textView_clientProfileFragment_textWelcome"> خوش آمدید </string>
 
 
-    <string name="textView_personPanelFragment_titlePerson"> اطلاعات کاربری </string>
-    <string name="textView_personPanelFragment_titlePersonName"> نام کوچک  </string>
-    <string name="textView_personPanelFragment_titlePersonFamily"> نام خانوادگی  </string>
-    <string name="button_personPanelFragment_btnSubmitClient"> ثبت  </string>
+    <string name="textView_personPanelActivity_titlePerson"> اطلاعات کاربری </string>
+    <string name="textView_personPanelActivity_titlePersonName"> نام کوچک  </string>
+    <string name="textView_personPanelActivity_titlePersonFamily"> نام خانوادگی  </string>
+    <string name="button_personPanelActivity_btnSubmitClient"> ثبت  </string>
 
-    <string name="textView_personPanelFragment_titlePersonCode"> کد دریافتی  </string>
-    <string name="button_personPanelFragment_btnSubmitCode"> بررسی و اعمال کد  </string>
+    <string name="textView_personPanelActivity_titlePersonCode"> کد دریافتی  </string>
+    <string name="button_personPanelActivity_btnSubmitCode"> بررسی و اعمال کد  </string>
 
-    <string name="textView_personPanelFragment_titlePersonVerifyPhoneSuccess"> شماره موبایل تایید شده  </string>
-    <string name="textView_personPanelFragment_titlePersonVerifyPhone"> تایید شماره موبایل  </string>
-    <string name="textView_personPanelFragment_titlePersonPhone"> شماره موبایل  </string>
-    <string name="button_personPanelFragment_btnSubmitPhone"> ثبت موبایل  </string>
+    <string name="textView_personPanelActivity_titlePersonVerifyPhoneSuccess"> شماره موبایل تایید شده  </string>
+    <string name="textView_personPanelActivity_titlePersonVerifyPhone"> تایید شماره موبایل  </string>
+    <string name="textView_personPanelActivity_titlePersonPhone"> شماره موبایل  </string>
+    <string name="button_personPanelActivity_btnSubmitPhone"> ثبت موبایل  </string>
 
-    <string name="textView_personPanelFragment_titlePersonVerifyEmailSuccess"> آدرس ایمیل تایید شده  </string>
-    <string name="textView_personPanelFragment_titlePersonVerifyEmail"> تایید آدرس ایمیل  </string>
-    <string name="textView_personPanelFragment_titlePersonEmail"> آدرس ایمیل  </string>
-    <string name="button_personPanelFragment_btnSubmitEmail"> ثبت ایمیل  </string>
-
-
-    <string name="button_SubscribePanelFragment_partPeriod"> باقی مانده  </string>
-    <string name="button_SubscribePanelFragment_totalPeriod"> کل دوره  </string>
-    <string name="button_SubscribePanelFragment_titleNotExistSubscribe"> کاربر گرامی در حال حاضر اشتراک فعالی ندارید. می توایند با رفتن به بخش "اشتراک ها"، اقدام به فعال سازی نمایید … </string>
+    <string name="textView_personPanelActivity_titlePersonVerifyEmailSuccess"> آدرس ایمیل تایید شده  </string>
+    <string name="textView_personPanelActivity_titlePersonVerifyEmail"> تایید آدرس ایمیل  </string>
+    <string name="textView_personPanelActivity_titlePersonEmail"> آدرس ایمیل  </string>
+    <string name="button_personPanelActivity_btnSubmitEmail"> ثبت ایمیل  </string>
 
 
-    <string name="button_commentPanelFragment_btnGoToAddComment"> ارسال نظر جدید  </string>
-    <string name="button_commentPanelFragment_titleNotExistComment"> کاربر گرامی در حال حاضر نظری ثبت نکرده اید، می توانید با رفتن به بخش "ارسال نظر جدید" اقدام به ثبت نظر خود نمایید … </string>
+    <string name="button_SubscribePanelActivity_partPeriod"> باقی مانده  </string>
+    <string name="button_SubscribePanelActivity_totalPeriod"> کل دوره  </string>
+    <string name="button_SubscribePanelActivity_titleNotExistSubscribe"> کاربر گرامی در حال حاضر اشتراک فعالی ندارید. می توایند با رفتن به بخش "اشتراک ها"، اقدام به فعال سازی نمایید … </string>
 
 
-    <string name="button_ticketPanelFragment_btnGoToAddComment"> ارسال تیکت جدید  </string>
-    <string name="textView_ticketPanelFragment_titleNotExistTicket"> کاربر گرامی در حال حاضر تیکتی ثبت نکرده اید، می توانید با رفتن به بخش "ارسال تیکت جدید" اقدام به ثبت تیکت خود نمایید … </string>
-    <string name="button_ticketPanelFragment_btnShowInfoTicket"> مشاهده </string>
+    <string name="button_commentPanelActivity_btnGoToAddComment"> ارسال نظر جدید  </string>
+    <string name="button_commentPanelActivity_titleNotExistComment"> کاربر گرامی در حال حاضر نظری ثبت نکرده اید، می توانید با رفتن به بخش "ارسال نظر جدید" اقدام به ثبت نظر خود نمایید … </string>
 
 
-    <string name="textView_ticketPanelFragment_titleNotExistMessages"> پیام جدیدی ندارید </string>
+    <string name="button_ticketPanelActivity_btnGoToAddComment"> ارسال تیکت جدید  </string>
+    <string name="textView_ticketPanelActivity_titleNotExistTicket"> کاربر گرامی در حال حاضر تیکتی ثبت نکرده اید، می توانید با رفتن به بخش "ارسال تیکت جدید" اقدام به ثبت تیکت خود نمایید … </string>
+    <string name="button_ticketPanelActivity_btnShowInfoTicket"> مشاهده </string>
+
+
+    <string name="textView_ticketPanelActivity_titleNotExistMessages"> پیام جدیدی ندارید </string>
 
 
     <!--==========================================================================================-->
@@ -317,13 +312,13 @@
     <string name="textView_infoFactorActivity_titleFormProducts"> کالاها </string>
     <string name="button_infoFactorActivity_btnAddProduct"> کالا جدید </string>
     <string name="textView_infoFactorActivity_headerNumRow"> ردیف </string>
-    <string name="textView_infoFactorActivity_headerNameProduct"> توصیف کالا </string>
+    <string name="textView_infoFactorActivity_headerNameProduct"> نام کالا </string>
     <string name="textView_infoFactorActivity_headerNumProduct"> تعداد </string>
     <string name="textView_infoFactorActivity_headerOffPriceProduct"> تخفیف </string>
     <string name="textView_infoFactorActivity_headerPriceOneProduct"> قیمت واحد </string>
     <string name="textView_infoFactorActivity_headerPriceTotalProduct"> قیمت کل </string>
     <string name="textView_infoFactorActivity_headerOptionProduct"> تنظیمات </string>
-    <string name="textView_infoFactorActivity_footerTotalPriceProducts"> جمع کل </string>
+    <string name="textView_infoFactorActivity_footerTotalPriceProducts"> جمع کل سفارش </string>
 
     <string name="textView_infoFactorActivity_titleFormDescription"> توضیحات </string>
 
@@ -342,6 +337,8 @@
     <string name="textView_productActivity_textOnePriceProduct"> قیمت واحد </string>
     <string name="textView_productActivity_textOffPriceProduct"> تخفیف </string>
     <string name="textView_productActivity_textTotalPriceProduct"> جمع کل </string>
+    <string name="textView_productActivity_titleUnitAndNum"> تعداد و واحد </string>
+    <string name="textView_productActivity_titleInfoProduct"> اطلاعات کالا </string>
 
 
     <!--==========================================================================================-->
@@ -397,6 +394,7 @@
     <string name="button_exportActivity_titleBtnCancel"> لغو </string>
     <string name="button_exportActivity_titleBtnBack"> قبلی </string>
     <string name="button_exportActivity_titleBtnDownload"> دانلود </string>
+    <string name="button_exportActivity_titleBtnFinish"> تمام </string>
 
     <!--==========================================================================================-->
     <!-- payment activity -->
@@ -503,7 +501,7 @@
     <!--==========================================================================================-->
     <string name="textView_listSubscribeActivity_titlePage"> لیست اشتراک ها </string>
 
-    <string name="button_recyclerViewItemSubscribe_btnFormsSubscribe"> مشاهده  </string>
+    <string name="button_recyclerViewItemSubscribe_btnFormsSubscribe"> مشاهده و خرید  </string>
     <string name="textView_recyclerViewItemSubscribe_titleActiveSubscribe"> فعال </string>
 
 

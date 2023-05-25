@@ -2,7 +2,11 @@ package Retrofit.Models.Subscribes;
 
 import com.google.gson.annotations.SerializedName;
 
+import java.util.List;
+
 import Public.Variables;
+import Retrofit.Models.CategoryAndForm.Forms.FormModel;
+import Retrofit.Models.CategoryAndForm.Forms.FormSelectedModel;
 
 public class SubscribesModel {
 
@@ -61,6 +65,12 @@ public class SubscribesModel {
 
     @SerializedName("existInBasket")
     private boolean existInBasket;
+
+    @SerializedName("forms")
+    private List<FormSelectedModel> forms;
+
+
+
 
     public long getId() {
         return id;
@@ -260,4 +270,11 @@ public class SubscribesModel {
         return Variables.WebSubscribeInfoApps + getSlug();
     }
 
+    public List<FormSelectedModel> getForms() {
+        return forms;
+    }
+
+    public void setForms(List<FormSelectedModel> forms) {
+        this.forms = forms;
+    }
 }

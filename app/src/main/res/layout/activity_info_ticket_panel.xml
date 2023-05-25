@@ -190,7 +190,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="@string/button_commentPanelFragment_titleNotExistComment"
+                            android:text="@string/textView_ticketPanelActivity_titleNotExistTicket"
                             style="@style/text_red_medium"
                             android:textStyle="bold"/>
 

@@ -51,9 +51,8 @@ public class HomeActivity extends AppCompatActivity
     FloatingActionButton _btnAddFactor;
     PopupWindow _mypopupWindow;
 
-    String _tabDefault= Variables.tabOneOfflineFragment;
+    String _tabDefault= Variables.tabFiveProfileFragment;
     String _textErrorMsg;
-    String _orderResNum;
 
 
     @Override
@@ -81,10 +80,6 @@ public class HomeActivity extends AppCompatActivity
 
             if (extras.containsKey("errorMsg")){
                 _textErrorMsg = extras.getString("errorMsg" , "");
-            }
-
-            if (extras.containsKey("orderResNum")){
-                _orderResNum = extras.getString("orderResNum" , "");
             }
         }
     }
@@ -137,7 +132,7 @@ public class HomeActivity extends AppCompatActivity
     }
 
     private void preparationMVP() {
-        _homePresenter = new HomePresenter(HomeActivity.this , this , getSupportFragmentManager() ,  getLifecycle() , _tabDefault , _textErrorMsg , _orderResNum);
+        _homePresenter = new HomePresenter(HomeActivity.this , this , getSupportFragmentManager() ,  getLifecycle() , _tabDefault , _textErrorMsg);
         _homePresenter.onAttach(this);
     }
 
@@ -204,6 +199,10 @@ public class HomeActivity extends AppCompatActivity
                 else {
                     readyPopupWindowProfile();
                 }
+                return  true;
+
+            case R.id.menu_toolbar_subscribe:
+                _homePresenter.goToListSubscribeActivity();
                 return  true;
         }
         return  false;
@@ -293,7 +292,7 @@ public class HomeActivity extends AppCompatActivity
                 break;
 
             case R.id.menu_drawer_goToProfileClient:
-                _homePresenter.goToPanelClient(Variables.profilePersonPanel);
+                _homePresenter.goToPersonPanelActivity();
                 break;
 
             case R.id.menu_drawer_goFactorsClient:
@@ -340,27 +339,27 @@ public class HomeActivity extends AppCompatActivity
 
 
             case R.id.linearLayout_customPopupMenuProfile_personProfile:
-                _homePresenter.goToPanelClient(Variables.profilePersonPanel);
+                _homePresenter.goToPersonPanelActivity();
                 _mypopupWindow.dismiss();
                 break;
             case R.id.linearLayout_customPopupMenuProfile_subscribeProfile:
-                _homePresenter.goToPanelClient(Variables.profileSubscribePanel);
+                _homePresenter.goToSubscribePanelActivity();
                 _mypopupWindow.dismiss();
                 break;
             case R.id.linearLayout_customPopupMenuProfile_ordersProfile:
-                _homePresenter.goToPanelClient(Variables.profileOrderPanel);
+                _homePresenter.goToPurchasePanelActivity();
                 _mypopupWindow.dismiss();
                 break;
             case R.id.linearLayout_customPopupMenuProfile_commentProfile:
-                _homePresenter.goToPanelClient(Variables.profileCommandPanel);
+                _homePresenter.goToCommentPanelActivity();
                 _mypopupWindow.dismiss();
                 break;
             case R.id.linearLayout_customPopupMenuProfile_ticketProfile:
-                _homePresenter.goToPanelClient(Variables.profileTicketPanel);
+                _homePresenter.goToTicketPanelActivity();
                 _mypopupWindow.dismiss();
                 break;
             case R.id.linearLayout_customPopupMenuProfile_messageProfile:
-                _homePresenter.goToPanelClient(Variables.profileMessagePanel);
+                _homePresenter.goToMessagePanelActivity();
                 _mypopupWindow.dismiss();
                 break;
 
@@ -430,11 +429,11 @@ public class HomeActivity extends AppCompatActivity
     @Override
     public void selectedTab(String tabName, boolean setTabNum ){
         int tabNum = _homePresenter.getTabNumSelected(tabName);
+        _viewPager.setCurrentItem(tabNum , false);
         if (setTabNum){
             _homePresenter.setTabNumSelected(tabNum);
         }
         _homePresenter.resetClientPanelsToMainPanel();
-        _viewPager.setCurrentItem(tabNum , false);
         _homePresenter.showTabSelected(tabName);
     }
 

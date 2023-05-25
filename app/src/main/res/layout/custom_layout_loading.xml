@@ -27,7 +27,7 @@
         android:layout_marginBottom="25dp"
         app:srcCompat="@drawable/icon_dote_loading_white"
         tools:ignore="VectorDrawableCompat"
-        app:tint="@color/SecondaryColor" />
+        app:tint="@color/PrimaryColor" />
 
     <ImageView
         android:id="@+id/imageView_layoutLoadingData_doteThree"
@@ -50,7 +50,7 @@
         android:layout_marginBottom="25dp"
         app:srcCompat="@drawable/icon_dote_loading_white"
         tools:ignore="VectorDrawableCompat"
-        app:tint="@color/SecondaryColor" />
+        app:tint="@color/PrimaryColor" />
 
     <ImageView
         android:id="@+id/imageView_layoutLoadingData_doteFive"

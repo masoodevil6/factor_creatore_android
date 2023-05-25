@@ -1,5 +1,6 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 
@@ -15,21 +16,20 @@ import android.view.ViewGroup;
 import com.gogCompany.factorsaz.Activities.Home.IHomeContract;
 import com.gogCompany.factorsaz.R;
 
+import Public.Helpers;
+
 
 public class ProfileFragment extends Fragment implements IProfileContract.ProfileView{
 
     IProfileContract.ProfilePresenter _profilePresenter;
     View _view;
-    IHomeContract.onRunViewFragmentSelected _onRunViewFragmentSelected;
 
-    String _orderResNum;
 
     String _textErrorMsg="";
     OnGetFunc _onGetFunc;
-    public ProfileFragment(String orderResNum , String textErrorMsg , OnGetFunc onGetFunc) {
+    public ProfileFragment(String textErrorMsg , OnGetFunc onGetFunc) {
         _textErrorMsg = textErrorMsg;
         _onGetFunc = onGetFunc;
-        _orderResNum = orderResNum;
     }
 
 
@@ -52,13 +52,15 @@ public class ProfileFragment extends Fragment implements IProfileContract.Profil
 
 
 
+
     private void castViews() {
 
     }
 
     private void preparationMVP() {
-        _profilePresenter = new ProfilePresenter(getContext() , getActivity() , getParentFragmentManager() , _textErrorMsg , _orderResNum);
+        _profilePresenter = new ProfilePresenter(getContext() , getActivity() , getParentFragmentManager() , _textErrorMsg);
         _profilePresenter.onAttach(this);
+
     }
 
     private void actionPage() {
@@ -66,19 +68,9 @@ public class ProfileFragment extends Fragment implements IProfileContract.Profil
     }
 
 
-    public void setOnRunViewFragmentSelected(IHomeContract.onRunViewFragmentSelected onRunViewFragmentSelected){
-        _onRunViewFragmentSelected = onRunViewFragmentSelected;
-    }
 
-    @Override
-    public void onResume() {
-        super.onResume();
-        if (_onRunViewFragmentSelected != null){
-            _onRunViewFragmentSelected.onCompleteView();
-        }
 
-        checkAttachFragment();
-    }
+
 
     public void checkAttachFragment(){
         _textErrorMsg = "";
@@ -94,16 +86,45 @@ public class ProfileFragment extends Fragment implements IProfileContract.Profil
         }
     }
 
-    public void gotoFragmentPanelSelected(String panelName){
-        if (_view != null){
-            _profilePresenter.gotoFragmentPanelSelected(panelName);
-        }
-    }
+
 
 
     @Override
     public void clientIsUnauthenticatedApp() {
         _onGetFunc.clientIsUnauthenticatedApp();
+    }
+
+
+
+
+    @Override
+    public void goToCommentPanelActivity() {
+        _onGetFunc.goToCommentPanel();
+    }
+
+    @Override
+    public void goToMessagePanelActivity() {
+        _onGetFunc.goToMessagePanel();
+    }
+
+    @Override
+    public void goToPersonPanelActivity() {
+        _onGetFunc.goToPersonPanel();
+    }
+
+    @Override
+    public void goToPurchasePanelActivity() {
+        _onGetFunc.goToPurchasePanel();
+    }
+
+    @Override
+    public void goToSubscribePanelActivity() {
+        _onGetFunc.goToSubscribePanel();
+    }
+
+    @Override
+    public void goToTicketPanelActivity() {
+        _onGetFunc.goToTicketPanel();
     }
 
     @Override
@@ -156,12 +177,7 @@ public class ProfileFragment extends Fragment implements IProfileContract.Profil
         _onGetFunc.loginSuccessClient();
     }
 
-    @Override
-    public void gotoPanelSelectedInClientFragment() {
-        if (_onRunViewFragmentSelected != null){
-            _onRunViewFragmentSelected.onCompleteView();
-        }
-    }
+
 
 
     @Override
@@ -187,6 +203,16 @@ public class ProfileFragment extends Fragment implements IProfileContract.Profil
         void clientIsUnauthenticatedApp();
 
         void loginSuccessClient();
+
+
+        void goToCommentPanel();
+        void goToMessagePanel();
+        void goToPersonPanel();
+        void goToPurchasePanel();
+        void goToSubscribePanel();
+        void goToTicketPanel();
+
+
 
         void goToImageFragment();
         void goToFactorsFragment();

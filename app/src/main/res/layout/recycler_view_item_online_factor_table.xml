@@ -6,8 +6,6 @@
     android:layout_margin="@dimen/marginCenterStandard"
     app:cardCornerRadius="@dimen/cornerRadiusMin"
     app:cardBackgroundColor="@color/white"
-    app:strokeColor="@color/dark"
-    app:strokeWidth="2dp"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layoutDirection="ltr">
@@ -27,7 +25,7 @@
 
             <View
                 android:layout_width="match_parent"
-                android:layout_height="60px"
+                android:layout_height="32dp"
                 android:paddingBottom="20dp"
                 android:background="@color/PrimaryColor"/>
 
@@ -160,8 +158,8 @@
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/imageView_recyclerViewItemOnlineFactor_btnDownloadFactor"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
             android:layout_alignParentTop="true"
             android:layout_margin="@dimen/marginCenterStandard"
             app:cardBackgroundColor="@color/SecondaryColor"
@@ -173,8 +171,8 @@
 
             <ImageView
                 app:srcCompat="@drawable/icon_download_black"
-                android:layout_width="25dp"
-                android:layout_height="25dp"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
                 android:layout_margin="@dimen/marginCenterStandard"
                 tools:ignore="VectorDrawableCompat" />
 
@@ -183,8 +181,8 @@
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/imageView_recyclerViewItemOnlineFactor_btnOpenFactor"
             android:layout_toRightOf="@+id/imageView_recyclerViewItemOnlineFactor_btnDownloadFactor"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
             android:layout_alignParentTop="true"
             android:layout_margin="@dimen/marginCenterStandard"
             app:cardBackgroundColor="@color/SecondaryColor"
@@ -196,8 +194,8 @@
 
             <ImageView
                 app:srcCompat="@drawable/icon_visit_black"
-                android:layout_width="25dp"
-                android:layout_height="25dp"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
                 android:layout_margin="@dimen/marginCenterStandard"
                 tools:ignore="VectorDrawableCompat" />
 
@@ -206,8 +204,8 @@
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/imageView_recyclerViewItemOnlineFactor_btnFolderFactor"
             android:layout_toRightOf="@+id/imageView_recyclerViewItemOnlineFactor_btnOpenFactor"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
             android:layout_alignParentTop="true"
             android:layout_margin="@dimen/marginCenterStandard"
             app:cardBackgroundColor="@color/SecondaryColor"
@@ -219,8 +217,8 @@
 
             <ImageView
                 app:srcCompat="@drawable/icon_folder_black"
-                android:layout_width="25dp"
-                android:layout_height="25dp"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
                 android:layout_margin="@dimen/marginCenterStandard"
                 tools:ignore="VectorDrawableCompat" />
 
@@ -230,8 +228,8 @@
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/imageView_recyclerViewItemOnlineFactor_btnShareFactor"
             android:layout_toRightOf="@+id/imageView_recyclerViewItemOnlineFactor_btnFolderFactor"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
             android:layout_alignParentTop="true"
             android:layout_margin="@dimen/marginCenterStandard"
             app:cardBackgroundColor="@color/SecondaryColor"
@@ -243,8 +241,8 @@
 
             <ImageView
                 app:srcCompat="@drawable/icon_share_black"
-                android:layout_width="25dp"
-                android:layout_height="25dp"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
                 android:layout_margin="@dimen/marginCenterStandard"
                 tools:ignore="VectorDrawableCompat" />
 
@@ -254,8 +252,8 @@
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/imageView_recyclerViewItemOnlineFactor_btnDeleteFactor"
             android:layout_toRightOf="@+id/imageView_recyclerViewItemOnlineFactor_btnShareFactor"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
             android:layout_alignParentTop="true"
             android:layout_margin="@dimen/marginCenterStandard"
             app:cardBackgroundColor="@color/SecondaryColor"
@@ -267,8 +265,8 @@
 
             <ImageView
                 app:srcCompat="@drawable/icon_delete_black"
-                android:layout_width="25dp"
-                android:layout_height="25dp"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
                 android:layout_margin="@dimen/marginCenterStandard"
                 tools:ignore="VectorDrawableCompat" />
 

@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/PrimaryColor"
-    tools:context=".Activities.Home.Fragments.Profile.Panels.Subscribe.SubscribePanelFragment">
+    tools:context=".Activities.Home.Fragments.Profile.Panels.Subscribe.SubscribePanelActivity">
 
     <FrameLayout
-        android:id="@+id/cardView_subscribePanelFragment_nav"
+        android:id="@+id/cardView_subscribePanelActivity_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentTop="true"
@@ -29,7 +29,7 @@
             android:layout_margin="@dimen/marginCenterStandard">
 
             <ImageView
-                android:id="@+id/imageView_subscribePanelFragment_iconBack"
+                android:id="@+id/imageView_subscribePanelActivity_iconBack"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:src="@drawable/icon_back_white"
@@ -51,7 +51,7 @@
     </FrameLayout>
 
     <Button
-        android:id="@+id/button_subscribePanelFragment_btnGoToListSubscribes"
+        android:id="@+id/button_subscribePanelActivity_btnGoToListSubscribes"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginLeft="@dimen/marginCenterStandard"
@@ -68,8 +68,8 @@
     <LinearLayout
         android:layout_alignParentRight="true"
         android:layout_alignParentLeft="true"
-        android:layout_below="@+id/cardView_subscribePanelFragment_nav"
-        android:layout_above="@+id/button_subscribePanelFragment_btnGoToListSubscribes"
+        android:layout_below="@+id/cardView_subscribePanelActivity_nav"
+        android:layout_above="@+id/button_subscribePanelActivity_btnGoToListSubscribes"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
@@ -77,7 +77,7 @@
         android:paddingTop="@dimen/marginDoubleSurroundingStandard">
 
         <FrameLayout
-            android:id="@+id/frameLayout_subscribePanelFragment_layoutNotExistSubscribe"
+            android:id="@+id/frameLayout_subscribePanelActivity_layoutNotExistSubscribe"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="gone">
@@ -105,7 +105,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/button_SubscribePanelFragment_titleNotExistSubscribe"
+                        android:text="@string/button_SubscribePanelActivity_titleNotExistSubscribe"
                         style="@style/text_red_medium"
                         android:textStyle="bold"/>
 
@@ -117,18 +117,18 @@
 
 
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerView_subscribePanelFragment_listSubscribe"
+            android:id="@+id/recyclerView_subscribePanelActivity_listSubscribe"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="gone"
             android:layout_alignParentRight="true"
             android:layout_alignParentLeft="true"
             android:layout_alignParentBottom="true"
-            android:layout_below="@+id/cardView_subscribePanelFragment_nav"/>
+            android:layout_below="@+id/cardView_subscribePanelActivity_nav"/>
 
 
         <include
-            android:id="@+id/layout_subscribePanelFragment_checkNet"
+            android:id="@+id/layout_subscribePanelActivity_checkNet"
             layout="@layout/custom_layout_loading_data"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -136,8 +136,8 @@
             android:layout_alignParentRight="true"
             android:layout_alignParentLeft="true"
             android:layout_alignParentBottom="true"
-            android:layout_below="@+id/cardView_subscribePanelFragment_nav"/>
+            android:layout_below="@+id/cardView_subscribePanelActivity_nav"/>
 
     </LinearLayout>
 
-</RelativeLayout >
+</RelativeLayout>

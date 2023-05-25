@@ -3,14 +3,23 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
+    <item android:id="@+id/menu_toolbar_subscribe"
+        android:title="@string/btnPanelClient"
+        android:icon="@drawable/icon_basket_white"
+        app:showAsAction="always"/>
+
     <item android:id="@+id/menu_toolbar_login"
         android:title="@string/btnLoginClient"
-        android:icon="@drawable/drawable_form_icon_login"
+        android:icon="@drawable/icon_login_white"
+        android:visible="false"
         app:showAsAction="always"/>
 
     <item android:id="@+id/menu_toolbar_panel"
         android:title="@string/btnPanelClient"
-        android:icon="@drawable/drawable_form_icon_panel"
+        android:icon="@drawable/icon_person_white"
+        android:visible="false"
         app:showAsAction="always"/>
+
+
 
 </menu>

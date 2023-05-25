@@ -18,7 +18,10 @@
     <dimen name="marginCenterStandard">4dp</dimen>
     <dimen name="marginMidCenterStandard">2dp</dimen>
 
+    <dimen name="cornerRadiusZero">0dp</dimen>
     <dimen name="cornerRadiusMin">5dp</dimen>
+    <dimen name="cornerRadiusMid">10dp</dimen>
+    <dimen name="cornerRadiusLg">20dp</dimen>
 
 
     <dimen name="heightFormPriceProductActivity">60dp</dimen>

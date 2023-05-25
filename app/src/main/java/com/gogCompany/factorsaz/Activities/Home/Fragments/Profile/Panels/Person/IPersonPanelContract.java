@@ -6,7 +6,6 @@ import com.gogCompany.factorsaz.Core.BaseView;
 public interface IPersonPanelContract {
 
     interface PersonPanelView extends BaseView {
-        void clientIsUnauthenticatedApp();
 
         void startLoadingInfoClient();
         void endLoadingInfoClient();

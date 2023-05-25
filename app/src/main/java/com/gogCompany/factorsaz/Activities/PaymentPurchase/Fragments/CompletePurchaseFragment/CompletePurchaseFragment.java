@@ -13,6 +13,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.FrameLayout;
 
 import com.gogCompany.factorsaz.R;
 
@@ -24,7 +25,7 @@ public class CompletePurchaseFragment extends Fragment implements ICompletePurch
     ICompletePurchasePresenter.CompletePurchaseContractPresenter _completePurchaseContractPresenter;
 
     View _view;
-    CardView _layoutResultPayment;
+    FrameLayout _layoutResultPayment;
     Button _btnInfoOrder;
     View _checkNet;
 
@@ -54,7 +55,7 @@ public class CompletePurchaseFragment extends Fragment implements ICompletePurch
     }
 
     private void castViews() {
-        _layoutResultPayment = (CardView) _view.findViewById(R.id.cardView_completePurchaseFragment_layoutResultPayment);
+        _layoutResultPayment = (FrameLayout) _view.findViewById(R.id.frameLayout_completePurchaseFragment_layoutResultPayment);
         _btnInfoOrder = (Button) _view.findViewById(R.id.button_completePurchaseFragment_btnInfoOrder);
         _checkNet = (View) _view.findViewById(R.id.layout_completePurchaseFragment_layoutProgressResultPayment);
     }

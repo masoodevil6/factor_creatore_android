@@ -6,15 +6,12 @@ import com.gogCompany.factorsaz.Core.BaseView;
 public interface ICommentPanelContract {
 
     interface CommentPanelView extends BaseView {
-        void clientIsUnauthenticatedApp();
-
         void showNotExistComment();
         void showListComments();
     }
 
     interface CommentPanelPresenter extends BasePresenter<ICommentPanelContract.CommentPanelView> {
         void onGoToAddCommentClient();
-        void readyDataRecyclerView();
     }
 
 }

@@ -1,16 +1,11 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Person;
 
+import androidx.annotation.RequiresApi;
+import androidx.appcompat.app.AppCompatActivity;
+
 import android.os.Build;
 import android.os.Bundle;
-
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
-import androidx.fragment.app.Fragment;
-
-import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -20,12 +15,9 @@ import android.widget.TextView;
 
 import com.gogCompany.factorsaz.R;
 
-
-public class PersonPanelFragment extends Fragment implements IPersonPanelContract.PersonPanelView , View.OnClickListener{
+public class PersonPanelActivity extends AppCompatActivity implements IPersonPanelContract.PersonPanelView , View.OnClickListener{
 
     IPersonPanelContract.PersonPanelPresenter _personPanelPresenter;
-
-    View _view;
 
     LinearLayout _layoutFormVerifyPhone , _layoutFormInputPhone, _layoutFormInputPhoneCode ,  _layoutSuccessVerifyPhone ,
             _layoutFormVerifyEmail, _layoutFormInputEmail , _layoutSuccessVerifyEmail , _layoutFormInputEmailCode;
@@ -43,22 +35,11 @@ public class PersonPanelFragment extends Fragment implements IPersonPanelContrac
             _layoutBtnSubmitEmail , _layoutBtnSubmitCodeEmail;
 
 
-    OnGetFunc _onGetFunc;
-    public PersonPanelFragment(OnGetFunc onGetFunc) {
-        _onGetFunc = onGetFunc;
-    }
-
-    @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        _view = inflater.inflate(R.layout.fragment_person_panel, container, false);
-        return _view;
-    }
-
-
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_person_panel);
 
         castViews();
         preparationMVP();
@@ -66,52 +47,50 @@ public class PersonPanelFragment extends Fragment implements IPersonPanelContrac
     }
 
     private void castViews() {
-        _iconBack = (ImageView)_view.findViewById(R.id.imageView_personPanelFragment_iconBack);
+        _iconBack = (ImageView)findViewById(R.id.imageView_personPanelActivity_iconBack);
 
-        _layoutProgressInfo = (FrameLayout) _view.findViewById(R.id.frameLayout_personPanelFragment_layoutProgressInfo);
-        _layoutInfoClient = (ScrollView) _view.findViewById(R.id.scrollView_personPanelFragment_layoutInfoClient);
+        _layoutProgressInfo = (FrameLayout) findViewById(R.id.frameLayout_personPanelActivity_layoutProgressInfo);
+        _layoutInfoClient = (ScrollView) findViewById(R.id.scrollView_personPanelActivity_layoutInfoClient);
 
-        _clientName = (EditText)_view.findViewById(R.id.editText_personPanelFragment_clientName);
-        _clientFamily = (EditText)_view.findViewById(R.id.editText_personPanelFragment_clientFamily);
-        _layoutBtnSubmitClient = (View)_view.findViewById(R.id.layout_personPanelFragment_layoutBtnSubmitClient);
-
-
-
-        _layoutFormVerifyPhone = (LinearLayout) _view.findViewById(R.id.linearLayout_personPanelFragment_layoutFormVerifyPhone);
-
-        _layoutFormInputPhone = (LinearLayout) _view.findViewById(R.id.linearLayout_personPanelFragment_layoutFormInputPhone);
-        _clientPhone = (EditText) _view.findViewById(R.id.editText_personPanelFragment_clientPhone);
-        _layoutBtnSubmitPhone = (View) _view.findViewById(R.id.layout_personPanelFragment_layoutBtnSubmitPhone);
-
-        _layoutFormInputPhoneCode = (LinearLayout) _view.findViewById(R.id.linearLayout_personPanelFragment_layoutFormInputPhoneCode);
-        _iconBackFromInputPhoneCode = (ImageView) _view.findViewById(R.id.imageView_personPanelFragment_iconBackFromInputPhoneCode);
-        _clientCodePhone = (EditText) _view.findViewById(R.id.editText_personPanelFragment_clientCodePhone);
-        _layoutBtnSubmitCodePhone = (View) _view.findViewById(R.id.layout_personPanelFragment_layoutBtnSubmitCodePhone);
-
-        _layoutSuccessVerifyPhone = (LinearLayout) _view.findViewById(R.id.linearLayout_personPanelFragment_layoutSuccessVerifyPhone);
-        _txtPhone = (TextView) _view.findViewById(R.id.textView_personPanelFragment_txtPhone);
+        _clientName = (EditText)findViewById(R.id.editText_personPanelActivity_clientName);
+        _clientFamily = (EditText)findViewById(R.id.editText_personPanelActivity_clientFamily);
+        _layoutBtnSubmitClient = (View)findViewById(R.id.layout_personPanelActivity_layoutBtnSubmitClient);
 
 
+        _layoutFormVerifyPhone = (LinearLayout) findViewById(R.id.linearLayout_personPanelActivity_layoutFormVerifyPhone);
 
-        _layoutFormVerifyEmail = (LinearLayout) _view.findViewById(R.id.linearLayout_personPanelFragment_layoutFormVerifyEmail);
+        _layoutFormInputPhone = (LinearLayout) findViewById(R.id.linearLayout_personPanelActivity_layoutFormInputPhone);
+        _clientPhone = (EditText) findViewById(R.id.editText_personPanelActivity_clientPhone);
+        _layoutBtnSubmitPhone = (View) findViewById(R.id.layout_personPanelActivity_layoutBtnSubmitPhone);
 
-        _layoutFormInputEmail = (LinearLayout) _view.findViewById(R.id.linearLayout_personPanelFragment_layoutFormInputEmail);
-        _clientEmail = (EditText) _view.findViewById(R.id.editText_personPanelFragment_clientEmail);
-        _layoutBtnSubmitEmail = (View) _view.findViewById(R.id.layout_personPanelFragment_layoutBtnSubmitEmail);
+        _layoutFormInputPhoneCode = (LinearLayout) findViewById(R.id.linearLayout_personPanelActivity_layoutFormInputPhoneCode);
+        _iconBackFromInputPhoneCode = (ImageView) findViewById(R.id.imageView_personPanelActivity_iconBackFromInputPhoneCode);
+        _clientCodePhone = (EditText) findViewById(R.id.editText_personPanelActivity_clientCodePhone);
+        _layoutBtnSubmitCodePhone = (View) findViewById(R.id.layout_personPanelActivity_layoutBtnSubmitCodePhone);
 
-        _layoutFormInputEmailCode = (LinearLayout) _view.findViewById(R.id.linearLayout_personPanelFragment_layoutFormInputEmailCode);
-        _iconBackFromInputEmailCode = (ImageView) _view.findViewById(R.id.imageView_personPanelFragment_iconBackFromInputEmailCode);
-        _clientCodeEmail = (EditText) _view.findViewById(R.id.editText_personPanelFragment_clientCodeEmail);
-        _layoutBtnSubmitCodeEmail = (View) _view.findViewById(R.id.layout_personPanelFragment_layoutBtnSubmitCodeEmail);
+        _layoutSuccessVerifyPhone = (LinearLayout) findViewById(R.id.linearLayout_personPanelActivity_layoutSuccessVerifyPhone);
+        _txtPhone = (TextView) findViewById(R.id.textView_personPanelActivity_txtPhone);
 
-        _layoutSuccessVerifyEmail = (LinearLayout) _view.findViewById(R.id.linearLayout_personPanelFragment_layoutSuccessVerifyEmail);
-        _txtEmail = (TextView) _view.findViewById(R.id.textView_personPanelFragment_txtEmail);
+
+        _layoutFormVerifyEmail = (LinearLayout) findViewById(R.id.linearLayout_personPanelActivity_layoutFormVerifyEmail);
+
+        _layoutFormInputEmail = (LinearLayout) findViewById(R.id.linearLayout_personPanelActivity_layoutFormInputEmail);
+        _clientEmail = (EditText) findViewById(R.id.editText_personPanelActivity_clientEmail);
+        _layoutBtnSubmitEmail = (View) findViewById(R.id.layout_personPanelActivity_layoutBtnSubmitEmail);
+
+        _layoutFormInputEmailCode = (LinearLayout) findViewById(R.id.linearLayout_personPanelActivity_layoutFormInputEmailCode);
+        _iconBackFromInputEmailCode = (ImageView) findViewById(R.id.imageView_personPanelActivity_iconBackFromInputEmailCode);
+        _clientCodeEmail = (EditText) findViewById(R.id.editText_personPanelActivity_clientCodeEmail);
+        _layoutBtnSubmitCodeEmail = (View) findViewById(R.id.layout_personPanelActivity_layoutBtnSubmitCodeEmail);
+
+        _layoutSuccessVerifyEmail = (LinearLayout) findViewById(R.id.linearLayout_personPanelActivity_layoutSuccessVerifyEmail);
+        _txtEmail = (TextView) findViewById(R.id.textView_personPanelActivity_txtEmail);
 
     }
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
-        _personPanelPresenter = new PersonPanelPresenter(getContext() , getActivity() ,
+        _personPanelPresenter = new PersonPanelPresenter(PersonPanelActivity.this , this ,
                 _layoutBtnSubmitClient ,
                 _layoutBtnSubmitPhone , _layoutBtnSubmitCodePhone ,
                 _layoutBtnSubmitEmail , _layoutBtnSubmitCodeEmail);
@@ -125,18 +104,18 @@ public class PersonPanelFragment extends Fragment implements IPersonPanelContrac
     }
 
 
-    @Override
+
     public void onClick(View v) {
         int itemId = v.getId();
         switch (itemId) {
-            case R.id.imageView_personPanelFragment_iconBack:
-                getActivity().onBackPressed();
+            case R.id.imageView_personPanelActivity_iconBack:
+                onBackPressed();
                 break;
-            case R.id.imageView_personPanelFragment_iconBackFromInputPhoneCode:
+            case R.id.imageView_personPanelActivity_iconBackFromInputPhoneCode:
                 _personPanelPresenter.backFromLayoutFormCodeSubmitPhoneClient();
                 showLayoutFormSubmitPhoneClient();
                 break;
-            case R.id.imageView_personPanelFragment_iconBackFromInputEmailCode:
+            case R.id.imageView_personPanelActivity_iconBackFromInputEmailCode:
                 _personPanelPresenter.backFromLayoutFormCodeSubmitEmailClient();
                 showLayoutFormSubmitEmailClient();
                 break;
@@ -144,6 +123,17 @@ public class PersonPanelFragment extends Fragment implements IPersonPanelContrac
     }
 
 
+    @Override
+    public void startLoadingInfoClient() {
+        _layoutProgressInfo.setVisibility(View.VISIBLE);
+        _layoutInfoClient.setVisibility(View.GONE);
+    }
+
+    @Override
+    public void endLoadingInfoClient() {
+        _layoutProgressInfo.setVisibility(View.GONE);
+        _layoutInfoClient.setVisibility(View.VISIBLE);
+    }
 
     @Override
     public void getInfoClient(String clientName, String clientFamily) {
@@ -156,11 +146,6 @@ public class PersonPanelFragment extends Fragment implements IPersonPanelContrac
         _personPanelPresenter.setInfoClient(_clientName.getText().toString() , _clientFamily.getText().toString());
     }
 
-
-
-
-
-
     @Override
     public void showLayoutFormVerifyPhone() {
         _layoutFormVerifyPhone.setVisibility(View.VISIBLE);
@@ -168,20 +153,16 @@ public class PersonPanelFragment extends Fragment implements IPersonPanelContrac
         showLayoutFormSubmitPhoneClient();
     }
 
-
     @Override
     public void showLayoutFormSubmitPhoneClient() {
         _layoutFormInputPhone.setVisibility(View.VISIBLE);
         _layoutFormInputPhoneCode.setVisibility(View.GONE);
     }
 
-
     @Override
     public void readyForGetInputClientPhone() {
         _personPanelPresenter.setInputClientPhone(_clientPhone.getText().toString());
     }
-
-
 
     @Override
     public void showLayoutFormCodeSubmitPhoneClient() {
@@ -201,18 +182,12 @@ public class PersonPanelFragment extends Fragment implements IPersonPanelContrac
         _txtPhone.setText(Phone);
     }
 
-
-
-
-
-
     @Override
     public void showLayoutFormVerifyEmail() {
         _layoutFormVerifyEmail.setVisibility(View.VISIBLE);
         _layoutSuccessVerifyEmail.setVisibility(View.GONE);
         showLayoutFormSubmitEmailClient();
     }
-
 
     @Override
     public void showLayoutFormSubmitEmailClient() {
@@ -225,7 +200,6 @@ public class PersonPanelFragment extends Fragment implements IPersonPanelContrac
         _personPanelPresenter.setInputClientEmail(_clientEmail.getText().toString());
     }
 
-
     @Override
     public void showLayoutFormCodeSubmitEmailClient() {
         _layoutFormInputEmail.setVisibility(View.GONE);
@@ -237,7 +211,6 @@ public class PersonPanelFragment extends Fragment implements IPersonPanelContrac
         _personPanelPresenter.setCodeClientEmail(_clientCodeEmail.getText().toString());
     }
 
-
     @Override
     public void showLayoutSuccessVerifyEmail(String email) {
         _layoutFormVerifyEmail.setVisibility(View.GONE);
@@ -247,41 +220,10 @@ public class PersonPanelFragment extends Fragment implements IPersonPanelContrac
 
 
 
-
-
-
-
     @Override
-    public void clientIsUnauthenticatedApp() {
-        _onGetFunc.clientIsUnauthenticatedApp();
-    }
-
-    @Override
-    public void startLoadingInfoClient() {
-        _layoutProgressInfo.setVisibility(View.VISIBLE);
-        _layoutInfoClient.setVisibility(View.GONE);
-
-    }
-
-    @Override
-    public void endLoadingInfoClient() {
-        _layoutProgressInfo.setVisibility(View.GONE);
-        _layoutInfoClient.setVisibility(View.VISIBLE);
-    }
-
-
-    @Override
-    public void onDestroyView() {
+    public void onDestroy() {
         _personPanelPresenter.onDetach();
-        super.onDestroyView();
+        super.onDestroy();
     }
-
-
-
-    //// =================================
-    public interface OnGetFunc {
-        void clientIsUnauthenticatedApp();
-    }
-
 
 }

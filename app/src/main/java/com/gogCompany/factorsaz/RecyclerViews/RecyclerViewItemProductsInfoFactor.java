@@ -45,10 +45,11 @@ public class RecyclerViewItemProductsInfoFactor extends RecyclerView.Adapter<Rec
     public void onBindViewHolder(@NonNull ItemProductInfoFactorViewHolder holder, int position) {
         FactorProductModel productModel = _listProducts.get(position);
 
-        int keyRow = position + 1;
-        holder._txtNumRow.setText(String.valueOf(keyRow));
         holder._txtNameProduct.setText(String.valueOf(productModel.getFactorProductName()));
         holder._txtNumProduct.setText( String.valueOf(productModel.getFactorProductNum() + " " + productModel.getFactorProductUnit()) );
+
+        holder._txtOnePriceProduct.setText(Helpers.numberFormat((int) productModel.getFactorProductPrice()));
+        holder._txtOffPriceProduct.setText(Helpers.numberFormat((int) productModel.getFactorProductOff()));
         holder._txtPriceTotalProduct.setText(Helpers.numberFormat((int) productModel.getProductTotalPrice()));
     }
 
@@ -59,12 +60,13 @@ public class RecyclerViewItemProductsInfoFactor extends RecyclerView.Adapter<Rec
 
     public class ItemProductInfoFactorViewHolder extends RecyclerView.ViewHolder{
 
-        TextView _txtNumRow , _txtNameProduct , _txtNumProduct , _txtPriceTotalProduct;
+        TextView  _txtNameProduct , _txtNumProduct  , _txtOnePriceProduct , _txtOffPriceProduct , _txtPriceTotalProduct;
         public ItemProductInfoFactorViewHolder(@NonNull View itemView) {
             super(itemView);
-            _txtNumRow = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemProductInfo_txtNumRow);
             _txtNameProduct = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemProductInfo_txtNameProduct);
             _txtNumProduct = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemProductInfo_txtNumProduct);
+            _txtOnePriceProduct = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemProductInfo_txtOnePriceProduct);
+            _txtOffPriceProduct = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemProductInfo_txtOffPriceProduct);
             _txtPriceTotalProduct = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemProductInfo_txtPriceTotalProduct);
         }
     }

@@ -107,7 +107,7 @@
                 android:layout_height="wrap_content"
                 android:backgroundTint="@color/lightBlue_600"
                 android:drawableLeft="@drawable/icon_command_white"
-                android:text="@string/button_ticketPanelFragment_btnShowInfoTicket"
+                android:text="@string/button_ticketPanelActivity_btnShowInfoTicket"
                 android:textColor="@color/white"/>
 
         </LinearLayout>

@@ -37,47 +37,16 @@
             android:layout_marginBottom="@dimen/marginCenterStandard"
             android:layout_weight="1" />
 
-        <androidx.cardview.widget.CardView
+        <include
+            android:id="@+id/button_infoUnitActivity_btnCancelAddUnit"
+            layout="@layout/custom_layout_btn_cancel"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:layout_marginLeft="@dimen/marginCenterStandard"
             android:layout_marginTop="@dimen/marginCenterStandard"
             android:layout_marginRight="@dimen/marginCenterStandard"
-            android:layout_marginBottom="@dimen/marginCenterStandard"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:foreground="?attr/selectableItemBackground"
-            app:cardBackgroundColor="@color/red_danger"
-            app:cardCornerRadius="@dimen/cardView_radiusLow">
-
-            <RelativeLayout
-                android:id="@+id/relativeLayout_infoUnitActivity_btnCancelAddUnit"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:clickable="true">
-
-                <TextView
-                    style="@style/text_white_large"
-                    android:layout_width="match_parent"
-                    android:layout_height="38dp"
-                    android:layout_centerHorizontal="true"
-                    android:layout_centerVertical="true"
-                    android:gravity="center_horizontal|center_vertical"
-                    android:text="@string/button_infoFactorActivity_btnCancelAddFactor" />
-
-                <ImageView
-                    android:layout_width="25dp"
-                    android:layout_height="25dp"
-                    android:layout_alignParentLeft="true"
-                    android:layout_alignParentTop="true"
-                    android:layout_centerVertical="true"
-                    android:layout_marginLeft="@dimen/marginCenterStandard"
-                    android:layout_marginRight="@dimen/marginCenterStandard"
-                    android:background="@drawable/icon_cancel_white" />
-
-            </RelativeLayout>
-
-        </androidx.cardview.widget.CardView>
+            android:layout_marginBottom="@dimen/marginCenterStandard" />
 
     </LinearLayout>
 
@@ -92,21 +61,14 @@
         android:orientation="vertical"
         android:layout_marginHorizontal="@dimen/marginSurroundingStandard">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/PrimaryColor"
-            android:textColor="@color/white"
-            android:text="@string/textView_unitActivity_titleUnit"
-            android:paddingTop="@dimen/marginCenterStandard"
-            android:paddingRight="@dimen/marginSurroundingStandard"
-            android:paddingLeft="@dimen/marginSurroundingStandard" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
-            android:layout_marginVertical="@dimen/marginSurroundingStandard"
+            app:boxBackgroundColor="@android:color/transparent"
+            app:boxStrokeWidth="1dp"
+            app:startIconDrawable="@drawable/icon_hash_number_black"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:hint="@string/textView_unitActivity_titleUnit">
 
             <EditText
@@ -114,9 +76,10 @@
                 android:textColor="@color/black"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="@dimen/marginCenterStandard"/>
+                android:gravity="center" />
 
         </com.google.android.material.textfield.TextInputLayout>
+
 
     </LinearLayout>
 

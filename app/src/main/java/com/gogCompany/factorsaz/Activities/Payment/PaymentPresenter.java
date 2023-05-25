@@ -66,7 +66,7 @@ public class PaymentPresenter extends PaymentModel implements IPaymentContract.P
 
                     @Override
                     public void onGoToInfoOrder(String orderResNum) {
-                        _intentBetweenActivity.goToHomeActivityInOrderInfoSelected(orderResNum);
+                        _intentBetweenActivity.goToPurchasePanelActivity(orderResNum);
                     }
                 });
                 _publicCodeFragmentManager.commitFragment(_resultFragment);

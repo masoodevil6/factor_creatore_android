@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".Activities.PaymentPurchase.PaymentPurchaseActivity">
+    android:background="@color/PrimaryColor"
+    tools:context=".Activities.PaymentPurchase.PaymentPurchaseActivity"
+    android:orientation="vertical">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar_purchasePaymentActivity"
@@ -16,13 +18,18 @@
         android:layoutDirection="ltr"
         app:menu="@menu/menu_public_layout_with_back_and_title"/>
 
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        style="@style/line_white_separately"/>
+
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardView_purchasePaymentActivity_navigationStepper"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:strokeColor="@color/black"
         app:strokeWidth="2dp"
-        android:layout_margin="@dimen/marginCenterStandard"
+        app:cardCornerRadius="@dimen/cornerRadiusLg"
+        android:layout_margin="@dimen/marginSurroundingStandard"
         android:layout_below="@+id/toolbar_purchasePaymentActivity">
 
         <LinearLayout
@@ -271,11 +278,11 @@
     <FrameLayout
         android:id="@+id/frameLayout_purchasePaymentActivity_formFragments"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_below="@+id/cardView_purchasePaymentActivity_navigationStepper"
-        android:layout_alignParentRight="true"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentBottom="true"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="@dimen/marginSurroundingStandard"
+        android:background="@drawable/drawable_menus"
+        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
         />
 
-</RelativeLayout>
+</LinearLayout>

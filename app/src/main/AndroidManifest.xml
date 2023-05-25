@@ -19,7 +19,22 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FactorSaz"
         android:usesCleartextTraffic="true">
-
+        <activity
+            android:name=".Activities.Home.Fragments.Profile.Panels.Tickets.TicketPanelActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.Home.Fragments.Profile.Panels.Subscribe.SubscribePanelActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.Home.Fragments.Profile.Panels.Purchases.PurchasePanelActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.Home.Fragments.Profile.Panels.Person.PersonPanelActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.Home.Fragments.Profile.Panels.Messages.MessagePanelActivity"
+            android:exported="false" />
+        <activity android:name=".Activities.Home.Fragments.Profile.Panels.Comments.CommentPanelActivity" />
         <activity android:name=".Activities.PaymentPurchase.PaymentPurchaseActivity" />
         <activity android:name=".Activities.Rules.RulesActivity" />
 

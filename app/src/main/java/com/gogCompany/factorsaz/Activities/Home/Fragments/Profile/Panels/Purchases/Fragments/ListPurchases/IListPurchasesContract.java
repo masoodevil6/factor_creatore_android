@@ -10,7 +10,7 @@ public interface IListPurchasesContract {
 
     interface ListPurchasesPanelView extends BaseView {
 
-        void clientIsUnauthenticatedApp();
+        void clientIsUnauthenticatedApp(String errorMsg);
         void stateShowExistItemPurchase(boolean existItemOrder);
         void gotoInfoOrderSelected(String purchaseResNum);
         void startLoading();

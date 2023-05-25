@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="150dp"
+    android:layout_width="220dp"
     android:layout_height="125dp"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -9,9 +9,7 @@
     android:layout_marginHorizontal="@dimen/marginCenterStandard"
     android:layout_marginVertical="@dimen/marginCenterStandard"
     android:foreground="?android:selectableItemBackground"
-    android:clickable="true"
-    app:strokeColor="@color/black"
-    app:strokeWidth="2dp">
+    android:clickable="true">
 
     <RelativeLayout
         android:layout_width="match_parent"

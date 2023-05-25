@@ -6,6 +6,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_marginTop="@dimen/marginDoubleSurroundingStandard"
     tools:context=".Activities.Export.Fragments.Info.InfoFactorFragment">
 
     <RelativeLayout
@@ -21,7 +22,7 @@
             android:layout_alignParentLeft="true"
             android:layout_alignParentRight="true"
             android:layout_alignParentBottom="true"
-            android:layout_marginHorizontal="@dimen/marginCenterStandard"
+            android:background="@color/PrimaryColor"
             android:orientation="horizontal">
 
             <Button
@@ -30,6 +31,7 @@
                 android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:drawableLeft="@drawable/icon_cancel_white"
+                android:backgroundTint="@color/red_danger"
                 android:text="@string/button_exportActivity_titleBtnCancel" />
 
             <View
@@ -48,12 +50,9 @@
 
         </LinearLayout>
 
-        <com.google.android.material.card.MaterialCardView
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:strokeColor="@color/black"
-            app:strokeWidth="2dp"
-            android:layout_margin="@dimen/marginCenterStandard"
             android:layout_above="@+id/linearLayout_infoFactorFragment_layoutButtons"
             android:layout_alignParentTop="true"
             android:layout_alignParentLeft="true"
@@ -66,7 +65,8 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:layout_marginHorizontal="@dimen/marginCenterStandard">
 
                     <ImageView
                         android:id="@+id/imageView_infoFactorFragment_imageLogo"
@@ -97,306 +97,393 @@
                         android:layout_width="match_parent"
                         android:layout_height="1dp"/>
 
-
-                    <LinearLayout
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_marginVertical="@dimen/marginCenterStandard"
+                        app:cardCornerRadius="@dimen/cornerRadiusZero"
+                        app:cardBackgroundColor="@color/white"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginVertical="@dimen/marginSurroundingStandard"
-                        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
-                        android:background="@drawable/drawable_border_black"
-                        android:layoutDirection="rtl"
-                        android:paddingBottom="@dimen/marginCenterStandard"
-                        android:orientation="vertical">
-
-                        <TextView
-                            style="@style/text_white_medium"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="@color/PrimaryColor"
-                            android:gravity="center_horizontal"
-                            android:text="@string/textView_exportActivity_titleStoreFactor"
-                            android:textAlignment="center" />
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/PrimaryColor"
+                        android:layoutDirection="ltr">
 
                         <LinearLayout
+                            android:layout_alignParentRight="true"
+                            android:layout_alignParentLeft="true"
+                            android:layout_alignParentTop="true"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
+                            android:orientation="vertical"
                             android:layoutDirection="rtl">
 
                             <TextView
-                                android:layout_width="0dp"
-                                android:layout_weight="0.25"
+                                style="@style/text_white_medium"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:background="@color/grey_500"
-                                android:paddingHorizontal="@dimen/marginSurroundingStandard"
-                                android:text="@string/textView_exportActivity_textName"
-                                android:textColor="@color/white" />
+                                android:background="@color/PrimaryColor"
+                                android:gravity="center_horizontal"
+                                android:text="@string/textView_exportActivity_titleStoreFactor"
+                                android:textAlignment="center" />
 
-                            <TextView
-                                android:id="@+id/textView_infoFactorActivity_nameStore"
-                                android:layout_width="0dp"
-                                android:layout_weight="1"
+                            <LinearLayout
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:gravity="center_vertical"
-                                android:background="@color/grey_100"
-                                android:layout_marginHorizontal="@dimen/marginCenterStandard"/>
+                                android:orientation="horizontal"
+                                android:paddingVertical="@dimen/marginCenterStandard"
+                                android:background="@color/grey_300">
+
+                                <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1"
+                                    android:layout_gravity="right"
+                                    app:cardBackgroundColor="@color/grey_100"
+                                    android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                                    app:cardCornerRadius="5dp">
+
+                                    <TextView
+                                        android:text="@string/textView_exportActivity_textName"
+                                        android:gravity="center"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"/>
+
+                                </com.google.android.material.card.MaterialCardView>
+
+
+                                <com.google.android.material.textview.MaterialTextView
+                                    android:id="@+id/textView_infoFactorActivity_nameStore"
+                                    app:drawableLeftCompat="@drawable/icon_person_black"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="2"
+                                    android:gravity="center_vertical"
+                                    android:hint="@string/textView_exportActivity_textName" />
+
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:background="@color/grey_400"/>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:paddingVertical="@dimen/marginCenterStandard"
+                                android:background="@color/grey_300">
+
+                                <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1"
+                                    android:layout_gravity="right"
+                                    app:cardBackgroundColor="@color/grey_100"
+                                    android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                                    app:cardCornerRadius="5dp">
+
+                                    <TextView
+                                        android:text="@string/textView_exportActivity_textPhone"
+                                        android:gravity="center"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"/>
+
+                                </com.google.android.material.card.MaterialCardView>
+
+
+                                <com.google.android.material.textview.MaterialTextView
+                                    android:id="@+id/textView_infoFactorActivity_phoneStore"
+                                    app:drawableLeftCompat="@drawable/icon_phone_black"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="2"
+                                    android:gravity="center_vertical"
+                                    android:hint="@string/textView_exportActivity_textName" />
+
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:background="@color/grey_400"/>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:paddingVertical="@dimen/marginCenterStandard"
+                                android:background="@color/grey_300">
+
+                                <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1"
+                                    android:layout_gravity="right"
+                                    app:cardBackgroundColor="@color/grey_100"
+                                    android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                                    app:cardCornerRadius="5dp">
+
+                                    <TextView
+                                        android:text="@string/textView_exportActivity_textAddress"
+                                        android:gravity="center"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"/>
+
+                                </com.google.android.material.card.MaterialCardView>
+
+
+                                <com.google.android.material.textview.MaterialTextView
+                                    android:id="@+id/textView_infoFactorActivity_addressStore"
+                                    app:drawableLeftCompat="@drawable/icon_location_black"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="2"
+                                    android:gravity="center_vertical"
+                                    android:hint="@string/textView_exportActivity_textName" />
+
+                            </LinearLayout>
 
                         </LinearLayout>
 
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            android:background="@color/white"/>
+                    </com.google.android.material.card.MaterialCardView >
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:layoutDirection="rtl">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_weight="0.25"
-                                android:layout_height="wrap_content"
-                                android:background="@color/grey_500"
-                                android:paddingHorizontal="@dimen/marginSurroundingStandard"
-                                android:text="@string/textView_exportActivity_textPhone"
-                                android:textColor="@color/white" />
-
-                            <TextView
-                                android:id="@+id/textView_infoFactorActivity_phoneStore"
-                                android:layout_width="0dp"
-                                android:layout_weight="1"
-                                android:layout_height="wrap_content"
-                                android:gravity="center_vertical"
-                                android:background="@color/grey_100"
-                                android:layout_marginHorizontal="@dimen/marginCenterStandard"/>
-
-                        </LinearLayout>
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            android:background="@color/white"/>
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:layoutDirection="rtl">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_weight="0.25"
-                                android:layout_height="wrap_content"
-                                android:background="@color/grey_500"
-                                android:paddingHorizontal="@dimen/marginSurroundingStandard"
-                                android:text="@string/textView_exportActivity_textAddress"
-                                android:textColor="@color/white" />
-
-                            <TextView
-                                android:id="@+id/textView_infoFactorActivity_addressStore"
-                                android:layout_width="0dp"
-                                android:layout_weight="1"
-                                android:layout_height="wrap_content"
-                                android:gravity="center_vertical"
-                                android:background="@color/grey_100"
-                                android:layout_marginHorizontal="@dimen/marginCenterStandard"/>
-
-                        </LinearLayout>
-
-                    </LinearLayout>
-
-
-                    <LinearLayout
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_marginVertical="@dimen/marginCenterStandard"
+                        app:cardCornerRadius="@dimen/cornerRadiusZero"
+                        app:cardBackgroundColor="@color/white"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginVertical="@dimen/marginSurroundingStandard"
-                        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
-                        android:background="@drawable/drawable_border_black"
-                        android:layoutDirection="rtl"
-                        android:paddingBottom="@dimen/marginCenterStandard"
-                        android:orientation="vertical">
-
-                        <TextView
-                            style="@style/text_white_medium"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="@color/PrimaryColor"
-                            android:gravity="center_horizontal"
-                            android:text="@string/textView_exportActivity_titleCustomerFactor"
-                            android:textAlignment="center" />
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/PrimaryColor"
+                        android:layoutDirection="ltr">
 
                         <LinearLayout
+                            android:layout_alignParentRight="true"
+                            android:layout_alignParentLeft="true"
+                            android:layout_alignParentTop="true"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
+                            android:orientation="vertical"
                             android:layoutDirection="rtl">
 
                             <TextView
-                                android:layout_width="0dp"
-                                android:layout_weight="0.25"
+                                style="@style/text_white_medium"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:background="@color/grey_500"
-                                android:paddingHorizontal="@dimen/marginSurroundingStandard"
-                                android:text="@string/textView_exportActivity_textName"
-                                android:textColor="@color/white" />
+                                android:background="@color/PrimaryColor"
+                                android:gravity="center_horizontal"
+                                android:text="@string/textView_exportActivity_titleCustomerFactor"
+                                android:textAlignment="center" />
 
-                            <TextView
-                                android:id="@+id/textView_infoFactorActivity_nameCustomer"
-                                android:layout_width="0dp"
-                                android:layout_weight="1"
+                            <LinearLayout
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:gravity="center_vertical"
-                                android:background="@color/grey_100"
-                                android:layout_marginHorizontal="@dimen/marginCenterStandard"/>
+                                android:orientation="horizontal"
+                                android:paddingVertical="@dimen/marginCenterStandard"
+                                android:background="@color/grey_300">
+
+                                <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1"
+                                    android:layout_gravity="right"
+                                    app:cardBackgroundColor="@color/grey_100"
+                                    android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                                    app:cardCornerRadius="5dp">
+
+                                    <TextView
+                                        android:text="@string/textView_exportActivity_textName"
+                                        android:gravity="center"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"/>
+
+                                </com.google.android.material.card.MaterialCardView>
+
+                                <com.google.android.material.textview.MaterialTextView
+                                    android:id="@+id/textView_infoFactorActivity_nameCustomer"
+                                    app:drawableLeftCompat="@drawable/icon_person_black"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="2"
+                                    android:gravity="center_vertical"
+                                    android:hint="@string/textView_exportActivity_textName" />
+
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:background="@color/grey_400"/>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:paddingVertical="@dimen/marginCenterStandard"
+                                android:background="@color/grey_300">
+
+                                <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1"
+                                    android:layout_gravity="right"
+                                    app:cardBackgroundColor="@color/grey_100"
+                                    android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                                    app:cardCornerRadius="5dp">
+
+                                    <TextView
+                                        android:text="@string/textView_exportActivity_textPhone"
+                                        android:gravity="center"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"/>
+
+                                </com.google.android.material.card.MaterialCardView>
+
+
+                                <com.google.android.material.textview.MaterialTextView
+                                    android:id="@+id/textView_infoFactorActivity_phoneCustomer"
+                                    app:drawableLeftCompat="@drawable/icon_phone_black"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="2"
+                                    android:gravity="center_vertical"
+                                    android:hint="@string/textView_exportActivity_textName" />
+
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:background="@color/grey_400"/>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:paddingVertical="@dimen/marginCenterStandard"
+                                android:background="@color/grey_300">
+
+                                <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1"
+                                    android:layout_gravity="right"
+                                    app:cardBackgroundColor="@color/grey_100"
+                                    android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                                    app:cardCornerRadius="5dp">
+
+                                    <TextView
+                                        android:text="@string/textView_exportActivity_textAddress"
+                                        android:gravity="center"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"/>
+
+                                </com.google.android.material.card.MaterialCardView>
+
+
+                                <com.google.android.material.textview.MaterialTextView
+                                    android:id="@+id/textView_infoFactorActivity_addressCustomer"
+                                    app:drawableLeftCompat="@drawable/icon_location_black"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="2"
+                                    android:gravity="center_vertical"
+                                    android:hint="@string/textView_exportActivity_textName" />
+
+                            </LinearLayout>
 
                         </LinearLayout>
 
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            android:background="@color/white"/>
+                    </com.google.android.material.card.MaterialCardView >
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:layoutDirection="rtl">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_weight="0.25"
-                                android:layout_height="wrap_content"
-                                android:background="@color/grey_500"
-                                android:paddingHorizontal="@dimen/marginSurroundingStandard"
-                                android:text="@string/textView_exportActivity_textPhone"
-                                android:textColor="@color/white" />
-
-                            <TextView
-                                android:id="@+id/textView_infoFactorActivity_phoneCustomer"
-                                android:layout_width="0dp"
-                                android:layout_weight="1"
-                                android:layout_height="wrap_content"
-                                android:gravity="center_vertical"
-                                android:background="@color/grey_100"
-                                android:layout_marginHorizontal="@dimen/marginCenterStandard"/>
-
-                        </LinearLayout>
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            android:background="@color/white"/>
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:layoutDirection="rtl">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_weight="0.25"
-                                android:layout_height="wrap_content"
-                                android:background="@color/grey_500"
-                                android:paddingHorizontal="@dimen/marginSurroundingStandard"
-                                android:text="@string/textView_exportActivity_textAddress"
-                                android:textColor="@color/white" />
-
-                            <TextView
-                                android:id="@+id/textView_infoFactorActivity_addressCustomer"
-                                android:layout_width="0dp"
-                                android:layout_weight="1"
-                                android:layout_height="wrap_content"
-                                android:gravity="center_vertical"
-                                android:background="@color/grey_100"
-                                android:layout_marginHorizontal="@dimen/marginCenterStandard"/>
-
-                        </LinearLayout>
-
-                    </LinearLayout>
-
-
-                    <LinearLayout
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_marginVertical="@dimen/marginCenterStandard"
+                        app:cardCornerRadius="@dimen/cornerRadiusZero"
+                        app:cardBackgroundColor="@color/white"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginVertical="@dimen/marginSurroundingStandard"
-                        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
-                        android:background="@drawable/drawable_border_black"
-                        android:layoutDirection="rtl"
-                        android:paddingBottom="@dimen/marginCenterStandard"
-                        android:orientation="vertical">
-
-                        <TextView
-                            style="@style/text_white_medium"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="@color/PrimaryColor"
-                            android:gravity="center_horizontal"
-                            android:text="@string/textView_exportActivity_textDescription"
-                            android:textAlignment="center" />
-
-
-                        <TextView
-                            android:id="@+id/textView_infoFactorActivity_description"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:background="@color/grey_100"
-                            android:layout_marginHorizontal="@dimen/marginCenterStandard"/>
-
-                    </LinearLayout>
-
-
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginVertical="@dimen/marginSurroundingStandard"
-                        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
-                        android:background="@drawable/drawable_border_black"
-                        android:layoutDirection="rtl"
-                        android:paddingBottom="@dimen/marginCenterStandard"
-                        android:orientation="vertical">
-
-
-                        <TextView
-                            style="@style/text_white_medium"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="@color/PrimaryColor"
-                            android:gravity="center_horizontal"
-                            android:text="@string/textView_exportActivity_titleProductsFactor"
-                            android:textAlignment="center" />
-
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/PrimaryColor"
+                        android:layoutDirection="ltr">
 
                         <LinearLayout
+                            android:layout_alignParentRight="true"
+                            android:layout_alignParentLeft="true"
+                            android:layout_alignParentTop="true"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="@dimen/marginCenterStandard"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            android:layoutDirection="rtl">
 
-                            <include layout="@layout/custom_layout_header_product_info_table" />
+                            <TextView
+                                style="@style/text_white_medium"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@color/PrimaryColor"
+                                android:gravity="center_horizontal"
+                                android:text="@string/textView_exportActivity_textDescription"
+                                android:textAlignment="center" />
+
+                            <TextView
+                                android:id="@+id/textView_infoFactorActivity_description"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:background="@color/grey_300"
+                                android:layout_marginHorizontal="@dimen/marginCenterStandard"/>
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView >
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_marginVertical="@dimen/marginCenterStandard"
+                        app:cardCornerRadius="@dimen/cornerRadiusZero"
+                        app:cardBackgroundColor="@color/white"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/PrimaryColor"
+                        android:layoutDirection="ltr">
+
+                        <LinearLayout
+                            android:layout_alignParentRight="true"
+                            android:layout_alignParentLeft="true"
+                            android:layout_alignParentTop="true"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layoutDirection="rtl">
+
+                            <TextView
+                                style="@style/text_white_medium"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@color/PrimaryColor"
+                                android:gravity="center_horizontal"
+                                android:text="@string/textView_exportActivity_titleProductsFactor"
+                                android:textAlignment="center" />
 
                             <androidx.recyclerview.widget.RecyclerView
                                 android:id="@+id/recyclerView_infoFactorActivity_listProducts"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content" />
 
-                            <include layout="@layout/custom_layout_footer_product_info_table" />
-
                         </LinearLayout>
 
-                    </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView >
 
+                    <include layout="@layout/custom_layout_footer_product_table"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="@dimen/marginCenterStandard"/>
 
 
                 </LinearLayout>
 
             </ScrollView>
 
-        </com.google.android.material.card.MaterialCardView>
+        </FrameLayout>
 
     </RelativeLayout>
 
