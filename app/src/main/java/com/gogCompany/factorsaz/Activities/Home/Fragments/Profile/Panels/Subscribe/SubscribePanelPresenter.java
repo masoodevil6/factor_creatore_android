@@ -60,7 +60,7 @@ public class SubscribePanelPresenter extends SubscribePanelModel implements ISub
                 @Override
                 public void onError(String errorMsg, boolean Unauthenticated) {
                     if (Unauthenticated){
-                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg , _activity);
                     }
                     else {
                         _popUpWindowMassage.showMassage(errorMsg);

@@ -103,7 +103,7 @@ public class AboutUsPresenter extends AboutUsModel implements IAboutUsContract.A
     @Override
     public void goToHome() {
         if (_view != null){
-            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity(_activity);
         }
     }
 

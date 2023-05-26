@@ -9,7 +9,6 @@ import androidx.annotation.RequiresApi;
 import androidx.fragment.app.FragmentManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.gogCompany.factorsaz.Activities.Payment.Fragments.Payment.PaymentModel;
 import com.gogCompany.factorsaz.FragmentComponent.InfoOrder.InfoPriceBasketFragmentComponent;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.LoadingDataLayout;
@@ -92,7 +91,7 @@ public class BasketPurchasePresenter extends BasketPurchaseModel implements IBas
                         @Override
                         public void onGetData(SubscribeAndSelectedFormsModel subscribeAndSelectedFormsModel) {
                             readyInfoSubscribe(subscribeAndSelectedFormsModel.getSubscribe());
-                            readyRecyclerViewItemOrderSelectedInSusbscribe(subscribeAndSelectedFormsModel.getForms());
+                            readyRecyclerViewItemOrderSelectedInSubscribe(subscribeAndSelectedFormsModel.getForms());
 
                             loadingDataLayout.finishLoadingData();
                             _view.finishLoadingData();
@@ -138,7 +137,7 @@ public class BasketPurchasePresenter extends BasketPurchaseModel implements IBas
         }
     }
 
-    private void readyRecyclerViewItemOrderSelectedInSusbscribe(List<FormModel> forms) {
+    private void readyRecyclerViewItemOrderSelectedInSubscribe(List<FormModel> forms) {
         if (_view != null){
             boolean existForm = false;
             if (forms.size() > 0){

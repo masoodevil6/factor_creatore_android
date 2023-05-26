@@ -13,6 +13,7 @@ public class PurchasePanelActivity extends AppCompatActivity implements IPurchas
 
 
     String _purchaseResNum;
+    boolean _existBackStack = true;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,6 +32,9 @@ public class PurchasePanelActivity extends AppCompatActivity implements IPurchas
             if (extras.containsKey("purchaseResNum")){
                 _purchaseResNum = extras.getString("purchaseResNum" , "");
             }
+            if (extras.containsKey("existBackStack")){
+                _existBackStack = extras.getBoolean("existBackStack" , true);
+            }
         }
     }
 
@@ -39,7 +43,7 @@ public class PurchasePanelActivity extends AppCompatActivity implements IPurchas
     }
 
     private void preparationMVP() {
-        _purchasePanelPresenter = new PurchasePanelPresenter(_purchaseResNum , PurchasePanelActivity.this , this , getSupportFragmentManager());
+        _purchasePanelPresenter = new PurchasePanelPresenter(_purchaseResNum , _existBackStack , PurchasePanelActivity.this , this , getSupportFragmentManager());
         _purchasePanelPresenter.onAttach(this);
     }
 

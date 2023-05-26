@@ -74,7 +74,7 @@ public class AddCommentPresenter extends AddCommentModel implements IAddCommentC
                 @Override
                 public void onError(String errorMsg, boolean Unauthenticated) {
                     if (Unauthenticated){
-                        _intentBetweenActivity.goToHomeActivityInLoginFragment(Helpers.getUnauthenticatedResponse(_context));
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(Helpers.getUnauthenticatedResponse(_context) , _activity);
                     }
                     else {
                         _popUpWindowMassage.showMassage(errorMsg);
@@ -107,7 +107,7 @@ public class AddCommentPresenter extends AddCommentModel implements IAddCommentC
                 @Override
                 public void onError(String errorMsg, boolean Unauthenticated) {
                     if (Unauthenticated){
-                        _intentBetweenActivity.goToHomeActivityInLoginFragment(Helpers.getUnauthenticatedResponse(_context));
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(Helpers.getUnauthenticatedResponse(_context) , _activity);
                     }
                     else {
                         _popUpWindowMassage.showMassage(errorMsg);
@@ -123,7 +123,7 @@ public class AddCommentPresenter extends AddCommentModel implements IAddCommentC
     @Override
     public void goToHome() {
         if (_view != null){
-            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity(_activity);
         }
     }
 

@@ -39,8 +39,7 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
         super(context);
         _context = context;
         _activity = activity;
-
-        setTextError(textErrorMsg);
+        _textErrorMsg = textErrorMsg;
 
         _publicCodeFragmentManager = new PublicCodeFragmentManager(fragmentManager , R.id.frameLayout_profileFragment_formFragment);
     }
@@ -83,9 +82,6 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
     public void resetLoginFragment(String textErrorMsg){
         if (_view != null){
             setTextError(textErrorMsg);
-            if (_registerLoginFragment != null){
-                _registerLoginFragment.setTextErrorMsg(textErrorMsg);
-            }
         }
     }
 
@@ -96,8 +92,8 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
     //// Login Fragments
     /////==================================================
     private void setTextError(String textErrorMsg){
-        if (_view != null){
-            _textErrorMsg = textErrorMsg;
+        if (_view != null && _registerLoginFragment!=null){
+            _registerLoginFragment.setTextErrorMessage(textErrorMsg);
         }
     }
 
@@ -111,7 +107,7 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
 
     private void preparationRegisterFragment() {
         if (_view != null){
-            _registerLoginFragment = new RegisterLoginFragment(_textErrorMsg ,
+            _registerLoginFragment = new RegisterLoginFragment(_textErrorMsg,
                     new RegisterLoginFragment.OnSendRegisterDataClient() {
                         @Override
                         public void onRegisterFinish(RegisterEmailOrPhoneClientModel dataRegister) {

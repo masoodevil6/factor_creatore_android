@@ -123,7 +123,7 @@ public class ListUnitPresenter extends ListUnitModel implements IListUnitContrac
     @Override
     public void goToHome() {
         if (_view != null){
-            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity(_activity);
         }
     }
 

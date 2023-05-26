@@ -1,5 +1,6 @@
 package com.gogCompany.factorsaz.Activities.Splash;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.IntentFilter;
 import android.os.Build;
@@ -18,12 +19,14 @@ import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 public class SplashPresenter extends SplashModel implements ISplashContract.SplashPresenter {
 
     Context _context;
+    Activity _activity;
     BroadCastCheckInternet _broadCastCheckInternet;
     PopUpWindowMassage _popUpWindowMassage;
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
-    public SplashPresenter(Context context){
+    public SplashPresenter(Context context , Activity activity){
         super(context);
         _context = context;
+        _activity = activity;
         _popUpWindowMassage = new PopUpWindowMassage(_context);
     }
 
@@ -76,7 +79,7 @@ public class SplashPresenter extends SplashModel implements ISplashContract.Spla
                 @Override
                 public void run() {
                     IntentBetweenActivity intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
-                    intentBetweenActivity.goToHomeActivityWithFinishActivity();
+                    intentBetweenActivity.goToHomeActivityWithFinishActivity(_activity);
                 }
             }, 2500);
         }

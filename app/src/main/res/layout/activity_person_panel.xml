@@ -63,6 +63,7 @@
         android:layout_alignParentBottom="true"
         android:background="@drawable/drawable_menus"
         android:paddingTop="@dimen/marginDoubleSurroundingStandard"
+        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
         android:layout_below="@+id/cardView_personPanelActivity_nav">
 
         <ProgressBar
@@ -85,6 +86,7 @@
         android:layout_alignParentRight="true"
         android:layout_alignParentBottom="true"
         android:background="@drawable/drawable_menus"
+        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
         android:layout_below="@+id/cardView_personPanelActivity_nav"
         android:paddingTop="@dimen/marginDoubleSurroundingStandard">
 

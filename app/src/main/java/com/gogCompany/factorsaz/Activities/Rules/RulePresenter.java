@@ -84,7 +84,7 @@ public class RulePresenter extends RulesModel implements IRulesContract.RulesPre
     @Override
     public void goToHome() {
         if (_view != null){
-            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity(_activity);
         }
     }
 

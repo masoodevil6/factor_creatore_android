@@ -60,7 +60,8 @@
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:background="@drawable/drawable_menus"
-        android:paddingTop="@dimen/marginDoubleSurroundingStandard">
+        android:paddingTop="@dimen/marginDoubleSurroundingStandard"
+        android:layout_marginHorizontal="@dimen/marginSurroundingStandard">
 
 
         <androidx.core.widget.NestedScrollView

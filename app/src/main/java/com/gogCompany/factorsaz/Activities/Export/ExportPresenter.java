@@ -99,7 +99,7 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
                                 _publicCodeFragmentManager.deleteBackStackFragment(Variables.BACK_STACK_CHOOSE_FORM_FACTOR);
                             }
                             else {
-                                _intentBetweenActivity.goToHomeActivityInLoginFragment(_context.getString(R.string.Errors_notNotLoginForCreateFactor));
+                                _intentBetweenActivity.goToHomeActivityInLoginFragment(_context.getString(R.string.Errors_notNotLoginForCreateFactor) , _activity);
                             }
                         }
                     });
@@ -175,7 +175,7 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
     @Override
     public void goToHome() {
         if (_view != null){
-            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity(_activity);
         }
     }
 

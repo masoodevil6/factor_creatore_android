@@ -74,6 +74,7 @@
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:background="@drawable/drawable_menus"
+        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
         android:paddingTop="@dimen/marginDoubleSurroundingStandard">
 
         <FrameLayout

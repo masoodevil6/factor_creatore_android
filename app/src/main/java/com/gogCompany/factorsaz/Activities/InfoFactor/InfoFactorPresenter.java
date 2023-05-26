@@ -320,7 +320,7 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
                 }
             }
             else {
-                _intentBetweenActivity.goToHomeActivityInLoginFragment(Helpers.getUnauthenticatedResponse(_context));
+                _intentBetweenActivity.goToHomeActivityInLoginFragment(Helpers.getUnauthenticatedResponse(_context) , _activity);
             }
         }
     }
@@ -328,7 +328,7 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
     @Override
     public void goToHome() {
         if (_view != null){
-            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity(_activity);
         }
     }
 

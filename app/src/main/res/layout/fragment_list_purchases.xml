@@ -73,7 +73,8 @@
         android:layout_alignParentRight="true"
         android:layout_below="@+id/cardView_listPurchasePanelFragment_formSearch"
         android:background="@drawable/drawable_menus"
-        android:paddingTop="@dimen/marginDoubleSurroundingStandard">
+        android:paddingTop="@dimen/marginDoubleSurroundingStandard"
+        android:layout_marginHorizontal="@dimen/marginSurroundingStandard">
 
         <FrameLayout
             android:id="@+id/frameLayout_listPurchasePanelFragment_layoutNotExistPurchase"

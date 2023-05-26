@@ -100,7 +100,7 @@ public class PaymentPresenter extends PaymentModel implements IPaymentContract.P
     @Override
     public void goToHome() {
         if (_view != null){
-            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity(_activity);
         }
     }
 

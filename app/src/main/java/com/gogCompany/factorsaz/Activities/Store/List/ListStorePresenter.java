@@ -109,7 +109,7 @@ public class ListStorePresenter extends ListStoreModel implements IListStoreCont
     @Override
     public void goToHome() {
         if (_view != null){
-            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity(_activity);
         }
     }
 

@@ -25,9 +25,11 @@ public class PurchasePanelPresenter extends PurchasePanelModel implements IPurch
     Activity _activity;
     FragmentManager _fragmentManager;
     String _purchaseResNum;
-    public PurchasePanelPresenter(String purchaseResNum , Context context , Activity activity , FragmentManager fragmentManager) {
+    boolean _existBackStack;
+    public PurchasePanelPresenter(String purchaseResNum , boolean existBackStack , Context context , Activity activity , FragmentManager fragmentManager) {
         super(context);
         this._purchaseResNum = purchaseResNum;
+        this._existBackStack = existBackStack;
         this._context = context;
         this._activity = activity;
         this._fragmentManager = fragmentManager;
@@ -49,7 +51,7 @@ public class PurchasePanelPresenter extends PurchasePanelModel implements IPurch
                 _infoPurchaseFragment = new InfoPurchaseFragment(_purchaseResNum, new InfoPurchaseFragment.OnGetFunc() {
                     @Override
                     public void clientIsUnauthenticatedApp(String errorMsg) {
-                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg , _activity);
                     }
 
                     @Override
@@ -58,13 +60,20 @@ public class PurchasePanelPresenter extends PurchasePanelModel implements IPurch
                         readyFragmentPurchase();
                     }
                 });
-                _publicCodeFragmentManager.commitFragment(_infoPurchaseFragment , Variables.BACK_STACK_INFO_PURCHASE_SELECTED , false);
+
+                if (_existBackStack){
+                    _publicCodeFragmentManager.commitFragment(_infoPurchaseFragment , Variables.BACK_STACK_INFO_PURCHASE_SELECTED , false);
+                }
+                else {
+                    _publicCodeFragmentManager.commitFragment(_infoPurchaseFragment);
+                }
+
             }
             else {
                 _listPurchasesFragment = new ListPurchasesFragment(new ListPurchasesFragment.OnGetFunc() {
                     @Override
                     public void clientIsUnauthenticatedApp(String errorMsg) {
-                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg , _activity);
                     }
 
                     @Override

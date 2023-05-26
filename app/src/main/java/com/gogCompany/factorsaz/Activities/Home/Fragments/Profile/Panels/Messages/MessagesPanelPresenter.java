@@ -80,7 +80,7 @@ public class MessagesPanelPresenter extends MessagesPanelModel implements IMessa
 
                 @Override
                 public void onErrorUnauthenticated(String errorMsg) {
-                    _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
+                    _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg , _activity);
                 }
             });
         }

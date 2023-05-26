@@ -68,7 +68,7 @@ public class InfoTicketPanelPresenter extends InfoTicketPanelModel implements II
                 public void onError(String errorMsg, boolean Unauthenticated) {
                     _popUpWindowMassage.showMassage(errorMsg);
                     if (Unauthenticated){
-                        _intentBetweenActivity.goToHomeActivityInLoginFragment(_context.getString(R.string.Errors_notNotLoginForCreateFactor));
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(_context.getString(R.string.Errors_notNotLoginForCreateFactor) , _activity);
                     }
                     _loadingDataLayout.showErrorLayout();
                 }
@@ -111,7 +111,7 @@ public class InfoTicketPanelPresenter extends InfoTicketPanelModel implements II
     @Override
     public void goToHome() {
         if (_view != null){
-            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity(_activity);
         }
     }
 

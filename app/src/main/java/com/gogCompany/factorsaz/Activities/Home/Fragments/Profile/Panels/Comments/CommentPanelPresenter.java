@@ -79,7 +79,7 @@ public class CommentPanelPresenter extends CommentPanelModel implements IComment
 
                 @Override
                 public void onErrorUnauthenticated(String errorMsg) {
-                    _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
+                    _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg , _activity);
                 }
             });
 
@@ -129,7 +129,7 @@ public class CommentPanelPresenter extends CommentPanelModel implements IComment
                 public void onError(String errorMsg, boolean Unauthenticated) {
                     _dialogConfirmDelete.ShowButtonDialog();
                     if (Unauthenticated){
-                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg , _activity);
                     }
                     else {
                         _popUpWindowMassage.showMassage(errorMsg);

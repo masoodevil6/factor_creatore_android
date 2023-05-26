@@ -22,6 +22,7 @@
         android:layout_height="match_parent"
         android:background="@drawable/drawable_menus"
         android:layout_below="@+id/toolbar_addTicketActivity"
+        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
         android:paddingTop="@dimen/marginDoubleSurroundingStandard">
 
         <FrameLayout

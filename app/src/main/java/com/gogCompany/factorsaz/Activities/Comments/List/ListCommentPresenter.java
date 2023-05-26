@@ -127,7 +127,7 @@ public class ListCommentPresenter extends ListCommentModel implements IListComme
     @Override
     public void goToHome() {
         if (_view != null){
-            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity(_activity);
         }
     }
 
@@ -138,7 +138,7 @@ public class ListCommentPresenter extends ListCommentModel implements IListComme
                 _intentBetweenActivity.goToAddCommentActivity();
             }
             else {
-                _intentBetweenActivity.goToHomeActivityInLoginFragment(Helpers.getUnauthenticatedResponse(_context));
+                _intentBetweenActivity.goToHomeActivityInLoginFragment(Helpers.getUnauthenticatedResponse(_context) , _activity);
             }
         }
     }

@@ -23,7 +23,8 @@
         android:layout_above="@+id/button_infoTicketActivity_btnAddTicket"
         android:layout_below="@+id/toolbar_infoTicketActivity"
         android:paddingTop="@dimen/marginDoubleSurroundingStandard"
-        android:background="@drawable/drawable_menus">
+        android:background="@drawable/drawable_menus"
+        android:layout_marginHorizontal="@dimen/marginSurroundingStandard">
 
         <RelativeLayout
             android:layout_width="match_parent"

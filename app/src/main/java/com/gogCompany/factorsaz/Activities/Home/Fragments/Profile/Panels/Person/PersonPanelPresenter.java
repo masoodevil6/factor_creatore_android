@@ -127,7 +127,7 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
                 @Override
                 public void onError(String errorMsg, boolean Unauthenticated) {
                     if (Unauthenticated){
-                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg , _activity);
                     }
                     else {
                         _popUpWindowMassage.showMassage(errorMsg);
@@ -153,7 +153,7 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
                 @Override
                 public void onError(String errorMsg, boolean Unauthenticated) {
                     if (Unauthenticated){
-                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg , _activity);
                     }
                     else {
                         _popUpWindowMassage.showMassage(errorMsg);
@@ -194,7 +194,7 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
                 @Override
                 public void onError(String errorMsg, boolean Unauthenticated) {
                     if (Unauthenticated){
-                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg , _activity);
                     }
                     else {
                         _popUpWindowMassage.showMassage(errorMsg);
@@ -223,7 +223,7 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
                 @Override
                 public void onError(String errorMsg, boolean Unauthenticated) {
                     if (Unauthenticated){
-                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg , _activity);
                     }
                     else {
                         _popUpWindowMassage.showMassage(errorMsg);
@@ -273,7 +273,7 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
                 @Override
                 public void onError(String errorMsg, boolean Unauthenticated) {
                     if (Unauthenticated){
-                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg , _activity);
                     }
                     else {
                         _popUpWindowMassage.showMassage(errorMsg);
@@ -301,7 +301,7 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
                 @Override
                 public void onError(String errorMsg, boolean Unauthenticated) {
                     if (Unauthenticated){
-                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg);
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg , _activity);
                     }
                     else {
                         _popUpWindowMassage.showMassage(errorMsg);

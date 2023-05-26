@@ -65,10 +65,11 @@ public class IntentBetweenActivity {
 
 
 
-    public void goToHomeActivityWithFinishActivity(){
+
+    public void goToHomeActivityWithFinishActivity(Activity activity){
         Intent intent = new Intent(context , HomeActivity.class);
         goToActivity(intent);
-        finishActivity();
+        activity.finish();
     }
 
 
@@ -118,21 +119,21 @@ public class IntentBetweenActivity {
     //* Fragment = tab profile [register fragment]
     //* extra = error [string]
     //* =========================
-    public void goToHomeActivityInLoginFragment(String msgError){
+    public void goToHomeActivityInLoginFragment(String msgError , Activity activity){
         Intent intent = new Intent(context , HomeActivity.class);
         intent.putExtra("tab" , Variables.tabFiveProfileFragment);
         intent.putExtra("errorMsg" , msgError);
         goToActivity(intent);
-        finishActivity();
+        activity.finish();
     }
 
 
-    public void goToHomeActivityInBasketFragment(){
+    /*public void goToHomeActivityInBasketFragment(Activity activity){
         Intent intent = new Intent(context , HomeActivity.class);
         intent.putExtra("tab" , Variables.tabFourBasketFragment);
         goToActivity(intent);
-        finishActivity();
-    }
+        activity.finish();
+    }*/
 
 
 
@@ -144,7 +145,7 @@ public class IntentBetweenActivity {
     }
 
 
-    public void goToLoginActivityForResult(String errorMsg , Activity activity){
+    /*public void goToLoginActivityForResult(String errorMsg , Activity activity){
         //Intent intent = new Intent(context , LoginActivity.class);
         //intent.putExtra("errorMsg" , errorMsg);
         //goToActivityForResult(intent , activity , Variables.REQUEST_CODE_LOGIN_ACTIVITY);
@@ -157,7 +158,7 @@ public class IntentBetweenActivity {
         //Intent intent = new Intent(context , HomeActivity.class);
         //activity.setResult(Activity.RESULT_OK , intent);
         //activity.finish();
-    }
+    }*/
 
 
 
@@ -287,7 +288,13 @@ public class IntentBetweenActivity {
         intent.putExtra("subscribeSlug" ,  subscribeSlug);
         goToActivity(intent);
     }
-
+    public void goToInfoPurchaseActivityFromPaymentActivity(String purchaseResNum , Activity activity){
+        Intent intent = new Intent(context , PurchasePanelActivity.class);
+        intent.putExtra("purchaseResNum" , purchaseResNum);
+        intent.putExtra("existBackStack" , false);
+        goToActivity(intent);
+        activity.finish();
+    }
 
 
 

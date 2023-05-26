@@ -45,7 +45,7 @@ public class SplashActivity extends AppCompatActivity implements ISplashContract
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
-        _splashPresenter = new SplashPresenter(SplashActivity.this);
+        _splashPresenter = new SplashPresenter(SplashActivity.this , this);
         _splashPresenter.onAttach(this);
     }
 

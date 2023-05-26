@@ -75,7 +75,8 @@
         android:layout_below="@+id/cardView_commentPanelActivity_nav"
         android:layout_above="@+id/button_commentPanelActivity_btnGoToAddComment"
         android:background="@drawable/drawable_menus"
-        android:paddingTop="@dimen/marginDoubleSurroundingStandard">
+        android:paddingTop="@dimen/marginDoubleSurroundingStandard"
+        android:layout_marginHorizontal="@dimen/marginSurroundingStandard">
 
         <FrameLayout
             android:id="@+id/frameLayout_commentPanelActivity_layoutNotExistComment"

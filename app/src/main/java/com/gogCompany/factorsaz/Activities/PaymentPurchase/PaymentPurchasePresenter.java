@@ -71,7 +71,7 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
                     preparationPaymentPurchaseFragment(subscribeSlug , codeOff);
                 }
             });
-            _publicCodeFragmentManager.commitFragment(_basketPurchaseFragment , null , true);
+            _publicCodeFragmentManager.commitFragment(_basketPurchaseFragment);
             _step = 1;
             showTabSelected();
         }
@@ -97,7 +97,7 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
                 }
             }
             );
-            _publicCodeFragmentManager.commitFragment(_paymentPurchaseFragment , null , true);
+            _publicCodeFragmentManager.commitFragment(_paymentPurchaseFragment);
             _step = 2;
             showTabSelected();
         }
@@ -118,10 +118,10 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
 
                 @Override
                 public void onGoToInfoOrder(String orderResNum) {
-                    _intentBetweenActivity.goToPurchasePanelActivity(orderResNum);
+                    _intentBetweenActivity.goToInfoPurchaseActivityFromPaymentActivity(orderResNum , _activity);
                 }
             });
-            _publicCodeFragmentManager.commitFragment(_completePurchaseFragment , null , true);
+            _publicCodeFragmentManager.commitFragment(_completePurchaseFragment);
             _step = 3;
             showTabSelected();
         }
@@ -142,14 +142,14 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
     @Override
     public void goToHome() {
         if (_view != null){
-            _intentBetweenActivity.goToHomeActivityWithFinishActivity();
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity(_activity);
         }
     }
 
 
     private void goToHomeFragmentLoginWithError(String msgError) {
         if (_view != null){
-            _intentBetweenActivity.goToHomeActivityInLoginFragment(msgError);
+            _intentBetweenActivity.goToHomeActivityInLoginFragment(msgError , _activity);
         }
     }
 
