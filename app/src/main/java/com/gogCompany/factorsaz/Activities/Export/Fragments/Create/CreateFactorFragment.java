@@ -25,7 +25,7 @@ public class CreateFactorFragment extends Fragment implements ICreateFactorContr
     ICreateFactorContract.CreateFactorPresenter _createFactorPresenter;
 
     View _view;
-    Button _btnCancel;
+    View _btnCancel;
     ProgressBar _progressBar;
     TextView _titleStatusProgress , _textNumProgress;
 
@@ -57,7 +57,7 @@ public class CreateFactorFragment extends Fragment implements ICreateFactorContr
     }
 
     private void castViews() {
-        _btnCancel = (Button) _view.findViewById(R.id.button_createFactorFragment_btnCancel);
+        _btnCancel = (View) _view.findViewById(R.id.button_createFactorFragment_btnCancel);
         _progressBar = (ProgressBar) _view.findViewById(R.id.progressBar_formFactorFragment);
         _titleStatusProgress = (TextView) _view.findViewById(R.id.textView_formFactorFragment_titleStatusProgress);
         _textNumProgress = (TextView) _view.findViewById(R.id.textView_formFactorFragment_textNumProgress);

@@ -1,6 +1,7 @@
 package Retrofit.APIs;
 
 import Retrofit.Models.Person.PersonInfo;
+import Retrofit.Models.Person.ResultVerifyEmailOrPhoneModal;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.Field;
@@ -21,11 +22,11 @@ public interface IApiClientRequest {
 
     @FormUrlEncoded
     @POST("user/person/send-code-verify-phone")
-    Call<String> sendCodeVerifyPhone(@Field("input") String input);
+    Call<ResultVerifyEmailOrPhoneModal> sendCodeVerifyPhone(@Field("input") String input);
 
     @FormUrlEncoded
     @POST("user/person/send-code-verify-email")
-    Call<String> sendCodeVerifyEmail(@Field("input") String input);
+    Call<ResultVerifyEmailOrPhoneModal> sendCodeVerifyEmail(@Field("input") String input);
 
     @FormUrlEncoded
     @POST("user/person/verify-code")

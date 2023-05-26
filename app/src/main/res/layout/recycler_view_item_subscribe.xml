@@ -5,7 +5,8 @@
     android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_margin="@dimen/marginCenterStandard">
+    android:layout_marginHorizontal="@dimen/marginCenterStandard"
+    android:layout_marginVertical="@dimen/marginSurroundingStandard">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -51,7 +52,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardView_recyclerViewItemSubscribe_titleActive"
                 android:layout_width="0dp"
-                android:layout_weight="0.75"
+                android:layout_weight="0.5"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:visibility="invisible"
@@ -71,7 +72,7 @@
 
             <View
                 android:layout_width="0dp"
-                android:layout_weight="0.5"
+                android:layout_weight="0.3"
                 android:layout_height="match_parent"/>
 
             <Button
@@ -81,7 +82,7 @@
                 android:layout_height="wrap_content"
                 android:drawableRight="@drawable/icon_eye_white"
                 android:text="@string/button_recyclerViewItemSubscribe_btnFormsSubscribe"
-                android:textColor="@color/white" />
+                style="@style/text_white_medium" />
 
         </LinearLayout>
 

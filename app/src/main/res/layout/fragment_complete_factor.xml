@@ -23,6 +23,7 @@
             android:layout_height="wrap_content"
             android:drawableLeft="@drawable/icon_cancel_white"
             android:backgroundTint="@color/red_danger"
+            style="@style/text_white_medium"
             android:text="@string/button_exportActivity_titleBtnFinish" />
 
         <View
@@ -37,6 +38,7 @@
             android:layout_height="wrap_content"
             android:backgroundTint="@color/lightBlue_500"
             android:drawableLeft="@drawable/icon_download_white"
+            style="@style/text_white_medium"
             android:text="@string/button_exportActivity_titleBtnDownload" />
 
 

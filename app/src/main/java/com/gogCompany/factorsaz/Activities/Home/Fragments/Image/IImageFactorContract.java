@@ -18,10 +18,12 @@ public interface IImageFactorContract {
         void showImageSelectedForLogo(Uri logoFile , String fileName);
         void showNotExistImageForLogo();
         void showStateBtnDeleteLogoImageClient(boolean stateBtn);
+        void ShowOrHideBtnSaveImageLogo(boolean show);
 
         void showImageSelectedForMohr(Uri mohrFile , String fileName);
         void showNotExistImageForMohr();
         void showStateBtnDeleteMohrImageClient(boolean stateBtn);
+        void ShowOrHideBtnSaveImageMohr(boolean show);
     }
 
     interface ImageFactorPresenter extends BasePresenter<IImageFactorContract.ImageFactorFactorView> {

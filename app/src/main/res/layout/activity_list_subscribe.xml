@@ -17,6 +17,7 @@
         app:layout_scrollFlags="enterAlways"
         android:layoutDirection="ltr"
         app:menu="@menu/menu_public_layout_with_back_and_title"
+        app:titleTextAppearance="@style/text_toolbar"
         android:layout_alignParentTop="true"
         android:layout_alignParentRight="true"
         android:layout_alignParentLeft="true"/>

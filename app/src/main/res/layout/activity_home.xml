@@ -24,6 +24,7 @@
                 android:layout_height="?attr/actionBarSize"
                 app:layout_scrollFlags="enterAlways"
                 android:layoutDirection="ltr"
+                app:titleTextAppearance="@style/text_toolbar"
                 app:menu="@menu/menu_toolbar_home"/>
 
         </com.google.android.material.appbar.AppBarLayout>

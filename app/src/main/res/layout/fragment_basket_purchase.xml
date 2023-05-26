@@ -45,13 +45,13 @@
                     android:orientation="vertical">
 
                     <TextView
+                        style="@style/text_toolbar"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/editText_purchasePaymentActivity_basketPurchaseFragment_titleCodeOff"
                         android:gravity="center"
-                        android:textColor="@color/white"
-                        style="@style/text_grey_large"
-                        android:paddingVertical="@dimen/marginCenterStandard"/>
+                        android:paddingVertical="@dimen/marginCenterStandard"
+                        android:text="@string/editText_purchasePaymentActivity_basketPurchaseFragment_titleCodeOff"
+                        android:textColor="@color/white" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -133,7 +133,7 @@
                         android:text="@string/textView_purchasePaymentActivity_basketPurchaseFragment_titleListFormsInSubscribe"
                         android:gravity="center"
                         android:textColor="@color/white"
-                        style="@style/text_grey_large"
+                        style="@style/text_toolbar"
                         android:paddingVertical="@dimen/marginCenterStandard"/>
 
                     <LinearLayout
@@ -174,14 +174,14 @@
             android:background="@color/PrimaryColor"
             android:orientation="horizontal">
 
-            <Button
+            <include
                 android:id="@+id/button_purchasePaymentActivity_basketPurchaseFragment_btnCancelPayment"
+                layout="@layout/custom_layout_btn_cancel"
                 android:layout_width="0dp"
                 android:layout_weight="1"
                 android:layout_height="wrap_content"
-                android:drawableLeft="@drawable/icon_cancel_white"
-                android:backgroundTint="@color/red_danger"
-                android:text="@string/button_purchasePaymentActivity_basketPurchaseFragment_btnCancelPayment"/>
+                android:layout_marginVertical="@dimen/marginCenterStandard"/>
+
 
             <View
                 android:layout_width="0dp"

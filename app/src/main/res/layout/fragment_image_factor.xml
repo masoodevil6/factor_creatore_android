@@ -34,7 +34,7 @@
                 android:text="@string/textView_homeActivity_titleChooseImageLogoFactor"
                 android:gravity="center"
                 android:textColor="@color/white"
-                style="@style/text_grey_large"
+                style="@style/text_toolbar"
                 android:paddingVertical="@dimen/marginCenterStandard"/>
 
             <LinearLayout
@@ -115,6 +115,7 @@
                         android:layout_width="0dp"
                         android:layout_weight="1"
                         android:layout_height="wrap_content"
+                        style="@style/text_white_medium"
                         android:text="@string/textView_homeActivity_btnChooseImageLogoFactor"/>
 
                     <View
@@ -163,7 +164,7 @@
                 android:text="@string/textView_homeActivity_titleChooseImageMohrFactor"
                 android:gravity="center"
                 android:textColor="@color/white"
-                style="@style/text_grey_large"
+                style="@style/text_toolbar"
                 android:paddingVertical="@dimen/marginCenterStandard"/>
 
             <LinearLayout
@@ -245,6 +246,7 @@
                         android:layout_width="0dp"
                         android:layout_weight="1"
                         android:layout_height="wrap_content"
+                        style="@style/text_white_medium"
                         android:text="@string/textView_homeActivity_btnChooseImageMohrFactor"/>
 
                     <View

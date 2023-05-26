@@ -17,19 +17,19 @@
         android:background="@color/PrimaryColor"
         android:orientation="horizontal">
 
-        <Button
+        <include
             android:id="@+id/button_createFactorFragment_btnCancel"
+            layout="@layout/custom_layout_btn_cancel"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="wrap_content"
-            android:drawableLeft="@drawable/icon_cancel_white"
-            android:backgroundTint="@color/red_danger"
-            android:text="@string/button_exportActivity_titleBtnCancel" />
+            android:layout_marginVertical="@dimen/marginCenterStandard"/>
 
         <View
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="match_parent"/>
+
         <View
             android:layout_width="0dp"
             android:layout_weight="1"

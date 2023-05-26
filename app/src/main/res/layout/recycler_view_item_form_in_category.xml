@@ -61,7 +61,7 @@
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="wrap_content"
-            style="@style/text_white_Low"
+            style="@style/text_white_medium"
             android:backgroundTint="@color/lightBlue_500"
             android:text="@string/button_exportActivity_textSelectForm"
             android:drawableLeft="@drawable/icon_tik_white"/>

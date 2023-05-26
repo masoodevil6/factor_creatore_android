@@ -35,6 +35,7 @@
                 android:layout_height="wrap_content"
                 android:drawableLeft="@drawable/icon_info_white"
                 android:backgroundTint="@color/lightBlue_600"
+                style="@style/text_white_medium"
                 android:text="@string/button_competePurchaseFragment_showInfoOrder"/>
 
         </LinearLayout>

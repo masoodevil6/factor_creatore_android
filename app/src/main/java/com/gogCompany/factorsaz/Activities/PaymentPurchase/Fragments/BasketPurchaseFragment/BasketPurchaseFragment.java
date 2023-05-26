@@ -39,7 +39,7 @@ public class BasketPurchaseFragment extends Fragment implements IBasketPurchaseC
     TextView _textResultCheckCodeOff;
     RecyclerView _listSelectedFormsInSubscribe;
     FrameLayout _layoutInfoPrice;
-    Button _btnCancelPayment;
+    View _btnCancelPayment;
 
 
     String _subscribeSlug = "";
@@ -75,7 +75,7 @@ public class BasketPurchaseFragment extends Fragment implements IBasketPurchaseC
         _formCheckCodeOff = (FrameLayout) _view.findViewById(R.id.frameLayout_purchasePaymentActivity_basketPurchaseFragment_formCheckCodeOff);
         _listSelectedFormsInSubscribe = (RecyclerView) _view.findViewById(R.id.recyclerView_purchasePaymentActivity_basketPurchaseFragment_listSelectedFormsInSubscribe);
         _layoutInfoPrice = (FrameLayout) _view.findViewById(R.id.frameLayout_purchasePaymentActivity_basketPurchaseFragment_layoutInfoPrice);
-        _btnCancelPayment = (Button) _view.findViewById(R.id.button_purchasePaymentActivity_basketPurchaseFragment_btnCancelPayment);
+        _btnCancelPayment = (View) _view.findViewById(R.id.button_purchasePaymentActivity_basketPurchaseFragment_btnCancelPayment);
         _layoutBtnGoToPayment = (View) _view.findViewById(R.id.layout_purchasePaymentActivity_basketPurchaseFragment_layoutBtnGoToPayment);
         _checkNet = (View) _view.findViewById(R.id.layout_purchasePaymentActivity_basketPurchaseFragment_layoutProgressBasket);
     }

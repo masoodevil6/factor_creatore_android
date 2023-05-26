@@ -95,6 +95,9 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
 
         getDefaultImageLogo();
         getDefaultImageMohr();
+
+        _view.ShowOrHideBtnSaveImageLogo(false);
+        _view.ShowOrHideBtnSaveImageMohr(false);
     }
 
 
@@ -149,6 +152,7 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
                                     _buttonSaveLogoImage.showButton();
                                     fileLogo=null;
                                     getDefaultImageLogo();
+                                    _view.ShowOrHideBtnSaveImageLogo(false);
                                 }
 
                                 @Override
@@ -160,6 +164,7 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
                 }
                 else {
                     _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorNotSelectedFileImage));
+                    _view.ShowOrHideBtnSaveImageLogo(false);
                 }
             }
         }
@@ -183,6 +188,7 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
                                     _buttonSaveMohrImage.showButton();
                                     fileMohr = null;
                                     getDefaultImageMohr();
+                                    _view.ShowOrHideBtnSaveImageMohr(false);
                                 }
 
                                 @Override
@@ -194,6 +200,7 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
                 }
                 else {
                     _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorNotSelectedFileImage));
+                    _view.ShowOrHideBtnSaveImageMohr(false);
                 }
             }
         }
@@ -253,11 +260,13 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
                     fileLogo = data.getData();
                     String fileName = Helpers.getFileName(_context , fileLogo);
                     _view.showImageSelectedForLogo(fileLogo , fileName);
+                    _view.ShowOrHideBtnSaveImageLogo(true);
                 }
                 else if (requestCode == Variables.REQUEST_CODE_CHOOSE_MOHR_FACTOR_FILE){
                     fileMohr = data.getData();
                     String fileName = Helpers.getFileName(_context , fileMohr);
                     _view.showImageSelectedForMohr(fileMohr , fileName);
+                    _view.ShowOrHideBtnSaveImageMohr(true);
                 }
             }
         }

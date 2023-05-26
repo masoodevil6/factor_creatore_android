@@ -138,7 +138,15 @@ public class ImageFactorFragment extends Fragment implements IImageFactorContrac
         }
     }
 
-
+    @Override
+    public void ShowOrHideBtnSaveImageLogo(boolean show) {
+        if (show){
+            _layoutBtnSaveLogo.setVisibility(View.VISIBLE);
+        }
+        else {
+            _layoutBtnSaveLogo.setVisibility(View.GONE);
+        }
+    }
 
 
     @Override
@@ -163,6 +171,16 @@ public class ImageFactorFragment extends Fragment implements IImageFactorContrac
         }
         else {
             _btnDeleteLogoMohr.setVisibility(View.GONE);
+        }
+    }
+
+    @Override
+    public void ShowOrHideBtnSaveImageMohr(boolean show) {
+        if (show){
+            _layoutBtnSaveMohr.setVisibility(View.VISIBLE);
+        }
+        else {
+            _layoutBtnSaveMohr.setVisibility(View.GONE);
         }
     }
 

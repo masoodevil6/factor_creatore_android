@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="textSizeLow">12sp</dimen>
-    <dimen name="textSizeMedium">14sp</dimen>
-    <dimen name="textSizeLarge">16sp</dimen>
-    <dimen name="textSizeXLarge">18sp</dimen>
+    <dimen name="textSizeLow">14dp</dimen>
+    <dimen name="textSizeMedium">15dp</dimen>
+    <dimen name="textSizeLarge">16dp</dimen>
+    <dimen name="textSizeXLarge">17dp</dimen>
 
 
     <dimen name="cardView_radiusLow">5dp</dimen>

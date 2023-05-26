@@ -10,12 +10,13 @@
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar_infoTicketActivity"
-        android:background="@color/PrimaryColor"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        app:layout_scrollFlags="enterAlways"
+        android:background="@color/PrimaryColor"
         android:layoutDirection="ltr"
-        app:menu="@menu/menu_public_layout_with_back_and_title"/>
+        app:layout_scrollFlags="enterAlways"
+        app:titleTextAppearance="@style/text_toolbar"
+        app:menu="@menu/menu_public_layout_with_back_and_title" />
 
     <RelativeLayout
         android:layout_width="match_parent"

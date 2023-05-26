@@ -12,6 +12,7 @@ import Retrofit.APIs.IApiClientRequest;
 import Retrofit.Context.NetworkContext;
 import Retrofit.Models.FactorAndProduct.UserFactorModel;
 import Retrofit.Models.Person.PersonInfo;
+import Retrofit.Models.Person.ResultVerifyEmailOrPhoneModal;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -23,11 +24,7 @@ public class PersonPanelModel extends BaseModel {
 
     OnGetInfoClient _onGetInfoClient;
     OnSetInfoClient _onSetInfoClient;
-
-    OnSetClientPhone _onSetClientPhone;
     OnSetClientPhoneCode _onSetClientPhoneCode;
-
-    OnSetClientEmail _onSetClientEmail;
     OnSetClientEmailCode _onSetClientEmailCode;
 
     String phone;
@@ -114,37 +111,46 @@ public class PersonPanelModel extends BaseModel {
 
 
     protected void setOnSetClientPhone(String clientPhone ,OnSetClientPhone onSetClientPhone) {
-        _onSetClientPhone = onSetClientPhone;
         if (Helpers.isInternetConnection(_context)){
-            _apiClientRequest.sendCodeVerifyPhone(clientPhone).enqueue(new Callback<String>() {
+            _apiClientRequest.sendCodeVerifyPhone(clientPhone).enqueue(new Callback<ResultVerifyEmailOrPhoneModal>() {
                 @Override
-                public void onResponse(Call<String> call, Response<String> response) {
+                public void onResponse(Call<ResultVerifyEmailOrPhoneModal> call, Response<ResultVerifyEmailOrPhoneModal> response) {
                     if (_view != null){
-                        if (response.code() == 200){
+                        if (response.code() == 200 && response.body()!= null){
                             phone = clientPhone;
-                            phoneToken = response.body();
-                            _onSetClientPhone.onGetSuccess();
+
+                            ResultVerifyEmailOrPhoneModal result = response.body();
+                            if (result.isStatus()){
+                                phoneToken = result.getToken();
+                                onSetClientPhone.onGetSuccess();
+                            }
+                            else {
+                                onSetClientPhone.onError(result.getMsg() , false);
+                            }
                         }
                         else if (response.code() == 404){
-                            _onSetClientPhone.onError(_context.getString(R.string.Errors_notNotValidFormatInput) , false );
+                            onSetClientPhone.onError(_context.getString(R.string.Errors_notNotValidFormatInput) , false );
                         }
                         else if (response.code() == 401){
-                            _onSetClientPhone.onError(Helpers.getUnauthenticatedResponse(_context) , true);
+                            onSetClientPhone.onError(Helpers.getUnauthenticatedResponse(_context) , false);
+                        }
+                        else {
+                            onSetClientPhone.onError(Helpers.getPublicErrorResponse(_context) , false);
                         }
                     }
                 }
 
                 @Override
-                public void onFailure(Call<String> call, Throwable t) {
+                public void onFailure(Call<ResultVerifyEmailOrPhoneModal> call, Throwable t) {
                     if (_view != null){
-                        _onSetClientPhone.onError(Helpers.getPublicErrorResponse(_context) , false );
+                        onSetClientPhone.onError(Helpers.getPublicErrorResponse(_context) , false );
                     }
                 }
             });
         }
         else {
             if (_view != null){
-                _onSetClientPhone.onError(Helpers.getPublicErrorNotExistInternet(_context) , false);
+                onSetClientPhone.onError(Helpers.getPublicErrorNotExistInternet(_context) , false);
             }
         }
     }
@@ -183,37 +189,45 @@ public class PersonPanelModel extends BaseModel {
     }
 
     protected void setOnSetClientEmail(String clientEmail  , OnSetClientEmail onSetClientEmail) {
-        _onSetClientEmail = onSetClientEmail;
         if (Helpers.isInternetConnection(_context)){
-            _apiClientRequest.sendCodeVerifyEmail(clientEmail).enqueue(new Callback<String>() {
+            _apiClientRequest.sendCodeVerifyEmail(clientEmail).enqueue(new Callback<ResultVerifyEmailOrPhoneModal>() {
                 @Override
-                public void onResponse(Call<String> call, Response<String> response) {
+                public void onResponse(Call<ResultVerifyEmailOrPhoneModal> call, Response<ResultVerifyEmailOrPhoneModal> response) {
                     if (_view != null){
-                        if (response.code() == 200 ){
+                        if (response.code() == 200 && response.body()!= null){
                             email = clientEmail;
-                            emailToken = response.body();
-                            _onSetClientEmail.onGetSuccess();
+                            ResultVerifyEmailOrPhoneModal result = response.body();
+                            if (result.isStatus()){
+                                emailToken = result.getToken();
+                                onSetClientEmail.onGetSuccess();
+                            }
+                            else {
+                                onSetClientEmail.onError(result.getMsg() , false);
+                            }
                         }
                         else if (response.code() == 404){
-                            _onSetClientEmail.onError(_context.getString(R.string.Errors_notNotValidFormatInput) , false );
+                            onSetClientEmail.onError(_context.getString(R.string.Errors_notNotValidFormatInput) , false );
                         }
                         else if (response.code() == 401){
-                            _onSetClientEmail.onError(Helpers.getUnauthenticatedResponse(_context) , true);
+                            onSetClientEmail.onError(Helpers.getUnauthenticatedResponse(_context) , true);
+                        }
+                        else {
+                            onSetClientEmail.onError(Helpers.getPublicErrorResponse(_context) , false);
                         }
                     }
                 }
 
                 @Override
-                public void onFailure(Call<String> call, Throwable t) {
+                public void onFailure(Call<ResultVerifyEmailOrPhoneModal> call, Throwable t) {
                     if (_view != null){
-                        _onSetClientEmail.onError(Helpers.getPublicErrorResponse(_context) , false );
+                        onSetClientEmail.onError(Helpers.getPublicErrorResponse(_context) , false );
                     }
                 }
             });
         }
         else {
             if (_view != null){
-                _onSetClientEmail.onError(Helpers.getPublicErrorNotExistInternet(_context) , false);
+                onSetClientEmail.onError(Helpers.getPublicErrorNotExistInternet(_context) , false);
             }
         }
     }

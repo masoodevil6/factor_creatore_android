@@ -43,7 +43,7 @@
                 android:layout_weight="1"
                 android:layout_height="40dp"
                 android:layout_margin="@dimen/marginCenterStandard"
-                style="@style/text_white_large"
+                style="@style/text_toolbar"
                 android:gravity="center"
                 android:layout_gravity="center"
                 android:text="@string/btnPersonPanel"/>
@@ -119,41 +119,40 @@
 
 
 
-                    <TextView
+
+                    <com.google.android.material.textfield.TextInputLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@color/grey_500"
-                        android:paddingLeft="@dimen/marginSurroundingStandard"
-                        android:paddingTop="@dimen/marginCenterStandard"
-                        android:paddingRight="@dimen/marginSurroundingStandard"
-                        android:text="@string/textView_personPanelActivity_titlePersonName"
-                        android:textColor="@color/white" />
+                        app:boxBackgroundColor="@android:color/transparent"
+                        app:boxStrokeWidth="1dp"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:hint="@string/textView_personPanelActivity_titlePersonName">
 
-                    <EditText
-                        android:id="@+id/editText_personPanelActivity_clientName"
-                        android:textColor="@color/black"
+                        <EditText
+                            android:id="@+id/editText_personPanelActivity_clientName"
+                            android:textColor="@color/black"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"/>
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="@string/textView_personPanelActivity_titlePersonName" />
+                        app:boxBackgroundColor="@android:color/transparent"
+                        app:boxStrokeWidth="1dp"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:hint="@string/textView_personPanelActivity_titlePersonFamily">
 
+                        <EditText
+                            android:id="@+id/editText_personPanelActivity_clientFamily"
+                            android:textColor="@color/black"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"/>
 
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="@color/grey_500"
-                        android:paddingLeft="@dimen/marginSurroundingStandard"
-                        android:paddingTop="@dimen/marginCenterStandard"
-                        android:paddingRight="@dimen/marginSurroundingStandard"
-                        android:text="@string/textView_personPanelActivity_titlePersonFamily"
-                        android:textColor="@color/white" />
-
-                    <EditText
-                        android:id="@+id/editText_personPanelActivity_clientFamily"
-                        android:textColor="@color/black"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:hint="@string/textView_personPanelActivity_titlePersonFamily" />
+                    </com.google.android.material.textfield.TextInputLayout>
 
 
 
@@ -218,23 +217,23 @@
                             android:layoutDirection="rtl"
                             android:layout_margin="@dimen/marginCenterStandard">
 
-                            <TextView
+                            <com.google.android.material.textfield.TextInputLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:background="@color/grey_500"
-                                android:paddingLeft="@dimen/marginSurroundingStandard"
-                                android:paddingTop="@dimen/marginCenterStandard"
-                                android:paddingRight="@dimen/marginSurroundingStandard"
-                                android:text="@string/textView_personPanelActivity_titlePersonPhone"
-                                android:textColor="@color/white" />
+                                app:boxBackgroundColor="@android:color/transparent"
+                                app:boxStrokeWidth="1dp"
+                                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                                android:hint="@string/textView_personPanelActivity_titlePersonPhone">
 
-                            <EditText
-                                android:id="@+id/editText_personPanelActivity_clientPhone"
-                                android:textColor="@color/black"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:inputType="phone"
-                                android:hint="@string/textView_personPanelActivity_titlePersonPhone" />
+                                <EditText
+                                    android:id="@+id/editText_personPanelActivity_clientPhone"
+                                    android:textColor="@color/black"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"/>
+
+                            </com.google.android.material.textfield.TextInputLayout>
+
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -274,23 +273,24 @@
                                 android:src="@drawable/icon_back_black"
                                 android:layout_gravity="right"/>
 
-                            <TextView
+                            <com.google.android.material.textfield.TextInputLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:background="@color/grey_500"
-                                android:paddingLeft="@dimen/marginSurroundingStandard"
-                                android:paddingTop="@dimen/marginCenterStandard"
-                                android:paddingRight="@dimen/marginSurroundingStandard"
-                                android:text="@string/textView_personPanelActivity_titlePersonCode"
-                                android:textColor="@color/white" />
+                                app:boxBackgroundColor="@android:color/transparent"
+                                app:boxStrokeWidth="1dp"
+                                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                                android:hint="@string/textView_personPanelActivity_titlePersonCode">
 
-                            <EditText
-                                android:id="@+id/editText_personPanelActivity_clientCodePhone"
-                                android:textColor="@color/black"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:inputType="number"
-                                android:hint="@string/textView_personPanelActivity_titlePersonCode" />
+                                <EditText
+                                    android:id="@+id/editText_personPanelActivity_clientCodePhone"
+                                    android:textColor="@color/black"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"/>
+
+                            </com.google.android.material.textfield.TextInputLayout>
+
+
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -346,6 +346,7 @@
                             android:textColor="@color/white"
                             android:gravity="center"/>
 
+
                     </LinearLayout>
 
                 </LinearLayout>
@@ -387,22 +388,23 @@
                             android:orientation="vertical"
                             android:layout_margin="@dimen/marginCenterStandard">
 
-                            <TextView
+                            <com.google.android.material.textfield.TextInputLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:background="@color/grey_500"
-                                android:paddingLeft="@dimen/marginSurroundingStandard"
-                                android:paddingTop="@dimen/marginCenterStandard"
-                                android:paddingRight="@dimen/marginSurroundingStandard"
-                                android:text="@string/textView_personPanelActivity_titlePersonEmail"
-                                android:textColor="@color/white" />
+                                app:boxBackgroundColor="@android:color/transparent"
+                                app:boxStrokeWidth="1dp"
+                                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                                android:hint="@string/textView_personPanelActivity_titlePersonEmail">
 
-                            <EditText
-                                android:id="@+id/editText_personPanelActivity_clientEmail"
-                                android:textColor="@color/black"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:hint="@string/textView_personPanelActivity_titlePersonEmail" />
+                                <EditText
+                                    android:id="@+id/editText_personPanelActivity_clientEmail"
+                                    android:textColor="@color/black"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"/>
+
+                            </com.google.android.material.textfield.TextInputLayout>
+
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -442,23 +444,25 @@
                                 android:src="@drawable/icon_back_black"
                                 android:layout_gravity="right"/>
 
-                            <TextView
+                            <com.google.android.material.textfield.TextInputLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:background="@color/grey_500"
-                                android:paddingLeft="@dimen/marginSurroundingStandard"
-                                android:paddingTop="@dimen/marginCenterStandard"
-                                android:paddingRight="@dimen/marginSurroundingStandard"
-                                android:text="@string/textView_personPanelActivity_titlePersonCode"
-                                android:textColor="@color/white" />
+                                app:boxBackgroundColor="@android:color/transparent"
+                                app:boxStrokeWidth="1dp"
+                                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                                android:hint="@string/textView_personPanelActivity_titlePersonCode">
 
-                            <EditText
-                                android:id="@+id/editText_personPanelActivity_clientCodeEmail"
-                                android:textColor="@color/black"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:inputType="number"
-                                android:hint="@string/textView_personPanelActivity_titlePersonCode" />
+                                <EditText
+                                    android:id="@+id/editText_personPanelActivity_clientCodeEmail"
+                                    android:textColor="@color/black"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"/>
+
+                            </com.google.android.material.textfield.TextInputLayout>
+
+
+
 
                             <LinearLayout
                                 android:layout_width="match_parent"

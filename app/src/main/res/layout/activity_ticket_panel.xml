@@ -41,7 +41,7 @@
                 android:layout_weight="1"
                 android:layout_height="40dp"
                 android:layout_margin="@dimen/marginCenterStandard"
-                style="@style/text_white_large"
+                style="@style/text_toolbar"
                 android:gravity="center"
                 android:layout_gravity="center"
                 android:text="@string/btnTicketPanel"/>
