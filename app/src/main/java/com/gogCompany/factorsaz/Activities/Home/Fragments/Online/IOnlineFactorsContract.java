@@ -14,7 +14,7 @@ public interface IOnlineFactorsContract {
         void loadingGetData();
         void finishLoadingData();
         void onGetListOnlineFactors(RecyclerViewItemOnlineFactor recyclerViewItemOnlineFactor , LinearLayoutManager linearLayoutManager, boolean existFactor);
-
+        void onGetImageCodeOffPublic(String image);
         void clientIsUnauthenticatedApp();
     }
 

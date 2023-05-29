@@ -8,9 +8,13 @@ import com.gogCompany.factorsaz.Core.BaseView;
 public interface IAddTicketPanelContract {
 
     interface AddTicketPanelView extends BaseView {
+
+        void onHideFormSendTicket();
+        void getFullNameClient(String fullName);
+        void onShowFormSendTicket();
+
         void readyForSendFormTicket();
         void goToBackActivity();
-
         void getDataFormTicket(String titleTicket , ArrayAdapter<String> arrayAdapter , int categorySelected);
     }
 

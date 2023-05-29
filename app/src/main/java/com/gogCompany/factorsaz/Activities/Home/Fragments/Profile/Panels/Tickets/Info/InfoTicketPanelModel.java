@@ -2,11 +2,13 @@ package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Ticket
 
 import android.content.Context;
 
+import com.gogCompany.factorsaz.Activities.Comments.Add.AddCommentModel;
 import com.gogCompany.factorsaz.Core.BaseModel;
 
 import java.util.List;
 
 import Public.Helpers;
+import Retrofit.APIs.IApiClientRequest;
 import Retrofit.APIs.IApiTicketRequest;
 import Retrofit.Context.NetworkContext;
 import Retrofit.Models.Tickets.InfoTicketModel;
@@ -28,6 +30,8 @@ public class InfoTicketPanelModel extends BaseModel {
 
         _apiTicketRequest = NetworkContext.ApiTicketRequest(context);
     }
+
+
 
 
     protected void setOnGetInfoTicketClient(long ticketFolderId , OnGetInfoTicketClient onGetInfoTicketClient){
@@ -63,7 +67,7 @@ public class InfoTicketPanelModel extends BaseModel {
 
 
 
-
+    //---------------------------------
     public interface OnGetInfoTicketClient {
         void onGetInfoTicket(InfoTicketModel infoTicket);
         void onError(String errorMsg , boolean Unauthenticated);

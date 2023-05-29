@@ -6,7 +6,8 @@
     android:id="@+id/linearLayout_infoCodeOffFragmentComponent_layoutInfoCodeOff"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:layoutDirection="rtl">
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardView_basketFragment_layoutInfoBasket"

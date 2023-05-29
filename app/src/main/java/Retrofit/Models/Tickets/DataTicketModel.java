@@ -12,6 +12,8 @@ public class DataTicketModel {
     private long categoryId;
     @SerializedName("ticket_title")
     private String ticketTitle;
+    @SerializedName("fullName")
+    private String fullName;
 
     public List<TicketCategoryModel> getCategories() {
         return categories;
@@ -37,4 +39,11 @@ public class DataTicketModel {
         this.ticketTitle = ticketTitle;
     }
 
+    public String getFullName() {
+        return fullName;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
 }

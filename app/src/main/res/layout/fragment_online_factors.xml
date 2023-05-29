@@ -123,20 +123,34 @@
 
             </com.google.android.material.card.MaterialCardView>
 
-            <FrameLayout
-                android:id="@+id/linearLayout_fragmentOnlineFactors_layoutOnlineFactors"
+            <RelativeLayout
+                android:id="@+id/relativeLayout_fragmentOnlineFactors_layoutOnlineFactors"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:visibility="gone"
                 android:layout_marginVertical="@dimen/marginSurroundingStandard"
                 android:layout_marginHorizontal="@dimen/marginCenterStandard">
 
+                <ImageView
+                    android:id="@+id/imageView_fragmentOnlineFactors_imageCodeOffPublic"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:layout_alignParentLeft="true"
+                    android:layout_alignParentRight="true"
+                    android:layout_alignParentBottom="true"/>
+
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recyclerView_fragmentOnlineFactors_listOnlineFactors"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"/>
+                    android:layout_height="match_parent"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentLeft="true"
+                    android:layout_alignParentRight="true"
+                    android:layout_above="@+id/imageView_fragmentOnlineFactors_imageCodeOffPublic"/>
 
-            </FrameLayout>
+
+            </RelativeLayout>
 
             <include
                 android:id="@+id/layout_fragmentOnlineFactors_layoutProgressSearch"

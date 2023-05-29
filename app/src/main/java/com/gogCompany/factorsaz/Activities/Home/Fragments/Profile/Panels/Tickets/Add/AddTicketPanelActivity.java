@@ -14,7 +14,9 @@ import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.Spinner;
+import android.widget.TextView;
 
 import com.gogCompany.factorsaz.Activities.Export.ExportActivity;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Tickets.Info.InfoTicketPanelActivity;
@@ -25,6 +27,8 @@ public class AddTicketPanelActivity extends AppCompatActivity implements IAddTic
     IAddTicketPanelContract.AddTicketPanelPresenter _addTicketPanelPresenter;
 
     Toolbar _toolbar;
+    LinearLayout _layoutSendTicket;
+    TextView _textClientName;
     EditText _ticketTitle , _ticketText ;
     Spinner _spinnerSelectCategory;
     View _layoutBtnSubmitTicket , _checkNet;
@@ -60,7 +64,9 @@ public class AddTicketPanelActivity extends AppCompatActivity implements IAddTic
         setSupportActionBar(_toolbar);
 
         _checkNet = (View) findViewById(R.id.layout_addTicketActivity_checkNet);
+        _layoutSendTicket = (LinearLayout) findViewById(R.id.linearLayout_addTicketActivity_layoutSendTicket);
         _ticketTitle = (EditText) findViewById(R.id.editText_addTicketActivity_ticketTitle);
+        _textClientName = (TextView) findViewById(R.id.textView_addTicketActivity_textClientName);
         _spinnerSelectCategory = (Spinner) findViewById(R.id.spinner_addTicketActivity_spinnerSelectCategory);
         _ticketText = (EditText) findViewById(R.id.editText_addTicketActivity_ticketText);
         _layoutBtnSubmitTicket = (View) findViewById(R.id.layout_addTicketActivity_layoutBtnSubmitTicket);
@@ -131,6 +137,20 @@ public class AddTicketPanelActivity extends AppCompatActivity implements IAddTic
         onBackPressed();
     }
 
+    @Override
+    public void onHideFormSendTicket() {
+        _layoutSendTicket.setVisibility(View.GONE);
+    }
+
+    @Override
+    public void getFullNameClient(String fullName) {
+        _textClientName.setText(fullName);
+    }
+
+    @Override
+    public void onShowFormSendTicket() {
+        _layoutSendTicket.setVisibility(View.VISIBLE);
+    }
 
 
     @Override

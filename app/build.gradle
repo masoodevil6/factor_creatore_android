@@ -12,8 +12,8 @@ android {
         minSdkVersion 16
         compileSdkVersion = 31
         targetSdk 33
-        versionCode 1
-        versionName "1.0.01"
+        versionCode 3
+        versionName "1.0.02"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }

@@ -2,10 +2,12 @@ package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Ticket
 
 import android.content.Context;
 
+import com.gogCompany.factorsaz.Activities.Comments.Add.AddCommentModel;
 import com.gogCompany.factorsaz.Core.BaseModel;
 import com.gogCompany.factorsaz.R;
 
 import Public.Helpers;
+import Retrofit.APIs.IApiClientRequest;
 import Retrofit.APIs.IApiTicketRequest;
 import Retrofit.Context.NetworkContext;
 import Retrofit.Models.Tickets.DataTicketModel;
@@ -19,7 +21,6 @@ public class AddTicketPanelModel extends BaseModel {
     IAddTicketPanelContract.AddTicketPanelView _view;
 
     IApiTicketRequest _apiTicketRequest;
-
     Context _context;
     public AddTicketPanelModel(Context context) {
         super(context);
@@ -99,6 +100,8 @@ public class AddTicketPanelModel extends BaseModel {
             }
         }
     }
+
+
 
 
     public interface OnGetFormTicket {

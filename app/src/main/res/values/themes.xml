@@ -26,6 +26,8 @@
 
         <item name="drawerArrowStyle">@style/DrawerArrowStyle</item>
         <item name="fontFamily">@font/font_vazir</item>
+
+        <!--<item name="android:layoutDirection">rtl</item>-->
     </style>
 
 

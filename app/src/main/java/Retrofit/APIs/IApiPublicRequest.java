@@ -4,6 +4,7 @@ import java.util.List;
 
 import Retrofit.Models.AboutUs.AboutUsModel;
 import Retrofit.Models.CategoryAndForm.Forms.FormModel;
+import Retrofit.Models.CodeOff.CodeOffPublic;
 import Retrofit.Models.Comments.CommentModel;
 import Retrofit.Models.ListResultRequestModel;
 import Retrofit.Models.Rules.RuleModel;
@@ -39,5 +40,8 @@ public interface IApiPublicRequest {
 
     @POST("comments")
     Call<ListResultRequestModel<CommentModel>> Comments(@Query("page") int page);
+
+    @GET("get-code-off-public")
+    Call<String> CodeOffPublicImage();
 
 }

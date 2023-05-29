@@ -65,10 +65,12 @@ public class RecyclerViewItemMessageClient extends RecyclerView.Adapter<Recycler
         holder._textTicket.setText(itemMessage.getText());
         holder._titleStatusMessage.setText(itemMessage.getVisit_text());
         if (itemMessage.getVisit() == 1){
-            holder._formTitleStatusMessage.setCardBackgroundColor(_context.getResources().getColor(R.color.blue_gray_300));
+            holder._formTitleStatusMessage.setCardBackgroundColor(_context.getResources().getColor(R.color.white));
+            holder._titleStatusMessage.setTextColor(_context.getResources().getColor(R.color.dark));
         }
         else {
-            holder._formTitleStatusMessage.setCardBackgroundColor(_context.getResources().getColor(R.color.red_danger));
+            holder._formTitleStatusMessage.setCardBackgroundColor(_context.getResources().getColor(R.color.green_success));
+            holder._titleStatusMessage.setTextColor(_context.getResources().getColor(R.color.white));
         }
     }
 

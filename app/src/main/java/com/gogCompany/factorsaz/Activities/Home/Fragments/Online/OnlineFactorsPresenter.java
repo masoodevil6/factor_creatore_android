@@ -19,6 +19,7 @@ import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOnlineFactor;
 import java.util.List;
 
 import Public.Variables;
+import Retrofit.Models.CodeOff.CodeOffPublic;
 import Retrofit.Models.FactorAndProduct.UserFactorModel;
 
 
@@ -61,6 +62,18 @@ public class OnlineFactorsPresenter extends OnlineFactorModel implements IOnline
     @Override
     public void onAttach(IOnlineFactorsContract.OnlineFactorView view) {
         _view = view;
+        if (checkLoginClient()){
+            fetCodeOffPublicImage();
+        }
+    }
+
+    private void fetCodeOffPublicImage() {
+        setOnGetCodeOffPublicImage(new OnGetCodeOffPublicImage() {
+            @Override
+            public void onGetCodeOff(String imageCodeOffPublic) {
+                _view.onGetImageCodeOffPublic(imageCodeOffPublic);
+            }
+        });
     }
 
 

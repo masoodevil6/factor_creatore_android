@@ -68,6 +68,7 @@
                         android:layout_gravity="center"
                         android:layout_height="wrap_content"
                         android:gravity="center"
+                        android:textColor="@color/white"
                         tools:text="دیده شده"/>
 
                 </androidx.cardview.widget.CardView>

@@ -13,6 +13,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.gogCompany.factorsaz.Activities.Comments.List.ListCommentActivity;
@@ -25,7 +26,7 @@ public class AddCommentActivity extends AppCompatActivity implements IAddComment
     Toolbar _toolbar;
     TextView _textClientName;
     EditText _commentBody;
-    CardView _layoutSendComment;
+    LinearLayout _layoutSendComment;
     View _checkNet ,_layoutBtnSubmitComment;
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
@@ -45,7 +46,7 @@ public class AddCommentActivity extends AppCompatActivity implements IAddComment
         _toolbar.setTitle(this.getString(R.string.textView_addCommentActivity_titlePage));
         setSupportActionBar(_toolbar);
 
-        _layoutSendComment = (CardView) findViewById(R.id.cardView_addCommentActivity_layoutSendComment);
+        _layoutSendComment = (LinearLayout) findViewById(R.id.linearLayout_addCommentActivity_layoutSendComment);
         _checkNet = (View) findViewById(R.id.layout_addCommentActivity_checkNet);
 
         _textClientName = (TextView) findViewById(R.id.textView_addCommentActivity_textClientName);

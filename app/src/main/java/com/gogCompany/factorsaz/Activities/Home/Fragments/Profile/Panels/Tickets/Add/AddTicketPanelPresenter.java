@@ -69,14 +69,17 @@ public class AddTicketPanelPresenter extends AddTicketPanelModel implements IAdd
 
     private void getDataPage() {
         if (_view != null){
+            _view.onHideFormSendTicket();
+
             setOnGetFormTicket(_ticketFolderId, new OnGetFormTicket() {
                 @Override
                 public void onGetSuccess(DataTicketModel formTicket) {
                     _categories = formTicket.getCategories();
                     readyItemSpinnerCategories(formTicket.getCategories() , formTicket.getCategoryId() ,formTicket.getTicketTitle() );
+                    _view.getFullNameClient(formTicket.getFullName());
+                    _view.onShowFormSendTicket();
                     _loadingDataLayout.finishLoadingData();
                 }
-
                 @Override
                 public void onError(String errorMsg, boolean Unauthenticated) {
                     if (Unauthenticated){

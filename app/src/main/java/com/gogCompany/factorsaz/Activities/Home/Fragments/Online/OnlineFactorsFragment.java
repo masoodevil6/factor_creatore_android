@@ -18,12 +18,14 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 
 import com.gogCompany.factorsaz.R;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFromSelected;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOnlineFactor;
+import com.squareup.picasso.Picasso;
 
 
 public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsContract.OnlineFactorView  , View.OnClickListener  {
@@ -35,10 +37,11 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
     EditText _editTextSearchResNum;
     CardView _btnSearchFactor , _layoutNotExistFactor;
     RecyclerView _listOnlineFactors;
-    RelativeLayout _layoutActive ;
-    FrameLayout _layoutDeactivate , _layoutOnlineFactors;
+    RelativeLayout _layoutActive , _layoutOnlineFactors;
+    FrameLayout _layoutDeactivate;
     Button _btnGoToLogin , _btnGoToAddFactor;
     View _checkNet;
+    ImageView _imageCodeOffPublic;
     OnGetFunc _onGetFunc;
 
     public OnlineFactorsFragment(OnGetFunc onGetError) {
@@ -63,7 +66,7 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
 
     private void castViews() {
         _layoutActive = (RelativeLayout) _view.findViewById(R.id.linearLayout_fragmentOnlineFactors_layoutActive);
-        _layoutOnlineFactors = (FrameLayout) _view.findViewById(R.id.linearLayout_fragmentOnlineFactors_layoutOnlineFactors);
+        _layoutOnlineFactors = (RelativeLayout) _view.findViewById(R.id.relativeLayout_fragmentOnlineFactors_layoutOnlineFactors);
         _editTextSearchResNum = (EditText) _view.findViewById(R.id.editText_fragmentOnlineFactors_editTextSearchResNum);
         _btnSearchFactor = (CardView) _view.findViewById(R.id.cardView_fragmentOnlineFactors_btnSearchFactor);
         _listOnlineFactors = (RecyclerView) _view.findViewById(R.id.recyclerView_fragmentOnlineFactors_listOnlineFactors);
@@ -74,6 +77,8 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
 
         _layoutNotExistFactor = (CardView) _view.findViewById(R.id.frameLayout_fragmentOnlineFactors_layoutNotExistFactor);
         _btnGoToAddFactor = (Button) _view.findViewById(R.id.button_fragmentOnlineFactors_btnGoToAddFactor);
+
+        _imageCodeOffPublic = (ImageView) _view.findViewById(R.id.imageView_fragmentOnlineFactors_imageCodeOffPublic);
 
     }
 
@@ -142,6 +147,12 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
         }
         _listOnlineFactors.setLayoutManager(linearLayoutManager);
         _listOnlineFactors.setAdapter(recyclerViewItemOnlineFactor);
+    }
+
+    @Override
+    public void onGetImageCodeOffPublic(String image) {
+        _imageCodeOffPublic.setVisibility(View.VISIBLE);
+        Picasso.with(getContext()).load(image).into(_imageCodeOffPublic);
     }
 
     @Override

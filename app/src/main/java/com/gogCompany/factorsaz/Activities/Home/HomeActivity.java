@@ -13,6 +13,7 @@ import androidx.viewpager2.widget.ViewPager2;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -240,6 +241,8 @@ public class HomeActivity extends AppCompatActivity
                 R.string.btnOpenDrawer ,
                 R.string.btnCloseDrawer
         );
+        _drawerLayout.setForegroundGravity(Gravity.RIGHT);
+
         _drawerLayout.addDrawerListener(toggle);
         toggle.syncState();
 
@@ -248,7 +251,7 @@ public class HomeActivity extends AppCompatActivity
     @SuppressLint("NonConstantResourceId")
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
-        _drawerLayout.closeDrawer(Gravity.RIGHT);
+        _drawerLayout.close();
         int id = item.getItemId();
         switch (id){
             case R.id.menu_drawer_buySubscribe:

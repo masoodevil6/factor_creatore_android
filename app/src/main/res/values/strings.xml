@@ -190,6 +190,7 @@
     <!-- add Ticket activity -->
     <!--==========================================================================================-->
     <string name="textView_addTicketActivity_titlePage"> ارسال تیکت جدید </string>
+    <string name="textView_addTicketActivity_titleTicketForClient"> ارسال تیکت توسط  </string>
     <string name="textView_addTicketActivity_titleTicket"> عنوان تیکت </string>
     <string name="textView_addTicketActivity_textTicket"> متن تیکت </string>
     <string name="textView_addTicketActivity_categoryTicket"> دسته بندی </string>
