@@ -9,13 +9,13 @@
     tools:context=".Activities.Export.Fragments.Page.PageFormFragment">
 
     <RelativeLayout
-        android:id="@+id/relativeLayout_formFactorFragment_layoutFormFactor"
-        android:visibility="visible"
+        android:id="@+id/linearLayout_infoFormFragment_layoutInfoForm"
+        android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
         <LinearLayout
-            android:id="@+id/linearLayout_formFactorFragment_layoutButtons"
+            android:id="@+id/linearLayout_infoFormFragment_layoutButtons"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentLeft="true"
@@ -25,7 +25,7 @@
             android:orientation="horizontal">
 
             <Button
-                android:id="@+id/button_formFactorFragment_btnBack"
+                android:id="@+id/button_infoFormFragment_btnBack"
                 android:layout_width="0dp"
                 android:layout_weight="1"
                 android:layout_height="wrap_content"
@@ -40,7 +40,7 @@
                 android:layout_height="match_parent"/>
 
             <Button
-                android:id="@+id/button_formFactorFragment_btnNext"
+                android:id="@+id/button_infoFormFragment_btnNext"
                 android:layout_width="0dp"
                 android:layout_weight="1"
                 android:layout_height="wrap_content"
@@ -54,7 +54,7 @@
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_above="@+id/linearLayout_formFactorFragment_layoutButtons"
+            android:layout_above="@+id/linearLayout_infoFormFragment_layoutButtons"
             android:layout_alignParentTop="true"
             android:layout_alignParentLeft="true"
             android:background="@color/PrimaryColor"
@@ -78,7 +78,7 @@
                     android:orientation="vertical">
 
                     <TextView
-                        android:id="@+id/textView_infoFactorActivity_txtTitleForm"
+                        android:id="@+id/textView_infoFormFragment_txtTitleForm"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/textView_exportActivity_textListForm"
@@ -92,166 +92,140 @@
                         android:background="@drawable/drawable_menus"
                         android:orientation="vertical">
 
-                        <LinearLayout
-                            android:id="@+id/linearLayout_infoFactorActivity_layoutInfoForm"
+                        <ScrollView
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:orientation="vertical"
-                            android:visibility="gone">
-
-                            <ScrollView
-                                android:layout_width="match_parent"
-                                android:layout_height="0dp"
-                                android:layout_weight="1"
-                                android:paddingTop="@dimen/marginSurroundingStandard">
-
-                                <LinearLayout
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:orientation="vertical">
-
-                                    <RelativeLayout
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content">
-
-                                        <ImageView
-                                            android:id="@+id/imageView_infoFactorActivity_imageForm"
-                                            android:layout_width="match_parent"
-                                            android:src="@drawable/icon_not_exist_image_gray"
-                                            android:layout_height="150dp"/>
-
-                                        <include
-                                            layout="@layout/custom_layout_button_zoom"
-                                            android:id="@+id/layout_infoFactorActivity_btnZoomImage"
-                                            android:layout_width="25dp"
-                                            android:layout_height="25dp"
-                                            android:layout_alignParentBottom="true"
-                                            android:layout_alignParentLeft="true"
-                                            android:layout_margin="@dimen/marginCenterStandard"/>
-
-                                    </RelativeLayout>
-
-                                    <LinearLayout
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:background="@color/grey_200"
-                                        android:layoutDirection="rtl"
-                                        android:layout_marginTop="@dimen/marginMidCenterStandard"
-                                        android:orientation="horizontal">
-
-                                        <TextView
-                                            style="@style/text_grey_medium"
-                                            android:layout_width="0dp"
-                                            android:layout_weight="1"
-                                            android:layout_height="wrap_content"
-                                            android:layout_marginHorizontal="@dimen/marginCenterStandard"
-                                            android:gravity="center"
-                                            android:text="@string/textView_exportActivity_textStatusForm" />
-
-                                        <TextView
-                                            android:id="@+id/textView_infoFactorActivity_txtStatusForm"
-                                            style="@style/text_grey_medium"
-                                            android:layout_width="0dp"
-                                            android:layout_weight="1"
-                                            android:layout_height="wrap_content"
-                                            android:layout_marginHorizontal="@dimen/marginCenterStandard"
-                                            android:gravity="center"
-                                            android:textStyle="bold"
-                                            tools:text="فعال" />
-
-                                    </LinearLayout>
-
-                                    <View
-                                        android:layout_width="match_parent"
-                                        android:layout_height="1dp"
-                                        style="@style/line_separately"/>
-
-                                    <WebView
-                                        android:id="@+id/webView_infoFactorActivity_txtDescriptionForm"
-                                        style="@style/text_white_medium"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:minHeight="50dp"
-                                        android:gravity="center_horizontal"
-                                        android:text="@string/textView_exportActivity_textFormCategory"
-                                        android:textAlignment="center"
-                                        android:layout_margin="@dimen/marginCenterStandard"
-                                        tools:ignore="WebViewLayout" />
-
-                                    <View
-                                        android:layout_width="match_parent"
-                                        android:layout_height="1dp"
-                                        style="@style/line_separately"/>
-
-                                    <LinearLayout
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginHorizontal="@dimen/marginCenterStandard"
-                                        android:orientation="vertical">
-
-                                        <include layout="@layout/custom_layout_header_page_form_table" />
-
-                                        <androidx.recyclerview.widget.RecyclerView
-                                            android:id="@+id/recyclerView__infoFactorActivity_listPagesForm"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="wrap_content" />
-
-                                    </LinearLayout>
-
-                                </LinearLayout>
-
-                            </ScrollView>
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:paddingTop="@dimen/marginSurroundingStandard">
 
                             <LinearLayout
                                 android:layout_width="match_parent"
-                                android:layout_height="45dp"
-                                android:layout_marginTop="@dimen/marginCenterStandard"
-                                android:orientation="horizontal"
-                                android:background="@color/grey_200">
+                                android:layout_height="match_parent"
+                                android:orientation="vertical">
 
-                                <TextView
-                                    style="@style/text_white_medium"
-                                    android:layout_width="0dp"
-                                    android:layout_weight="0.5"
-                                    android:layout_height="45dp"
-                                    android:background="@color/PrimaryColor"
-                                    android:gravity="center"
-                                    android:text="@string/textView_exportActivity_textSelectSize" />
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content">
 
-                                <Spinner
-                                    android:id="@+id/spinner_infoFactorActivity_spinnerSelectSizeForm"
-                                    android:layout_width="0dp"
-                                    android:layout_weight="1"
-                                    android:layout_height="25dp"
+                                    <ImageView
+                                        android:id="@+id/imageView_infoFormFragment_imageForm"
+                                        android:layout_width="match_parent"
+                                        android:src="@drawable/icon_not_exist_image_gray"
+                                        android:layout_height="150dp"/>
+
+                                    <include
+                                        layout="@layout/custom_layout_button_zoom"
+                                        android:id="@+id/layout_infoFormFragment_btnZoomImage"
+                                        android:layout_width="25dp"
+                                        android:layout_height="25dp"
+                                        android:layout_alignParentBottom="true"
+                                        android:layout_alignParentLeft="true"
+                                        android:layout_margin="@dimen/marginCenterStandard"/>
+
+                                </RelativeLayout>
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@color/grey_200"
+                                    android:layoutDirection="rtl"
+                                    android:layout_marginTop="@dimen/marginMidCenterStandard"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        style="@style/text_grey_medium"
+                                        android:layout_width="0dp"
+                                        android:layout_weight="1"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                                        android:gravity="center"
+                                        android:text="@string/textView_exportActivity_textStatusForm" />
+
+                                    <TextView
+                                        android:id="@+id/textView_infoFormFragment_txtStatusForm"
+                                        style="@style/text_grey_medium"
+                                        android:layout_width="0dp"
+                                        android:layout_weight="1"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                                        android:gravity="center"
+                                        android:textStyle="bold"
+                                        tools:text="فعال" />
+
+                                </LinearLayout>
+
+                                <View
+                                    android:layout_width="match_parent"
+                                    android:layout_height="1dp"
+                                    style="@style/line_separately"/>
+
+                                <WebView
+                                    android:id="@+id/webView_infoFormFragment_txtDescriptionForm"
                                     style="@style/text_white_medium"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:minHeight="50dp"
+                                    android:gravity="center_horizontal"
+                                    android:text="@string/textView_exportActivity_textFormCategory"
+                                    android:textAlignment="center"
+                                    android:layout_margin="@dimen/marginCenterStandard"
+                                    tools:ignore="WebViewLayout" />
+
+                                <View
+                                    android:layout_width="match_parent"
+                                    android:layout_height="1dp"
+                                    style="@style/line_separately"/>
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
                                     android:layout_marginHorizontal="@dimen/marginCenterStandard"
-                                    android:gravity="center_vertical" />
+                                    android:orientation="vertical">
+
+                                    <include layout="@layout/custom_layout_header_page_form_table" />
+
+                                    <androidx.recyclerview.widget.RecyclerView
+                                        android:id="@+id/recyclerView_infoFormFragment_listPagesForm"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content" />
+
+                                </LinearLayout>
 
                             </LinearLayout>
 
-                            <View
-                                android:layout_width="match_parent"
-                                android:layout_height="1dp"
-                                style="@style/line_horizontal_table_white_separately"/>
+                        </ScrollView>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="45dp"
+                            android:layout_marginTop="@dimen/marginCenterStandard"
+                            android:orientation="horizontal"
+                            android:background="@color/grey_200">
+
+                            <TextView
+                                style="@style/text_white_medium"
+                                android:layout_width="0dp"
+                                android:layout_weight="0.5"
+                                android:layout_height="45dp"
+                                android:background="@color/PrimaryColor"
+                                android:gravity="center"
+                                android:text="@string/textView_exportActivity_textSelectSize" />
+
+                            <Spinner
+                                android:id="@+id/spinner_infoFormFragment_spinnerSelectSizeForm"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="25dp"
+                                style="@style/text_white_medium"
+                                android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                                android:gravity="center_vertical" />
 
                         </LinearLayout>
 
-
-                        <FrameLayout
-                            android:id="@+id/frameLayout_formFactorFragment_layoutProgressInfoForm"
+                        <View
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent">
-
-                            <ProgressBar
-                                android:layout_centerVertical="true"
-                                android:layout_centerHorizontal="true"
-                                android:gravity="center_horizontal|center_vertical"
-                                style="?android:attr/progressBarStyleInverse"
-                                android:layout_gravity="center_vertical|center_horizontal"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content" />
-
-                        </FrameLayout>
+                            android:layout_height="1dp"
+                            style="@style/line_horizontal_table_white_separately"/>
 
                     </LinearLayout>
 
@@ -264,8 +238,8 @@
     </RelativeLayout>
 
     <FrameLayout
-        android:id="@+id/linearLayout_formFactorFragment_layoutProgress"
-        android:visibility="gone"
+        android:id="@+id/linearLayout_infoFormFragment_layoutProgress"
+        android:visibility="visible"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="@dimen/marginDoubleSurroundingStandard"

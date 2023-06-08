@@ -12,6 +12,7 @@ import com.gogCompany.factorsaz.Activities.Export.Fragments.Complete.CompleteFac
 import com.gogCompany.factorsaz.Activities.Export.Fragments.Create.CreateFactorFragment;
 import com.gogCompany.factorsaz.Activities.Export.Fragments.Form.FormFactorFragment;
 import com.gogCompany.factorsaz.Activities.Export.Fragments.Info.InfoFactorFragment;
+import com.gogCompany.factorsaz.Activities.Export.Fragments.Page.PageFormFragment;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
@@ -28,6 +29,7 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
     PublicCodeFragmentManager _publicCodeFragmentManager;
     InfoFactorFragment _infoFactorFragment;
     FormFactorFragment _formFactorFragment;
+    PageFormFragment _pageFormFragment;
     CreateFactorFragment _createFactorFragment;
     CompleteFactorFragment _completeFactorFragment;
 
@@ -89,7 +91,7 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
 
                         @Override
                         public void onClickGoNext(String pageTitle , long formId) {
-                            preparationCreateFactorFragment(pageTitle , formId);
+                            preparationSelectPageFormFragment(formId);
                         }
 
                         @Override
@@ -107,6 +109,35 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
             _step = 2;
             showTabSelected();
         }
+    }
+
+    private void preparationSelectPageFormFragment(long formId){
+        _pageFormFragment = new PageFormFragment(_factorId, formId,
+                new PageFormFragment.onClickButtons() {
+                    @Override
+                    public void onGetNotActiveForm(String subscribeSlug) {
+                        _intentBetweenActivity.goToInfoSubscribeActivity(subscribeSlug);
+                    }
+
+                    @Override
+                    public void onClickGoNext(String pageTitle, long formId) {
+                        preparationCreateFactorFragment(pageTitle , formId);
+                    }
+
+                    @Override
+                    public void onClickGoBack(boolean unauthenticated) {
+                        if (unauthenticated){
+                            onBackPressed();
+                            _publicCodeFragmentManager.deleteBackStackFragment(Variables.BACK_STACK_CHOOSE_PAGE_FORM_FACTOR);
+                        }
+                        else {
+                            _intentBetweenActivity.goToHomeActivityInLoginFragment(_context.getString(R.string.Errors_notNotLoginForCreateFactor) , _activity);
+                        }
+                    }
+                });
+        _publicCodeFragmentManager.commitFragment(_pageFormFragment , Variables.BACK_STACK_CHOOSE_PAGE_FORM_FACTOR);
+        _step = 3;
+        showTabSelected();
     }
 
     private void preparationCreateFactorFragment(String pageTitle , long formId) {
@@ -128,7 +159,7 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
                 }
             });
             _publicCodeFragmentManager.commitFragment(_createFactorFragment);
-            _step = 3;
+            _step = 4;
             showTabSelected();
         }
     }
@@ -142,7 +173,7 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
                 }
             });
             _publicCodeFragmentManager.commitFragment(_completeFactorFragment);
-            _step = 4;
+            _step = 5;
             showTabSelected();
         }
     }

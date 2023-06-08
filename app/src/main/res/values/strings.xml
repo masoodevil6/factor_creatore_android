@@ -349,8 +349,9 @@
     <string name="textView_exportActivity_titlePage"> استخراج فایل </string>
     <string name="textView_exportActivity_titleInfoFactorStepOne"> فاکتور </string>
     <string name="textView_exportActivity_titleChooseFormStepTwo"> انتخاب فرم </string>
-    <string name="textView_exportActivity_titleCreateFactorStepThree"> ایجاد فاکتور </string>
-    <string name="textView_exportActivity_titleCompleteCreateStepFour"> نتیجه </string>
+    <string name="textView_exportActivity_titleCreateFactorStepThree"> صفحه </string>
+    <string name="textView_exportActivity_titleCreateFactorStepFour"> ایجاد فاکتور </string>
+    <string name="textView_exportActivity_titleCompleteCreateStepFive"> نتیجه </string>
 
     <string name="textView_exportActivity_titleStoreFactor"> فروشگاه </string>
     <string name="textView_exportActivity_titleCustomerFactor"> مشتری </string>

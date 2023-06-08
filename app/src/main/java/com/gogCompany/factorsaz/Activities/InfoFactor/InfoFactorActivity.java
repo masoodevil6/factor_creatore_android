@@ -30,6 +30,7 @@ import android.widget.TextView;
 
 import com.gogCompany.factorsaz.R;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemProductsInFactor;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import Public.Variables;
 import Room.Models.UserStoreModel;
@@ -46,7 +47,7 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
     View _btnAddFactor , _btnCancelAddFactor;
     RelativeLayout _btnAddProduct;
     CardView _btnAddStore;
-    Button _btnExportFactor;
+    FloatingActionButton _btnExportFactor;
 
     LinearLayout _layoutExportFactor ,
             _itemTabStoreFactor , _formStore ,
@@ -105,7 +106,7 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
 
         _layoutExportFactor = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_layoutExportFactor);
         _txtResNum = (TextView) findViewById(R.id.textView_infoFactorActivity_txtResNum);
-        _btnExportFactor = (Button) findViewById(R.id.button_infoFactorActivity_btnExportFactor);
+        _btnExportFactor = (FloatingActionButton) findViewById(R.id.button_infoFactorActivity_btnExportFactor);
 
 
         // ---------------------
@@ -195,6 +196,7 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
     private void actionPage() {
         if (_factorId == 0){
             _layoutExportFactor.setVisibility(View.GONE);
+            _btnExportFactor.setVisibility(View.GONE);
         }
 
         _spinnerSelectStore.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {

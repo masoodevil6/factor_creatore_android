@@ -25,15 +25,18 @@ public class ExportActivity extends AppCompatActivity implements IExportContract
     CardView _cycleStepOne , _formIconStepOne ,
             _cycleStepTwo , _formIconStepTwo ,
             _cycleStepThree , _formIconStepThree ,
-            _cycleStepFour , _formIconStepFour;
+            _cycleStepFour , _formIconStepFour ,
+            _cycleStepFive , _formIconStepFive;
     View _lineVerticalStepOne,
             _lineVerticalStepTwo, _lineHorizontalAStepTow , _lineHorizontalBStepTow,
              _lineVerticalStepThree , _lineHorizontalAStepThree , _lineHorizontalBStepThree ,
-            _lineHorizontalAStepFour,_lineVerticalStepFour , _lineHorizontalBStepFour;
+            _lineHorizontalAStepFour,_lineVerticalStepFour , _lineHorizontalBStepFour,
+            _lineHorizontalAStepFive,_lineVerticalStepFive , _lineHorizontalBStepFive;
     TextView _titleStepOne ,
             _titleStepTwo ,
             _titleStepThree ,
-            _titleStepFour;
+            _titleStepFour,
+            _titleStepFive;
 
 
     long _factorId=0;
@@ -66,7 +69,7 @@ public class ExportActivity extends AppCompatActivity implements IExportContract
 
         _cycleStepTwo = (CardView) findViewById(R.id.cardView__exportActivity_cycleStepTwo);
         _formIconStepTwo = (CardView) findViewById(R.id.cardView_exportActivity_formIconStepTwo);
-        _lineHorizontalAStepTow = (View) findViewById(R.id.view_exportActivity_lineHorizontalAStepTow);
+        _lineHorizontalAStepTow = (View) findViewById(R.id.view_exportActivity_lineHorizontalAStepTwo);
         _lineHorizontalBStepTow = (View) findViewById(R.id.view_exportActivity_lineHorizontalBStepTwo);
         _lineVerticalStepTwo = (View) findViewById(R.id.view_exportActivity_lineVerticalStepTwo);
         _titleStepTwo = (TextView) findViewById(R.id.textView_exportActivity_titleStepTwo);
@@ -84,6 +87,13 @@ public class ExportActivity extends AppCompatActivity implements IExportContract
         _lineHorizontalBStepFour = (View) findViewById(R.id.view_exportActivity_lineHorizontalBStepFour);
         _lineVerticalStepFour = (View) findViewById(R.id.view_exportActivity_lineVerticalStepFour);
         _titleStepFour = (TextView) findViewById(R.id.textView_exportActivity_titleStepFour);
+
+        _cycleStepFive = (CardView) findViewById(R.id.cardView__exportActivity_cycleStepFive);
+        _formIconStepFive = (CardView) findViewById(R.id.cardView_exportActivity_formIconStepFive);
+        _lineHorizontalAStepFive = (View) findViewById(R.id.view_exportActivity_lineHorizontalAStepFive);
+        _lineHorizontalBStepFive = (View) findViewById(R.id.view_exportActivity_lineHorizontalBStepFive);
+        _lineVerticalStepFive = (View) findViewById(R.id.view_exportActivity_lineVerticalStepFive);
+        _titleStepFive = (TextView) findViewById(R.id.textView_exportActivity_titleStepFive);
 
     }
 
@@ -157,6 +167,14 @@ public class ExportActivity extends AppCompatActivity implements IExportContract
         _lineVerticalStepFour.setBackgroundColor(ColorItemNotSelected);
         _titleStepFour.setTextColor(ColorItemNotSelected);
 
+        //unSelect step 5
+        _cycleStepFive.setCardBackgroundColor(ColorItemNotSelected);
+        _formIconStepFive.setCardBackgroundColor(ColorWhite);
+        _lineHorizontalAStepFive.setBackgroundColor(ColorItemNotSelected);
+        _lineHorizontalBStepFive.setBackgroundColor(ColorItemNotSelected);
+        _lineVerticalStepFive.setBackgroundColor(ColorItemNotSelected);
+        _titleStepFive.setTextColor(ColorItemNotSelected);
+
         //Select step 1
         if (step >= 1){
             _cycleStepOne.setCardBackgroundColor(ColorItemSelected);
@@ -190,6 +208,15 @@ public class ExportActivity extends AppCompatActivity implements IExportContract
             _lineHorizontalBStepFour.setBackgroundColor(ColorItemSelected);
             _lineVerticalStepFour.setBackgroundColor(ColorItemSelected);
             _titleStepFour.setTextColor(ColorItemSelected);
+        }
+        //Select step 5
+        if (step >= 4){
+            _cycleStepFive.setCardBackgroundColor(ColorItemSelected);
+            _formIconStepFive.setCardBackgroundColor(ColorItemSelected);
+            _lineHorizontalAStepFive.setBackgroundColor(ColorItemSelected);
+            _lineHorizontalBStepFive.setBackgroundColor(ColorItemSelected);
+            _lineVerticalStepFive.setBackgroundColor(ColorItemSelected);
+            _titleStepFive.setTextColor(ColorItemSelected);
         }
     }
 
