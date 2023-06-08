@@ -85,7 +85,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="@string/textView_exportActivity_textListForm"
+                            android:text="@string/textView_exportActivity_textFormCategory"
                             android:gravity="center"
                             android:textColor="@color/white"
                             style="@style/text_toolbar"

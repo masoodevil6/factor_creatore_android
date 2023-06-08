@@ -332,6 +332,7 @@
     <string name="button_productActivity_btnCancelAddFactor"> لغو </string>
 
     <string name="textView_productActivity_titleInsertProduct"> مشخصات کالا را وارد نمایید </string>
+    <string name="textView_productActivity_titleTotalInfoProduct"> جمع بندی </string>
     <string name="textView_productActivity_textNameProduct"> نام کالا </string>
     <string name="textView_productActivity_textNumProduct"> تعداد </string>
     <string name="textView_productActivity_textUnitProduct"> واحد </string>
