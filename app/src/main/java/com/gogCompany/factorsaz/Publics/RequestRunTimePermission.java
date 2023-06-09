@@ -31,7 +31,7 @@ public class RequestRunTimePermission {
     }
 
     public boolean checkRequestExist(){
-        if (Build.VERSION.SDK_INT >= 23){
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M){
             for (String permission : _permissions) {
                 int checkPermission = ContextCompat.checkSelfPermission( _context , permission);
                 if (checkPermission == PackageManager.PERMISSION_GRANTED){

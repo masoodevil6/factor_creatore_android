@@ -17,7 +17,6 @@ import android.provider.OpenableColumns;
 import android.util.Base64;
 import androidx.core.content.FileProvider;
 
-import com.github.mfathi91.time.PersianDate;
 import com.gogCompany.factorsaz.BuildConfig;
 import com.gogCompany.factorsaz.R;
 
@@ -228,9 +227,7 @@ public class Helpers {
         if (!logoName.equals("")){
             File fileLogo = new File(location);
             if (fileLogo.exists()){
-                Uri fileLogoUri = FileProvider.getUriForFile(context, BuildConfig.APPLICATION_ID + ".provider",fileLogo);
-
-                return fileLogoUri;
+                return FileProvider.getUriForFile(context, BuildConfig.APPLICATION_ID + ".provider",fileLogo);
             }
         }
         return  null;
@@ -244,9 +241,7 @@ public class Helpers {
         if (!mohrName.equals("")){
             File fileLogo = new File(location);
             if (fileLogo.exists()){
-                Uri fileLogoUri = FileProvider.getUriForFile(context, BuildConfig.APPLICATION_ID + ".provider",fileLogo);
-
-                return fileLogoUri;
+                return FileProvider.getUriForFile(context, BuildConfig.APPLICATION_ID + ".provider",fileLogo);
             }
         }
         return  null;
@@ -268,19 +263,17 @@ public class Helpers {
         String parentPath = Helpers.getDirectoryPictureStorage();
         String childPath = Variables.APP_NAME;
         String ImagesDirectoryPath = parentPath + "/" + childPath;
-        Helpers.createDirectory(parentPath , childPath);
+        Helpers.createDirectory(ImagesDirectoryPath);
         return ImagesDirectoryPath;
     }
 
-    public static boolean createDirectory(String mainPath , String dirName){
-        File FPath = new File(mainPath , dirName);
-        if (!FPath.exists()) {
+    public static boolean createDirectory(String mainPath){
+        File FPath = new File(mainPath);
+        if (!FPath.exists()){
             return FPath.mkdir();
         }
-        return false;
+        return true;
     }
-
-
 
 
 
