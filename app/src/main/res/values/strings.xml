@@ -310,8 +310,9 @@
     <string name="textView_infoFactorActivity_textPhoneCustomer"> شماره خریدار </string>
     <string name="textView_infoFactorActivity_textAddressCustomer"> آدرس خریدار </string>
 
-    <string name="textView_infoFactorActivity_titleFormProducts"> کالاها </string>
+    <string name="textView_productActivity_textErrorNotExistProduct"> شما هنوز کالایی برای فاکتور خود ثبت نکرده اید، برای ثبت کالا، می توانید روی دکمه زیر کلیک نمایید. </string>
     <string name="button_infoFactorActivity_btnAddProduct"> کالا جدید </string>
+    <string name="textView_infoFactorActivity_titleFormProducts"> کالاها </string>
     <string name="textView_infoFactorActivity_headerNumRow"> ردیف </string>
     <string name="textView_infoFactorActivity_headerNameProduct"> نام کالا </string>
     <string name="textView_infoFactorActivity_headerNumProduct"> تعداد </string>
@@ -319,7 +320,7 @@
     <string name="textView_infoFactorActivity_headerPriceOneProduct"> قیمت واحد </string>
     <string name="textView_infoFactorActivity_headerPriceTotalProduct"> قیمت کل </string>
     <string name="textView_infoFactorActivity_headerOptionProduct"> تنظیمات </string>
-    <string name="textView_infoFactorActivity_footerTotalPriceProducts"> جمع کل سفارش </string>
+    <string name="textView_infoFactorActivity_footerTotalPriceProducts"> جمع کل </string>
 
     <string name="textView_infoFactorActivity_titleFormDescription"> توضیحات </string>
 
@@ -330,6 +331,7 @@
     <string name="textView_productActivity_titlePage"> ویرایش/افزودن کالا </string>
     <string name="button_productActivity_btnAddFactor"> ثبت </string>
     <string name="button_productActivity_btnCancelAddFactor"> لغو </string>
+
 
     <string name="textView_productActivity_titleInsertProduct"> مشخصات کالا را وارد نمایید </string>
     <string name="textView_productActivity_titleTotalInfoProduct"> جمع بندی </string>

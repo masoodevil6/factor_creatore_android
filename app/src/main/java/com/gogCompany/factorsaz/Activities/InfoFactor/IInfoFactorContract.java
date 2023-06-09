@@ -23,7 +23,7 @@ public interface IInfoFactorContract {
         void onGetInfoFactorSelected(String resNum , String customerName, String customerPhone , String customerAddress , String description);
         void onGetListStoreClient( ArrayAdapter<String> arrayAdapter);
         void onGetInfoStoreSelected(String storeName , String StorePhone , String StoreAddress);
-        void onGetListStores(RecyclerViewItemProductsInFactor recyclerViewItemProductsInFactor , LinearLayoutManager linearLayoutManager);
+        void onGetListProducts(boolean existProduct , RecyclerViewItemProductsInFactor recyclerViewItemProductsInFactor , LinearLayoutManager linearLayoutManager);
         void onGetTotalPriceProduct(String totalPrice);
         void onRequestFactorAndProducts();
     }

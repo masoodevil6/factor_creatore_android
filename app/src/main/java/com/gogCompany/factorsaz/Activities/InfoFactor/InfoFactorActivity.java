@@ -22,6 +22,7 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
@@ -45,9 +46,8 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
 
     Toolbar _toolbar;
     View _btnAddFactor , _btnCancelAddFactor;
-    RelativeLayout _btnAddProduct;
-    CardView _btnAddStore;
-    FloatingActionButton _btnExportFactor;
+    CardView _btnAddStore , _btnAddProduct;
+    FloatingActionButton _btnExportFactor , _formBtnExportFactor;
 
     LinearLayout _layoutExportFactor ,
             _itemTabStoreFactor , _formStore ,
@@ -67,6 +67,11 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
     Spinner _spinnerSelectStore;
     EditText _nameCustomer , _phoneCustomer , _addressCustomer , _description;
     RecyclerView _listProducts;
+
+
+    FrameLayout _layoutNotExistProduct;
+    Button _btnGoToAddProduct;
+    LinearLayout _layoutListProducts;
 
 
 
@@ -107,6 +112,7 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
         _layoutExportFactor = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_layoutExportFactor);
         _txtResNum = (TextView) findViewById(R.id.textView_infoFactorActivity_txtResNum);
         _btnExportFactor = (FloatingActionButton) findViewById(R.id.button_infoFactorActivity_btnExportFactor);
+        _formBtnExportFactor = (FloatingActionButton) findViewById(R.id.button_infoFactorActivity_formBtnExportFactor);
 
 
         // ---------------------
@@ -156,9 +162,13 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
         _titleItemTabProductsFactor = (TextView) findViewById(R.id.textView_infoFactorActivity_titleItemTabProductsFactor);
         _formProducts = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_formProducts);
 
-        _btnAddProduct = (RelativeLayout) findViewById(R.id.relativeLayout_infoFactorActivity_btnAddProduct);
+        _btnAddProduct = (CardView) findViewById(R.id.cardView_infoFactorActivity_formBtnAddProduct);
         _listProducts = (RecyclerView) findViewById(R.id.recyclerView_infoFactorActivity_listProducts);
         _totalPriceProduct = (TextView) findViewById(R.id.textView_footerCustomLayout_totalPriceProduct);
+
+        _layoutNotExistProduct = (FrameLayout) findViewById(R.id.frameLayout_infoFactorActivity_layoutNotExistProduct);
+        _btnGoToAddProduct = (Button) findViewById(R.id.button_infoFactorActivity_btnGoToAddProduct);
+        _layoutListProducts = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_layoutListProducts);
 
     }
 
@@ -197,6 +207,7 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
         if (_factorId == 0){
             _layoutExportFactor.setVisibility(View.GONE);
             _btnExportFactor.setVisibility(View.GONE);
+            _formBtnExportFactor.setVisibility(View.GONE);
         }
 
         _spinnerSelectStore.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -221,6 +232,8 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
         _btnAddProduct.setOnClickListener(this);
         _btnAddStore.setOnClickListener(this);
         _btnExportFactor.setOnClickListener(this);
+
+        _btnGoToAddProduct.setOnClickListener(this);
 
         _infoFactorPresenter.selectedTab(Variables.tabOneInfoFactor);
     }
@@ -252,7 +265,10 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
             case R.id.button_infoFactorActivity_btnCancelAddFactor:
                 onBackPressed();
                 break;
-            case R.id.relativeLayout_infoFactorActivity_btnAddProduct:
+            case R.id.cardView_infoFactorActivity_formBtnAddProduct:
+                _infoFactorPresenter.onGoToAddProductActivity();
+                break;
+            case R.id.button_infoFactorActivity_btnGoToAddProduct:
                 _infoFactorPresenter.onGoToAddProductActivity();
                 break;
             case R.id.cardView_infoFactorActivity_btnAddStore:
@@ -335,7 +351,16 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
     }
 
     @Override
-    public void onGetListStores(RecyclerViewItemProductsInFactor recyclerViewItemProductsInFactor, LinearLayoutManager linearLayoutManager) {
+    public void onGetListProducts(boolean existProduct , RecyclerViewItemProductsInFactor recyclerViewItemProductsInFactor, LinearLayoutManager linearLayoutManager) {
+        if (existProduct){
+            _layoutNotExistProduct.setVisibility(View.GONE);
+            _layoutListProducts.setVisibility(View.VISIBLE);
+        }
+        else {
+            _layoutNotExistProduct.setVisibility(View.VISIBLE);
+            _layoutListProducts.setVisibility(View.GONE);
+        }
+
         _listProducts.setLayoutManager(linearLayoutManager);
         _listProducts.setAdapter(recyclerViewItemProductsInFactor);
     }

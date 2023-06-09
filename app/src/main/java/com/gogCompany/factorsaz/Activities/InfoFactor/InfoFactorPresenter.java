@@ -272,7 +272,13 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
                             _view.onGetTotalPriceProduct(Helpers.numberFormat(totalPrice));
                         }
                     });
-            _view.onGetListStores(recyclerViewItemProductsInFactor , linearLayoutManager);
+
+            boolean existProducts = false;
+            if (_listProducts.size() > 0){
+                existProducts = true;
+            }
+
+            _view.onGetListProducts(existProducts , recyclerViewItemProductsInFactor , linearLayoutManager);
         }
     }
 
