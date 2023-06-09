@@ -4,8 +4,6 @@ import android.app.Activity;
 import android.content.Context;
 import android.os.Build;
 import android.view.View;
-
-import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -27,7 +25,6 @@ public class ListPurchasesPresenter extends ListPurchasesModel implements IListP
     Activity _activity;
     View _checkNet;
     RecyclerView _recyclerView;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public ListPurchasesPresenter(Context context , Activity activity, View checkNet , RecyclerView recyclerView) {
         super(context);
 

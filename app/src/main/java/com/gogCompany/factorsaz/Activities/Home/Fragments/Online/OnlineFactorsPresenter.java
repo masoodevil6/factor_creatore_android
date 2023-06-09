@@ -5,7 +5,6 @@ import android.content.Context;
 import android.os.Build;
 import android.view.View;
 
-import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
@@ -37,7 +36,6 @@ public class OnlineFactorsPresenter extends OnlineFactorModel implements IOnline
     Context _context;
     Activity _activity;
     View _checkNet;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public OnlineFactorsPresenter(Context context , Activity activity , View checkNet){
         super(context);
         _context = context;
@@ -118,7 +116,6 @@ public class OnlineFactorsPresenter extends OnlineFactorModel implements IOnline
 
             RecyclerViewItemOnlineFactor recyclerViewItemOnlineFactor = new RecyclerViewItemOnlineFactor(_context, factor,
                     new RecyclerViewItemOnlineFactor.OnClickItemOnlineFactor() {
-                        @RequiresApi(api = Build.VERSION_CODES.KITKAT)
                         @Override
                         public void onClickVisitIcon(String resNum) {
                             _intentBetweenActivity.openFilePdfFactor(resNum);
@@ -129,13 +126,11 @@ public class OnlineFactorsPresenter extends OnlineFactorModel implements IOnline
                             onCheckExistPermissionStorage(resNum);
                         }
 
-                        @RequiresApi(api = Build.VERSION_CODES.KITKAT)
                         @Override
                         public void onClickShareIcon(String resNum) {
                             _intentBetweenActivity.shareFilePdfFactor(resNum);
                         }
 
-                        @RequiresApi(api = Build.VERSION_CODES.KITKAT)
                         @Override
                         public void onClickFolderIcon() {
                             _intentBetweenActivity.openFolderStorageDownload();

@@ -5,7 +5,6 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 
@@ -41,8 +40,6 @@ public class ResultFragment extends Fragment implements IResultContract.ResultCo
     }
 
 
-
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -58,7 +55,6 @@ public class ResultFragment extends Fragment implements IResultContract.ResultCo
         _checkNet = (View) _view.findViewById(R.id.layout_resultFragment_layoutProgressResultPayment);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _resultContractPresenter = new ResultPresenter(_resNum , getContext() , getActivity() , getChildFragmentManager() , _checkNet);
         _resultContractPresenter.onAttach(this);

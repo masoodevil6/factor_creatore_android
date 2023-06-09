@@ -85,12 +85,7 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
                     _factorId ,
                     new FormFactorFragment.onClickButtons() {
                         @Override
-                        public void onGetNotActiveForm(String subscribeSlug) {
-                            _intentBetweenActivity.goToInfoSubscribeActivity(subscribeSlug);
-                        }
-
-                        @Override
-                        public void onClickGoNext(String pageTitle , long formId) {
+                        public void onClickGoNext(long formId) {
                             preparationSelectPageFormFragment(formId);
                         }
 
@@ -181,7 +176,7 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
     @Override
     public boolean onBackPressed() {
         if (_view != null){
-            if (_step == 2){
+            if (_step == 2 || _step == 3){
                 _step--;
                 showTabSelected();
                 return true;

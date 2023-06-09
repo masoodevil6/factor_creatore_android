@@ -9,7 +9,6 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 
@@ -49,7 +48,6 @@ public class ImageFactorFragment extends Fragment implements IImageFactorContrac
         return _view;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -76,7 +74,6 @@ public class ImageFactorFragment extends Fragment implements IImageFactorContrac
         _btnDeleteLogoMohr = (CardView) _view.findViewById(R.id.imageView_imageFragmentHome_btnDeleteLogoMohr);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _imageFactorPresenter = new ImageFactorPresenter(getContext() , getActivity() , _layoutBtnSaveLogo , _layoutBtnSaveMohr);
         _imageFactorPresenter.onAttach(this);

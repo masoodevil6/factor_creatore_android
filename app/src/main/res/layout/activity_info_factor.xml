@@ -118,9 +118,11 @@
                                 style="@style/line_horizontal_table_white_separately"/>
 
                             <ImageView
-                                android:layout_width="wrap_content"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:src="@drawable/store_factor"/>
+                                android:src="@drawable/store_factor"
+                                android:scaleType="centerInside"
+                                android:adjustViewBounds="true"/>
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -328,7 +330,9 @@
                             <ImageView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:src="@drawable/customer_factor"/>
+                                android:src="@drawable/customer_factor"
+                                android:scaleType="centerInside"
+                                android:adjustViewBounds="true"/>
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -411,7 +415,9 @@
                             <ImageView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:src="@drawable/description_factor"/>
+                                android:src="@drawable/description_factor"
+                                android:scaleType="centerInside"
+                                android:adjustViewBounds="true"/>
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -446,7 +452,6 @@
 
                             </LinearLayout>
 
-
                         </LinearLayout>
 
                         <LinearLayout
@@ -465,7 +470,9 @@
                             <ImageView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:src="@drawable/list_products"/>
+                                android:src="@drawable/list_products"
+                                android:scaleType="centerInside"
+                                android:adjustViewBounds="true"/>
 
                             <LinearLayout
                                 android:layout_width="match_parent"

@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.content.Context;
 import android.os.Build;
 
-import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
@@ -25,7 +24,7 @@ public class ListUnitPresenter extends ListUnitModel implements IListUnitContrac
 
     Context _context;
     Activity _activity;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+
     public ListUnitPresenter(Context context , Activity activity){
         super(context);
         _context = context;

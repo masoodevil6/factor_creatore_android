@@ -4,8 +4,6 @@ import android.app.Activity;
 import android.content.Context;
 import android.os.Build;
 import android.view.View;
-
-import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -34,7 +32,6 @@ public class MessagesPanelPresenter extends MessagesPanelModel implements IMessa
     Activity _activity;
     View _checkNet;
     RecyclerView _recyclerView;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public MessagesPanelPresenter(Context context , Activity activity , View checkNet , RecyclerView recyclerView) {
         super(context);
         this._context = context;

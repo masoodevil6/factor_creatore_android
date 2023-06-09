@@ -7,8 +7,7 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.view.View;
 import android.widget.ArrayAdapter;
-
-import androidx.annotation.RequiresApi;
+import androidx.appcompat.content.res.AppCompatResources;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
@@ -50,7 +49,7 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
     Activity _activity;
     long _factorId =0;
     long _formId =0;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+
     public InfoFactorPresenter(Context context , Activity activity, long factorId , long formId, View btnAddFactor) {
         super(context);
         _context = context;
@@ -58,8 +57,8 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
         _factorId = factorId;
         _formId = formId;
 
-        _iconClose = (Drawable) _context.getDrawable(R.drawable.drawable_icon_arrow_close_white);
-        _iconOpen = (Drawable) _context.getDrawable(R.drawable.icon_arrow_open_white);
+        _iconClose = AppCompatResources.getDrawable(_context, R.drawable.drawable_icon_arrow_close_white);
+        _iconClose = AppCompatResources.getDrawable(_context, R.drawable.icon_arrow_open_white);
 
         _buttonSubmitData = new ButtonSubmitData(
                 btnAddFactor,

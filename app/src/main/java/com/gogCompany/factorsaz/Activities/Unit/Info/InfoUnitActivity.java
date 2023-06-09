@@ -1,7 +1,6 @@
 package com.gogCompany.factorsaz.Activities.Unit.Info;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.RequiresApi;
+import androidx.annotation.NonNull;;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
@@ -28,7 +27,7 @@ public class InfoUnitActivity extends AppCompatActivity implements IInfoUnitCont
     View _btnSubmitInfoUnit , _btnCancelAddUnit;
     EditText _titleUnit;
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -76,7 +75,7 @@ public class InfoUnitActivity extends AppCompatActivity implements IInfoUnitCont
         return  false;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+
     private void preparationMVP() {
         _infoUnitPresenter = new InfoUnitPresenter(InfoUnitActivity.this , this , _unitId , _btnSubmitInfoUnit);
         _infoUnitPresenter.onAttach(this);

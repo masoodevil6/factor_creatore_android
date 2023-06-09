@@ -1,7 +1,6 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Tickets.Add;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
@@ -35,7 +34,6 @@ public class AddTicketPanelActivity extends AppCompatActivity implements IAddTic
 
     long _ticketFolderId =0;
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -73,7 +71,6 @@ public class AddTicketPanelActivity extends AppCompatActivity implements IAddTic
     }
 
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _addTicketPanelPresenter = new AddTicketPanelPresenter(AddTicketPanelActivity.this , this , _ticketFolderId, _layoutBtnSubmitTicket , _checkNet);
         _addTicketPanelPresenter.onAttach(this);

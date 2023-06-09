@@ -4,8 +4,6 @@ import android.content.Context;
 import android.os.Build;
 import android.view.View;
 
-import androidx.annotation.RequiresApi;
-
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
@@ -20,7 +18,6 @@ public class RegisterLoginPresenter extends RegisterLoginModel
     ButtonSubmitData _buttonSubmitData;
     PopUpWindowMassage _popUpWindowMassage;
     IntentBetweenActivity _intentBetweenActivity;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public RegisterLoginPresenter(Context context , View _layoutBtnSubmit){
         super(context);
         _context = context;

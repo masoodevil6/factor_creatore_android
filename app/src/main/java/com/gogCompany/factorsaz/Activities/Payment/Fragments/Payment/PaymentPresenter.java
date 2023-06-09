@@ -5,7 +5,6 @@ import android.content.Context;
 import android.os.Build;
 import android.view.View;
 
-import androidx.annotation.RequiresApi;
 import androidx.fragment.app.FragmentManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
@@ -40,7 +39,6 @@ public class PaymentPresenter extends PaymentModel implements IPaymentContract.P
     Context _context;
     Activity _activity;
     FragmentManager _fragmentManager;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public PaymentPresenter(Context context , Activity activity , FragmentManager fragmentManager , View _checkNet , View _layoutBtnGoToPayment , View _layoutBtnCheckCodeOff) {
         super(context);
         this._context = context;

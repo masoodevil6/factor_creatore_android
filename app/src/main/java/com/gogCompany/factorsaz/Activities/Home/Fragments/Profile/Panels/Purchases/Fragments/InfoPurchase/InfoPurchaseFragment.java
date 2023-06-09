@@ -6,7 +6,6 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -48,7 +47,6 @@ public class InfoPurchaseFragment extends Fragment implements IInfoPurchaseContr
         return _view;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -66,7 +64,6 @@ public class InfoPurchaseFragment extends Fragment implements IInfoPurchaseContr
     }
 
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _infoPurchasePanelPresenter = new InfoPurchasePresenter(_purchaseResNum , getContext() , getActivity() , getChildFragmentManager() , _checkNet);
         _infoPurchasePanelPresenter.onAttach(this);

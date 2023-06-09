@@ -5,8 +5,6 @@ import android.content.Context;
 import android.os.Build;
 import android.view.View;
 
-import androidx.annotation.RequiresApi;
-
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
@@ -23,7 +21,7 @@ public class InfoStorePresenter extends InfoStoreModel implements IInfoStoreCont
     Context _context;
     Activity _activity;
     long _storeId;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+
     public InfoStorePresenter(Context context, Activity activity, long storeId, View btnSubmitInfoStore) {
         super(context);
         _context = context;

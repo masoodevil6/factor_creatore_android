@@ -9,7 +9,6 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.RequiresApi;
 import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -50,7 +49,7 @@ public class RecyclerViewItemOfflineFactor extends RecyclerView.Adapter<Recycler
         return new ItemOfflineFactorViewHolder(view);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.O)
+
     @Override
     public void onBindViewHolder(@NonNull ItemOfflineFactorViewHolder holder, int position) {
         FactorModel factorModel = _listOfflineFactor.get(position);

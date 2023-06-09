@@ -171,20 +171,19 @@ public class DownloadService extends Service {
         startForeground( _requestDownloadId, notification);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+
     private void setProgressDownloadNotification(){
         Notification notification = getNotification(" دانلود" , "در حال دانلود "+ _download.getCurrentFileSize() + " از " + _download.getTotalFileSize() +" MB" , false);
         updateNotificationManager(notification);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     private void onDownloadComplete(){
         Notification notification = getNotification(" اتمام دانلود" , "دانلود فایل تمام شد" , true);
         updateNotificationManager(notification);
     }
 
 
-    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+
     private Notification getNotification(String title , String text , boolean finished){
 
         //Intent intent=new Intent(DownloadManager.ACTION_VIEW_DOWNLOADS);

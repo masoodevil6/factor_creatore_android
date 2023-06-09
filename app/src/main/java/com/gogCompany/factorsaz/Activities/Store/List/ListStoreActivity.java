@@ -2,7 +2,6 @@ package com.gogCompany.factorsaz.Activities.Store.List;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -28,7 +27,6 @@ public class ListStoreActivity extends AppCompatActivity implements IListStoreCo
     RecyclerView _listStores;
     Button _btnAddStore;
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -69,7 +67,6 @@ public class ListStoreActivity extends AppCompatActivity implements IListStoreCo
         return  false;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _listStorePresenter = new ListStorePresenter(ListStoreActivity.this , this);
         _listStorePresenter.onAttach(this);

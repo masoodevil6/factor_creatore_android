@@ -5,7 +5,6 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -64,7 +63,6 @@ public class PageFormFragment extends Fragment implements IPageFormContract.IPag
         return _view;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -91,7 +89,6 @@ public class PageFormFragment extends Fragment implements IPageFormContract.IPag
         _spinnerSelectSizeForm = (Spinner) _view.findViewById(R.id.spinner_infoFormFragment_spinnerSelectSizeForm);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _pageFormPresenter = new PageFormPresenter(getContext() , getActivity() , _factorId , _formId);
         _pageFormPresenter.onAttach(this);

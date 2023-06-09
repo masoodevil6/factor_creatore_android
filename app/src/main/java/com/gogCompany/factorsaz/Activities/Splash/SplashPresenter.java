@@ -8,8 +8,6 @@ import android.os.Handler;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 
-import androidx.annotation.RequiresApi;
-
 import com.gogCompany.factorsaz.BroadCast.BroadCastCheckInternet;
 import com.gogCompany.factorsaz.R;
 
@@ -22,7 +20,7 @@ public class SplashPresenter extends SplashModel implements ISplashContract.Spla
     Activity _activity;
     BroadCastCheckInternet _broadCastCheckInternet;
     PopUpWindowMassage _popUpWindowMassage;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+
     public SplashPresenter(Context context , Activity activity){
         super(context);
         _context = context;
@@ -63,7 +61,6 @@ public class SplashPresenter extends SplashModel implements ISplashContract.Spla
                     });
                 }
 
-                @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
                 @Override
                 public void isDisconnected() {
                     _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_notConnectedToInternet) , false);

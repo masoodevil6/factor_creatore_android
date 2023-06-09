@@ -5,7 +5,6 @@ import android.content.Context;
 import android.net.Uri;
 import android.os.Build;
 
-import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
@@ -27,7 +26,6 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
     Context _context;
     Activity _activity;
     long _factorId;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public InfoFactorPresenter(Context context, Activity activity , long factorId) {
         super(context);
         _context = context;

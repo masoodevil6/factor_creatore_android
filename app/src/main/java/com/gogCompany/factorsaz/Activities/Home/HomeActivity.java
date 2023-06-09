@@ -2,7 +2,6 @@ package com.gogCompany.factorsaz.Activities.Home;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
@@ -183,7 +182,6 @@ public class HomeActivity extends AppCompatActivity
         }
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.M)
     @SuppressLint({"NonConstantResourceId", "ResourceType"})
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {

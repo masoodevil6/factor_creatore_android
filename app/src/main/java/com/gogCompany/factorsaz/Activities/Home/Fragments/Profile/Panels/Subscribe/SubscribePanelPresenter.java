@@ -5,7 +5,6 @@ import android.content.Context;
 import android.os.Build;
 import android.view.View;
 
-import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
@@ -25,7 +24,6 @@ public class SubscribePanelPresenter extends SubscribePanelModel implements ISub
 
     Context _context;
     Activity _activity;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public SubscribePanelPresenter(Context context, Activity activity , View _checkNet) {
         super(context);
         _context = context;

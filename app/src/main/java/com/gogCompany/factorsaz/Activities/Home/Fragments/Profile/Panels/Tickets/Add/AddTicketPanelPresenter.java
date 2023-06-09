@@ -7,8 +7,6 @@ import android.os.Handler;
 import android.view.View;
 import android.widget.ArrayAdapter;
 
-import androidx.annotation.RequiresApi;
-
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.LoadingDataLayout;
 import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
@@ -34,7 +32,6 @@ public class AddTicketPanelPresenter extends AddTicketPanelModel implements IAdd
     Context _context;
     Activity _activity;
     long _ticketFolderId;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public AddTicketPanelPresenter(Context context , Activity activity , long ticketFolderId, View layoutBtnSubmitTicket , View checkNet) {
         super(context);
         _context = context;

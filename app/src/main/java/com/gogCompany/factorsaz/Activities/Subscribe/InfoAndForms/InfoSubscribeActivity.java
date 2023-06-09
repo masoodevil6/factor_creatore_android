@@ -2,7 +2,6 @@ package com.gogCompany.factorsaz.Activities.Subscribe.InfoAndForms;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.cardview.widget.CardView;
@@ -42,7 +41,6 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
     RecyclerView _listForms;
     View _checkNet;
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -95,7 +93,6 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
         _checkNet = (View) findViewById(R.id.layout_infoSubscribeActivity_checkNet);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _infoSubscribePresenter = new InfoSubscribePresenter(InfoSubscribeActivity.this , this , _subscribeSlug , _listForms , _checkNet );
         _infoSubscribePresenter.onAttach(this);

@@ -15,7 +15,6 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
 
 import com.gogCompany.factorsaz.BroadcastReceivers.SmsReceiver;
@@ -59,7 +58,6 @@ public class ConfirmLoginFragment extends Fragment implements IConfirmLoginContr
         return _view;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -82,7 +80,6 @@ public class ConfirmLoginFragment extends Fragment implements IConfirmLoginContr
         _layoutResend = (LinearLayout) _view.findViewById(R.id.linearLayout_confirmLoginFragment_layoutResend);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _confirmLoginPresenter = new ConfirmLoginPresenter(getContext()  , getActivity(), _layoutBtnSubmit , _layoutBtnResendOtp , _dataRegister);
         _confirmLoginPresenter.onAttach(this);

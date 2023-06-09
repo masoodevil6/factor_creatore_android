@@ -2,7 +2,6 @@ package com.gogCompany.factorsaz.Activities.InfoFactor;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.cardview.widget.CardView;
@@ -76,7 +75,6 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
 
 
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -197,7 +195,6 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
 
 
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _infoFactorPresenter = new InfoFactorPresenter(InfoFactorActivity.this , this , _factorId  , _formId, _btnAddFactor);
         _infoFactorPresenter.onAttach(this);

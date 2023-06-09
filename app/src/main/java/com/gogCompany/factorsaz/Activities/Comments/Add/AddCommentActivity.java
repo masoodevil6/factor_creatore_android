@@ -1,7 +1,6 @@
 package com.gogCompany.factorsaz.Activities.Comments.Add;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.cardview.widget.CardView;
@@ -29,7 +28,6 @@ public class AddCommentActivity extends AppCompatActivity implements IAddComment
     LinearLayout _layoutSendComment;
     View _checkNet ,_layoutBtnSubmitComment;
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -54,7 +52,6 @@ public class AddCommentActivity extends AppCompatActivity implements IAddComment
         _layoutBtnSubmitComment = (View) findViewById(R.id.layout_addCommentActivity_layoutBtnSubmitComment);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _addCommentPresenter = new AddCommentPresenter(AddCommentActivity.this , this ,_checkNet , _layoutBtnSubmitComment);
         _addCommentPresenter.onAttach(this);

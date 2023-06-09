@@ -9,7 +9,6 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.RequiresApi;
 import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -39,7 +38,7 @@ public class RecyclerViewItemOnlineFactor extends RecyclerView.Adapter<RecyclerV
         return new ItemOnlineFactorViewHolder(view);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+
     @Override
     public void onBindViewHolder(@NonNull ItemOnlineFactorViewHolder holder, int position) {
         UserFactorModel userFactorModel = _listUserFactorModels.get(position);
@@ -59,7 +58,6 @@ public class RecyclerViewItemOnlineFactor extends RecyclerView.Adapter<RecyclerV
 
 
         holder._btnDownloadFactor.setOnClickListener(new View.OnClickListener() {
-            @RequiresApi(api = Build.VERSION_CODES.KITKAT)
             @Override
             public void onClick(View v) {
                 if (!checkFileFactorExist(holder , userFactorModel.getResNum())){
@@ -69,7 +67,6 @@ public class RecyclerViewItemOnlineFactor extends RecyclerView.Adapter<RecyclerV
         });
 
         holder._btnOpenFactor.setOnClickListener(new View.OnClickListener() {
-            @RequiresApi(api = Build.VERSION_CODES.KITKAT)
             @Override
             public void onClick(View v) {
                 if (checkFileFactorExist(holder , userFactorModel.getResNum())){
@@ -79,7 +76,6 @@ public class RecyclerViewItemOnlineFactor extends RecyclerView.Adapter<RecyclerV
         });
 
         holder._btnShareFactor.setOnClickListener(new View.OnClickListener() {
-            @RequiresApi(api = Build.VERSION_CODES.KITKAT)
             @Override
             public void onClick(View v) {
                 if (checkFileFactorExist(holder , userFactorModel.getResNum())){
@@ -89,7 +85,6 @@ public class RecyclerViewItemOnlineFactor extends RecyclerView.Adapter<RecyclerV
         });
 
         holder._btnFolderFactor.setOnClickListener(new View.OnClickListener() {
-            @RequiresApi(api = Build.VERSION_CODES.KITKAT)
             @Override
             public void onClick(View v) {
                 if (checkFileFactorExist(holder , userFactorModel.getResNum())){
@@ -106,7 +101,6 @@ public class RecyclerViewItemOnlineFactor extends RecyclerView.Adapter<RecyclerV
     }
 
 
-    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     private boolean checkFileFactorExist(ItemOnlineFactorViewHolder holder , String resNum){
         if (Helpers.checkExistFileFactorInDirectory(resNum+".pdf")){
             holder._btnDownloadFactor.setVisibility(View.GONE);

@@ -1,6 +1,5 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Subscribe;
 
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -26,7 +25,6 @@ public class SubscribePanelActivity extends AppCompatActivity implements ISubscr
     View _checkNet;
 
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -45,7 +43,6 @@ public class SubscribePanelActivity extends AppCompatActivity implements ISubscr
         _btnGoToListSubscribes = (Button) findViewById(R.id.button_subscribePanelActivity_btnGoToListSubscribes);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _subscribePanelPresenter = new SubscribePanelPresenter(SubscribePanelActivity.this , this , _checkNet);
         _subscribePanelPresenter.onAttach(this);

@@ -11,7 +11,6 @@ import android.provider.OpenableColumns;
 import android.view.View;
 
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.fragment.app.FragmentActivity;
 
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
@@ -40,7 +39,6 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
 
     Context _context;
     Activity _activity;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public ImageFactorPresenter(Context context, FragmentActivity activity , View layoutBtnSaveLogo , View layoutBtnSaveMohr) {
         super(context);
         _context = context;
@@ -181,7 +179,6 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
                             _context , fileMohr,
                             destinationDir, null , getMohrNameSaved() , ".png" ,
                             new Helpers.OnCopySaveFile() {
-                                @RequiresApi(api = Build.VERSION_CODES.KITKAT)
                                 @Override
                                 public void onSaveSuccess(String fileName) {
                                     setNewMohrFileName(fileName);

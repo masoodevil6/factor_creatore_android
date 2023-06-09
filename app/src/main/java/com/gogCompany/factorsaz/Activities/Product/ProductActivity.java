@@ -2,7 +2,6 @@ package com.gogCompany.factorsaz.Activities.Product;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.cardview.widget.CardView;
@@ -48,7 +47,7 @@ public class ProductActivity extends AppCompatActivity
     FactorProductModel _productModel = new FactorProductModel();
     long _productKey = -1;
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -112,8 +111,6 @@ public class ProductActivity extends AppCompatActivity
     }
 
 
-
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _productPresenter = new ProductPresenter(ProductActivity.this , this , _btnAddProduct , _productModel , _productKey);
         _productPresenter.onAttach(this);

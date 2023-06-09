@@ -7,7 +7,6 @@ import android.text.Html;
 import android.text.Spanned;
 import android.widget.ArrayAdapter;
 
-import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Activities.Export.Fragments.Form.FormFactorModel;
@@ -41,7 +40,6 @@ public class PageFormPresenter extends PageFormModel implements IPageFormContrac
     Activity _activity;
     long _factorId;
     long _formId;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public PageFormPresenter(Context context , Activity activity , long factorId , long formId) {
         super(context);
         this._context = context;

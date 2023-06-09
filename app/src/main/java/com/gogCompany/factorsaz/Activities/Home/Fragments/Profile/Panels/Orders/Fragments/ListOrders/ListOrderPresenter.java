@@ -5,8 +5,6 @@ import android.content.Context;
 import android.os.Build;
 import android.view.View;
 import android.widget.ArrayAdapter;
-
-import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -30,7 +28,6 @@ public class ListOrderPresenter extends ListOrderModel implements IListOrderCont
     Activity _activity;
     View _checkNet;
     RecyclerView _recyclerView;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public ListOrderPresenter(Context context , Activity activity, View checkNet , RecyclerView recyclerView) {
         super(context);
         this._context = context;

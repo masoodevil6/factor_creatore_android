@@ -5,7 +5,6 @@ import android.content.Context;
 import android.os.Build;
 import android.view.View;
 
-import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -31,7 +30,6 @@ public class ListCommentPresenter extends ListCommentModel implements IListComme
     Activity _activity;
     View _checkNet;
     RecyclerView _recyclerView;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public ListCommentPresenter(Context context , Activity activity ,View checkNet ,  RecyclerView recyclerView) {
         super(context);
         _context = context;

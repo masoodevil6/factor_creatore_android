@@ -6,8 +6,6 @@ import android.os.Build;
 import android.view.View;
 import android.widget.ArrayAdapter;
 
-import androidx.annotation.RequiresApi;
-
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
@@ -33,7 +31,6 @@ public class ProductPresenter extends ProductModel implements IProductContract.P
 
     Context _context;
     Activity _activity;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public ProductPresenter(Context context , Activity activity, View btnAddProduct ,FactorProductModel productModel ,long productKey ) {
         super(context);
         _activity = activity;

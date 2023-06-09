@@ -1,7 +1,6 @@
 package com.gogCompany.factorsaz.Activities.Subscribe.List;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -25,7 +24,6 @@ public class ListSubscribeActivity extends AppCompatActivity implements IListSub
     RecyclerView _listSubscribe;
     View _checkNet;
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -45,7 +43,6 @@ public class ListSubscribeActivity extends AppCompatActivity implements IListSub
     }
 
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _listSubscribePresenter = new ListSubscribePresenter(ListSubscribeActivity.this , this , _listSubscribe , _checkNet);
         _listSubscribePresenter.onAttach(this);

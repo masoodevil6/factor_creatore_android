@@ -1,6 +1,5 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Comments;
 
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -24,7 +23,6 @@ public class CommentPanelActivity extends AppCompatActivity implements ICommentP
     View _checkNet;
 
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -43,7 +41,6 @@ public class CommentPanelActivity extends AppCompatActivity implements ICommentP
         _checkNet = (View) findViewById(R.id.layout_commentPanelActivity_checkNet);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _commentPanelPresenter = new CommentPanelPresenter(CommentPanelActivity.this , this , _listComments ,  _checkNet);
         _commentPanelPresenter.onAttach(this);

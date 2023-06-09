@@ -5,7 +5,6 @@ import android.content.Context;
 import android.os.Build;
 import android.view.View;
 
-import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
@@ -29,7 +28,6 @@ public class InfoTicketPanelPresenter extends InfoTicketPanelModel implements II
     Context _context;
     Activity _activity;
     long _ticketFolderId;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public InfoTicketPanelPresenter(Context context , Activity activity , View checkNet , long ticketFolderId) {
         super(context);
         _context = context;

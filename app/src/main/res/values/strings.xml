@@ -366,6 +366,7 @@
 
     <string name="textView_exportActivity_textFormCategory"> دسته بندی  </string>
     <string name="textView_exportActivity_textListForm"> فرم ها  </string>
+    <string name="textView_exportActivity_titleFormSelected"> فرم انتخابی  </string>
     <string name="textView_exportActivity_textStatusForm"> وضعیت  </string>
     <string name="textView_exportActivity_textHeaderNameSize"> استاندارد  </string>
     <string name="textView_exportActivity_textHeaderNumSize"> سایز  </string>

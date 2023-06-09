@@ -1,7 +1,6 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Tickets.Info;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -33,8 +32,6 @@ public class InfoTicketPanelActivity extends AppCompatActivity implements IInfoT
     View _checkNet;
 
     long _ticketFolderId =0;
-
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -74,7 +71,6 @@ public class InfoTicketPanelActivity extends AppCompatActivity implements IInfoT
 
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _infoTicketPanelPresenter = new InfoTicketPanelPresenter(InfoTicketPanelActivity.this , this , _checkNet , _ticketFolderId );
         _infoTicketPanelPresenter.onAttach(this);

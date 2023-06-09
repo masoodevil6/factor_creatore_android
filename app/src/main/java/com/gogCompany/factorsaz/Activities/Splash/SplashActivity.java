@@ -1,6 +1,5 @@
 package com.gogCompany.factorsaz.Activities.Splash;
 
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 
@@ -25,7 +24,7 @@ public class SplashActivity extends AppCompatActivity implements ISplashContract
     LinearLayout _provideByCompany;
     LoadingCustom _loadingCustom;
     TextView _appName;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -43,7 +42,6 @@ public class SplashActivity extends AppCompatActivity implements ISplashContract
         _loadingCustom = new LoadingCustom(SplashActivity.this , _loadingInternet);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _splashPresenter = new SplashPresenter(SplashActivity.this , this);
         _splashPresenter.onAttach(this);

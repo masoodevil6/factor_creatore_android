@@ -1,7 +1,6 @@
 package com.gogCompany.factorsaz.Activities.AboutUs;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -35,7 +34,6 @@ public class AboutUsActivity extends AppCompatActivity implements IAboutUsContra
     WebView _textAboutUs;
     RecyclerView _listSocial;
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -84,7 +82,6 @@ public class AboutUsActivity extends AppCompatActivity implements IAboutUsContra
     }
 
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _aboutUsPresenter = new AboutUsPresenter(AboutUsActivity.this , this , _checkNet);
         _aboutUsPresenter.onAttach(this);

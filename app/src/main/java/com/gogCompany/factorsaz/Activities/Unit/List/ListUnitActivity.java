@@ -36,7 +36,6 @@ public class ListUnitActivity extends AppCompatActivity implements IListUnitCont
     RecyclerView _listUnits;
     Button _btnAddUnit;
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -47,7 +46,7 @@ public class ListUnitActivity extends AppCompatActivity implements IListUnitCont
         actionPage();
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+
     private void castViews() {
         _toolbar = (Toolbar) findViewById(R.id.toolbar_listUnitActivity);
         _toolbar.setTitle(ListUnitActivity.this.getString(R.string.textView_listUnitActivity_titlePage));
@@ -78,7 +77,7 @@ public class ListUnitActivity extends AppCompatActivity implements IListUnitCont
         return  false;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+
     private void preparationMVP() {
         _listUnitPresenter = new ListUnitPresenter(ListUnitActivity.this , this);
         _listUnitPresenter.onAttach(this);

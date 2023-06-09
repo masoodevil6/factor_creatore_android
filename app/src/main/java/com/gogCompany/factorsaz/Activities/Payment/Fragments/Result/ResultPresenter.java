@@ -5,7 +5,6 @@ import android.content.Context;
 import android.os.Build;
 import android.view.View;
 
-import androidx.annotation.RequiresApi;
 import androidx.fragment.app.FragmentManager;
 
 import com.gogCompany.factorsaz.FragmentComponent.InfoOrder.InfoPaymentFragmentComponent;
@@ -27,7 +26,6 @@ public class ResultPresenter extends ResultModel implements IResultContract.Resu
     Context _context;
     Activity _activity;
     FragmentManager _fragmentManager;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public ResultPresenter(String resNum , Context context , Activity activity , FragmentManager fragmentManager, View _checkNet) {
         super(context);
         this._resNum = resNum;

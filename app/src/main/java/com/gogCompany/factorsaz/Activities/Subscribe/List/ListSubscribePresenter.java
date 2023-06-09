@@ -5,7 +5,6 @@ import android.content.Context;
 import android.os.Build;
 import android.view.View;
 
-import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -28,7 +27,7 @@ public class ListSubscribePresenter extends ListSubscribeModel implements IListS
     Activity _activity;
     View _checkNet;
     RecyclerView _recyclerView;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+
     public ListSubscribePresenter(Context context, Activity activity ,RecyclerView recyclerView , View checkNet) {
         super(context);
         _context = context;

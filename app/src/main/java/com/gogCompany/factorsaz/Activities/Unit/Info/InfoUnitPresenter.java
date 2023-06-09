@@ -5,7 +5,6 @@ import android.content.Context;
 import android.os.Build;
 import android.view.View;
 
-import androidx.annotation.RequiresApi;
 
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
@@ -24,7 +23,7 @@ public class InfoUnitPresenter extends InfoUnitModel implements IInfoUnitContrac
     Context _context;
     Activity _activity;
     long _unitId;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+
     public InfoUnitPresenter(Context context, Activity activity, long unitId, View _layoutBtnSubmit) {
         super(context);
         _context = context;

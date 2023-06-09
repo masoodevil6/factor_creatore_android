@@ -26,12 +26,9 @@ public interface IFormFactorContract {
         void startLoadingInfoForm();
         void finishLoadingInfoForm();
         void errorNotSelectedForm();
-        void onGetDataFormSelected(String formName , String formStatus , String formUrlImage , String formDescription);
-        void onGetListPagesInForm(RecyclerViewItemPageForm recyclerViewItemPageForm , LinearLayoutManager linearLayoutManager);
-        void onGetArrayAdapterPagesInForm( ArrayAdapter<String> arrayAdapter);
+        void onGetDataFormSelected(String formUrlImage);
 
-        void onSuccessFinishSelectedForm(long formId , String pageTitle);
-        void onFailedFinishSelectedForm(String slug);
+        void onSuccessFinishSelectedForm(long formId);
 
     }
 
@@ -39,7 +36,7 @@ public interface IFormFactorContract {
 
         void onSelectItemCategory(String titleForm);
 
-        void onCheckFinishSelectForm(String pageTitle);
+        void onCheckFinishSelectForm();
 
         void onClickBtnZoomImageForm();
 

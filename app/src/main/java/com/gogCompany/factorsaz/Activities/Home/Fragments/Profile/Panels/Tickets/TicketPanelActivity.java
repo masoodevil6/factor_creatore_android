@@ -1,6 +1,5 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Tickets;
 
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -25,7 +24,6 @@ public class TicketPanelActivity extends AppCompatActivity implements ITicketPan
     RecyclerView _listTickets;
     View _checkNet;
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -44,7 +42,6 @@ public class TicketPanelActivity extends AppCompatActivity implements ITicketPan
         _checkNet = (View)findViewById(R.id.layout_ticketPanelActivity_checkNet);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _ticketPanelPresenter = new TicketPanelPresenter(TicketPanelActivity.this , this , _checkNet);
         _ticketPanelPresenter.onAttach(this);

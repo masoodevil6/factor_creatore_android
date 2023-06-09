@@ -1,7 +1,6 @@
 package com.gogCompany.factorsaz.Activities.Store.Info;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
@@ -27,7 +26,7 @@ public class InfoStoreActivity extends AppCompatActivity implements IInfoStoreCo
     View _btnSubmitInfoStore , _btnCancelAddStore;
     EditText _nameStore , _phoneStore , _addressStore;
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -78,7 +77,6 @@ public class InfoStoreActivity extends AppCompatActivity implements IInfoStoreCo
     }
 
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _infoStorePresenter = new InfoStorePresenter(InfoStoreActivity.this , this , _storeId , _btnSubmitInfoStore);
         _infoStorePresenter.onAttach(this);

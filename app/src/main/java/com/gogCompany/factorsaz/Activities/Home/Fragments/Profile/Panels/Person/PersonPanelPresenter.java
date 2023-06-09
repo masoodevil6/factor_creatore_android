@@ -5,8 +5,6 @@ import android.content.Context;
 import android.os.Build;
 import android.view.View;
 
-import androidx.annotation.RequiresApi;
-
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
@@ -28,7 +26,6 @@ public class PersonPanelPresenter extends PersonPanelModel implements IPersonPan
 
     Context _context;
     Activity _activity;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public PersonPanelPresenter(Context context , Activity activity , View layoutBtnSubmitClient ,
                                 View layoutBtnSubmitPhone ,View layoutBtnSubmitCodePhone ,
                                 View layoutBtnSubmitEmail ,View layoutBtnSubmitCodeEmail) {

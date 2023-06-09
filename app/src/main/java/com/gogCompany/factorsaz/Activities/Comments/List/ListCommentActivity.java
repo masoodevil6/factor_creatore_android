@@ -1,7 +1,6 @@
 package com.gogCompany.factorsaz.Activities.Comments.List;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.RecyclerView;
@@ -25,7 +24,6 @@ public class ListCommentActivity extends AppCompatActivity implements IListComme
     RecyclerView _listComments;
     View _checkNet;
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -45,7 +43,6 @@ public class ListCommentActivity extends AppCompatActivity implements IListComme
         _checkNet = (View) findViewById(R.id.layout_listCommentActivity_checkNet);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _listCommentPresenter = new ListCommentPresenter(ListCommentActivity.this , this , _checkNet , _listComments);
         _listCommentPresenter.onAttach(this);

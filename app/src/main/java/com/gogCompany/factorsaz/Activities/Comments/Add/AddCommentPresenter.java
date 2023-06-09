@@ -6,8 +6,6 @@ import android.os.Build;
 import android.os.Handler;
 import android.view.View;
 
-import androidx.annotation.RequiresApi;
-
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.LoadingDataLayout;
 import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
@@ -25,7 +23,6 @@ public class AddCommentPresenter extends AddCommentModel implements IAddCommentC
 
     Context _context;
     Activity _activity;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public AddCommentPresenter(Context context , Activity activity ,View checkNet , View layoutBtnSubmitComment) {
         super(context);
         _context = context;

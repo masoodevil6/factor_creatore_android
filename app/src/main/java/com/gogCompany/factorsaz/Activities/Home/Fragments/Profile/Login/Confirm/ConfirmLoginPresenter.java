@@ -10,7 +10,6 @@ import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 
 import com.gogCompany.factorsaz.BroadcastReceivers.SmsReceiver;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
@@ -45,7 +44,6 @@ public class ConfirmLoginPresenter extends ConfirmLoginModel implements IConfirm
     Context _context;
     Activity _activity;
     RegisterEmailOrPhoneClientModel _dataRegister;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public ConfirmLoginPresenter(Context context , Activity activity, View _layoutBtnSubmit, View _layoutBtnResendOtp , RegisterEmailOrPhoneClientModel dataRegister){
         super(context);
         _context = context;

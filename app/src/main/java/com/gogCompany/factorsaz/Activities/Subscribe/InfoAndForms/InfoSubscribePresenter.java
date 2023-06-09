@@ -7,7 +7,6 @@ import android.os.Build;
 import android.view.View;
 
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -34,7 +33,7 @@ public class InfoSubscribePresenter extends InfoSubscribeModel implements IInfoS
     String  _subscribeSlug;
     RecyclerView _listForms;
     View _checkNet;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+
     public InfoSubscribePresenter(Context context , Activity activity , String subscribeSlug , RecyclerView listForms , View checkNet) {
         super(context);
         _context = context;

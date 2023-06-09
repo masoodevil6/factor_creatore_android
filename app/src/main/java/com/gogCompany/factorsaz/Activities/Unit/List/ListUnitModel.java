@@ -3,8 +3,6 @@ package com.gogCompany.factorsaz.Activities.Unit.List;
 import android.content.Context;
 import android.os.Build;
 
-import androidx.annotation.RequiresApi;
-
 import com.gogCompany.factorsaz.Activities.Unit.Info.InfoUnitModel;
 import com.gogCompany.factorsaz.Core.BaseModel;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
@@ -25,7 +23,7 @@ public class ListUnitModel extends BaseModel {
     OnDeleteProductUnitClient _onDeleteProductUnitClient;
 
     Context _context;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+
     public ListUnitModel(Context context) {
         super(context);
         _context = context;

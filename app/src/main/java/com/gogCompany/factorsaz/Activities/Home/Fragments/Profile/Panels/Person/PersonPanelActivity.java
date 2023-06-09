@@ -1,6 +1,5 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Person;
 
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Build;
@@ -35,7 +34,6 @@ public class PersonPanelActivity extends AppCompatActivity implements IPersonPan
             _layoutBtnSubmitEmail , _layoutBtnSubmitCodeEmail;
 
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -88,7 +86,6 @@ public class PersonPanelActivity extends AppCompatActivity implements IPersonPan
 
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _personPanelPresenter = new PersonPanelPresenter(PersonPanelActivity.this , this ,
                 _layoutBtnSubmitClient ,

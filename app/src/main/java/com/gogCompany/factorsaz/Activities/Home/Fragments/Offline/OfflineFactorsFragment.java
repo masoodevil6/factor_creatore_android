@@ -5,7 +5,6 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -53,7 +52,6 @@ public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsC
         return _view;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -78,7 +76,6 @@ public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsC
         _listFormSelected = (RecyclerView) _view.findViewById(R.id.recyclerView_offlineFactorFragment_listFormSelected);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _offlineFactorPresenter = new OfflineFactorPresenter(getContext() , getActivity());
         _offlineFactorPresenter.onAttach(this);

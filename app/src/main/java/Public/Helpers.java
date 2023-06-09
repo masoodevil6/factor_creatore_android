@@ -15,8 +15,6 @@ import android.os.Handler;
 import android.provider.MediaStore;
 import android.provider.OpenableColumns;
 import android.util.Base64;
-
-import androidx.annotation.RequiresApi;
 import androidx.core.content.FileProvider;
 
 import com.github.mfathi91.time.PersianDate;
@@ -35,7 +33,9 @@ import java.io.InputStream;
 import java.net.URI;
 import java.nio.channels.FileChannel;
 import java.text.NumberFormat;
+import java.text.SimpleDateFormat;
 import java.time.format.DateTimeFormatter;
+import java.util.Date;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -66,10 +66,11 @@ public class Helpers {
     }
 
 
-    @RequiresApi(api = Build.VERSION_CODES.O)
+
     public static String getPersianDateTimeNow(){
-        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy/MM/dd");
-        return dtf.format(PersianDate.now());
+        Date myDate = new Date();
+        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd");
+        return dateFormat.format(myDate);
     }
 
     /*public static String PersianDateToString(DateTime dt = default(DateTime))

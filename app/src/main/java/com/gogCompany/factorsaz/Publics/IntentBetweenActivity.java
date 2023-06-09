@@ -10,7 +10,6 @@ import android.net.Uri;
 import android.os.Build;
 import android.widget.Toast;
 
-import androidx.annotation.RequiresApi;
 import androidx.core.content.FileProvider;
 
 import com.gogCompany.factorsaz.Activities.AboutUs.AboutUsActivity;
@@ -380,7 +379,6 @@ public class IntentBetweenActivity {
 
 
 
-    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     public void openFilePdfFactor(String resNum){
         String fileName = resNum+".pdf";
         if (Helpers.checkExistFileFactorInDirectory(fileName)){
@@ -399,7 +397,6 @@ public class IntentBetweenActivity {
         }
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     public void openFolderStorageDownload(){
         Intent intent=new Intent(DownloadManager.ACTION_VIEW_DOWNLOADS);
         context.startActivity(intent);
@@ -415,7 +412,6 @@ public class IntentBetweenActivity {
     }
 
 
-    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     public void shareFilePdfFactor(String resNum){
         String fileName = resNum+".pdf";
         if (Helpers.checkExistFileFactorInDirectory(fileName)){

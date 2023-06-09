@@ -5,7 +5,6 @@ import android.content.Context;
 import android.os.Build;
 import android.view.View;
 
-import androidx.annotation.RequiresApi;
 import androidx.fragment.app.FragmentManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
@@ -36,7 +35,6 @@ public class InfoPurchasePresenter extends InfoPurchaseModel implements IInfoPur
     Context _context;
     Activity _activity;
     FragmentManager _fragmentManager;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public InfoPurchasePresenter(String purchaseResNum , Context context , Activity activity , FragmentManager fragmentManager, View checkNet) {
         super(context);
         this._purchaseResNum = purchaseResNum;

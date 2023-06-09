@@ -12,8 +12,6 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 
-import androidx.annotation.RequiresApi;
-
 import com.gogCompany.factorsaz.R;
 
 public class DialogConfirmDelete{
@@ -25,13 +23,11 @@ public class DialogConfirmDelete{
 
     Context _context;
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public DialogConfirmDelete(Context context){
         _context = context;
         prepareDialogWindow();
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void prepareDialogWindow() {
         _dialog = new Dialog(_context);
         _dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);

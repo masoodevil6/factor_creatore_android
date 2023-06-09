@@ -5,7 +5,6 @@ import android.content.Context;
 import android.os.Build;
 import android.view.View;
 
-import androidx.annotation.RequiresApi;
 import androidx.fragment.app.FragmentManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
@@ -38,7 +37,6 @@ public class BasketPresenter extends BasketModel implements IBasketContract.Bask
     Activity _activity;
     FragmentManager _fragmentManager;
     View _checkNet;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public BasketPresenter(Context context, Activity activity , FragmentManager fragmentManager , View checkNet, View layoutBtnGoToPayment){
         super(context);
         this._context = context;

@@ -5,7 +5,6 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -42,12 +41,10 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
             _layoutNotSelectedForm , _layoutProgressInfoForm;
     LinearLayout _layoutInfoForm;
     Button _btnBack , _btnNext;
-    Spinner _spinnerSelectCategory, _spinnerSelectSizeForm;
+    Spinner _spinnerSelectCategory;
     ImageView _imageForm;
     View _btnZoomImage;
-    TextView _txtStatusForm , _txtTitleForm;
-    WebView _webTextDescriptionForm;
-    RecyclerView _listForms , _listPagesForm;
+    RecyclerView _listForms;
 
     onClickButtons _onClickButtons;
     long _factorId;
@@ -64,7 +61,6 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
     }
 
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -91,14 +87,8 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
         _layoutNotSelectedForm = (FrameLayout) _view.findViewById(R.id.frameLayout_formFactorFragment_layoutNotSelectedForm);
         _imageForm = (ImageView) _view.findViewById(R.id.imageView_infoFactorActivity_imageForm);
         _btnZoomImage = (View) _view.findViewById(R.id.layout_infoFactorActivity_btnZoomImage);
-        _txtStatusForm = (TextView) _view.findViewById(R.id.textView_infoFactorActivity_txtStatusForm);
-        _txtTitleForm = (TextView) _view.findViewById(R.id.textView_infoFactorActivity_txtTitleForm);
-        _webTextDescriptionForm = (WebView) _view.findViewById(R.id.webView_infoFactorActivity_txtDescriptionForm);
-        _listPagesForm = (RecyclerView) _view.findViewById(R.id.recyclerView__infoFactorActivity_listPagesForm);
-        _spinnerSelectSizeForm = (Spinner) _view.findViewById(R.id.spinner_infoFactorActivity_spinnerSelectSizeForm);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _formFactorPresenter = new FormFactorPresenter(getContext() , getActivity() , _factorId);
         _formFactorPresenter.onAttach(this);
@@ -131,7 +121,7 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
                 _onClickButtons.onClickGoBack(true);
                 break;
             case R.id.button_formFactorFragment_btnNext:
-                _formFactorPresenter.onCheckFinishSelectForm(_spinnerSelectSizeForm.getSelectedItem().toString());
+                _formFactorPresenter.onCheckFinishSelectForm();
                 break;
             case R.id.layout_infoFactorActivity_btnZoomImage:
                 _formFactorPresenter.onClickBtnZoomImageForm();
@@ -212,36 +202,18 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
     }
 
     @Override
-    public void onGetDataFormSelected(String formName, String formStatus, String formUrlImage, String formDescription) {
-        _txtStatusForm.setText(formStatus);
-        _txtTitleForm.setText(formName);
+    public void onGetDataFormSelected(String formUrlImage) {
         Picasso.with(getContext()).load(formUrlImage).into(_imageForm);
-
-        _webTextDescriptionForm.loadDataWithBaseURL(null, formDescription, "text/html", "utf-8", null);
-        //_webTextDescriptionForm.setText(formDescription);
     }
 
-    @Override
-    public void onGetListPagesInForm(RecyclerViewItemPageForm recyclerViewItemPageForm, LinearLayoutManager linearLayoutManager) {
-        _listPagesForm.setLayoutManager(linearLayoutManager);
-        _listPagesForm.setAdapter(recyclerViewItemPageForm);
-    }
-
-    @Override
-    public void onGetArrayAdapterPagesInForm(ArrayAdapter<String> arrayAdapter) {
-        _spinnerSelectSizeForm.setAdapter(arrayAdapter);
-    }
 
 
     @Override
-    public void onSuccessFinishSelectedForm(long formId ,String pageTitle) {
-        _onClickButtons.onClickGoNext(pageTitle , formId);
+    public void onSuccessFinishSelectedForm(long formId) {
+        _onClickButtons.onClickGoNext(formId);
     }
 
-    @Override
-    public void onFailedFinishSelectedForm(String slug) {
-        _onClickButtons.onGetNotActiveForm(slug);
-    }
+
 
 
     @Override
@@ -253,8 +225,7 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
 
     //// ============================================================
     public interface onClickButtons{
-        void onGetNotActiveForm(String subscribeSlug);
-        void onClickGoNext(String pageTitle ,long formId);
+        void onClickGoNext(long formId);
         void onClickGoBack(boolean unauthenticated);
     }
 

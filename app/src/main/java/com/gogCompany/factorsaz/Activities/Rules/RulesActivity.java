@@ -1,7 +1,6 @@
 package com.gogCompany.factorsaz.Activities.Rules;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -27,7 +26,6 @@ public class RulesActivity extends AppCompatActivity implements IRulesContract.R
     RecyclerView _listRules;
 
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -73,7 +71,6 @@ public class RulesActivity extends AppCompatActivity implements IRulesContract.R
     private void actionPage() {
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _rulesPresenter = new RulePresenter(RulesActivity.this , this , _checkNet);
         _rulesPresenter.onAttach(this);

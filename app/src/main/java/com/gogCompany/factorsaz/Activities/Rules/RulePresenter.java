@@ -5,7 +5,6 @@ import android.content.Context;
 import android.os.Build;
 import android.view.View;
 
-import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Basket.BasketModel;
@@ -27,7 +26,7 @@ public class RulePresenter extends RulesModel implements IRulesContract.RulesPre
 
     Context _context;
     Activity _activity;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+
     public RulePresenter(Context context , Activity activity , View _checkNet) {
         super(context);
         this._context = context;

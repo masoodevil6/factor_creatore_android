@@ -1,6 +1,5 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Messages;
 
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -20,7 +19,6 @@ public class MessagePanelActivity extends AppCompatActivity implements IMessages
     ImageView _iconBack;
     RecyclerView _listMessages;
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -39,7 +37,6 @@ public class MessagePanelActivity extends AppCompatActivity implements IMessages
 
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _messagesPanelPresenter = new MessagesPanelPresenter(MessagePanelActivity.this , this , _checkNet , _listMessages);
         _messagesPanelPresenter.onAttach(this);

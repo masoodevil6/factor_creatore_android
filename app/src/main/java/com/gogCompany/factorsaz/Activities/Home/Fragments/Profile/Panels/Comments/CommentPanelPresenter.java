@@ -4,8 +4,6 @@ import android.app.Activity;
 import android.content.Context;
 import android.os.Build;
 import android.view.View;
-
-import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -31,7 +29,6 @@ public class CommentPanelPresenter extends CommentPanelModel implements IComment
     Activity _activity;
     RecyclerView _recyclerView;
     View _checkNet;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public CommentPanelPresenter(Context context , Activity activity , RecyclerView recyclerView , View checkNet) {
         super(context);
         _context = context;

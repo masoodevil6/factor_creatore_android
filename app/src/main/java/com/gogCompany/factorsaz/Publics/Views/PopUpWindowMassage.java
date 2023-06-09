@@ -13,14 +13,14 @@ import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.TextView;
 
-import androidx.annotation.RequiresApi;
+import androidx.appcompat.content.res.AppCompatResources;
 
 import com.gogCompany.factorsaz.R;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class PopUpWindowMassage {
+public class PopUpWindowMassage{
 
     OnStatePopUpWindowMassage onStatePopUpWindowMassage;
     List<String> listMassageId;
@@ -33,7 +33,7 @@ public class PopUpWindowMassage {
     private static PopUpWindowMassage popUpWindowMassage;
 
     Context context;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+
     public PopUpWindowMassage(Context context){
         this.context = context;
         listMassageId = new ArrayList<>();
@@ -41,7 +41,6 @@ public class PopUpWindowMassage {
         preparePopUpWindowMassage();
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public static PopUpWindowMassage getInstance(Context context){
         if (popUpWindowMassage == null){
             popUpWindowMassage = new PopUpWindowMassage(context);
@@ -49,11 +48,11 @@ public class PopUpWindowMassage {
         return popUpWindowMassage;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+    @SuppressLint("InflateParams")
     private void preparePopUpWindowMassage(){
         LayoutInflater layoutInflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-        view = layoutInflater.inflate(R.layout.custom_layout_toast_massage , null);
-        Drawable drawable = (Drawable) context.getDrawable(R.drawable.drawable_form_pupop_window);
+        view = layoutInflater.inflate(R.layout.custom_layout_toast_massage , null , false);
+        Drawable drawable = (Drawable) AppCompatResources.getDrawable(context , R.drawable.drawable_form_pupop_window);
 
         popupWindow = new PopupWindow(context);
         popupWindow.setBackgroundDrawable(drawable);

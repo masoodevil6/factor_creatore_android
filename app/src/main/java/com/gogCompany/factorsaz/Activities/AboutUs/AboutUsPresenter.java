@@ -4,8 +4,6 @@ import android.app.Activity;
 import android.content.Context;
 import android.os.Build;
 import android.view.View;
-
-import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.BuildConfig;
@@ -27,7 +25,6 @@ public class AboutUsPresenter extends AboutUsModel implements IAboutUsContract.A
     Context _context;
     Activity _activity;
     View _checkNet;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public AboutUsPresenter(Context context , Activity activity , View checkNet) {
         super(context);
         _context = context;
