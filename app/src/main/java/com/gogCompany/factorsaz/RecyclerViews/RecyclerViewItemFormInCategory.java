@@ -1,10 +1,13 @@
 package com.gogCompany.factorsaz.RecyclerViews;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
+import android.os.Build;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -12,12 +15,15 @@ import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.gogCompany.factorsaz.R;
+import com.squareup.picasso.Picasso;
 
 import java.util.List;
 
 import Retrofit.Models.CategoryAndForm.Forms.FormModel;
 
 public class RecyclerViewItemFormInCategory extends RecyclerView.Adapter<RecyclerViewItemFormInCategory.ItemFormInCategoryViewHolder> {
+
+    String _titleSelectForm;
 
     Context _context;
     List<FormModel> _listForms;
@@ -26,6 +32,8 @@ public class RecyclerViewItemFormInCategory extends RecyclerView.Adapter<Recycle
         _context = context;
         _listForms = listForms;
         _onClickItemFormInCategoryFactor = onClickItemFormInCategoryFactor;
+
+        _titleSelectForm = _context.getString(R.string.button_exportActivity_textSelectForm);
     }
 
     @NonNull
@@ -40,19 +48,36 @@ public class RecyclerViewItemFormInCategory extends RecyclerView.Adapter<Recycle
         FormModel itemForm = _listForms.get(position);
 
         int colorDeActive = _context.getResources().getColor(R.color.red_400);
-        int colorActive = _context.getResources().getColor(R.color.green_400);
+        int colorActive = _context.getResources().getColor(R.color.lightBlue_500);
 
-        holder._formTxtStatusForm.setCardBackgroundColor(colorDeActive);
-        if (itemForm.isActive()){
-            holder._formTxtStatusForm.setCardBackgroundColor(colorActive);
+        holder._btnSelectForm.setText(" [ " +itemForm.getActiveText() + " ] " + _titleSelectForm);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            holder._btnSelectForm.setBackgroundTintList(ColorStateList.valueOf(colorDeActive));
+            if (itemForm.isActive()){
+                holder._btnSelectForm.setBackgroundTintList(ColorStateList.valueOf(colorActive));
+            }
         }
-
-        holder._txtStatusForm.setText(itemForm.getActiveText());
-        holder._txtNameForm.setText(itemForm.getName());
+        holder._itemFormCategory.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                _onClickItemFormInCategoryFactor.onSelectForm(itemForm.getId());
+            }
+        });
         holder._btnSelectForm.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 _onClickItemFormInCategoryFactor.onSelectForm(itemForm.getId());
+            }
+        });
+
+
+        String imageFormSrc =  itemForm.getImages().getCurrentImageSource();
+        Picasso.with(_context).load(imageFormSrc).into(holder._imageForm);
+
+        holder._btnZoomImage.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                _onClickItemFormInCategoryFactor.onShowWebImageForm(imageFormSrc);
             }
         });
     }
@@ -64,21 +89,24 @@ public class RecyclerViewItemFormInCategory extends RecyclerView.Adapter<Recycle
 
     public class ItemFormInCategoryViewHolder extends RecyclerView.ViewHolder{
 
-        TextView _txtNameForm , _txtStatusForm;
-        CardView _formTxtStatusForm;
+        CardView _itemFormCategory;
         Button _btnSelectForm;
+        ImageView _imageForm;
+        View _btnZoomImage;
 
         public ItemFormInCategoryViewHolder(@NonNull View itemView) {
             super(itemView);
 
-            _txtNameForm = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemFormInCategory_txtNameForm);
-            _formTxtStatusForm = (CardView) itemView.findViewById(R.id.cardView_recyclerViewItemFormInCategory_formTxtStatusForm);
-            _txtStatusForm = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemFormInCategory_txtStatusForm);
+            _itemFormCategory = (CardView) itemView.findViewById(R.id.cardView_recyclerViewItemFormInCategory_itemFormCategory);
             _btnSelectForm = (Button) itemView.findViewById(R.id.button_recyclerViewItemFormInCategory_btnSelectForm);
+
+            _imageForm = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemFormInCategory_imageForm);
+            _btnZoomImage = (View) itemView.findViewById(R.id.layout_recyclerViewItemFormInCategory_btnZoomImage);
         }
     }
 
     public interface OnClickItemFormInCategoryFactor{
         void onSelectForm(long formId);
+        void onShowWebImageForm(String formImage);
     }
 }

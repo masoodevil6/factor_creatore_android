@@ -9,119 +9,145 @@
     android:orientation="vertical"
     tools:context=".Activities.Home.Fragments.Profile.Login.Register.RegisterLoginFragment">
 
-    <FrameLayout
+    <View
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_height="1dp"
+        android:background="@color/white"/>
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/white"/>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_gravity="center">
+            android:layout_height="match_parent"
+            android:orientation="vertical">
 
-            <ImageView
-                android:layout_gravity="center"
-                android:src="@drawable/logo"
-                android:layout_width="150dp"
-                android:layout_height="150dp"/>
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardView_registerLoginFragment_formErrorMsg"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:strokeWidth="1dp"
-                app:strokeColor="@color/white"
-                app:cardBackgroundColor="@color/SecondaryColor"
-                android:layout_margin="@dimen/marginSurroundingStandard"
-                android:layout_below="@+id/imageView_registerLoginFragment_logo"
-                android:layout_alignParentLeft="true"
-                android:layout_alignParentRight="true">
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
 
-                <TextView
-                    android:id="@+id/textView_registerLoginFragment_ErrorMsg"
-                    style="@style/text_black_large"
-                    android:gravity="center"
-                    tools:text="متن خطا"
-                    android:justificationMode="inter_word"
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:layout_gravity="center"
+                        android:src="@drawable/logo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="130dp"
+                        />
+
+                </FrameLayout>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardView_registerLoginFragment_formErrorMsg"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="@dimen/marginCenterStandard"
-                    android:drawableRight="@drawable/icon_error_red"/>
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/white"
+                    app:cardBackgroundColor="@color/SecondaryColor"
+                    android:layout_margin="@dimen/marginSurroundingStandard"
+                    android:layout_below="@+id/imageView_registerLoginFragment_logo"
+                    android:layout_alignParentLeft="true"
+                    android:layout_alignParentRight="true">
 
-            </com.google.android.material.card.MaterialCardView>
+                    <TextView
+                        android:id="@+id/textView_registerLoginFragment_ErrorMsg"
+                        style="@style/text_black_large"
+                        android:gravity="center"
+                        tools:text="متن خطا"
+                        android:justificationMode="inter_word"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/marginCenterStandard"
+                        android:drawableRight="@drawable/icon_error_red"/>
+
+
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:id="@+id/linearLayout_registerLoginFragment_layoutFormData"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/drawable_menus"
+                android:orientation="vertical"
+                android:paddingBottom="40dp"
+                android:gravity="bottom">
+
+                <TextView
+                    style="@style/text_grey_medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/marginCenterStandard"
+                    android:gravity="center"
+                    android:justificationMode="inter_word"
+                    android:layout_marginBottom="@dimen/marginCenterStandard"
+                    android:text="@string/textView_loginActivity_insertEmailOrPhone" />
+
+                <EditText
+                    android:id="@+id/editText_registerLoginFragment_inputLogin"
+                    style="@style/editText_email_gray_large"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginLeft="16dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginRight="16dp"
+                    android:drawableLeft="@drawable/icon_email_black"
+                    android:hint="@string/editText_loginActivity_hintInsertEmailOrPhone" />
+
+                <include
+                    android:id="@+id/layout_registerLoginFragment_layoutBtnSubmit"
+                    layout="@layout/custom_layout_button_submit" />
+
+                <View
+                    style="@style/line_separately"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="@dimen/marginDoubleSurroundingStandard" />
+
+                <TextView
+                    android:id="@+id/TextView_registerLoginFragment_textStateLogin"
+                    style="@style/text_black_medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:text="@string/textView_loginActivity_stateLogin"
+                    android:textAlignment="center"
+                    android:textColorLink="@color/lightBlue_500"
+                    android:textDirection="rtl" />
+
+                <TextView
+                    style="@style/text_black_low"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/marginForm"
+                    android:gravity="center_horizontal"
+                    android:text="@string/textView_loginActivity_noticeLogin"
+                    android:textAlignment="center"
+                    android:textDirection="rtl" />
+
+            </LinearLayout>
 
         </LinearLayout>
 
+    </ScrollView>
 
-    </FrameLayout>
-
-
-    <LinearLayout
-        android:id="@+id/linearLayout_registerLoginFragment_layoutFormData"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:background="@drawable/drawable_menus"
-        android:orientation="vertical"
-        android:paddingBottom="40dp">
-
-        <TextView
-            style="@style/text_grey_medium"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/marginCenterStandard"
-            android:gravity="center"
-            android:justificationMode="inter_word"
-            android:text="@string/textView_loginActivity_insertEmailOrPhone" />
-
-        <EditText
-            android:id="@+id/editText_registerLoginFragment_inputLogin"
-            style="@style/editText_email_gray_large"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginLeft="16dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginRight="16dp"
-            android:drawableLeft="@drawable/icon_email_black"
-            android:hint="@string/editText_loginActivity_hintInsertEmailOrPhone" />
-
-        <include
-            android:id="@+id/layout_registerLoginFragment_layoutBtnSubmit"
-            layout="@layout/custom_layout_button_submit" />
-
-        <View
-            style="@style/line_separately"
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="@dimen/marginSurroundingStandard" />
-
-        <TextView
-            android:id="@+id/TextView_registerLoginFragment_textStateLogin"
-            style="@style/text_black_medium"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/marginSurroundingStandard"
-            android:gravity="center_horizontal"
-            android:text="@string/textView_loginActivity_stateLogin"
-            android:textAlignment="center"
-            android:textColorLink="@color/lightBlue_500"
-            android:textDirection="rtl" />
-
-    </LinearLayout>
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/white"
-        android:layout_alignParentBottom="true"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentRight="true"/>
+        android:background="@color/white"/>
+
 
 </LinearLayout>

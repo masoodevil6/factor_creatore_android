@@ -218,6 +218,10 @@
         <span> را می پذیرید. </span>
     </string>
 
+    <string name="textView_loginActivity_noticeLogin">
+        نکته: با عرض پوزش ،سیستم پیامکی از ساعت 10 شب تا 8 صبح غیر فعال می باشد، در این مدت از سیستم ایمیل استفاده نمایید
+    </string>
+
 
     <string name="textView_loginActivity_insertOtpCode">
         کد تایید را وارد نمایید
@@ -303,6 +307,10 @@
     <string name="textView_infoFactorActivity_textNameStore"> نام فروشنده </string>
     <string name="textView_infoFactorActivity_textPhoneStore"> شماره فروشنده </string>
     <string name="textView_infoFactorActivity_textAddressStore"> آدرس فروشنده </string>
+
+    <string name="textView_recyclerViewItemSelectStore_titleDefaultStore"> [ پیش فرض ] </string>
+    <string name="textView_recyclerViewItemSelectStore_titleDeleteStore"> [خالی ] </string>
+
 
 
     <string name="textView_infoFactorActivity_titleFormCustomer"> خریدار </string>

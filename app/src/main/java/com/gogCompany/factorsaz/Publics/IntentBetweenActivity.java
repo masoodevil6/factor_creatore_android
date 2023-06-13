@@ -186,14 +186,15 @@ public class IntentBetweenActivity {
         intent.putExtra("unitId" , unitId);
         goToActivityForResult(intent , activity , Variables.REQUEST_CODE_ADD_UNIT_ACTIVITY);
     }
-    public void goBackListUnitsFromInfoActivityForResult(Activity activity , boolean withError){
+    public void goBackListUnitsFromInfoActivityForResultWithError(Activity activity){
         Intent intent = new Intent(context , ListUnitActivity.class);
-        if (withError){
-            activity.setResult(Activity.RESULT_CANCELED , intent);
-        }
-        else {
-            activity.setResult(Activity.RESULT_OK , intent);
-        }
+        activity.setResult(Activity.RESULT_CANCELED , intent);
+        activity.finish();
+    }
+    public void goBackListUnitsFromInfoActivityForResultWithSuccess(Activity activity , long unitId){
+        Intent intent = new Intent(context , ListUnitActivity.class);
+        intent.putExtra("unitId" , unitId);
+        activity.setResult(Activity.RESULT_OK , intent);
         activity.finish();
     }
 
@@ -209,14 +210,15 @@ public class IntentBetweenActivity {
         intent.putExtra("storeId" , storeId);
         goToActivityForResult(intent , activity , Variables.REQUEST_CODE_ADD_STORE_ACTIVITY);
     }
-    public void goBackListStoreFromInfoActivityForResult(Activity activity , boolean withError){
+    public void goBackListStoreFromInfoActivityForResultWithError(Activity activity){
         Intent intent = new Intent(context , ListStoreActivity.class);
-        if (withError){
-            activity.setResult(Activity.RESULT_CANCELED , intent);
-        }
-        else {
-            activity.setResult(Activity.RESULT_OK , intent);
-        }
+        activity.setResult(Activity.RESULT_CANCELED , intent);
+        activity.finish();
+    }
+    public void goBackListStoreFromInfoActivityForResultWithSuccess(Activity activity , long storeId){
+        Intent intent = new Intent(context , ListStoreActivity.class);
+        intent.putExtra("storeId" , storeId);
+        activity.setResult(Activity.RESULT_OK , intent);
         activity.finish();
     }
 

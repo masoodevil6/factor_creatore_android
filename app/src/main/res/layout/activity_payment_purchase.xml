@@ -30,7 +30,7 @@
         android:layout_height="wrap_content"
         app:strokeWidth="2dp"
         app:cardCornerRadius="@dimen/cornerRadiusLg"
-        android:layout_margin="@dimen/marginSurroundingStandard"
+        android:layout_margin="@dimen/marginCenterStandard"
         android:layout_below="@+id/toolbar_purchasePaymentActivity">
 
         <LinearLayout
@@ -46,10 +46,21 @@
                 android:layoutDirection="rtl"
                 android:orientation="vertical">
 
+                <TextView
+                    android:id="@+id/textView_purchasePaymentActivity_titleStepOne"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:layout_gravity="center"
+                    style="@style/text_grey_low"
+                    android:text="@string/textView_purchasePaymentActivity_titlePaymentStepOne"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"/>
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/marginCenterStandard"
+                    android:layout_marginBottom="@dimen/marginCenterStandard"
                     android:orientation="horizontal">
 
                     <View
@@ -58,14 +69,23 @@
                         android:layout_height="4dp"
                         android:layout_gravity="center"/>
 
-                    <androidx.cardview.widget.CardView
-                        android:id="@+id/cardView_purchasePaymentActivity_cycleStepOne"
-                        android:layout_width="8dp"
-                        android:layout_height="8dp"
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardView_purchasePaymentActivity_formIconStepOne"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
                         android:layout_gravity="center"
-                        app:cardBackgroundColor="@color/black"
-                        android:layout_marginHorizontal="@dimen/marginMidCenterStandard"
-                        app:cardCornerRadius="100dp"/>
+                        app:strokeWidth="2dp"
+                        app:strokeColor="@color/white">
+
+                        <ImageView
+                            android:id="@+id/imageView_exportActivity_iconStepOne"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:background="@drawable/icon_info_black"
+                            android:layout_gravity="center"
+                            android:layout_centerVertical="true"/>
+
+                    </com.google.android.material.card.MaterialCardView>
 
                     <View
                         android:id="@+id/view_purchasePaymentActivity_lineHorizontalAStepTwo"
@@ -77,37 +97,7 @@
 
                 </LinearLayout>
 
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardView_purchasePaymentActivity_formIconStepOne"
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
-                    android:layout_gravity="center"
-                    app:strokeWidth="2dp"
-                    app:strokeColor="@color/white">
-
-                    <ImageView
-                        android:id="@+id/imageView_exportActivity_iconStepOne"
-                        android:layout_width="25dp"
-                        android:layout_height="25dp"
-                        android:background="@drawable/icon_info_black"
-                        android:layout_gravity="center"
-                        android:layout_centerVertical="true"/>
-
-                </com.google.android.material.card.MaterialCardView>
-
-                <TextView
-                    android:id="@+id/textView_purchasePaymentActivity_titleStepOne"
-                    android:textStyle="bold"
-                    android:gravity="center"
-                    android:layout_gravity="center"
-                    style="@style/text_grey_medium"
-                    android:text="@string/textView_purchasePaymentActivity_titlePaymentStepOne"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"/>
-
             </LinearLayout>
-
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -116,10 +106,21 @@
                 android:layoutDirection="rtl"
                 android:orientation="vertical">
 
+                <TextView
+                    android:id="@+id/textView_purchasePaymentActivity_titleStepTwo"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:layout_gravity="center"
+                    style="@style/text_grey_low"
+                    android:text="@string/textView_purchasePaymentActivity_titlePaymentStepTwo"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"/>
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/marginCenterStandard"
+                    android:layout_marginBottom="@dimen/marginCenterStandard"
                     android:orientation="horizontal">
 
                     <View
@@ -130,15 +131,23 @@
                         android:layout_gravity="center"
                         android:background="@color/black"/>
 
-                    <androidx.cardview.widget.CardView
-                        android:id="@+id/cardView_purchasePaymentActivity_cycleStepTwo"
-                        android:layout_width="8dp"
-                        android:layout_height="8dp"
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardView_purchasePaymentActivity_formIconStepTwo"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
                         android:layout_gravity="center"
-                        app:cardBackgroundColor="@color/black"
-                        android:layout_marginHorizontal="@dimen/marginMidCenterStandard"
-                        app:cardCornerRadius="100dp"/>
+                        app:strokeWidth="2dp"
+                        app:strokeColor="@color/white">
 
+                        <ImageView
+                            android:id="@+id/imageView_exportActivity_iconStepTwo"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:background="@drawable/icon_payment_black"
+                            android:layout_gravity="center"
+                            android:layout_centerVertical="true"/>
+
+                    </com.google.android.material.card.MaterialCardView>
                     <View
                         android:id="@+id/view_purchasePaymentActivity_lineHorizontalAStepThree"
                         android:layout_width="0dp"
@@ -149,35 +158,6 @@
 
                 </LinearLayout>
 
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardView_purchasePaymentActivity_formIconStepTwo"
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
-                    android:layout_gravity="center"
-                    app:strokeWidth="2dp"
-                    app:strokeColor="@color/white">
-
-                    <ImageView
-                        android:id="@+id/imageView_exportActivity_iconStepTwo"
-                        android:layout_width="25dp"
-                        android:layout_height="25dp"
-                        android:background="@drawable/icon_payment_black"
-                        android:layout_gravity="center"
-                        android:layout_centerVertical="true"/>
-
-                </com.google.android.material.card.MaterialCardView>
-
-                <TextView
-                    android:id="@+id/textView_purchasePaymentActivity_titleStepTwo"
-                    android:textStyle="bold"
-                    android:gravity="center"
-                    android:layout_gravity="center"
-                    style="@style/text_grey_medium"
-                    android:text="@string/textView_purchasePaymentActivity_titlePaymentStepTwo"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"/>
-
             </LinearLayout>
 
             <LinearLayout
@@ -187,10 +167,21 @@
                 android:layoutDirection="rtl"
                 android:orientation="vertical">
 
+                <TextView
+                    android:id="@+id/textView_purchasePaymentActivity_titleStepThree"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:layout_gravity="center"
+                    style="@style/text_grey_low"
+                    android:text="@string/textView_purchasePaymentActivity_titlePaymentStepThree"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"/>
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/marginCenterStandard"
+                    android:layout_marginBottom="@dimen/marginCenterStandard"
                     android:orientation="horizontal">
 
                     <View
@@ -201,14 +192,23 @@
                         android:layout_gravity="center"
                         android:background="@color/black"/>
 
-                    <androidx.cardview.widget.CardView
-                        android:id="@+id/cardView_purchasePaymentActivity_cycleStepThree"
-                        android:layout_width="8dp"
-                        android:layout_height="8dp"
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardView_purchasePaymentActivity_formIconStepThree"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
                         android:layout_gravity="center"
-                        app:cardBackgroundColor="@color/black"
-                        android:layout_marginHorizontal="@dimen/marginMidCenterStandard"
-                        app:cardCornerRadius="100dp"/>
+                        app:strokeWidth="2dp"
+                        app:strokeColor="@color/white">
+
+                        <ImageView
+                            android:id="@+id/imageView_purchasePaymentActivity_iconStepThree"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:background="@drawable/icon_tik_black"
+                            android:layout_gravity="center"
+                            android:layout_centerVertical="true"/>
+
+                    </com.google.android.material.card.MaterialCardView>
 
                     <View
                         android:layout_width="0dp"
@@ -218,34 +218,9 @@
 
                 </LinearLayout>
 
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardView_purchasePaymentActivity_formIconStepThree"
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
-                    android:layout_gravity="center"
-                    app:strokeWidth="2dp"
-                    app:strokeColor="@color/white">
 
-                    <ImageView
-                        android:id="@+id/imageView_purchasePaymentActivity_iconStepThree"
-                        android:layout_width="25dp"
-                        android:layout_height="25dp"
-                        android:background="@drawable/icon_tik_black"
-                        android:layout_gravity="center"
-                        android:layout_centerVertical="true"/>
 
-                </com.google.android.material.card.MaterialCardView>
 
-                <TextView
-                    android:id="@+id/textView_purchasePaymentActivity_titleStepThree"
-                    android:textStyle="bold"
-                    android:gravity="center"
-                    android:layout_gravity="center"
-                    style="@style/text_grey_medium"
-                    android:text="@string/textView_purchasePaymentActivity_titlePaymentStepThree"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"/>
 
             </LinearLayout>
 
@@ -259,9 +234,8 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="@dimen/marginSurroundingStandard"
         android:background="@drawable/drawable_menus"
-        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+        android:layout_marginHorizontal="@dimen/marginCenterStandard"
         />
 
 </LinearLayout>

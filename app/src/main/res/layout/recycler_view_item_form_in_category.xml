@@ -1,71 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardView_recyclerViewItemFormInCategory_itemFormCategory"
+    android:layout_width="200dp"
+    android:layout_height="220dp"
     android:layout_margin="@dimen/marginCenterStandard"
     android:backgroundTint="@color/grey_100"
     app:cardCornerRadius="5dp">
 
-    <LinearLayout
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
         android:layout_margin="@dimen/marginCenterStandard"
         android:layoutDirection="rtl">
 
-        <TextView
-            android:id="@+id/textView_recyclerViewItemFormInCategory_txtNameForm"
-            tools:text="عنوان فرم"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="wrap_content"
-            android:maxLines="2"
-            android:ellipsize="end"
-            android:textAlignment="center"
-            android:paddingVertical="@dimen/marginCenterStandard"
-            android:gravity="center_horizontal" />
+        <ImageView
+            android:id="@+id/imageView_recyclerViewItemFormInCategory_imageForm"
+            android:layout_width="match_parent"
+            android:layout_height="170dp"
+            android:src="@drawable/icon_not_exist_image_gray" />
 
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardView_recyclerViewItemFormInCategory_formTxtStatusForm"
-            android:layout_width="0dp"
-            android:layout_weight="0.75"
-            android:layout_height="wrap_content"
-            app:cardCornerRadius="5dp"
-            app:cardBackgroundColor="@color/green_400"
-            app:strokeColor="@color/white"
-            app:strokeWidth="2dp"
-            android:layout_gravity="center"
-            android:layout_marginHorizontal="@dimen/marginCenterStandard">
-
-            <TextView
-                android:id="@+id/textView_recyclerViewItemFormInCategory_txtStatusForm"
-                tools:text="فعال"
-                style="@style/text_white_Low"
-                android:gravity="center"
-                android:paddingVertical="@dimen/marginCenterStandard"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-
-        </com.google.android.material.card.MaterialCardView>
-
-        <View
-            android:layout_width="0dp"
-            android:layout_weight="0.4"
-            android:layout_height="match_parent"/>
+        <include
+            android:id="@+id/layout_recyclerViewItemFormInCategory_btnZoomImage"
+            layout="@layout/custom_layout_button_zoom"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_alignParentLeft="true"
+            android:layout_marginLeft="@dimen/marginCenterStandard"
+            android:layout_marginRight="@dimen/marginCenterStandard"/>
 
         <Button
             android:id="@+id/button_recyclerViewItemFormInCategory_btnSelectForm"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="wrap_content"
             style="@style/text_white_medium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/imageView_recyclerViewItemFormInCategory_imageForm"
             android:backgroundTint="@color/lightBlue_500"
-            android:text="@string/button_exportActivity_textSelectForm"
-            android:drawableLeft="@drawable/icon_tik_white"/>
+            android:drawableLeft="@drawable/icon_tik_white"
+            android:text="@string/button_exportActivity_textSelectForm" />
 
-    </LinearLayout>
+    </RelativeLayout>
+
 
 </androidx.cardview.widget.CardView>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cardView_recyclerViewItemSelectStore_cardStore"
+    android:layout_width="225dp"
+    android:layout_height="35dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_margin="@dimen/marginSurroundingStandard"
+    app:cardBackgroundColor="@color/grey_100"
+    app:cardCornerRadius="5dp"
+    android:layoutDirection="rtl">
+
+    <TextView
+        android:id="@+id/textView_recyclerViewItemSelectStore_titleStore"
+        tools:text="عنوان دسته"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:maxLines="2"
+        android:ellipsize="end"
+        android:textAlignment="center"
+        android:paddingVertical="@dimen/marginCenterStandard"
+        android:gravity="center"
+        android:drawableLeft="@drawable/icon_arrow_black"
+        android:padding="@dimen/marginSurroundingStandard"/>
+
+</androidx.cardview.widget.CardView>

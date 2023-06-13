@@ -6,6 +6,7 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -25,6 +26,7 @@ import android.widget.Spinner;
 import android.widget.TextView;
 
 import com.gogCompany.factorsaz.R;
+import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFormCategory;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFormInCategory;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemPageForm;
 import com.squareup.picasso.Picasso;
@@ -37,14 +39,10 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
 
     RelativeLayout _layoutFormFactor;
     FrameLayout _layoutProgress ,
-            _layoutListForms , _layoutProgressListForms ,
-            _layoutNotSelectedForm , _layoutProgressInfoForm;
-    LinearLayout _layoutInfoForm;
-    Button _btnBack , _btnNext;
-    Spinner _spinnerSelectCategory;
-    ImageView _imageForm;
-    View _btnZoomImage;
-    RecyclerView _listForms;
+            _layoutListForms , _layoutProgressListForms;
+    Button _btnBack;
+
+    RecyclerView _listForms , _listFormCategories;
 
     onClickButtons _onClickButtons;
     long _factorId;
@@ -72,21 +70,15 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
 
     private void castViews() {
         _btnBack = (Button) _view.findViewById(R.id.button_formFactorFragment_btnBack);
-        _btnNext = (Button) _view.findViewById(R.id.button_formFactorFragment_btnNext);
 
         _layoutFormFactor = (RelativeLayout) _view.findViewById(R.id.relativeLayout_formFactorFragment_layoutFormFactor);
         _layoutProgress = (FrameLayout) _view.findViewById(R.id.linearLayout_formFactorFragment_layoutProgress);
-        _spinnerSelectCategory = (Spinner) _view.findViewById(R.id.spinner_infoFactorActivity_spinnerSelectCategory);
 
         _layoutListForms = (FrameLayout) _view.findViewById(R.id.frameLayout_formFactorFragment_layoutListForms);
         _layoutProgressListForms = (FrameLayout) _view.findViewById(R.id.frameLayout_formFactorFragment_layoutProgressListForms);
         _listForms = (RecyclerView) _view.findViewById(R.id.recyclerView_infoFactorActivity_listForms);
 
-        _layoutInfoForm = (LinearLayout) _view.findViewById(R.id.linearLayout_infoFactorActivity_layoutInfoForm);
-        _layoutProgressInfoForm = (FrameLayout) _view.findViewById(R.id.frameLayout_formFactorFragment_layoutProgressInfoForm);
-        _layoutNotSelectedForm = (FrameLayout) _view.findViewById(R.id.frameLayout_formFactorFragment_layoutNotSelectedForm);
-        _imageForm = (ImageView) _view.findViewById(R.id.imageView_infoFactorActivity_imageForm);
-        _btnZoomImage = (View) _view.findViewById(R.id.layout_infoFactorActivity_btnZoomImage);
+        _listFormCategories = (RecyclerView) _view.findViewById(R.id.recyclerView_infoFactorActivity_listFormCategories);
     }
 
     private void preparationMVP() {
@@ -96,20 +88,6 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
 
     private void actionPage() {
         _btnBack.setOnClickListener(this);
-        _btnNext.setOnClickListener(this);
-        _btnZoomImage.setOnClickListener(this);
-
-        _spinnerSelectCategory.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                _formFactorPresenter.onSelectItemCategory(parent.getItemAtPosition(position).toString());
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) {
-
-            }
-        });
     }
 
 
@@ -119,12 +97,6 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
         switch (itemId){
             case R.id.button_formFactorFragment_btnBack:
                 _onClickButtons.onClickGoBack(true);
-                break;
-            case R.id.button_formFactorFragment_btnNext:
-                _formFactorPresenter.onCheckFinishSelectForm();
-                break;
-            case R.id.layout_infoFactorActivity_btnZoomImage:
-                _formFactorPresenter.onClickBtnZoomImageForm();
                 break;
         }
     }
@@ -147,10 +119,12 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
     }
 
     @Override
-    public void onGetArrayAdapterFormCategories(ArrayAdapter<String> arrayAdapter , int keyCategoryDefaultSelected) {
-        _spinnerSelectCategory.setAdapter(arrayAdapter);
-        _spinnerSelectCategory.setSelection( keyCategoryDefaultSelected);
+    public void onGetListFormCategories(RecyclerViewItemFormCategory recyclerViewItemFormCategory, GridLayoutManager gridLayoutManager) {
+        _listFormCategories.setLayoutManager(gridLayoutManager);
+        _listFormCategories.setAdapter(recyclerViewItemFormCategory);
     }
+
+
 
 
 
@@ -175,36 +149,6 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
         _listForms.setAdapter(recyclerViewItemFormInCategory);
     }
 
-
-
-
-
-
-    @Override
-    public void startLoadingInfoForm() {
-        _layoutInfoForm.setVisibility(View.GONE);
-        _layoutNotSelectedForm.setVisibility(View.GONE);
-        _layoutProgressInfoForm.setVisibility(View.VISIBLE);
-    }
-
-    @Override
-    public void finishLoadingInfoForm() {
-        _layoutInfoForm.setVisibility(View.VISIBLE);
-        _layoutNotSelectedForm.setVisibility(View.GONE);
-        _layoutProgressInfoForm.setVisibility(View.GONE);
-    }
-
-    @Override
-    public void errorNotSelectedForm() {
-        _layoutInfoForm.setVisibility(View.GONE);
-        _layoutNotSelectedForm.setVisibility(View.VISIBLE);
-        _layoutProgressInfoForm.setVisibility(View.GONE);
-    }
-
-    @Override
-    public void onGetDataFormSelected(String formUrlImage) {
-        Picasso.with(getContext()).load(formUrlImage).into(_imageForm);
-    }
 
 
 

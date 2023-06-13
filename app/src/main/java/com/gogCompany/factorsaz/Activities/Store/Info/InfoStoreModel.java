@@ -50,7 +50,7 @@ public class InfoStoreModel extends BaseModel {
                     userStoreModel.setStoreAddress(storeAddress);
                     userStoreModel.setStorePhone(storePhone);
                     _userStoreRepository.UpdateResult(userStoreModel);
-                    _onAddOrEditInfoStore.onSuccess();
+                    _onAddOrEditInfoStore.onSuccess(storeId);
                 }
                 catch (Exception e){
                     _onAddOrEditInfoStore.onError(Helpers.getPublicErrorResponse(_context));
@@ -62,8 +62,8 @@ public class InfoStoreModel extends BaseModel {
                     userStoreModel.setStoreName(storeName);
                     userStoreModel.setStoreAddress(storeAddress);
                     userStoreModel.setStorePhone(storePhone);
-                    _userStoreRepository.InsertResult(userStoreModel);
-                    _onAddOrEditInfoStore.onSuccess();
+                    long newStoreId = _userStoreRepository.InsertResult(userStoreModel);
+                    _onAddOrEditInfoStore.onSuccess(newStoreId);
                 }
                 catch (Exception e){
                     _onAddOrEditInfoStore.onError(Helpers.getPublicErrorResponse(_context));
@@ -80,7 +80,7 @@ public class InfoStoreModel extends BaseModel {
     }
 
     public interface OnAddOrEditInfoStore{
-        void onSuccess();
+        void onSuccess(long storeId);
         void onError(String errorMsg);
     }
 }

@@ -14,16 +14,16 @@ public class UserStoreModel{
     @PrimaryKey(autoGenerate = true)
     @NonNull
     @ColumnInfo(name = "id")
-    private long storeId;
+    private long storeId = 0;
 
     @ColumnInfo(name = "name")
-    private String storeName;
+    private String storeName = "";
 
     @ColumnInfo(name = "phone")
-    private String storePhone;
+    private String storePhone = "";
 
     @ColumnInfo(name = "address")
-    private String storeAddress;
+    private String storeAddress = "";
 
     public long getStoreId() {
         return storeId;

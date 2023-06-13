@@ -7,11 +7,13 @@ import android.text.Html;
 import android.text.Spanned;
 import android.widget.ArrayAdapter;
 
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
+import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFormCategory;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFormInCategory;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemPageForm;
 
@@ -26,15 +28,8 @@ import Retrofit.Models.CategoryAndForm.InfoForm.InfoFormPageModel;
 public class FormFactorPresenter extends FormFactorModel implements IFormFactorContract.FormFactorPresenter {
 
     PopUpWindowMassage _popUpWindowMassage;
-
-    List<FormCategoryModel> _formCategories = new ArrayList<>();
-    List<FormModel> _forms = new ArrayList<>();
-    InfoFormModel _infoFormSelected = new InfoFormModel();
-    FormModel _formSelected = new FormModel();
     IntentBetweenActivity _intentBetweenActivity;
-    long _formCategoryIdSelected = 0;
 
-    String imageFormSrc=null;
 
     Context _context;
     Activity _activity;
@@ -64,15 +59,8 @@ public class FormFactorPresenter extends FormFactorModel implements IFormFactorC
             setOnReadyFormFactorData(_factorId, new OnReadyFormFactorData() {
                 @Override
                 public void onGetData(List<FormCategoryModel> formCategories, List<FormModel> forms, InfoFormModel infoFormSelected, FormModel formSelected, long formCategoryIdSelected) {
-                    _formCategories = formCategories;
-                    _forms = forms;
-                    _infoFormSelected = infoFormSelected;
-                    _formSelected = formSelected;
-                    _formCategoryIdSelected = formCategoryIdSelected;
-
-                    readyArrayAdapterFormCategories();
-                    readyRecyclerItemFormsInCategory();
-                    readyInfoFormFactorSelected();
+                    readyRecyclerViewItemFormCategory(formCategories , formCategoryIdSelected);
+                    readyRecyclerItemFormsInCategory(forms);
                     _view.finishLoadingData(true , true);
                 }
 
@@ -85,66 +73,37 @@ public class FormFactorPresenter extends FormFactorModel implements IFormFactorC
         }
     }
 
-    private void readyArrayAdapterFormCategories(){
-        if (_view != null){
-            int keyCategoryDefaultSelected = 0;
-            if (_formCategoryIdSelected > 0){
-                for (int i=0 ; i<_formCategories.size() ; i++){
-                    if (_formCategories.get(i).getId() == _formCategoryIdSelected){
-                        keyCategoryDefaultSelected = i;
-                        break;
+
+    private void readyRecyclerViewItemFormCategory(List<FormCategoryModel> formCategories ,  long formCategoryIdSelected){
+        GridLayoutManager gridLayoutManager = new GridLayoutManager(_context, 2 , GridLayoutManager.VERTICAL , false);
+        RecyclerViewItemFormCategory recyclerViewItemFormCategory = new RecyclerViewItemFormCategory(_context , formCategoryIdSelected, formCategories,
+                new RecyclerViewItemFormCategory.OnClickItemFormCategory() {
+                    @Override
+                    public void onSelectFormCategory(long formCategoryId) {
+
+                        onSelectItemCategory(formCategoryId);
                     }
-                }
-            }
-
-            List<String> listTitleCategory = new ArrayList<>();
-            for (FormCategoryModel itemFormCategory: _formCategories) {
-                listTitleCategory.add(itemFormCategory.getTitle());
-            }
-
-            ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(_context , android.R.layout.simple_spinner_item , listTitleCategory);
-            arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-            _view.onGetArrayAdapterFormCategories(arrayAdapter , keyCategoryDefaultSelected);
-        }
+                });
+        _view.onGetListFormCategories(recyclerViewItemFormCategory , gridLayoutManager);
     }
 
 
 
 
-
-
-
-    @Override
-    public void onSelectItemCategory(String titleForm) {
+    public void onSelectItemCategory(long categoryId) {
         if (_view != null){
-            long categoryId = 0;
-            for (FormCategoryModel itemFormCategory: _formCategories) {
-                if (itemFormCategory.getTitle().equals(titleForm)){
-                    categoryId = itemFormCategory.getId();
-                    break;
-                }
-            }
-
             _view.startLoadingListForms();
-            _view.startLoadingInfoForm();
 
             setOnGetListFormCategoryData(categoryId, new OnGetListFormCategoryData() {
                 @Override
                 public void onGetData(List<FormModel> forms, InfoFormModel infoFormSelected, FormModel formSelected, long formCategoryIdSelected) {
-                    _forms = forms;
-                    _infoFormSelected = infoFormSelected;
-                    _formSelected = formSelected;
-                    _formCategoryIdSelected = formCategoryIdSelected;
-
-                    readyRecyclerItemFormsInCategory();
-                    readyInfoFormFactorSelected();
+                    readyRecyclerItemFormsInCategory(forms);
                 }
 
                 @Override
                 public void onError(String errorMsg) {
                     _popUpWindowMassage.showMassage(errorMsg);
                     _view.finishLoadingListForms();
-                    _view.finishLoadingInfoForm();
                 }
             });
         }
@@ -153,15 +112,20 @@ public class FormFactorPresenter extends FormFactorModel implements IFormFactorC
 
 
 
-    private void readyRecyclerItemFormsInCategory() {
+    private void readyRecyclerItemFormsInCategory(List<FormModel> forms) {
         if (_view != null){
-            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.HORIZONTAL , false);
             RecyclerViewItemFormInCategory recyclerViewItemFormInCategory =
-                    new RecyclerViewItemFormInCategory(_context, _forms,
+                    new RecyclerViewItemFormInCategory(_context, forms,
                             new RecyclerViewItemFormInCategory.OnClickItemFormInCategoryFactor() {
                                 @Override
                                 public void onSelectForm(long formId) {
-                                    getDataItemFormSelected(formId);
+                                    _view.onSuccessFinishSelectedForm(formId);
+                                }
+
+                                @Override
+                                public void onShowWebImageForm(String formImage) {
+                                    onClickBtnZoomImageForm(formImage);
                                 }
                             });
             _view.onGetListFormsInCategory(recyclerViewItemFormInCategory , linearLayoutManager);
@@ -170,64 +134,11 @@ public class FormFactorPresenter extends FormFactorModel implements IFormFactorC
     }
 
 
-    private void getDataItemFormSelected(long formId) {
+
+    public void onClickBtnZoomImageForm(String imageForm) {
         if (_view != null){
-            _view.startLoadingInfoForm();
-            setOnGetFormCategoryData(formId, new OnGetFormCategoryData() {
-                @Override
-                public void onGetData(InfoFormModel infoFormSelected, FormModel formSelected) {
-                    _infoFormSelected = infoFormSelected;
-                    _formSelected = formSelected;
-
-                    readyInfoFormFactorSelected();
-                }
-
-                @Override
-                public void onError(String errorMsg) {
-                    _popUpWindowMassage.showMassage(errorMsg);
-                    _view.errorNotSelectedForm();
-                }
-            });
-        }
-    }
-
-
-    private void readyInfoFormFactorSelected() {
-        if (_view != null){
-            if (_formSelected != null && _formSelected.getId() > 0){
-                if (_formSelected.getImages() != null){
-                    imageFormSrc =  _formSelected.getImages().getCurrentImageSource();
-                }
-
-                _view.onGetDataFormSelected(imageFormSrc);
-                _view.finishLoadingInfoForm();
-            }
-            else {
-                _view.errorNotSelectedForm();
-            }
-        }
-    }
-
-
-
-
-
-    @Override
-    public void onCheckFinishSelectForm() {
-        if (_view != null && _formSelected!= null){
-            _view.onSuccessFinishSelectedForm(_formSelected.getId());
-        }
-        else {
-            _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorNotSelectedForm));
-        }
-
-    }
-
-    @Override
-    public void onClickBtnZoomImageForm() {
-        if (_view != null){
-            if (imageFormSrc!=null){
-                _intentBetweenActivity.goToUrl(imageFormSrc);
+            if (imageForm!=null){
+                _intentBetweenActivity.goToUrl(imageForm);
             }
         }
     }

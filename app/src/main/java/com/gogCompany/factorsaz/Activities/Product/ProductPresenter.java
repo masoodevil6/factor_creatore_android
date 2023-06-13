@@ -2,14 +2,21 @@ package com.gogCompany.factorsaz.Activities.Product;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.os.Build;
+import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.ArrayAdapter;
+
+import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.GridLayoutManager;
 
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
+import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemSelectUnit;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,6 +35,7 @@ public class ProductPresenter extends ProductModel implements IProductContract.P
     List<ProductUnitModel> _listUnits = new ArrayList<>();
     FactorProductModel _productModel = new FactorProductModel();
     long _productKey = -1;
+    String _unitSelected = "";
 
     Context _context;
     Activity _activity;
@@ -55,7 +63,7 @@ public class ProductPresenter extends ProductModel implements IProductContract.P
     public void onAttach(IProductContract.ProductView view) {
         _view = view;
 
-        getListUnitsClient();
+        getListUnitsClient(0);
 
         if (_productKey > -1){
             _view.OnGetDefaultValueProduct(
@@ -68,13 +76,13 @@ public class ProductPresenter extends ProductModel implements IProductContract.P
 
     }
 
-    private void getListUnitsClient() {
+    private void getListUnitsClient(long unitId) {
         if (_view != null){
             setOnGetListUnitsClient(new OnGetListUnitsClient() {
                 @Override
                 public void onGetUnits(List<ProductUnitModel> listUnits) {
                     _listUnits = listUnits;
-                    readyListUnits();
+                    readyListUnits(unitId);
                 }
 
                 @Override
@@ -85,23 +93,34 @@ public class ProductPresenter extends ProductModel implements IProductContract.P
         }
     }
 
-    private void readyListUnits() {
+    private void readyListUnits(long unitId) {
         if (_view != null){
-            List<String> listTitleUnit = new ArrayList<>();
-            if (_productKey > -1){
-                listTitleUnit.add(_productModel.getFactorProductUnit());
-            }
-            for (ProductUnitModel itemUnit: _listUnits ) {
-                listTitleUnit.add(itemUnit.getProductUnitTitle());
-            }
 
-            ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(_context , android.R.layout.simple_spinner_item , listTitleUnit);
-            arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-            _view.onGetListUnitClient(arrayAdapter);
-
-            if (listTitleUnit.size() > 0){
-                OnChangeTextUnitProduct(_productModel.getFactorProductNum() , listTitleUnit.get(0));
+            if (unitId == 0 && _productKey > -1){
+                _unitSelected = _productModel.getFactorProductUnit();
             }
+            else if (unitId > 0){
+                for (ProductUnitModel productUnitModel: _listUnits) {
+                    if (productUnitModel.getProductUnitId() == unitId){
+                        _unitSelected = productUnitModel.getProductUnitTitle();
+                        break;
+                    }
+                }
+            }
+            OnChangeTextUnitProduct(_productModel.getFactorProductNum());
+
+
+            GridLayoutManager gridLayoutManager = new GridLayoutManager(_context, 1 , GridLayoutManager.HORIZONTAL , false);
+            RecyclerViewItemSelectUnit recyclerViewItemSelectUnit = new RecyclerViewItemSelectUnit(
+                    _context, _unitSelected , _listUnits,
+                    new RecyclerViewItemSelectUnit.OnClickItemSelectUnit() {
+                        @Override
+                        public void onSelectProductUnit(String productUnit) {
+                            _unitSelected = productUnit;
+                            OnChangeTextUnitProduct(_view.OnGetNumProduct());
+                        }
+                    });
+            _view.onGetListUnitClient(recyclerViewItemSelectUnit , gridLayoutManager);
         }
     }
 
@@ -114,25 +133,35 @@ public class ProductPresenter extends ProductModel implements IProductContract.P
     }
 
     @Override
-    public void getResultInfoUnitActivity(int requestCode, int resultCode) {
+    public void getResultInfoUnitActivity(int requestCode, int resultCode ,@Nullable Intent data) {
         if (_view != null){
             if (requestCode == Variables.REQUEST_CODE_ADD_UNIT_ACTIVITY && resultCode == Activity.RESULT_OK){
-                getListUnitsClient();
+
+                long newUnitId = 0;
+                assert data != null;
+                Bundle extras = data.getExtras();
+                if (extras != null){
+                    if (extras.containsKey("unitId")){
+                        newUnitId = extras.getLong("unitId" , 0);
+                    }
+                }
+                getListUnitsClient(newUnitId);
+
             }
         }
     }
 
     @Override
-    public void OnChangeTextUnitProduct(double Num, String Unit) {
+    public void OnChangeTextUnitProduct(double Num) {
         if (_view != null){
-            _view.OnGetTextNumAndUnit(Num +" " + Unit);
+            _view.OnGetTextNumAndUnit(Num +" " + _unitSelected);
         }
     }
 
     @Override
-    public void OnChangeTextNumOrOneOrOffOrTotalProduct(double Num, String Unit, long onePrice, long offPrice) {
+    public void OnChangeTextNumOrOneOrOffOrTotalProduct(double Num, long onePrice, long offPrice) {
         if (_view != null){
-            OnChangeTextUnitProduct(Num , Unit);
+            OnChangeTextUnitProduct(Num);
 
             _view.OnGetTextOnePriceProduct(Helpers.numberFormat(onePrice));
             _view.OnGetTextOffPriceProduct(Helpers.numberFormat(offPrice));
@@ -141,11 +170,11 @@ public class ProductPresenter extends ProductModel implements IProductContract.P
     }
 
     @Override
-    public void OnFinishAllDataProduct(String productName, double Num, String Unit, long onePrice, long offPrice) {
+    public void OnFinishAllDataProduct(String productName, double Num, long onePrice, long offPrice) {
         if (_view != null){
             _productModel.setFactorProductName(productName);
             _productModel.setFactorProductNum(Num);
-            _productModel.setFactorProductUnit(Unit);
+            _productModel.setFactorProductUnit(_unitSelected);
             _productModel.setFactorProductPrice(onePrice);
             _productModel.setFactorProductOff(offPrice);
 

@@ -23,7 +23,7 @@
         android:layout_height="match_parent"
         android:background="@drawable/drawable_menus"
         android:layout_below="@+id/toolbar_addTicketActivity"
-        android:layout_marginHorizontal="@dimen/marginSurroundingStandard">
+        android:layout_marginHorizontal="@dimen/marginCenterStandard">
 
         <LinearLayout
             android:id="@+id/linearLayout_addTicketActivity_layoutSendTicket"
@@ -70,7 +70,7 @@
                 android:orientation="vertical"
                 android:background="@drawable/drawable_menus"
                 android:paddingTop="@dimen/marginDoubleSurroundingStandard"
-                android:paddingHorizontal="@dimen/marginSurroundingStandard">
+                android:paddingHorizontal="@dimen/marginCenterStandard">
 
                 <TextView
                     android:layout_width="match_parent"

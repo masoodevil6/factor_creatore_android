@@ -26,7 +26,7 @@
         android:layout_alignParentBottom="true"
         android:layout_below="@+id/toolbar_addCommentActivity"
         android:background="@drawable/drawable_menus"
-        android:layout_marginHorizontal="@dimen/marginSurroundingStandard">
+        android:layout_marginHorizontal="@dimen/marginCenterStandard">
 
         <LinearLayout
             android:id="@+id/linearLayout_addCommentActivity_layoutSendComment"
@@ -72,7 +72,7 @@
                 android:orientation="vertical"
                 android:background="@drawable/drawable_menus"
                 android:paddingTop="@dimen/marginDoubleSurroundingStandard"
-                android:paddingHorizontal="@dimen/marginSurroundingStandard">
+                android:paddingHorizontal="@dimen/marginCenterStandard">
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"

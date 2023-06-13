@@ -62,7 +62,7 @@ public class InfoStorePresenter extends InfoStoreModel implements IInfoStoreCont
                         @Override
                         public void onError(String errorMsg) {
                             _popUpWindowMassage.showMassage(errorMsg);
-                            _intentBetweenActivity.goBackListStoreFromInfoActivityForResult(_activity , true);
+                            _intentBetweenActivity.goBackListStoreFromInfoActivityForResultWithError(_activity);
                         }
                     });
         }
@@ -74,8 +74,8 @@ public class InfoStorePresenter extends InfoStoreModel implements IInfoStoreCont
             setOnAddOrEditInfoStore(_storeId, storeName, storePhone, storeAddress,
                     new OnAddOrEditInfoStore() {
                         @Override
-                        public void onSuccess() {
-                            _intentBetweenActivity.goBackListStoreFromInfoActivityForResult(_activity , false);
+                        public void onSuccess(long storeId) {
+                            _intentBetweenActivity.goBackListStoreFromInfoActivityForResultWithSuccess(_activity , storeId);
                         }
 
                         @Override

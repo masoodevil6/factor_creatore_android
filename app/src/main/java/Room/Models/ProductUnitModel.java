@@ -14,10 +14,10 @@ public class ProductUnitModel {
     @PrimaryKey(autoGenerate = true)
     @NonNull
     @ColumnInfo(name = "id")
-    private long productUnitId;
+    private long productUnitId = 0;
 
     @ColumnInfo(name = "title")
-    private String productUnitTitle;
+    private String productUnitTitle = "";
 
 
     public long getProductUnitId() {

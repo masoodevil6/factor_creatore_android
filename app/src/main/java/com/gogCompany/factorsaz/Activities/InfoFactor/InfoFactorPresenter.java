@@ -5,10 +5,14 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
+import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
+
+import androidx.annotation.Nullable;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.fragment.app.FragmentTransaction;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
@@ -17,6 +21,7 @@ import com.gogCompany.factorsaz.Publics.Views.DialogConfirmDelete;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemProductsInFactor;
+import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemSelectStore;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,6 +41,7 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
     DialogConfirmDelete _dialogConfirmDelete;
 
     List<UserStoreModel> _listStores = new ArrayList<>();
+    UserStoreModel _userStoreSelected = new UserStoreModel();
     List<FactorProductModel> _listProducts = new ArrayList<>();
     FactorModel _factor = new FactorModel();
 
@@ -83,7 +89,7 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
             getInfoFactorAndProduct();
         }
 
-        getListStoresClient();
+        getListStoresClient(_factor.getFactorStoreId());
     }
 
     ////==============================================
@@ -140,22 +146,21 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
     ////==============================================
     //// stores
     ////==============================================
-    private void getListStoresClient() {
+    private void getListStoresClient(long storeId) {
         if (_view != null){
             setOnGetListStoresClient(new OnGetListStoresClient() {
                 @Override
                 public void onGetStores(List<UserStoreModel> listStores) {
-                    _listStores.clear();
                     if (_factorId > 0){
                         for (UserStoreModel itemStore: listStores ) {
-                            if (itemStore.getStoreName().equals(_factor.getFactorStoreName())){
-                                _listStores.add(itemStore);
+                            if (itemStore.getStoreId() == storeId){
+                                _userStoreSelected = itemStore;
+                                _view.onGetInfoStoreSelected(_userStoreSelected.getStoreName() , _userStoreSelected.getStorePhone() , _userStoreSelected.getStoreAddress());
                                 break;
                             }
                         }
                     }
-                    _listStores.addAll(listStores);
-                    readyListStores();
+                    readyListStores(_userStoreSelected , listStores);
                 }
 
                 @Override
@@ -166,34 +171,23 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
         }
     }
 
-    private void readyListStores(){
+    private void readyListStores(UserStoreModel storeDefaultModel , List<UserStoreModel> listStores){
         if (_view != null){
-            List<String> litTitleStore = new ArrayList<>();
-            for (UserStoreModel itemStore: _listStores ) {
-                litTitleStore.add(itemStore.getStoreName());
-            }
-
-            ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(_context , android.R.layout.simple_spinner_item , litTitleStore);
-            arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-            _view.onGetListStoreClient(arrayAdapter);
-
-            if (litTitleStore.size() > 0){
-                onGetTitleStoreSelected(litTitleStore.get(0));
-            }
+            GridLayoutManager gridLayoutManager = new GridLayoutManager(_context, 2 , GridLayoutManager.HORIZONTAL , false);
+            RecyclerViewItemSelectStore recyclerViewItemSelectStore = new RecyclerViewItemSelectStore(
+                    _context, storeDefaultModel, listStores,
+                    new RecyclerViewItemSelectStore.OnClickItemSelectStore() {
+                        @Override
+                        public void onSelectFormCategory(UserStoreModel storeModel) {
+                            _userStoreSelected = storeModel;
+                            _view.onGetInfoStoreSelected(storeModel.getStoreName() , storeModel.getStorePhone() , storeModel.getStoreAddress());
+                        }
+                    });
+            _view.onGetListStoreClient(recyclerViewItemSelectStore , gridLayoutManager);
         }
     }
 
 
-
-    @Override
-    public void onGetTitleStoreSelected(String titleStore) {
-        if (_view != null){
-            UserStoreModel itemStore = getStoreSelected(titleStore);
-            if (itemStore != null){
-                _view.onGetInfoStoreSelected(itemStore.getStoreName() , itemStore.getStorePhone() , itemStore.getStoreAddress());
-            }
-        }
-    }
 
     @Override
     public void onGoToAddStoreFroResult() {
@@ -203,10 +197,19 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
     }
 
     @Override
-    public void getResultInfoStoreActivity(int requestCode, int resultCode) {
+    public void getResultInfoStoreActivity(int requestCode, int resultCode ,  @Nullable Intent data) {
         if (_view != null){
             if (requestCode == Variables.REQUEST_CODE_ADD_STORE_ACTIVITY && resultCode == Activity.RESULT_OK){
-                getListStoresClient();
+
+                long newStoreId = 0;
+                assert data != null;
+                Bundle extras = data.getExtras();
+                if (extras != null){
+                    if (extras.containsKey("storeId")){
+                        newStoreId = extras.getLong("storeId" , 0);
+                    }
+                }
+                getListStoresClient(newStoreId);
             }
         }
     }
@@ -283,11 +286,11 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
 
 
     @Override
-    public void onInsertFactorAndProducts(String titleStore, String customerName, String customerPhone, String customerAddress, String description) {
+    public void onInsertFactorAndProducts(String customerName, String customerPhone, String customerAddress, String description) {
         if (_view != null){
-            UserStoreModel itemStore = getStoreSelected(titleStore);
-            if (itemStore != null){
-                _factor.setFactorStoreId(itemStore.getStoreId());
+
+            if (_userStoreSelected != null && _userStoreSelected.getStoreId()>0){
+                _factor.setFactorStoreId(_userStoreSelected.getStoreId());
             }
             _factor.setFactorCustomerName(customerName);
             _factor.setFactorCustomerPhone(customerPhone);
@@ -347,16 +350,4 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
 
 
 
-    ///// =======================================
-    private UserStoreModel getStoreSelected(String titleStore) {
-        if (_view != null){
-            for (UserStoreModel itemStore: _listStores ) {
-                if (titleStore.equals(itemStore.getStoreName())){
-                    return itemStore;
-                }
-            }
-            return null;
-        }
-        return null;
-    }
 }

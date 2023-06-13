@@ -33,9 +33,9 @@ public class PaymentPurchaseActivity extends AppCompatActivity implements IPayme
 
     Toolbar _toolbar;
 
-    CardView _cycleStepOne , _formIconStepOne ,
-            _cycleStepTwo , _formIconStepTwo ,
-            _cycleStepThree , _formIconStepThree;
+    CardView _formIconStepOne ,
+            _formIconStepTwo ,
+            _formIconStepThree;
     View _lineHorizontalAStepTwo , _lineHorizontalBStepTwo ,
             _lineHorizontalAStepThree , _lineHorizontalBStepThree;
     TextView _titleStepOne ,
@@ -87,17 +87,14 @@ public class PaymentPurchaseActivity extends AppCompatActivity implements IPayme
         _toolbar.setTitle(PaymentPurchaseActivity.this.getString(R.string.textView_purchasePaymentActivity_titlePage));
         setSupportActionBar(_toolbar);
 
-        _cycleStepOne = (CardView) findViewById(R.id.cardView_purchasePaymentActivity_cycleStepOne);
         _formIconStepOne = (CardView) findViewById(R.id.cardView_purchasePaymentActivity_formIconStepOne);
         _titleStepOne = (TextView) findViewById(R.id.textView_purchasePaymentActivity_titleStepOne);
 
-        _cycleStepTwo = (CardView) findViewById(R.id.cardView_purchasePaymentActivity_cycleStepTwo);
         _formIconStepTwo = (CardView) findViewById(R.id.cardView_purchasePaymentActivity_formIconStepTwo);
         _lineHorizontalAStepTwo = (View) findViewById(R.id.view_purchasePaymentActivity_lineHorizontalAStepTwo);
         _lineHorizontalBStepTwo = (View) findViewById(R.id.view_purchasePaymentActivity_lineHorizontalBStepTwo);
         _titleStepTwo = (TextView) findViewById(R.id.textView_purchasePaymentActivity_titleStepTwo);
 
-        _cycleStepThree = (CardView) findViewById(R.id.cardView_purchasePaymentActivity_cycleStepThree);
         _formIconStepThree = (CardView) findViewById(R.id.cardView_purchasePaymentActivity_formIconStepThree);
         _lineHorizontalAStepThree = (View) findViewById(R.id.view_purchasePaymentActivity_lineHorizontalAStepThree);
         _lineHorizontalBStepThree = (View) findViewById(R.id.view_purchasePaymentActivity_lineHorizontalBStepThree);
@@ -118,19 +115,16 @@ public class PaymentPurchaseActivity extends AppCompatActivity implements IPayme
     @Override
     public void getDataStepFragment(int step, int ColorWhite, int ColorItemNotSelected, int ColorItemSelected) {
         //unSelect step 1
-        _cycleStepOne.setCardBackgroundColor(ColorItemNotSelected);
         _formIconStepOne.setCardBackgroundColor(ColorWhite);
         _titleStepOne.setTextColor(ColorItemNotSelected);
 
         //unSelect step 2
-        _cycleStepTwo.setCardBackgroundColor(ColorItemNotSelected);
         _formIconStepTwo.setCardBackgroundColor(ColorWhite);
         _lineHorizontalAStepTwo.setBackgroundColor(ColorItemNotSelected);
         _lineHorizontalBStepTwo.setBackgroundColor(ColorItemNotSelected);
         _titleStepTwo.setTextColor(ColorItemNotSelected);
 
         //unSelect step 3
-        _cycleStepThree.setCardBackgroundColor(ColorItemNotSelected);
         _formIconStepThree.setCardBackgroundColor(ColorWhite);
         _lineHorizontalAStepThree.setBackgroundColor(ColorItemNotSelected);
         _lineHorizontalBStepThree.setBackgroundColor(ColorItemNotSelected);
@@ -139,13 +133,11 @@ public class PaymentPurchaseActivity extends AppCompatActivity implements IPayme
 
         //Select step 1
         if (step >= 1){
-            _cycleStepOne.setCardBackgroundColor(ColorItemSelected);
             _formIconStepOne.setCardBackgroundColor(ColorItemSelected);
             _titleStepOne.setTextColor(ColorItemSelected);
         }
         //Select step 2
         if (step >= 2){
-            _cycleStepTwo.setCardBackgroundColor(ColorItemSelected);
             _formIconStepTwo.setCardBackgroundColor(ColorItemSelected);
             _lineHorizontalAStepTwo.setBackgroundColor(ColorItemSelected);
             _lineHorizontalBStepTwo.setBackgroundColor(ColorItemSelected);
@@ -153,7 +145,6 @@ public class PaymentPurchaseActivity extends AppCompatActivity implements IPayme
         }
         //Select step 3
         if (step >= 3){
-            _cycleStepThree.setCardBackgroundColor(ColorItemSelected);
             _formIconStepThree.setCardBackgroundColor(ColorItemSelected);
             _lineHorizontalAStepThree.setBackgroundColor(ColorItemSelected);
             _lineHorizontalBStepThree.setBackgroundColor(ColorItemSelected);

@@ -266,7 +266,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:hapticFeedbackEnabled="true"
-                android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+                android:layout_marginHorizontal="@dimen/marginCenterStandard"
                 android:layoutDirection="rtl"
                 android:background="@drawable/drawable_menus"
                 app:layout_behavior="@string/appbar_scrolling_view_behavior"

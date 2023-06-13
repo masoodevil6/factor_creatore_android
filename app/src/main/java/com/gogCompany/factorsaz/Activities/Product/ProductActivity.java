@@ -5,29 +5,23 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.cardview.widget.CardView;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
-import android.os.Build;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.AbsListView;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.EditText;
-import android.widget.ListAdapter;
 import android.widget.RelativeLayout;
-import android.widget.Spinner;
 import android.widget.TextView;
 
-import com.gogCompany.factorsaz.Activities.InfoFactor.InfoFactorActivity;
-import com.gogCompany.factorsaz.Activities.Splash.SplashActivity;
-import com.gogCompany.factorsaz.Activities.Splash.SplashPresenter;
 import com.gogCompany.factorsaz.R;
+import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemSelectUnit;
 
 import Room.Models.FactorProductModel;
 
@@ -40,9 +34,9 @@ public class ProductActivity extends AppCompatActivity
     View _btnAddProduct;
     RelativeLayout _btnCancelAddProduct;
     CardView _btnAddUnit;
-    Spinner _spinnerSelectUnit;
     EditText _nameProduct , _numProduct , _onePriceProduct , _offPriceProduct;
     TextView _txtNumAndUnitProduct , _txtOnePriceProduct , _txtOffPriceProduct , _txtTotalPriceProduct;
+    RecyclerView _listUnit;
 
     FactorProductModel _productModel = new FactorProductModel();
     long _productKey = -1;
@@ -80,7 +74,7 @@ public class ProductActivity extends AppCompatActivity
         _txtOffPriceProduct = (TextView) findViewById(R.id.textView_productActivity_txtOffPriceProduct);
         _txtTotalPriceProduct = (TextView) findViewById(R.id.textView_productActivity_txtTotalPriceProduct);
 
-        _spinnerSelectUnit = (Spinner) findViewById(R.id.spinner_productActivity_spinnerSelectUnit);
+        _listUnit = (RecyclerView) findViewById(R.id.recyclerView_productActivity_listUnit);
         _btnAddUnit = (CardView) findViewById(R.id.cardView_productActivity_btnAddUnit);
 
         _btnAddProduct = (View) findViewById(R.id.button_productActivity_btnAddFactor);
@@ -117,21 +111,6 @@ public class ProductActivity extends AppCompatActivity
     }
 
     private void actionPage() {
-        _spinnerSelectUnit.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                _productPresenter.OnChangeTextUnitProduct(
-                        getDoubleValueNumProduct(),
-                        parent.getItemAtPosition(position).toString()
-                );
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) {
-
-            }
-        });
-
         _numProduct.addTextChangedListener(this);
         _onePriceProduct.addTextChangedListener(this);
         _offPriceProduct.addTextChangedListener(this);
@@ -154,13 +133,14 @@ public class ProductActivity extends AppCompatActivity
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        _productPresenter.getResultInfoUnitActivity(requestCode , resultCode);
+        _productPresenter.getResultInfoUnitActivity(requestCode , resultCode , data);
     }
 
 
     @Override
-    public void onGetListUnitClient(ArrayAdapter<String> arrayAdapter) {
-        _spinnerSelectUnit.setAdapter(arrayAdapter);
+    public void onGetListUnitClient(RecyclerViewItemSelectUnit recyclerViewItemSelectUnit , GridLayoutManager gridLayoutManager) {
+        _listUnit.setLayoutManager(gridLayoutManager);
+        _listUnit.setAdapter(recyclerViewItemSelectUnit);
     }
 
     @Override
@@ -175,6 +155,13 @@ public class ProductActivity extends AppCompatActivity
     public void OnGetTextNumAndUnit(String result) {
         _txtNumAndUnitProduct.setText(result);
    }
+
+    @Override
+    public Double OnGetNumProduct() {
+        return  getDoubleValueNumProduct();
+    }
+
+
 
     @Override
     public void OnGetTextOnePriceProduct(String result) {
@@ -197,7 +184,6 @@ public class ProductActivity extends AppCompatActivity
         _productPresenter.OnFinishAllDataProduct(
                 _nameProduct.getText().toString() ,
                 getDoubleValueNumProduct(),
-                _spinnerSelectUnit.getSelectedItem() != null ?  _spinnerSelectUnit.getSelectedItem().toString() : "",
                 !_onePriceProduct.getText().toString().equals("")  ?  Long.parseLong(_onePriceProduct.getText().toString()) : 0,
                 !_offPriceProduct.getText().toString().equals("") ?  Long.parseLong(_offPriceProduct.getText().toString()) : 0
         );
@@ -213,7 +199,6 @@ public class ProductActivity extends AppCompatActivity
     public void onTextChanged(CharSequence s, int start, int before, int count) {
         _productPresenter.OnChangeTextNumOrOneOrOffOrTotalProduct(
                 getDoubleValueNumProduct(),
-                _spinnerSelectUnit.getSelectedItem() != null ?  _spinnerSelectUnit.getSelectedItem().toString() : "",
                 !_onePriceProduct.getText().toString().equals("")  ?  Long.parseLong(_onePriceProduct.getText().toString()) : 0,
                 !_offPriceProduct.getText().toString().equals("")  ?  Long.parseLong(_offPriceProduct.getText().toString()) : 0
         );
@@ -244,4 +229,7 @@ public class ProductActivity extends AppCompatActivity
         }
         return numDouble;
     }
+
+
+
 }

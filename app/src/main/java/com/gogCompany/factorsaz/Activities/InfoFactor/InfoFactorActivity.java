@@ -5,6 +5,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.cardview.widget.CardView;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -30,6 +31,7 @@ import android.widget.TextView;
 
 import com.gogCompany.factorsaz.R;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemProductsInFactor;
+import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemSelectStore;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import Public.Variables;
@@ -63,9 +65,8 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
             _titleItemTabProductsFactor;
 
     TextView _txtResNum , _nameStore , _phoneStore , _addressStore , _totalPriceProduct;
-    Spinner _spinnerSelectStore;
     EditText _nameCustomer , _phoneCustomer , _addressCustomer , _description;
-    RecyclerView _listProducts;
+    RecyclerView _listProducts , _listSores;
 
 
     FrameLayout _layoutNotExistProduct;
@@ -116,12 +117,13 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
         // ---------------------
         // tab One
         //----------------------
+        _listSores = (RecyclerView) findViewById(R.id.recyclerView_infoFactorActivity_listSores);
+
         _itemTabStoreFactor = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_itemTabStoreFactor);
         _iconItemTabStoreFactor =(ImageView) findViewById(R.id.imageView_infoFactorActivity_iconItemTabStoreFactor);
         _titleItemTabStoreFactor =(TextView) findViewById(R.id.textView_infoFactorActivity_titleItemTabStoreFactor);
         _formStore = (LinearLayout) findViewById(R.id.linearLayout_infoFactorActivity_formStore);
 
-        _spinnerSelectStore = (Spinner) findViewById(R.id.spinner_infoFactorActivity_spinnerSelectStore);
         _btnAddStore = (CardView) findViewById(R.id.cardView_infoFactorActivity_btnAddStore);
         _nameStore = (TextView) findViewById(R.id.textView_infoFactorActivity_nameStore);
         _phoneStore = (TextView) findViewById(R.id.textView_infoFactorActivity_phoneStore);
@@ -206,19 +208,6 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
             _btnExportFactor.setVisibility(View.GONE);
             _formBtnExportFactor.setVisibility(View.GONE);
         }
-
-        _spinnerSelectStore.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                _infoFactorPresenter.onGetTitleStoreSelected(parent.getItemAtPosition(position).toString());
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) {
-
-            }
-        });
-
 
         _itemTabStoreFactor.setOnClickListener(this);
         _itemTabCustomerFactor.setOnClickListener(this);
@@ -336,8 +325,9 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
     }
 
     @Override
-    public void onGetListStoreClient(ArrayAdapter<String> arrayAdapter) {
-        _spinnerSelectStore.setAdapter(arrayAdapter);
+    public void onGetListStoreClient(RecyclerViewItemSelectStore recyclerViewItemSelectStore , GridLayoutManager gridLayoutManager) {
+        _listSores.setLayoutManager(gridLayoutManager);
+        _listSores.setAdapter(recyclerViewItemSelectStore);
     }
 
     @Override
@@ -370,14 +360,13 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        _infoFactorPresenter.getResultInfoStoreActivity(requestCode , resultCode);
+        _infoFactorPresenter.getResultInfoStoreActivity(requestCode , resultCode , data);
         _infoFactorPresenter.getResultInfoProductActivity(requestCode , resultCode , data);
     }
 
     @Override
     public void onRequestFactorAndProducts() {
         _infoFactorPresenter.onInsertFactorAndProducts(
-                _spinnerSelectStore.getSelectedItem() != null ?  _spinnerSelectStore.getSelectedItem().toString() : "",
                 _nameCustomer.getText().toString() ,
                 _phoneCustomer.getText().toString() ,
                 _addressCustomer.getText().toString() ,

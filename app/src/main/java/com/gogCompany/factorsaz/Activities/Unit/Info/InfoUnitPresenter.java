@@ -3,6 +3,7 @@ package com.gogCompany.factorsaz.Activities.Unit.Info;
 import android.app.Activity;
 import android.content.Context;
 import android.os.Build;
+import android.util.Log;
 import android.view.View;
 
 
@@ -64,7 +65,7 @@ public class InfoUnitPresenter extends InfoUnitModel implements IInfoUnitContrac
                         @Override
                         public void onError(String errorMsg) {
                             _popUpWindowMassage.showMassage(errorMsg);
-                            _intentBetweenActivity.goBackListUnitsFromInfoActivityForResult(_activity , true);
+                            _intentBetweenActivity.goBackListUnitsFromInfoActivityForResultWithError(_activity);
                         }
                     });
         }
@@ -77,8 +78,8 @@ public class InfoUnitPresenter extends InfoUnitModel implements IInfoUnitContrac
             setOnAddOrEditInfoProductUnit(_unitId, unitTitle,
                     new OnAddOrEditInfoProductUnit() {
                         @Override
-                        public void onSuccess() {
-                            _intentBetweenActivity.goBackListUnitsFromInfoActivityForResult(_activity , false);
+                        public void onSuccess(long unitId) {
+                            _intentBetweenActivity.goBackListUnitsFromInfoActivityForResultWithSuccess(_activity , unitId);
                         }
 
                         @Override

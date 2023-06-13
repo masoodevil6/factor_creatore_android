@@ -48,7 +48,7 @@ public class InfoUnitModel extends BaseModel {
                     ProductUnitModel productUnitModel = _productUnitRepository.GetResult(unitId);
                     productUnitModel.setProductUnitTitle(unitTitle);
                     _productUnitRepository.UpdateResult(productUnitModel);
-                    _onAddOrEditInfoProductUnit.onSuccess();
+                    _onAddOrEditInfoProductUnit.onSuccess(unitId);
                 }
                 catch (Exception e){
                     _onAddOrEditInfoProductUnit.onError(Helpers.getPublicErrorResponse(_context));
@@ -58,8 +58,8 @@ public class InfoUnitModel extends BaseModel {
                 try {
                     ProductUnitModel productUnitModel = new ProductUnitModel();
                     productUnitModel.setProductUnitTitle(unitTitle);
-                    _productUnitRepository.InsertResult(productUnitModel);
-                    _onAddOrEditInfoProductUnit.onSuccess();
+                    long newUnitId = _productUnitRepository.InsertResult(productUnitModel);
+                    _onAddOrEditInfoProductUnit.onSuccess(newUnitId);
                 }
                 catch (Exception e){
                     _onAddOrEditInfoProductUnit.onError(Helpers.getPublicErrorResponse(_context));
@@ -76,7 +76,7 @@ public class InfoUnitModel extends BaseModel {
     }
 
     public interface OnAddOrEditInfoProductUnit{
-        void onSuccess();
+        void onSuccess(long unitId);
         void onError(String errorMsg);
     }
 

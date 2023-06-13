@@ -25,7 +25,7 @@ public class FactorProductModel implements Serializable {
     private String factorProductName;
 
     @ColumnInfo(name = "num")
-    private double factorProductNum;
+    private double factorProductNum = 1;
 
     @ColumnInfo(name = "unit")
     private String factorProductUnit;

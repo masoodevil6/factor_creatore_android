@@ -228,6 +228,7 @@ public class ConfirmLoginPresenter extends ConfirmLoginModel implements IConfirm
 
     private void startServiceSmsReceiver() {
         if (_view != null){
+            Log.d("log", "phone num: " + _dataRegister.getOtpSend());
             SmsRetrieverClient client = SmsRetriever.getClient(Objects.requireNonNull(_context));
             client.startSmsUserConsent(_dataRegister.getOtpSend())
                     .addOnSuccessListener(new OnSuccessListener<Void>() {
