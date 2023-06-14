@@ -39,7 +39,7 @@ public interface IInfoFactorContract {
 
 
 
-        void onGoToAddStoreFroResult();
+        void onGoToAddStoreFroResult(long storeId);
         void getResultInfoStoreActivity(int requestCode , int resultCode , @Nullable Intent data);
 
         void onGoToAddProductActivity();

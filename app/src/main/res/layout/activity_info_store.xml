@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/PrimaryColor"
@@ -17,6 +18,105 @@
         android:layoutDirection="ltr"
         app:titleTextAppearance="@style/text_toolbar"
         app:menu="@menu/menu_public_layout_with_back_and_title"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+        style="@style/line_horizontal_table_white_separately"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/info_store"
+                android:scaleType="centerInside"
+                android:adjustViewBounds="true"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/marginDoubleSurroundingStandard"
+                android:paddingHorizontal="@dimen/marginSurroundingStandard"
+                android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                android:background="@drawable/drawable_menus">
+
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:boxBackgroundColor="@android:color/transparent"
+                    app:boxStrokeWidth="1dp"
+                    app:startIconDrawable="@drawable/icon_person_black"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:hint="@string/textView_StoreActivity_titleStore">
+
+                    <EditText
+                        android:id="@+id/editText_infoStoreActivity_nameStore"
+                        android:textColor="@color/black"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:boxBackgroundColor="@android:color/transparent"
+                    app:boxStrokeWidth="1dp"
+                    app:startIconDrawable="@drawable/icon_phone_black"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:hint="@string/textView_StoreActivity_phoneStore">
+
+                    <EditText
+                        android:id="@+id/editText_infoStoreActivity_phoneStore"
+                        android:textColor="@color/black"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:boxBackgroundColor="@android:color/transparent"
+                    app:boxStrokeWidth="1dp"
+                    app:startIconDrawable="@drawable/icon_location_black"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:hint="@string/textView_StoreActivity_addressStore">
+
+                    <EditText
+                        android:id="@+id/editText_infoStoreActivity_addressStore"
+                        android:textColor="@color/black"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
 
     <LinearLayout
         android:id="@+id/linearLayout_infoStoreActivity_layoutButtons"
@@ -51,84 +151,5 @@
 
     </LinearLayout>
 
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_below="@+id/toolbar_infoStoreActivity"
-        android:layout_above="@+id/linearLayout_infoStoreActivity_layoutButtons"
-        android:background="@drawable/drawable_menus"
-        android:paddingTop="@dimen/marginDoubleSurroundingStandard"
-        android:paddingHorizontal="@dimen/marginSurroundingStandard"
-        android:layout_marginHorizontal="@dimen/marginSurroundingStandard">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:boxBackgroundColor="@android:color/transparent"
-                app:boxStrokeWidth="1dp"
-                app:startIconDrawable="@drawable/icon_person_black"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:hint="@string/textView_StoreActivity_titleStore">
-
-                <EditText
-                    android:id="@+id/editText_infoStoreActivity_nameStore"
-                    android:textColor="@color/black"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:boxBackgroundColor="@android:color/transparent"
-                app:boxStrokeWidth="1dp"
-                app:startIconDrawable="@drawable/icon_phone_black"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:hint="@string/textView_StoreActivity_phoneStore">
-
-                <EditText
-                    android:id="@+id/editText_infoStoreActivity_phoneStore"
-                    android:textColor="@color/black"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:boxBackgroundColor="@android:color/transparent"
-                app:boxStrokeWidth="1dp"
-                app:startIconDrawable="@drawable/icon_location_black"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:hint="@string/textView_StoreActivity_addressStore">
-
-                <EditText
-                    android:id="@+id/editText_infoStoreActivity_addressStore"
-                    android:textColor="@color/black"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-
-
-        </LinearLayout>
-
-    </FrameLayout>
-
-
-
-</RelativeLayout>
+</LinearLayout>

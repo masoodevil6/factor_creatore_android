@@ -2,6 +2,7 @@ package com.gogCompany.factorsaz.Activities.Product;
 
 import android.content.Context;
 
+import com.gogCompany.factorsaz.Activities.Unit.List.ListUnitModel;
 import com.gogCompany.factorsaz.Core.BaseModel;
 
 import java.util.List;
@@ -43,9 +44,27 @@ public class ProductModel extends BaseModel {
     }
 
 
+    protected void setOnDeleteProductUnitClient(long unitId , OnDeleteProductUnitClient onDeleteProductUnitClient){
+        if (_view != null){
+            try {
+                _productUnitRepository.DeleteResult(unitId);
+                onDeleteProductUnitClient.onSuccess();
+            }
+            catch (Exception e){
+                onDeleteProductUnitClient.onError(Helpers.getPublicErrorResponse(_context));
+            }
+        }
+    }
+
+
 
     public interface OnGetListUnitsClient {
         void onGetUnits(List<ProductUnitModel> listUnits);
+        void onError(String errorMsg);
+    }
+
+    public interface OnDeleteProductUnitClient {
+        void onSuccess();
         void onError(String errorMsg);
     }
 }

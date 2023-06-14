@@ -25,7 +25,7 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+        android:layout_marginHorizontal="@dimen/marginCenterStandard"
         android:background="@drawable/drawable_menus"
         android:layout_below="@+id/toolbar_infoSubscribeActivity"
         android:layout_alignParentRight="true"
@@ -39,11 +39,9 @@
             android:layout_alignParentRight="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="@dimen/marginCenterStandard"
+
             android:background="@color/PrimaryColor"
             android:orientation="vertical">
-
-            <include layout="@layout/custom_form_price_subscribe"/>
 
             <View
                 android:background="@color/grey_50"
@@ -177,24 +175,27 @@
                             style="@style/text_grey_large"
                             android:paddingVertical="@dimen/marginCenterStandard"/>
 
-                        <FrameLayout
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:background="@drawable/drawable_menus"
+                            android:orientation="vertical"
                             android:paddingTop="@dimen/marginDoubleSurroundingStandard">
+
+                            <include layout="@layout/custom_form_price_subscribe"/>
 
                             <WebView
                                 android:id="@+id/webView_infoSubscribeActivity_describeSubscribe"
                                 style="@style/text_grey_medium"
                                 android:layout_width="match_parent"
-                                android:layout_height="match_parent"
+                                android:layout_height="wrap_content"
                                 android:gravity="center_horizontal"
                                 tools:text="متن توصیف"
                                 android:textAlignment="center"
                                 android:layout_margin="@dimen/marginCenterStandard"
                                 tools:ignore="WebViewLayout"/>
 
-                        </FrameLayout>
+                        </LinearLayout>
 
                     </LinearLayout>
 
@@ -229,10 +230,9 @@
                 android:id="@+id/linearLayout_infoSubscribeActivity_layoutForms"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="2"
+                android:layout_weight="1.5"
                 android:orientation="vertical"
-                android:layout_below="@+id/linearLayout_infoSubscribeActivity_fromInfoSubscribeAndLoading"
-                android:layout_marginTop="@dimen/marginCenterStandard">
+                android:layout_below="@+id/linearLayout_infoSubscribeActivity_fromInfoSubscribeAndLoading">
 
                 <View
                     android:layout_width="match_parent"

@@ -9,6 +9,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.gogCompany.factorsaz.R;
@@ -83,14 +84,21 @@ public class RecyclerViewItemForm extends RecyclerView.Adapter<RecyclerView.View
     private void prepareHolderItemForm(ItemFormViewHolder holder, int position) {
         FormModel itemForm = _listForm.get(position);
 
-        holder._titleSubscribe.setText(itemForm.getName());
         Picasso.with(_context).load(itemForm.getImages().getCurrentImageSource()).into(holder._imgSubscribe);
+        holder._cardForm.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                _onClickItemForm.onClickNewFactor(itemForm.getId());
+            }
+        });
+
         holder._gotoNewFactor.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 _onClickItemForm.onClickNewFactor(itemForm.getId());
             }
         });
+
         holder._btnZoomImage.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -102,17 +110,17 @@ public class RecyclerViewItemForm extends RecyclerView.Adapter<RecyclerView.View
 
     public class ItemFormViewHolder extends RecyclerView.ViewHolder{
 
-        TextView _titleSubscribe;
-        ImageView _imgSubscribe;
+        CardView _cardForm;
         Button _gotoNewFactor;
+        ImageView _imgSubscribe;
         View _btnZoomImage;
 
         public ItemFormViewHolder(@NonNull View itemView) {
             super(itemView);
 
-            _titleSubscribe = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemForm_titleSubscribe);
-            _imgSubscribe = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemForm_imgSubscribe);
+            _cardForm = (CardView) itemView.findViewById(R.id.cardView_recyclerViewItemForm_cardForm);
             _gotoNewFactor = (Button) itemView.findViewById(R.id.button_recyclerViewItemForm_gotoNewFactor);
+            _imgSubscribe = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemForm_imgSubscribe);
             _btnZoomImage = (View) itemView.findViewById(R.id.layout_recyclerViewItemForm_btnZoomImage);
         }
     }

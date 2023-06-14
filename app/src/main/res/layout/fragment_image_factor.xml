@@ -18,7 +18,6 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginVertical="@dimen/marginCenterStandard"
         android:layout_gravity="center"
         app:strokeWidth="2dp"
         app:cardCornerRadius="5dp">
@@ -148,7 +147,6 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginVertical="@dimen/marginCenterStandard"
         android:layout_gravity="center"
         app:strokeWidth="2dp"
         app:cardCornerRadius="5dp">

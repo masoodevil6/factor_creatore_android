@@ -127,15 +127,26 @@
                     android:textColorLink="@color/lightBlue_500"
                     android:textDirection="rtl" />
 
-                <TextView
-                    style="@style/text_black_low"
+                <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                    app:cardBackgroundColor="@color/SecondaryColor"
                     android:layout_marginTop="@dimen/marginForm"
-                    android:gravity="center_horizontal"
-                    android:text="@string/textView_loginActivity_noticeLogin"
-                    android:textAlignment="center"
-                    android:textDirection="rtl" />
+                    app:cardCornerRadius="@dimen/cornerRadiusMid">
+
+                    <TextView
+                        style="@style/text_black_low"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:text="@string/textView_loginActivity_noticeLogin"
+                        android:textAlignment="center"
+                        android:textDirection="rtl" />
+
+                </androidx.cardview.widget.CardView>
+
+
 
             </LinearLayout>
 

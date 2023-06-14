@@ -198,8 +198,8 @@
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardView_recyclerViewItemPurchaseClient_formVisitPurchase"
-            android:layout_width="35dp"
-            android:layout_height="35dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_alignParentTop="true"
             android:layout_margin="@dimen/marginCenterStandard"
             app:cardBackgroundColor="@color/SecondaryColor"
@@ -209,12 +209,31 @@
             android:foreground="?android:selectableItemBackground"
             app:cardCornerRadius="@dimen/cornerRadiusMin">
 
-            <ImageView
-                app:srcCompat="@drawable/icon_visit_black"
-                android:layout_width="26dp"
-                android:layout_height="26dp"
-                android:layout_margin="@dimen/marginCenterStandard"
-                tools:ignore="VectorDrawableCompat" />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="@dimen/marginMidCenterStandard"
+                android:layoutDirection="rtl">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    style="@style/text_black_low"
+                    android:padding="@dimen/marginCenterStandard"
+                    android:textStyle="bold"
+                    android:text="@string/btnGoShow"/>
+
+                <ImageView
+                    app:srcCompat="@drawable/icon_visit_black"
+                    android:layout_width="20dp"
+                    android:layout_height="match_parent"
+                    tools:ignore="VectorDrawableCompat" />
+
+            </LinearLayout>
+
+
 
         </com.google.android.material.card.MaterialCardView>
 

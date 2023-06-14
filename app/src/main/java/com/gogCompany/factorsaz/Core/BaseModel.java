@@ -4,10 +4,21 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 import java.sql.Timestamp;
+import java.util.List;
 
 import static com.gogCompany.factorsaz.Core.G.ClientEmail;
 
+import Room.Context.LocalContext;
+import Room.Interfaces.Repository.IProductUnitRepository;
+import Room.Models.ProductUnitModel;
+
 public class BaseModel {
+
+
+    String[] _unitsDefault = new String[]{
+            "عدد" , "گرم" , "کیلوگرم", "تن" , "جین" , "متر" , "متر مربع" , "متر مکعب" , "سانتی متر" , "جعبه" , "باکس" , "کارتن"
+    };
+
 
     Context context;
     public BaseModel(Context context){
@@ -135,6 +146,47 @@ public class BaseModel {
 
 
 
+
+
+    ////// ================================================================
+
+    protected void checkInsertDefaultUnit(){
+        SharedPreferences sharedPreferences = getSharedPreferencesSetting();
+
+        boolean inserted = false;
+        if (sharedPreferences.contains("defaultUnitInserted")){
+            inserted = sharedPreferences.getBoolean("defaultUnitInserted" , false);
+        }
+
+        if (!inserted){
+            IProductUnitRepository _productUnitRepository = LocalContext.productUnitRepository(context);
+
+            List<ProductUnitModel> listProductUnit = _productUnitRepository.GetAllResult();
+
+            for (String itemUnitDefault: _unitsDefault) {
+                boolean existInListInserted = false;
+                for (ProductUnitModel itemUnit: listProductUnit) {
+                    if (itemUnitDefault.trim().equals(itemUnit.getProductUnitTitle())){
+                        existInListInserted = true;
+                    }
+                }
+
+                if (!existInListInserted){
+                    ProductUnitModel productUnitModel = new ProductUnitModel();
+                    productUnitModel.setProductUnitTitle(itemUnitDefault);
+                    _productUnitRepository.InsertResult(productUnitModel);
+                }
+            }
+
+            SharedPreferences.Editor editor = sharedPreferences.edit();
+            editor.putBoolean("defaultUnitInserted" , true).apply();
+        }
+    }
+
+
+
+
+
     ////// ================================================================
 
     private SharedPreferences getSharedPreferencesLogin(){
@@ -144,5 +196,9 @@ public class BaseModel {
     private SharedPreferences getSharedPreferencesSetting(){
         return context.getSharedPreferences("Setting" , Context.MODE_PRIVATE);
     }
+
+
+
+
 
 }

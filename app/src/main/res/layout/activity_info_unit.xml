@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     android:background="@color/PrimaryColor"
     tools:context=".Activities.Unit.Info.InfoUnitActivity">
 
@@ -17,6 +18,68 @@
         android:layoutDirection="ltr"
         app:titleTextAppearance="@style/text_toolbar"
         app:menu="@menu/menu_public_layout_with_back_and_title"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginHorizontal="@dimen/marginSurroundingStandard"
+        style="@style/line_horizontal_table_white_separately"/>
+
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/info_unit"
+                android:scaleType="centerInside"
+                android:adjustViewBounds="true"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/marginDoubleSurroundingStandard"
+                android:paddingHorizontal="@dimen/marginSurroundingStandard"
+                android:layout_marginHorizontal="@dimen/marginCenterStandard"
+                android:background="@drawable/drawable_menus">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:boxBackgroundColor="@android:color/transparent"
+                    app:boxStrokeWidth="1dp"
+                    app:startIconDrawable="@drawable/icon_hash_number_black"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:hint="@string/textView_unitActivity_titleUnit">
+
+                    <EditText
+                        android:id="@+id/editText_infoUnitActivity_titleUnit"
+                        android:textColor="@color/black"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </LinearLayout>
+
+
+
+
+        </LinearLayout>
+
+    </ScrollView>
+
 
     <LinearLayout
         android:id="@+id/linearLayout_infoUnitActivity_layoutButtons"
@@ -51,38 +114,5 @@
 
     </LinearLayout>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_below="@+id/toolbar_infoUnitActivity"
-        android:layout_above="@+id/linearLayout_infoUnitActivity_layoutButtons"
-        android:background="@drawable/drawable_menus"
-        android:paddingTop="@dimen/marginDoubleSurroundingStandard"
-        android:paddingHorizontal="@dimen/marginSurroundingStandard"
-        android:orientation="vertical"
-        android:layout_marginHorizontal="@dimen/marginSurroundingStandard">
 
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:boxBackgroundColor="@android:color/transparent"
-            app:boxStrokeWidth="1dp"
-            app:startIconDrawable="@drawable/icon_hash_number_black"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            android:hint="@string/textView_unitActivity_titleUnit">
-
-            <EditText
-                android:id="@+id/editText_infoUnitActivity_titleUnit"
-                android:textColor="@color/black"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center" />
-
-        </com.google.android.material.textfield.TextInputLayout>
-
-
-    </LinearLayout>
-
-
-</RelativeLayout>
+</LinearLayout>

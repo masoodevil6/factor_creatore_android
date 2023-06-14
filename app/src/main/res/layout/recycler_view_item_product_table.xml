@@ -255,8 +255,8 @@
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardView_recyclerViewItemProduct_btnEditProduct"
-            android:layout_width="35dp"
-            android:layout_height="35dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_alignParentTop="true"
             android:layout_margin="@dimen/marginCenterStandard"
             app:cardBackgroundColor="@color/SecondaryColor"
@@ -266,12 +266,30 @@
             android:foreground="?android:selectableItemBackground"
             app:cardCornerRadius="@dimen/cornerRadiusMin">
 
-            <ImageView
-                app:srcCompat="@drawable/icon_edit_black"
-                android:layout_width="26dp"
-                android:layout_height="26dp"
-                android:layout_margin="@dimen/marginCenterStandard"
-                tools:ignore="VectorDrawableCompat" />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="@dimen/marginMidCenterStandard"
+                android:layoutDirection="rtl">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    style="@style/text_black_low"
+                    android:padding="@dimen/marginCenterStandard"
+                    android:textStyle="bold"
+                    android:text="@string/btnGoEdit"/>
+
+                <ImageView
+                    app:srcCompat="@drawable/icon_edit_black"
+                    android:layout_width="20dp"
+                    android:layout_height="match_parent"
+                    tools:ignore="VectorDrawableCompat" />
+
+            </LinearLayout>
+
 
         </com.google.android.material.card.MaterialCardView>
 
@@ -280,23 +298,42 @@
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardView_recyclerViewItemUnit_btnDeleteProduct"
             android:layout_toRightOf="@+id/cardView_recyclerViewItemProduct_btnEditProduct"
-            android:layout_width="35dp"
-            android:layout_height="35dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_alignParentTop="true"
             android:layout_margin="@dimen/marginCenterStandard"
-            app:cardBackgroundColor="@color/SecondaryColor"
+            app:cardBackgroundColor="@color/red_danger"
             app:strokeWidth="2dp"
             app:strokeColor="@color/PrimaryColor"
             android:clickable="true"
             android:foreground="?android:selectableItemBackground"
             app:cardCornerRadius="@dimen/cornerRadiusMin">
 
-            <ImageView
-                app:srcCompat="@drawable/icon_delete_black"
-                android:layout_width="26dp"
-                android:layout_height="26dp"
-                android:layout_margin="@dimen/marginCenterStandard"
-                tools:ignore="VectorDrawableCompat" />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="@dimen/marginMidCenterStandard"
+                android:layoutDirection="rtl">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    style="@style/text_white_Low"
+                    android:padding="@dimen/marginCenterStandard"
+                    android:textStyle="bold"
+                    android:text="@string/btnGoDelete"/>
+
+                <ImageView
+                    app:srcCompat="@drawable/icon_delete_white"
+                    android:layout_width="20dp"
+                    android:layout_height="match_parent"
+                    tools:ignore="VectorDrawableCompat" />
+
+            </LinearLayout>
+
+
 
         </com.google.android.material.card.MaterialCardView>
 

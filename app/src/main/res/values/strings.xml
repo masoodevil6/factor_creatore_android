@@ -53,6 +53,15 @@
     <string name="btnGoToDataUnits"> واحدها </string>
     <string name="btnGoToDataStores"> فروشگاه ها </string>
 
+    <string name="btnGoExecuteFactor"> ساخت </string>
+    <string name="btnGoEdit"> ویرایش </string>
+    <string name="btnGoDelete">حذف </string>
+    <string name="btnGoDownload">دانلود </string>
+    <string name="btnGoShow">مشاهده </string>
+    <string name="btnGoFolder">پوشه </string>
+    <string name="btnGoShare">اشتراک </string>
+    <string name="btnGoSelect">انتخاب </string>
+
 
     <!--==========================================================================================-->
     <!-- Errors -->

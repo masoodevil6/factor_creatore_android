@@ -243,10 +243,10 @@
         <item name="android:windowCloseOnTouchOutside">false</item>
     </style>
 
-
-
-
-
+    <style name="ShapeAppearanceOverlayExtended">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
 
 
 </resources>

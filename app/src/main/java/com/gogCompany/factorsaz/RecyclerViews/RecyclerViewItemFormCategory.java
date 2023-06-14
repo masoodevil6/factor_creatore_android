@@ -53,6 +53,7 @@ public class RecyclerViewItemFormCategory extends RecyclerView.Adapter<RecyclerV
             @Override
             public void onClick(View v) {
                 _onClickItemFormCategory.onSelectFormCategory(itemFormCategories.getId());
+                _categorySelectedDefault = itemFormCategories.getId();
                 setItemsFormCategoryToTargetBg(itemFormCategories.getId());
             }
         });
@@ -61,7 +62,7 @@ public class RecyclerViewItemFormCategory extends RecyclerView.Adapter<RecyclerV
 
 
     private void addToListFormCategory(ItemFormCategoryViewHolder holder, long id) {
-        boolean existInList = false;
+        /*boolean existInList = false;
         for (ItemFormCategoryViewModel ItemFormCategoryViewModel: _listFormCategoryViewModel) {
             if (ItemFormCategoryViewModel.getFormCategoryId() == id){
                 existInList = true;
@@ -69,11 +70,13 @@ public class RecyclerViewItemFormCategory extends RecyclerView.Adapter<RecyclerV
             }
         }
         if (!existInList){
-            ItemFormCategoryViewModel itemFormCategoryViewHolder = new ItemFormCategoryViewModel();
-            itemFormCategoryViewHolder.setFormCategoryId(id);
-            itemFormCategoryViewHolder.setFormCategoryView(holder);
-            _listFormCategoryViewModel.add(itemFormCategoryViewHolder);
-        }
+
+        }*/
+
+        ItemFormCategoryViewModel itemFormCategoryViewHolder = new ItemFormCategoryViewModel();
+        itemFormCategoryViewHolder.setFormCategoryId(id);
+        itemFormCategoryViewHolder.setFormCategoryView(holder);
+        _listFormCategoryViewModel.add(itemFormCategoryViewHolder);
     }
 
     private void setItemsFormCategoryToTargetBg(long formCategoryIdSelected) {

@@ -495,7 +495,8 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:orientation="vertical"
-                                android:background="@drawable/drawable_menus">
+                                android:background="@drawable/drawable_menus"
+                                android:gravity="center">
 
                                 <FrameLayout
                                     android:id="@+id/frameLayout_infoFactorActivity_layoutNotExistProduct"

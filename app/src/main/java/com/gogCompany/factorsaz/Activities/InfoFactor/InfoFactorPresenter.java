@@ -15,6 +15,7 @@ import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.gogCompany.factorsaz.Activities.Product.ProductModel;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
 import com.gogCompany.factorsaz.Publics.Views.DialogConfirmDelete;
@@ -151,13 +152,11 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
             setOnGetListStoresClient(new OnGetListStoresClient() {
                 @Override
                 public void onGetStores(List<UserStoreModel> listStores) {
-                    if (_factorId > 0){
-                        for (UserStoreModel itemStore: listStores ) {
-                            if (itemStore.getStoreId() == storeId){
-                                _userStoreSelected = itemStore;
-                                _view.onGetInfoStoreSelected(_userStoreSelected.getStoreName() , _userStoreSelected.getStorePhone() , _userStoreSelected.getStoreAddress());
-                                break;
-                            }
+                    for (UserStoreModel itemStore: listStores ) {
+                        if (itemStore.getStoreId() == storeId){
+                            _userStoreSelected = itemStore;
+                            _view.onGetInfoStoreSelected(_userStoreSelected.getStoreName() , _userStoreSelected.getStorePhone() , _userStoreSelected.getStoreAddress());
+                            break;
                         }
                     }
                     readyListStores(_userStoreSelected , listStores);
@@ -182,17 +181,55 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
                             _userStoreSelected = storeModel;
                             _view.onGetInfoStoreSelected(storeModel.getStoreName() , storeModel.getStorePhone() , storeModel.getStoreAddress());
                         }
+
+                        @Override
+                        public void onEditStore(long storeId) {
+                            onGoToAddStoreFroResult(storeId);
+                        }
+
+                        @Override
+                        public void onDeleteStore(long storeId, long storeIdSelected) {
+                            deleteProductStoreClient(storeId , storeIdSelected );
+                        }
                     });
             _view.onGetListStoreClient(recyclerViewItemSelectStore , gridLayoutManager);
         }
     }
 
+    private void deleteProductStoreClient(long storeId , long storeIdSelected){
+        if (_view != null){
+            _dialogConfirmDelete.show(new DialogConfirmDelete.OnGetResultDeleteConfirm() {
+                @Override
+                public void doDelete() {
+                    _dialogConfirmDelete.ShowLoadingDialog();
+
+                    setOnDeleteStoreClient(storeId, new OnDeleteStoreClient() {
+                        @Override
+                        public void onSuccess() {
+                            _dialogConfirmDelete.ShowButtonDialog();
+                            _dialogConfirmDelete.DismisDialog();
+                            getListStoresClient(storeIdSelected);
+                        }
+
+                        @Override
+                        public void onError(String errorMsg) {
+                            _popUpWindowMassage.showMassage(errorMsg);
+                            _dialogConfirmDelete.ShowButtonDialog();
+                        }
+                    });
+
+                }
+            });
+        }
+    }
+
+
 
 
     @Override
-    public void onGoToAddStoreFroResult() {
+    public void onGoToAddStoreFroResult(long storeId) {
         if (_view != null){
-            _intentBetweenActivity.goToInfoStoreActivityForResult(0 , _activity);
+            _intentBetweenActivity.goToInfoStoreActivityForResult(storeId , _activity);
         }
     }
 

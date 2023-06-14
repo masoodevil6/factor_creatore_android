@@ -11,9 +11,12 @@ import android.widget.ArrayAdapter;
 
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.gogCompany.factorsaz.Activities.Unit.List.ListUnitModel;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
+import com.gogCompany.factorsaz.Publics.Views.DialogConfirmDelete;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemSelectUnit;
@@ -31,6 +34,8 @@ public class ProductPresenter extends ProductModel implements IProductContract.P
     ButtonSubmitData _buttonSubmitData;
     PopUpWindowMassage _popUpWindowMassage;
     IntentBetweenActivity _intentBetweenActivity;
+    DialogConfirmDelete _dialogConfirmDelete;
+
 
     List<ProductUnitModel> _listUnits = new ArrayList<>();
     FactorProductModel _productModel = new FactorProductModel();
@@ -57,6 +62,7 @@ public class ProductPresenter extends ProductModel implements IProductContract.P
                 });
         _popUpWindowMassage = new PopUpWindowMassage(_context);
         _intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
+        _dialogConfirmDelete = new DialogConfirmDelete(context);
     }
 
     @Override
@@ -110,7 +116,7 @@ public class ProductPresenter extends ProductModel implements IProductContract.P
             OnChangeTextUnitProduct(_productModel.getFactorProductNum());
 
 
-            GridLayoutManager gridLayoutManager = new GridLayoutManager(_context, 1 , GridLayoutManager.HORIZONTAL , false);
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.HORIZONTAL , false);
             RecyclerViewItemSelectUnit recyclerViewItemSelectUnit = new RecyclerViewItemSelectUnit(
                     _context, _unitSelected , _listUnits,
                     new RecyclerViewItemSelectUnit.OnClickItemSelectUnit() {
@@ -119,16 +125,52 @@ public class ProductPresenter extends ProductModel implements IProductContract.P
                             _unitSelected = productUnit;
                             OnChangeTextUnitProduct(_view.OnGetNumProduct());
                         }
+
+                        @Override
+                        public void onEditProductUnit(long unitId) {
+                            onGoToAddUnitFroResult(unitId);
+                        }
+
+                        @Override
+                        public void onDeleteProductUnit(long unitId , long productUnitSelected) {
+                            deleteProductUnitClient(unitId , productUnitSelected );
+                        }
                     });
-            _view.onGetListUnitClient(recyclerViewItemSelectUnit , gridLayoutManager);
+            _view.onGetListUnitClient(recyclerViewItemSelectUnit , linearLayoutManager);
+        }
+    }
+
+    private void deleteProductUnitClient(long unitId , long productUnitSelected){
+        if (_view != null){
+            _dialogConfirmDelete.show(new DialogConfirmDelete.OnGetResultDeleteConfirm() {
+                @Override
+                public void doDelete() {
+                    _dialogConfirmDelete.ShowLoadingDialog();
+                    setOnDeleteProductUnitClient(unitId, new OnDeleteProductUnitClient() {
+                        @Override
+                        public void onSuccess() {
+                            _dialogConfirmDelete.ShowButtonDialog();
+                            _dialogConfirmDelete.DismisDialog();
+                            getListUnitsClient(productUnitSelected);
+                        }
+
+                        @Override
+                        public void onError(String errorMsg) {
+                            _popUpWindowMassage.showMassage(errorMsg);
+                            _dialogConfirmDelete.ShowButtonDialog();
+                        }
+                    });
+                }
+            });
         }
     }
 
 
+
     @Override
-    public void onGoToAddUnitFroResult() {
+    public void onGoToAddUnitFroResult(long unitId) {
         if (_view != null){
-            _intentBetweenActivity.goToInfoUnitActivityForResult(0 , _activity);
+            _intentBetweenActivity.goToInfoUnitActivityForResult(unitId , _activity);
         }
     }
 

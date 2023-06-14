@@ -60,6 +60,22 @@ public class InfoFactorModel extends BaseModel {
         }
     }
 
+    protected void setOnDeleteStoreClient(long storeId , OnDeleteStoreClient onDeleteStoreClient){
+        if (_view != null){
+            try {
+                _userStoreRepository.DeleteResult(storeId);
+                onDeleteStoreClient.onSuccess();
+            }
+            catch (Exception e){
+                onDeleteStoreClient.onError(Helpers.getPublicErrorResponse(_context));
+            }
+        }
+    }
+
+
+
+
+
     protected void setOnSaveFactorAndProductsClient(FactorModel factor, List<FactorProductModel> products , long formId,OnSaveFactorAndProductsClient onSaveFactorAndProductsClient ){
         if (_view != null){
             _onSaveFactorAndProductsClient = onSaveFactorAndProductsClient;
@@ -89,6 +105,11 @@ public class InfoFactorModel extends BaseModel {
 
     public interface OnGetFactorAndProductsClient {
         void onGetFactorAndProduct(FactorModel factor, List<FactorProductModel> products);
+        void onError(String errorMsg);
+    }
+
+    public interface OnDeleteStoreClient {
+        void onSuccess();
         void onError(String errorMsg);
     }
 

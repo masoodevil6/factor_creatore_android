@@ -2,8 +2,12 @@ package com.gogCompany.factorsaz.RecyclerViews;
 
 import android.content.Context;
 import android.view.LayoutInflater;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.PopupMenu;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -56,34 +60,67 @@ public class RecyclerViewItemSelectStore extends RecyclerView.Adapter<RecyclerVi
     public void onBindViewHolder(@NonNull ItemSelectStoreViewHolder holder, int position) {
         UserStoreModel userStoreModel = _totalListStores.get(position);
 
-        long storeId = userStoreModel.getStoreId();
-        if (position == 0){
-            storeId = 0;
-        }
-        addToListItemSelectStore(holder , storeId);
-
-        if (_storeDefaultModel == null || _storeDefaultModel.getStoreName().equals("")){
-            setItemsSelectStoreToTargetBg(0);
-        }
-        else {
-            setItemsSelectStoreToTargetBg(_storeDefaultModel.getStoreId());
-        }
-
+        addToListItemSelectStore(holder , userStoreModel.getStoreId());
+        setItemsSelectStoreToTargetBg(_storeDefaultModel.getStoreId());
         holder._titleStore.setText(userStoreModel.getStoreName());
 
-
-        long finalStoreId = storeId;
         holder._cardStore.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (finalStoreId == 0){
-                    setItemsSelectStoreToTargetBg(0);
+                if (userStoreModel.getStoreId() == 0){
                     _onClickItemSelectStore.onSelectFormCategory(new UserStoreModel());
                 }
                 else {
-                    setItemsSelectStoreToTargetBg(userStoreModel.getStoreId());
                     _onClickItemSelectStore.onSelectFormCategory(userStoreModel);
                 }
+                _storeDefaultModel = userStoreModel;
+                setItemsSelectStoreToTargetBg(userStoreModel.getStoreId());
+            }
+        });
+
+
+        holder._moreStore.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                PopupMenu popupMenu = new PopupMenu(_context , v);
+                MenuInflater inflater = popupMenu.getMenuInflater();
+                if ( userStoreModel.getStoreId() == 0){
+                    inflater.inflate(R.menu.menu_more_select_recycler_view , popupMenu.getMenu());
+                }
+                else {
+                    inflater.inflate(R.menu.menu_more_select_and_delete_recycler_view , popupMenu.getMenu());
+                }
+                popupMenu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
+                    @Override
+                    public boolean onMenuItemClick(MenuItem item) {
+                        int itemId = item.getItemId();
+                        switch (itemId){
+                            case R.id.menu_selectRecyclerView_btnSelect:
+
+                                if (userStoreModel.getStoreId() == 0){
+                                    _onClickItemSelectStore.onSelectFormCategory(new UserStoreModel());
+                                }
+                                else {
+                                    _onClickItemSelectStore.onSelectFormCategory(userStoreModel);
+                                }
+                                _storeDefaultModel = userStoreModel;
+                                setItemsSelectStoreToTargetBg(userStoreModel.getStoreId());
+
+                                break;
+                            case R.id.menu_selectRecyclerView_btnEdite:
+                                _onClickItemSelectStore.onEditStore(userStoreModel.getStoreId());
+                                break;
+
+                            case R.id.menu_selectRecyclerView_btnDelete:
+                                _onClickItemSelectStore.onDeleteStore(userStoreModel.getStoreId() , _storeDefaultModel.getStoreId());
+                                break;
+                        }
+
+                        return false;
+                    }
+                });
+
+                popupMenu.show();
             }
         });
     }
@@ -96,19 +133,10 @@ public class RecyclerViewItemSelectStore extends RecyclerView.Adapter<RecyclerVi
     }
 
     private void addToListItemSelectStore(ItemSelectStoreViewHolder holder, long userStoreId) {
-        boolean existInList = false;
-        for (ItemSelectStore itemSelectStore: _listStoresItems) {
-            if (itemSelectStore.getStoreId() == userStoreId){
-                existInList = true;
-                break;
-            }
-        }
-        if (!existInList){
-            ItemSelectStore itemSelectStore = new ItemSelectStore();
-            itemSelectStore.setStoreId(userStoreId);
-            itemSelectStore.setStoreViewHolder(holder);
-            _listStoresItems.add(itemSelectStore);
-        }
+        ItemSelectStore itemSelectStore = new ItemSelectStore();
+        itemSelectStore.setStoreId(userStoreId);
+        itemSelectStore.setStoreViewHolder(holder);
+        _listStoresItems.add(itemSelectStore);
     }
 
     private void setItemsSelectStoreToTargetBg(long userStoreId) {
@@ -127,7 +155,7 @@ public class RecyclerViewItemSelectStore extends RecyclerView.Adapter<RecyclerVi
                 itemSelectStore.getStoreViewHolder()._titleStore.setTextColor(textColorWhite);
             }
             else {
-                if (i == 0){
+                if (itemSelectStore.getStoreId() == 0){
                     itemSelectStore.getStoreViewHolder()._cardStore.setCardBackgroundColor(colorEmpty);
                     itemSelectStore.getStoreViewHolder()._titleStore.setTextColor(textColorWhite);
                 }
@@ -142,11 +170,14 @@ public class RecyclerViewItemSelectStore extends RecyclerView.Adapter<RecyclerVi
 
 
     public class ItemSelectStoreViewHolder extends RecyclerView.ViewHolder{
+
+        ImageView _moreStore;
         CardView _cardStore;
         TextView _titleStore;
 
         public ItemSelectStoreViewHolder(@NonNull View itemView) {
             super(itemView);
+            _moreStore = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemSelectStore_moreStore);
             _cardStore = (CardView) itemView.findViewById(R.id.cardView_recyclerViewItemSelectStore_cardStore);
             _titleStore = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemSelectStore_titleStore);
         }
@@ -155,6 +186,8 @@ public class RecyclerViewItemSelectStore extends RecyclerView.Adapter<RecyclerVi
 
     public interface OnClickItemSelectStore{
         void onSelectFormCategory(UserStoreModel storeModel);
+        void onEditStore(long storeId);
+        void onDeleteStore(long storeId , long storeIdSelected);
     }
 
 

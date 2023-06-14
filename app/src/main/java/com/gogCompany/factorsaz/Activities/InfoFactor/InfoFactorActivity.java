@@ -258,7 +258,7 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
                 _infoFactorPresenter.onGoToAddProductActivity();
                 break;
             case R.id.cardView_infoFactorActivity_btnAddStore:
-                _infoFactorPresenter.onGoToAddStoreFroResult();
+                _infoFactorPresenter.onGoToAddStoreFroResult(0);
                 break;
             case R.id.button_infoFactorActivity_btnExportFactor:
                 _infoFactorPresenter.gotoExportFactorActivity();

@@ -8,20 +8,38 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_margin="@dimen/marginSurroundingStandard"
     app:cardBackgroundColor="@color/grey_100"
-    app:cardCornerRadius="5dp"
-    android:layoutDirection="rtl">
+    app:cardCornerRadius="5dp">
 
-    <TextView
-        android:id="@+id/textView_recyclerViewItemSelectUnit_titleUnit"
-        tools:text="عنوان"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:maxLines="2"
-        android:ellipsize="end"
-        style="@style/text_grey_low"
-        android:textAlignment="center"
-        android:paddingHorizontal="@dimen/marginSurroundingStandard"
-        android:paddingVertical="@dimen/marginCenterStandard"
-        android:gravity="center"/>
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/marginMidCenterStandard"
+        android:layoutDirection="rtl">
+
+        <ImageView
+            android:id="@+id/imageView_recyclerViewItemSelectUnit_moreUnit"
+            app:srcCompat="@drawable/icon_more_v_black"
+            android:layout_width="30dp"
+            android:layout_height="match_parent"
+            tools:ignore="VectorDrawableCompat" />
+
+        <TextView
+            android:id="@+id/textView_recyclerViewItemSelectUnit_titleUnit"
+            tools:text="عنوان"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/text_grey_low"
+            android:layout_marginRight="@dimen/marginCenterStandard"
+            android:paddingVertical="@dimen/marginCenterStandard"
+            />
+
+        <ImageView
+            app:srcCompat="@drawable/icon_arrow_black"
+            android:layout_width="20dp"
+            android:layout_height="match_parent"
+            tools:ignore="VectorDrawableCompat" />
+
+    </LinearLayout>
 
 </androidx.cardview.widget.CardView>

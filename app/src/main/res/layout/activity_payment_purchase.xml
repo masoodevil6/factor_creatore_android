@@ -75,7 +75,7 @@
                         android:layout_height="30dp"
                         android:layout_gravity="center"
                         app:strokeWidth="2dp"
-                        app:strokeColor="@color/white">
+                        app:strokeColor="@color/PrimaryColor">
 
                         <ImageView
                             android:id="@+id/imageView_exportActivity_iconStepOne"
@@ -137,7 +137,7 @@
                         android:layout_height="30dp"
                         android:layout_gravity="center"
                         app:strokeWidth="2dp"
-                        app:strokeColor="@color/white">
+                        app:strokeColor="@color/PrimaryColor">
 
                         <ImageView
                             android:id="@+id/imageView_exportActivity_iconStepTwo"
@@ -198,7 +198,7 @@
                         android:layout_height="30dp"
                         android:layout_gravity="center"
                         app:strokeWidth="2dp"
-                        app:strokeColor="@color/white">
+                        app:strokeColor="@color/PrimaryColor">
 
                         <ImageView
                             android:id="@+id/imageView_purchasePaymentActivity_iconStepThree"

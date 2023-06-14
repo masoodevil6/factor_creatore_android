@@ -26,6 +26,7 @@ public class SplashModel extends BaseModel {
 
     public SplashModel(Context context){
         super(context);
+        checkInsertDefaultUnit();
         _apiLoginRequest = NetworkContext.ApiLoginRequest(context);
     }
 

@@ -39,7 +39,6 @@ public class RecyclerViewItemFormSelected extends RecyclerView.Adapter<RecyclerV
     public void onBindViewHolder(@NonNull ItemFormSelectedViewHolder holder, int position) {
         FormSelectedModel itemForm = _listForm.get(position);
 
-        holder._titleForm.setText(itemForm.getName());
         Picasso.with(_context).load(itemForm.getImage()).into(holder._imgForm);
         holder._btnZoomImage.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -56,14 +55,12 @@ public class RecyclerViewItemFormSelected extends RecyclerView.Adapter<RecyclerV
 
     public static class ItemFormSelectedViewHolder extends RecyclerView.ViewHolder{
 
-        TextView _titleForm;
         ImageView _imgForm;
         View _btnZoomImage;
 
         public ItemFormSelectedViewHolder(@NonNull View itemView) {
             super(itemView);
 
-            _titleForm = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemFormSelectedInSubscribe_titleForm);
             _imgForm = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemFormSelectedInSubscribe_imgForm);
             _btnZoomImage = (View) itemView.findViewById(R.id.layout_recyclerViewItemFormSelectedInSubscribe_btnZoomImage);
         }

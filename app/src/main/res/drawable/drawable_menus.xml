@@ -3,6 +3,8 @@
 
     <solid android:color="@color/white"/>
 
-    <corners android:topLeftRadius="20dp" android:topRightRadius="20dp"/>
+    <corners
+        android:topLeftRadius="@dimen/cardView_radiusLarge"
+        android:topRightRadius="@dimen/cardView_radiusMedium"/>
 
 </shape>

@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.annotation.SuppressLint;
@@ -118,7 +119,7 @@ public class ProductActivity extends AppCompatActivity
         _btnAddUnit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                _productPresenter.onGoToAddUnitFroResult();
+                _productPresenter.onGoToAddUnitFroResult(0);
             }
         });
 
@@ -138,8 +139,8 @@ public class ProductActivity extends AppCompatActivity
 
 
     @Override
-    public void onGetListUnitClient(RecyclerViewItemSelectUnit recyclerViewItemSelectUnit , GridLayoutManager gridLayoutManager) {
-        _listUnit.setLayoutManager(gridLayoutManager);
+    public void onGetListUnitClient(RecyclerViewItemSelectUnit recyclerViewItemSelectUnit ,LinearLayoutManager linearLayoutManager) {
+        _listUnit.setLayoutManager(linearLayoutManager);
         _listUnit.setAdapter(recyclerViewItemSelectUnit);
     }
 

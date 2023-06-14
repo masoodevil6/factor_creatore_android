@@ -41,9 +41,7 @@ public class RecyclerViewItemFromSelected extends RecyclerView.Adapter<RecyclerV
     public void onBindViewHolder(@NonNull ItemFormSelectedViewHolder holder, int position) {
         FormModel itemForm = _listForm.get(position);
 
-        holder._titleSubscribe.setText(itemForm.getName());
         Picasso.with(_context).load(itemForm.getImages().getCurrentImageSource()).into(holder._imgSubscribe);
-
 
         holder._btnZoomImage.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -53,13 +51,6 @@ public class RecyclerViewItemFromSelected extends RecyclerView.Adapter<RecyclerV
         });
 
         holder._itemFormSelected.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                _onClickItemForm.onClickNewFactor(itemForm.getId());
-            }
-        });
-
-        holder._gotoNewFactor.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 _onClickItemForm.onClickNewFactor(itemForm.getId());
@@ -75,18 +66,14 @@ public class RecyclerViewItemFromSelected extends RecyclerView.Adapter<RecyclerV
     public class ItemFormSelectedViewHolder extends RecyclerView.ViewHolder{
 
         CardView _itemFormSelected;
-        TextView _titleSubscribe;
         ImageView _imgSubscribe;
-        Button _gotoNewFactor;
         View _btnZoomImage;
 
         public ItemFormSelectedViewHolder(@NonNull View itemView) {
             super(itemView);
 
             _itemFormSelected = (CardView) itemView.findViewById(R.id.cardView_recyclerViewItemFormSelected_itemFormSelected);
-            _titleSubscribe = (TextView) itemView.findViewById(R.id.textView_recyclerViewItemFormSelected_titleSubscribe);
             _imgSubscribe = (ImageView) itemView.findViewById(R.id.imageView_recyclerViewItemFormSelected_imgSubscribe);
-            _gotoNewFactor = (Button) itemView.findViewById(R.id.button_recyclerViewItemFormSelected_gotoNewFactor);
             _btnZoomImage = (View) itemView.findViewById(R.id.layout_recyclerViewItemFormSelected_btnZoomImage);
         }
     }
