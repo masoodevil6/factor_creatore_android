@@ -61,7 +61,7 @@ public class CompleteFactorFragment extends Fragment  implements ICompleteFactor
     }
 
     private void preparationMVP() {
-        _completeFactorPresenter = new CompleteFactorPresenter(getContext() , getActivity() , _resNum);
+        _completeFactorPresenter = new CompleteFactorPresenter(getContext() , getActivity() , _view , _resNum);
         _completeFactorPresenter.onAttach(this);
     }
     @SuppressLint("SetTextI18n")

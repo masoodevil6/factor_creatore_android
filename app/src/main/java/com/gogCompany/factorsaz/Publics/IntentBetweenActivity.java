@@ -399,6 +399,20 @@ public class IntentBetweenActivity {
         }
     }
 
+    public void openFilePdfFactor(Uri uri){
+        Intent pdfOpenIntent = new Intent(Intent.ACTION_VIEW);
+        pdfOpenIntent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        pdfOpenIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        pdfOpenIntent.setClipData(ClipData.newRawUri("", uri));
+        pdfOpenIntent.setDataAndType(uri, "application/pdf");
+        pdfOpenIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION |  Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+        try {
+            context.startActivity(pdfOpenIntent);
+        } catch (ActivityNotFoundException activityNotFoundException) {
+            Toast.makeText(context,"فایل یافت نشد",Toast.LENGTH_LONG).show();
+        }
+    }
+
     public void openFolderStorageDownload(){
         Intent intent=new Intent(DownloadManager.ACTION_VIEW_DOWNLOADS);
         context.startActivity(intent);

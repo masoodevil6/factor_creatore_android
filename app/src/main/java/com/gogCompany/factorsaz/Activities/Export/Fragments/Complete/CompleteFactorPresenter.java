@@ -2,12 +2,19 @@ package com.gogCompany.factorsaz.Activities.Export.Fragments.Complete;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.IntentFilter;
+import android.net.Uri;
+import android.view.View;
 
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.FragmentActivity;
 
+import com.gogCompany.factorsaz.BroadCast.BroadCastCompleteDownload;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.RequestRunTimePermission;
 import com.gogCompany.factorsaz.R;
+import com.gogCompany.factorsaz.Services.UrlDownloaderService;
+import com.google.android.material.snackbar.Snackbar;
 
 import Public.Variables;
 
@@ -15,14 +22,17 @@ public class CompleteFactorPresenter extends CompleteFactorModel implements ICom
 
     IntentBetweenActivity _intentBetweenActivity;
     RequestRunTimePermission _requestRunTimePermission;
+    BroadCastCompleteDownload _broadCastCompleteDownload;
 
     Context _context;
     Activity _activity;
+    View _viewBase;
     String _resNum;
-    public CompleteFactorPresenter(Context context, Activity activity , String resNum) {
+    public CompleteFactorPresenter(Context context, Activity activity , View viewBase , String resNum) {
         super(context);
         _context = context;
         _activity = activity;
+        _viewBase = viewBase;
         _resNum = resNum;
 
         _intentBetweenActivity = IntentBetweenActivity.getInstance(_context);
@@ -38,6 +48,11 @@ public class CompleteFactorPresenter extends CompleteFactorModel implements ICom
     @Override
     public void onAttach(ICompleteFactorContract.CompleteFactorView view) {
         _view = view;
+
+        _broadCastCompleteDownload = new BroadCastCompleteDownload();
+        IntentFilter intentFilter = new IntentFilter();
+        intentFilter.addAction("android.intent.action.DOWNLOAD_COMPLETE");
+        _context.registerReceiver(_broadCastCompleteDownload , intentFilter);
     }
 
     @Override
@@ -66,7 +81,29 @@ public class CompleteFactorPresenter extends CompleteFactorModel implements ICom
 
     private void doDownloadFactorFromResNum(){
         if (_view != null){
-            _intentBetweenActivity.startServiceDownloadFactor(_resNum);
+            ModelAuth modelAuth = getModelHeaderLogin();
+            String url = Variables.WebDownloadFactor + _resNum;
+            UrlDownloaderService urlDownloaderService = new UrlDownloaderService(_context , url , _resNum , modelAuth);
+            String textComplete = urlDownloaderService.startDownload();
+            //_intentBetweenActivity.startServiceDownloadFactor(_resNum);
+
+            _broadCastCompleteDownload.setOnCompleteDownload(new BroadCastCompleteDownload.OnCompleteDownload() {
+                @Override
+                public void onFinishDownload(Uri uri) {
+                    Snackbar snackbar = Snackbar.make(_viewBase , textComplete , Snackbar.LENGTH_LONG)
+                            .setAction("باز کردن", new View.OnClickListener() {
+                                @Override
+                                public void onClick(View v) {
+                                    _intentBetweenActivity.openFilePdfFactor(uri);
+                                }
+                            })
+                            .setBackgroundTint(ContextCompat.getColor(_context, R.color.grey_700))
+                            .setTextColor(ContextCompat.getColor(_context, R.color.white))
+                            .setActionTextColor(ContextCompat.getColor(_context, R.color.lightBlue_400));
+                    snackbar.show();
+                }
+            });
+
         }
     }
 
@@ -74,6 +111,7 @@ public class CompleteFactorPresenter extends CompleteFactorModel implements ICom
     @Override
     public void onDetach() {
         if (_view != null){
+            _context.unregisterReceiver(_broadCastCompleteDownload);
             _view = null;
         }
     }

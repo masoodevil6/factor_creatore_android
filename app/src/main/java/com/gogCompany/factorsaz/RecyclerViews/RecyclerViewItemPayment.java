@@ -14,7 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.gogCompany.factorsaz.R;
-import com.pixplicity.sharp.Sharp;
+//import com.pixplicity.sharp.Sharp;
 import com.squareup.picasso.Picasso;
 
 import org.eazegraph.lib.utils.Utils;
@@ -80,7 +80,8 @@ public class RecyclerViewItemPayment extends RecyclerView.Adapter<RecyclerViewIt
             @Override
             public void onResponse(Call call, Response response) throws IOException {
                 InputStream stream = response.body().byteStream();
-                Sharp.loadInputStream(stream).into(holder._imgPayment);
+                //Sharp.loadInputStream(stream).into(holder._imgPayment);
+                //implementation "com.pixplicity.sharp:library:1.1.0"
                 stream.close();
             }
         });

@@ -2,7 +2,10 @@ package com.gogCompany.factorsaz.Core;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.net.Uri;
+import android.os.Bundle;
 
+import java.net.URL;
 import java.sql.Timestamp;
 import java.util.List;
 
@@ -66,6 +69,37 @@ public class BaseModel {
             return  true;
         }
         return  false;
+    }
+
+
+
+    protected ModelAuth getModelHeaderLogin(){
+        SharedPreferences sharedPreferences = getSharedPreferencesLogin();
+        ModelAuth modelAuth = new ModelAuth();
+        modelAuth.setInputLogin(sharedPreferences.getString("inputLogin" , ""));
+        modelAuth.setAuthorization(sharedPreferences.getString("clientToken" , ""));
+        return modelAuth;
+    }
+
+    public class ModelAuth{
+        private String inputLogin;
+        private String authorization;
+
+        public String getInputLogin() {
+            return inputLogin;
+        }
+
+        public void setInputLogin(String inputLogin) {
+            this.inputLogin = inputLogin;
+        }
+
+        public String getAuthorization() {
+            return authorization;
+        }
+
+        public void setAuthorization(String authorization) {
+            this.authorization = authorization;
+        }
     }
 
 

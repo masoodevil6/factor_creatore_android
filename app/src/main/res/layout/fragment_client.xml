@@ -286,7 +286,10 @@
                         android:layoutDirection="rtl"
                         android:layout_marginVertical="@dimen/marginCenterStandard">
 
-
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"/>
 
                         <LinearLayout
                             android:id="@+id/cardView_clientProfile_btnTicketsPanel"
@@ -383,6 +386,11 @@
                             </LinearLayout>
 
                         </LinearLayout>
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"/>
 
                     </LinearLayout>
 
@@ -678,124 +686,113 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/PrimaryColor"
-                android:orientation="vertical">
-
-
-
+                android:orientation="horizontal"
+                android:layoutDirection="rtl"
+                android:visibility="gone">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
+                    android:id="@+id/cardView_clientProfile_btnBuySubscribe"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layoutDirection="rtl">
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:foreground="?android:selectableItemBackground">
 
+                    <ImageView
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/icon_basket_black"
+                        app:tint="@color/white" />
 
-                    <LinearLayout
-                        android:id="@+id/cardView_clientProfile_btnBuySubscribe"
-                        android:layout_width="0dp"
+                    <TextView
+                        style="@style/text_white_Low"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:clickable="true"
-                        android:foreground="?android:selectableItemBackground">
-
-                        <ImageView
-                            android:layout_width="25dp"
-                            android:layout_height="25dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/icon_basket_black"
-                            app:tint="@color/white" />
-
-                        <TextView
-                            style="@style/text_white_Low"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:gravity="center"
-                            android:text="@string/btnSubscribeClient" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/cardView_clientProfile_btnAboutUs"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:clickable="true"
-                        android:foreground="?android:selectableItemBackground">
-
-                        <ImageView
-                            android:layout_width="25dp"
-                            android:layout_height="25dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/icon_info_black"
-                            app:tint="@color/white"/>
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            style="@style/text_white_Low"
-                            android:layout_gravity="center"
-                            android:text="@string/btnAboutUs"/>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/cardView_clientProfile_btnRules"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:clickable="true"
-                        android:foreground="?android:selectableItemBackground">
-
-                        <ImageView
-                            android:layout_width="25dp"
-                            android:layout_height="25dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/icon_shield_black"
-                            app:tint="@color/white" />
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            style="@style/text_white_Low"
-                            android:layout_gravity="center"
-                            android:text="@string/btnRules"/>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/cardView_clientProfile_btnSite"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:clickable="true"
-                        android:foreground="?android:selectableItemBackground">
-
-                        <ImageView
-                            android:layout_width="25dp"
-                            android:layout_height="25dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/icon_web_black"
-                            app:tint="@color/white" />
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            style="@style/text_white_Low"
-                            android:layout_gravity="center"
-                            android:text="@string/btnSite"/>
-
-                    </LinearLayout>
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:text="@string/btnSubscribeClient" />
 
                 </LinearLayout>
 
+                <LinearLayout
+                    android:id="@+id/cardView_clientProfile_btnAboutUs"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:foreground="?android:selectableItemBackground">
+
+                    <ImageView
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/icon_info_black"
+                        app:tint="@color/white"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        style="@style/text_white_Low"
+                        android:layout_gravity="center"
+                        android:text="@string/btnAboutUs"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/cardView_clientProfile_btnRules"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:foreground="?android:selectableItemBackground">
+
+                    <ImageView
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/icon_shield_black"
+                        app:tint="@color/white" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        style="@style/text_white_Low"
+                        android:layout_gravity="center"
+                        android:text="@string/btnRules"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/cardView_clientProfile_btnSite"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:foreground="?android:selectableItemBackground">
+
+                    <ImageView
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/icon_web_black"
+                        app:tint="@color/white" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        style="@style/text_white_Low"
+                        android:layout_gravity="center"
+                        android:text="@string/btnSite"/>
+
+                </LinearLayout>
 
             </LinearLayout>
 

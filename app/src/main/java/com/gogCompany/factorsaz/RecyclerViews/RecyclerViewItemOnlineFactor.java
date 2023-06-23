@@ -61,7 +61,7 @@ public class RecyclerViewItemOnlineFactor extends RecyclerView.Adapter<RecyclerV
             @Override
             public void onClick(View v) {
                 if (!checkFileFactorExist(holder , userFactorModel.getResNum())){
-                    _onClickItemOnlineFactor.onClickDownloadIcon(userFactorModel.getResNum());
+                    _onClickItemOnlineFactor.onClickDownloadIcon(userFactorModel.getResNum() , position);
                 }
             }
         });
@@ -137,7 +137,7 @@ public class RecyclerViewItemOnlineFactor extends RecyclerView.Adapter<RecyclerV
 
     public interface OnClickItemOnlineFactor{
         void onClickVisitIcon(String resNum);
-        void onClickDownloadIcon(String resNum);
+        void onClickDownloadIcon(String resNum ,int position);
         void onClickShareIcon(String resNum);
         void onClickFolderIcon();
         void onClickDeleteIcon(String resNum);

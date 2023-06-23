@@ -132,6 +132,13 @@
                     android:scheme="app" />
             </intent-filter>
         </activity>
+
+        <!--<receiver android:name=".BroadCast.BroadCastCompleteDownload"  android:exported="true">
+            <intent-filter>
+                <action android:enabled="true" android:name="android.intent.action.DOWNLOAD_COMPLETE" />
+            </intent-filter>
+        </receiver>-->
+
     </application>
 
 </manifest>

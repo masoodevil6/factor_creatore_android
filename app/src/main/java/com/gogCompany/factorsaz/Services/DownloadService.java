@@ -82,7 +82,6 @@ public class DownloadService extends Service {
 
 
 
-    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         _download = (DownloadModel) intent.getExtras().getSerializable("downloadModel");
@@ -109,7 +108,6 @@ public class DownloadService extends Service {
 
     public void DownloadFile(){
         Thread thread = new Thread(new Runnable() {
-            @RequiresApi(api = Build.VERSION_CODES.KITKAT)
             @Override
             public void run() {
                 int count;
@@ -130,7 +128,7 @@ public class DownloadService extends Service {
                         int progress = (int) ((total * 100) / fileSize);
                         long currentTime = System.currentTimeMillis() - startTime;
                         _download.setTotalFileSize(totalFileSize);
-                        if (currentTime > 1000 * timeCount) {
+                        if (currentTime > 1000L * timeCount) {
                             _download.setCurrentFileSize((int) current);
                             _download.setProgress(progress);
                             setProgressDownloadNotification();
@@ -164,8 +162,6 @@ public class DownloadService extends Service {
 
 
 
-
-    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     private void startNotification(){
         Notification notification = getNotification(" دانلود" , "در حال شروع دانلود فایل" , false);
         startForeground( _requestDownloadId, notification);
