@@ -201,7 +201,7 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
     @Override
     public void goToHome() {
         if (_view != null){
-            _intentBetweenActivity.goToHomeActivityWithFinishActivity(_activity);
+            _intentBetweenActivity.goToHomeActivityWithFinishActivity(_activity );
         }
     }
 

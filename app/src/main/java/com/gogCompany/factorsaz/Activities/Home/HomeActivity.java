@@ -132,7 +132,7 @@ public class HomeActivity extends AppCompatActivity
     }
 
     private void preparationMVP() {
-        _homePresenter = new HomePresenter(HomeActivity.this , this , getSupportFragmentManager() ,  getLifecycle() , _tabDefault , _textErrorMsg);
+        _homePresenter = new HomePresenter(HomeActivity.this , this , getSupportFragmentManager() ,  getLifecycle() , _tabDefault , _textErrorMsg );
         _homePresenter.onAttach(this);
     }
 
@@ -182,7 +182,7 @@ public class HomeActivity extends AppCompatActivity
         }
     }
 
-    @SuppressLint({"NonConstantResourceId", "ResourceType"})
+
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
@@ -239,14 +239,16 @@ public class HomeActivity extends AppCompatActivity
                 R.string.btnOpenDrawer ,
                 R.string.btnCloseDrawer
         );
-        _drawerLayout.setForegroundGravity(Gravity.RIGHT);
+
+        /*if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            _drawerLayout.setForegroundGravity(Gravity.RIGHT);
+        }*/
 
         _drawerLayout.addDrawerListener(toggle);
         toggle.syncState();
 
     }
 
-    @SuppressLint("NonConstantResourceId")
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
         _drawerLayout.close();
@@ -310,7 +312,6 @@ public class HomeActivity extends AppCompatActivity
     }
 
 
-    @SuppressLint("NonConstantResourceId")
     @Override
     public void onClick(View v) {
         int itemId = v.getId();

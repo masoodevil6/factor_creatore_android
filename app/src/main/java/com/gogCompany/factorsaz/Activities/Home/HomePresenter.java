@@ -550,6 +550,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     }
 
 
+
     @Override
     public void onDetach() {
         if (_view != null){

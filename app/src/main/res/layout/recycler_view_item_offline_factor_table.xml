@@ -49,6 +49,7 @@
                     <TextView
                         android:text="@string/textView_homeActivity_txtHeaderResNum"
                         android:gravity="center"
+                        style="@style/text_black_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"/>
 
@@ -58,6 +59,7 @@
                     android:id="@+id/textView_recyclerViewItemOfflineFactor_txtNameResNum"
                     tools:text="......"
                     android:gravity="center"
+                    style="@style/text_black_medium"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"/>
@@ -90,6 +92,7 @@
                     <TextView
                         android:text="@string/textView_homeActivity_txtHeaderCustomerName"
                         android:gravity="center"
+                        style="@style/text_black_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"/>
 
@@ -99,6 +102,7 @@
                     android:id="@+id/textView_recyclerViewItemOfflineFactor_txtCustomerName"
                     tools:text="......"
                     android:gravity="center"
+                    style="@style/text_black_medium"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"/>
@@ -130,6 +134,7 @@
                     <TextView
                         android:text="@string/textView_homeActivity_txtHeaderDateCreated"
                         android:gravity="center"
+                        style="@style/text_black_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"/>
 
@@ -139,6 +144,7 @@
                     android:id="@+id/textView_recyclerViewItemOfflineFactor_txtDateCreatedAt"
                     tools:text="......"
                     android:gravity="center"
+                    style="@style/text_black_medium"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"/>

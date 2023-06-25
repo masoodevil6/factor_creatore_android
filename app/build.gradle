@@ -9,11 +9,11 @@ android {
 
     defaultConfig {
         applicationId "com.gogcompany.factorsaz"
-        minSdkVersion 16
+        minSdkVersion 22
         compileSdkVersion = 31
         targetSdk 33
-        versionCode 7
-        versionName "1.0.06"
+        versionCode 8
+        versionName "1.0.07"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -99,6 +99,7 @@ dependencies {
 
     implementation "com.github.blackfizz:eazegraph:$eazegraph"
     implementation "com.nineoldandroids:library:$nineoldandroids"
+    
 
     testImplementation 'junit:junit:4.+'
     androidTestImplementation 'androidx.test.ext:junit:1.1.5'

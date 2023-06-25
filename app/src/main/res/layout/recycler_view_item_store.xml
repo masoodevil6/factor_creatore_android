@@ -51,6 +51,7 @@
                     <TextView
                         android:text="@string/textView_StoreActivity_titleStore"
                         android:gravity="center"
+                        style="@style/text_black_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"/>
 
@@ -60,6 +61,7 @@
                     android:id="@+id/textView_recyclerViewItemStore_titleStore"
                     tools:text="......"
                     android:gravity="center"
+                    style="@style/text_black_medium"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"/>
@@ -93,6 +95,7 @@
                     <TextView
                         android:text="@string/textView_StoreActivity_addressStore"
                         android:gravity="center"
+                        style="@style/text_black_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"/>
 
@@ -102,6 +105,7 @@
                     android:id="@+id/textView_recyclerViewItemStore_addressStore"
                     tools:text="......"
                     android:gravity="center"
+                    style="@style/text_black_medium"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"/>
@@ -133,6 +137,7 @@
                     <TextView
                         android:text="@string/textView_StoreActivity_phoneStore"
                         android:gravity="center"
+                        style="@style/text_black_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"/>
 
@@ -142,6 +147,7 @@
                     android:id="@+id/textView_recyclerViewItemStore_phoneStore"
                     tools:text="......"
                     android:gravity="center"
+                    style="@style/text_black_medium"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"/>

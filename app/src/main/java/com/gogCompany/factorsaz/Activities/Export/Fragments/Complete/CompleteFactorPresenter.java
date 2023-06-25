@@ -81,16 +81,18 @@ public class CompleteFactorPresenter extends CompleteFactorModel implements ICom
 
     private void doDownloadFactorFromResNum(){
         if (_view != null){
-            ModelAuth modelAuth = getModelHeaderLogin();
+            /*ModelAuth modelAuth = getModelHeaderLogin();
             String url = Variables.WebDownloadFactor + _resNum;
             UrlDownloaderService urlDownloaderService = new UrlDownloaderService(_context , url , _resNum , modelAuth);
-            String textComplete = urlDownloaderService.startDownload();
-            //_intentBetweenActivity.startServiceDownloadFactor(_resNum);
+            String textComplete = urlDownloaderService.startDownload();*/
+
+            _intentBetweenActivity.startServiceDownloadFactor(_resNum);
 
             _broadCastCompleteDownload.setOnCompleteDownload(new BroadCastCompleteDownload.OnCompleteDownload() {
                 @Override
-                public void onFinishDownload(Uri uri) {
-                    Snackbar snackbar = Snackbar.make(_viewBase , textComplete , Snackbar.LENGTH_LONG)
+                public void onFinishDownload(Uri uri , String fileName) {
+                    String titleNotification = " دانلود فایل فاکتور " + fileName + " کامل شد";
+                    Snackbar snackbar = Snackbar.make(_viewBase , titleNotification , Snackbar.LENGTH_LONG)
                             .setAction("باز کردن", new View.OnClickListener() {
                                 @Override
                                 public void onClick(View v) {

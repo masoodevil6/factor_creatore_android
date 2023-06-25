@@ -3,11 +3,8 @@ package com.gogCompany.factorsaz.Activities.Home.Fragments.Online;
 import android.app.Activity;
 import android.content.Context;
 import android.content.IntentFilter;
-import android.graphics.Color;
 import android.net.Uri;
-import android.os.Build;
 import android.view.View;
-import android.widget.TextView;
 
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -20,13 +17,11 @@ import com.gogCompany.factorsaz.Publics.Views.DialogConfirmDelete;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOnlineFactor;
-import com.gogCompany.factorsaz.Services.UrlDownloaderService;
 import com.google.android.material.snackbar.Snackbar;
 
 import java.util.List;
 
 import Public.Variables;
-import Retrofit.Models.CodeOff.CodeOffPublic;
 import Retrofit.Models.FactorAndProduct.UserFactorModel;
 
 
@@ -81,6 +76,7 @@ public class OnlineFactorsPresenter extends OnlineFactorModel implements IOnline
 
         if (checkLoginClient()){
             fetCodeOffPublicImage();
+            getOnlineFactor(_resNum);
         }
     }
 
@@ -222,17 +218,38 @@ public class OnlineFactorsPresenter extends OnlineFactorModel implements IOnline
 
     private void doDownloadFactorFromResNum(){
         if (_view != null){
-            ModelAuth modelAuth = getModelHeaderLogin();
+
+              /*  ModelAuth modelAuth = getModelHeaderLogin();
+            Bundle bundle = new Bundle();
+            bundle.putString("inputLogin" , modelAuth.getInputLogin());
+            bundle.putString("Authorization" , "Bearer "+modelAuth.getAuthorization());
+
+            String url = Variables.WebDownloadFactor + _downloadResNum;
+            Uri uri = Uri.parse(url);
+            Intent intent = new Intent(Intent.ACTION_VIEW , uri);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            intent.setFlags(Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY);
+            intent.putExtra(Browser.EXTRA_HEADERS, bundle);
+
+            _context.startActivity(intent);*/
+
+            /*ModelAuth modelAuth = getModelHeaderLogin();
             String url = Variables.WebDownloadFactor + _downloadResNum;
             UrlDownloaderService urlDownloaderService = new UrlDownloaderService(_context , url , _downloadResNum , modelAuth);
-            String textComplete = urlDownloaderService.startDownload();
+            String textComplete = urlDownloaderService.startDownload();*/
+
+
+
+            _intentBetweenActivity.startServiceDownloadFactor(_downloadResNum);
+
 
             _broadCastCompleteDownload.setOnCompleteDownload(new BroadCastCompleteDownload.OnCompleteDownload() {
                 @Override
-                public void onFinishDownload(Uri uri) {
+                public void onFinishDownload(Uri uri , String fileName) {
+                    String titleNotification = " دانلود فایل فاکتور " + fileName + " کامل شد";;
                     _recyclerViewItemOnlineFactor.notifyItemChanged(_lastPositionRequestDownload);
                     //getOnlineFactor(_resNum);
-                    Snackbar snackbar = Snackbar.make(_checkNet, textComplete , Snackbar.LENGTH_LONG)
+                    Snackbar snackbar = Snackbar.make(_checkNet, titleNotification , Snackbar.LENGTH_LONG)
                             .setAction("باز کردن", new View.OnClickListener() {
                                 @Override
                                 public void onClick(View v) {
@@ -245,7 +262,7 @@ public class OnlineFactorsPresenter extends OnlineFactorModel implements IOnline
                     snackbar.show();
                 }
             });
-            //_intentBetweenActivity.startServiceDownloadFactor(_downloadResNum);
+
         }
     }
 

@@ -211,6 +211,7 @@
                                                         <TextView
                                                             android:text="@string/textView_infoFactorActivity_textNameStore"
                                                             android:gravity="center"
+                                                            style="@style/text_black_medium"
                                                             android:layout_width="match_parent"
                                                             android:layout_height="match_parent"/>
 
@@ -225,7 +226,8 @@
                                                         android:layout_weight="2"
                                                         android:gravity="center_vertical"
                                                         android:layout_margin="@dimen/marginSurroundingStandard"
-                                                        android:hint="@string/textView_infoFactorActivity_textNameStore" />
+                                                        android:hint="@string/textView_infoFactorActivity_textNameStore"
+                                                        style="@style/text_black_medium"/>
 
                                                 </LinearLayout>
 
@@ -253,6 +255,7 @@
                                                         <TextView
                                                             android:text="@string/textView_infoFactorActivity_textPhoneStore"
                                                             android:gravity="center"
+                                                            style="@style/text_black_medium"
                                                             android:layout_width="match_parent"
                                                             android:layout_height="match_parent"/>
 
@@ -267,7 +270,8 @@
                                                         android:layout_weight="2"
                                                         android:gravity="center_vertical"
                                                         android:layout_margin="@dimen/marginSurroundingStandard"
-                                                        android:hint="@string/textView_infoFactorActivity_textPhoneStore" />
+                                                        android:hint="@string/textView_infoFactorActivity_textPhoneStore"
+                                                        style="@style/text_black_medium"/>
 
                                                 </LinearLayout>
 
@@ -297,6 +301,7 @@
                                                         <TextView
                                                             android:text="@string/textView_infoFactorActivity_textAddressStore"
                                                             android:gravity="center"
+                                                            style="@style/text_black_medium"
                                                             android:layout_width="match_parent"
                                                             android:layout_height="match_parent"/>
 
@@ -312,7 +317,8 @@
                                                         android:layout_weight="2"
                                                         android:gravity="center_vertical"
                                                         android:layout_margin="@dimen/marginSurroundingStandard"
-                                                        android:hint="@string/textView_infoFactorActivity_textAddressStore" />
+                                                        android:hint="@string/textView_infoFactorActivity_textAddressStore"
+                                                        style="@style/text_black_medium"/>
 
                                                 </LinearLayout>
 
@@ -372,7 +378,8 @@
                                         android:textColor="@color/black"
                                         android:layout_width="match_parent"
                                         android:layout_height="wrap_content"
-                                        android:gravity="center"/>
+                                        android:gravity="center"
+                                        style="@style/text_black_medium"/>
 
                                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -390,7 +397,8 @@
                                         android:textColor="@color/black"
                                         android:layout_width="match_parent"
                                         android:layout_height="wrap_content"
-                                        android:gravity="center"/>
+                                        android:gravity="center"
+                                        style="@style/text_black_medium"/>
 
                                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -408,7 +416,8 @@
                                         android:textColor="@color/black"
                                         android:layout_width="match_parent"
                                         android:layout_height="wrap_content"
-                                        android:gravity="center" />
+                                        android:gravity="center"
+                                        style="@style/text_black_medium"/>
 
                                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -461,7 +470,7 @@
                                         android:scrollbars="vertical"
                                         android:textColor="@color/black"
                                         android:gravity="center"
-                                        style="@style/text_black_large"
+                                        style="@style/text_black_medium"
                                         android:layout_width="match_parent"
                                         android:layout_height="wrap_content" />
 
@@ -671,7 +680,7 @@
                             <View
                                 android:layout_width="2dp"
                                 android:layout_height="match_parent"
-                                android:background="@color/white_shine"/>
+                                android:background="@color/white"/>
 
                             <LinearLayout
                                 android:id="@+id/linearLayout_infoFactorActivity_itemTabCustomerFactor"
@@ -753,7 +762,7 @@
                             <View
                                 android:layout_width="2dp"
                                 android:layout_height="match_parent"
-                                android:background="@color/white_shine"/>>
+                                android:background="@color/white"/>>
 
                             <LinearLayout
                                 android:id="@+id/linearLayout_infoFactorActivity_itemTabProductsFactor"

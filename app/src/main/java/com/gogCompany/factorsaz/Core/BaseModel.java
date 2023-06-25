@@ -73,34 +73,15 @@ public class BaseModel {
 
 
 
-    protected ModelAuth getModelHeaderLogin(){
+    /*protected ModelAuth getModelHeaderLogin(){
         SharedPreferences sharedPreferences = getSharedPreferencesLogin();
-        ModelAuth modelAuth = new ModelAuth();
+        ModelAuth modelAuth = new ModelAuth(context);
         modelAuth.setInputLogin(sharedPreferences.getString("inputLogin" , ""));
         modelAuth.setAuthorization(sharedPreferences.getString("clientToken" , ""));
         return modelAuth;
-    }
+    }*/
 
-    public class ModelAuth{
-        private String inputLogin;
-        private String authorization;
 
-        public String getInputLogin() {
-            return inputLogin;
-        }
-
-        public void setInputLogin(String inputLogin) {
-            this.inputLogin = inputLogin;
-        }
-
-        public String getAuthorization() {
-            return authorization;
-        }
-
-        public void setAuthorization(String authorization) {
-            this.authorization = authorization;
-        }
-    }
 
 
     ////// ================================================================

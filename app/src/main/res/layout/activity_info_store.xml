@@ -65,6 +65,7 @@
                     <EditText
                         android:id="@+id/editText_infoStoreActivity_nameStore"
                         android:textColor="@color/black"
+                        style="@style/text_black_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center" />
@@ -84,6 +85,7 @@
                     <EditText
                         android:id="@+id/editText_infoStoreActivity_phoneStore"
                         android:textColor="@color/black"
+                        style="@style/text_black_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center" />
@@ -103,6 +105,7 @@
                     <EditText
                         android:id="@+id/editText_infoStoreActivity_addressStore"
                         android:textColor="@color/black"
+                        style="@style/text_black_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center" />

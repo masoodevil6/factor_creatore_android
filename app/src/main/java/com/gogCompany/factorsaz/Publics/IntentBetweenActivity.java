@@ -72,6 +72,7 @@ public class IntentBetweenActivity {
     }
 
 
+
     public void goToCommentPanelActivity(){
         Intent intent = new Intent(context , CommentPanelActivity.class);
         goToActivity(intent);

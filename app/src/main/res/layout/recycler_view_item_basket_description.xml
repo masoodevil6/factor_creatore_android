@@ -28,6 +28,7 @@
                 android:id="@+id/textView_recyclerViewItemBasketDescription_titleDescription"
                 tools:text="...."
                 android:gravity="center"
+                style="@style/text_black_medium"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"/>
 
@@ -37,6 +38,7 @@
             android:id="@+id/textView_recyclerViewItemBasketDescription_valueDescription"
             tools:text="......"
             android:gravity="center"
+            style="@style/text_black_medium"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="2"/>

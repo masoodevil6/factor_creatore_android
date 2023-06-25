@@ -10,6 +10,7 @@ import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -21,6 +22,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 
+import com.gogCompany.factorsaz.Core.G;
 import com.gogCompany.factorsaz.R;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFromSelected;
 import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOnlineFactor;
@@ -41,11 +43,15 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
     Button _btnGoToLogin , _btnGoToAddFactor;
     View _checkNet;
     ImageView _imageCodeOffPublic;
+    SwipeRefreshLayout _refresListFactor;
+
+
     OnGetFunc _onGetFunc;
 
     public OnlineFactorsFragment(OnGetFunc onGetError) {
         _onGetFunc = onGetError;
     }
+
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -78,6 +84,8 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
 
         _imageCodeOffPublic = (ImageView) _view.findViewById(R.id.imageView_fragmentOnlineFactors_imageCodeOffPublic);
 
+        _refresListFactor = (SwipeRefreshLayout) _view.findViewById(R.id.swipRefreshLayout_fragmentOnlineFactors_refresListFactor);
+
     }
 
     private void preparationMVP() {
@@ -89,6 +97,14 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
         _btnSearchFactor.setOnClickListener(this);
         _btnGoToLogin.setOnClickListener(this);
         _btnGoToAddFactor.setOnClickListener(this);
+
+        _refresListFactor.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
+            @Override
+            public void onRefresh() {
+                getOnlineFactor();
+                _refresListFactor.setRefreshing(false);
+            }
+        });
     }
 
     @Override
@@ -98,8 +114,9 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
     }
 
     public void onSelectFragment(){
-        if (checkStatusLogin()){
+        if (checkStatusLogin() && G.refreshNewFactor){
             getOnlineFactor();
+            G.refreshNewFactor = false;
         }
     }
 
@@ -189,7 +206,9 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
 
     //// =========================================
     public void getOnlineFactor(){
-        _onlineFactorPresenter.getOnlineFactor(!(_editTextSearchResNum.getText().toString().equals("")) ? _editTextSearchResNum.getText().toString() : "");
+        if (_onlineFactorPresenter != null){
+            _onlineFactorPresenter.getOnlineFactor(!(_editTextSearchResNum.getText().toString().equals("")) ? _editTextSearchResNum.getText().toString() : "");
+        }
     }
 
 

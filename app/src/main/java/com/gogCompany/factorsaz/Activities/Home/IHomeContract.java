@@ -72,6 +72,7 @@ public interface IHomeContract {
         void onRequestPermissionsResultInFragmentImageFactor(int requestCode, String[] permissions, int[] grantResults);
 
         void getResultSmsReceiverAuth(int requestCode, int resultCode, @Nullable Intent data);
+
     }
 
 

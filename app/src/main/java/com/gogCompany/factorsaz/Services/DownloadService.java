@@ -11,6 +11,7 @@ import android.app.TaskStackBuilder;
 import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
@@ -26,6 +27,8 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import com.gogCompany.factorsaz.Activities.Home.HomeActivity;
 import com.gogCompany.factorsaz.BuildConfig;
+import com.gogCompany.factorsaz.Core.BaseModel;
+import com.gogCompany.factorsaz.Core.ModelAuth;
 import com.gogCompany.factorsaz.R;
 
 import java.io.BufferedInputStream;
@@ -50,6 +53,11 @@ public class DownloadService extends Service {
 
     private final String NOTIFICATION_CHANNEL_ID = "com.gogcompany.factorsaz.downloadService";
     private final String CHANNEL_NAME = "Download service";
+
+
+    public static final String IntentUriPath = "DownloadedPathUri";
+    public static final String IntentFileName = "DownloadedFileName";
+
 
 
     DownloadModel _download;
@@ -110,17 +118,18 @@ public class DownloadService extends Service {
         Thread thread = new Thread(new Runnable() {
             @Override
             public void run() {
-                int count;
-                byte data[] = new byte[1024 * 4];
-                long fileSize = _body.contentLength();
-                InputStream bis = new BufferedInputStream(_body.byteStream(), 1024 * 8);
-                File outputFile = Helpers.getFileInAppFactorsDirectory(_fileName);
-                //File outputFile = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), _fileName);
-                long total = 0;
-                long startTime = System.currentTimeMillis();
-                int timeCount = 1;
-                int totalFileSize = (int) (fileSize / (Math.pow(1024, 2)));
                 try {
+                    int count;
+                    byte data[] = new byte[1024 * 4];
+                    long fileSize = _body.contentLength();
+                    InputStream bis = new BufferedInputStream(_body.byteStream(), 1024 * 8);
+                    File outputFile = Helpers.getFileInAppFactorsDirectory(_fileName);
+                    //File outputFile = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), _fileName);
+                    long total = 0;
+                    long startTime = System.currentTimeMillis();
+                    int timeCount = 1;
+                    int totalFileSize = (int) (fileSize / (Math.pow(1024, 2)));
+
                     OutputStream output = new FileOutputStream(outputFile);
                     while ((count = bis.read(data)) != -1) {
                         total += count;
@@ -135,9 +144,11 @@ public class DownloadService extends Service {
                             timeCount++;
                         }
                         output.write(data, 0, count);
+
                     }
                     _download.setProgress(totalFileSize);
                     _download.setProgress(100);
+
                     onDownloadComplete();
                     output.flush();
                     output.close();
@@ -145,6 +156,7 @@ public class DownloadService extends Service {
                 }
                 catch (Exception e){
                     finishForegroundWithError();
+                    downloadWithDownloadManager();
                 }
                 finally {
                     finishForegroundService(false);
@@ -153,11 +165,24 @@ public class DownloadService extends Service {
         });
 
         thread.start();
+
     }
+
+    private void downloadWithDownloadManager(){
+        ModelAuth modelAuth =new ModelAuth(getApplicationContext());
+        String url = Variables.WebDownloadFactor + _download.getResNum();
+        UrlDownloaderService urlDownloaderService = new UrlDownloaderService(getApplicationContext() , url , _download.getResNum() , modelAuth);
+        String textComplete = urlDownloaderService.startDownload();
+    }
+
+
+
 
     @Override
     public void onTaskRemoved(Intent rootIntent) {
-        _notificationManager.cancel(0);
+        if (_notificationManager!= null){
+            _notificationManager.cancel(0);
+        }
     }
 
 
@@ -174,7 +199,7 @@ public class DownloadService extends Service {
     }
 
     private void onDownloadComplete(){
-        Notification notification = getNotification(" اتمام دانلود" , "دانلود فایل تمام شد" , true);
+        Notification notification = getNotification(" اتمام دانلود" , " دانلود فایل  " +_fileName+"تمام شد " , true);
         updateNotificationManager(notification);
     }
 
@@ -183,7 +208,6 @@ public class DownloadService extends Service {
     private Notification getNotification(String title , String text , boolean finished){
 
         //Intent intent=new Intent(DownloadManager.ACTION_VIEW_DOWNLOADS);
-
         if (finished){
             File file = Helpers.getFileInAppFactorsDirectory(_fileName);
             Uri uriPdfPath = FileProvider.getUriForFile(this, BuildConfig.APPLICATION_ID + ".provider",file);
@@ -193,6 +217,11 @@ public class DownloadService extends Service {
             pdfOpenIntent.setDataAndType(uriPdfPath, "application/pdf");
             pdfOpenIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION |  Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
             PendingIntent pendingIntent = PendingIntent.getActivity(this, (int) _requestDownloadId, pdfOpenIntent, PendingIntent.FLAG_MUTABLE);
+
+            Intent intent = new Intent("android.intent.action.DOWNLOAD_COMPLETE");
+            intent.putExtra(DownloadService.IntentUriPath,uriPdfPath.toString());
+            intent.putExtra(DownloadService.IntentFileName,_fileName);
+            sendBroadcast(intent);
 
             return new NotificationCompat.Builder(this , NOTIFICATION_CHANNEL_ID)
                     .setSmallIcon(R.drawable.icon_download_black)
@@ -213,7 +242,9 @@ public class DownloadService extends Service {
     }
 
     private void updateNotificationManager(Notification notification){
-        _notificationManager.notify( _requestDownloadId, notification);
+        if (_notificationManager != null){
+            _notificationManager.notify( _requestDownloadId, notification);
+        }
     }
 
 

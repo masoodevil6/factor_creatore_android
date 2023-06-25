@@ -9,6 +9,7 @@ import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -34,7 +35,7 @@ public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsC
     RecyclerView _listOfflineFactors;
     EditText _editTextSearchResNum;
     CardView _btnSearchFactor;
-    LinearLayout _layoutOfflineFactors ;
+    SwipeRefreshLayout _layoutOfflineFactors ;
     FrameLayout _layoutProgressSearch, _layoutNotExistFactor;
     Button _btnGoToAddFactor;
     CardView _FormListFormSelected;
@@ -67,7 +68,7 @@ public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsC
         _listOfflineFactors = (RecyclerView) _view.findViewById(R.id.recyclerView_fragmentOfflineActivity_listOfflineFactors);
         _editTextSearchResNum = (EditText) _view.findViewById(R.id.editText_fragmentOfflineFactor_editTextSearchResNum);
         _btnSearchFactor = (CardView) _view.findViewById(R.id.cardView_fragmentOfflineFactor_btnSearchFactor);
-        _layoutOfflineFactors = (LinearLayout) _view.findViewById(R.id.linearLayout_fragmentOfflineActivity_layoutOfflineFactors);
+        _layoutOfflineFactors = (SwipeRefreshLayout) _view.findViewById(R.id.swipRefreshLayout_fragmentOfflineActivity_layoutOfflineFactors);
         _layoutProgressSearch = (FrameLayout) _view.findViewById(R.id.linearLayout_fragmentOfflineActivity_layoutProgressSearch);
         _layoutNotExistFactor = (FrameLayout) _view.findViewById(R.id.frameLayout_fragmentOfflineFactors_layoutNotExistFactor);
         _btnGoToAddFactor = (Button) _view.findViewById(R.id.button_fragmentOfflineFactors_btnGoToAddFactor);
@@ -84,6 +85,14 @@ public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsC
     private void actionPage() {
         _btnSearchFactor.setOnClickListener(this);
         _btnGoToAddFactor.setOnClickListener(this);
+
+        _layoutOfflineFactors.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
+            @Override
+            public void onRefresh() {
+                getOfflineFactor();
+                _layoutOfflineFactors.setRefreshing(false);
+            }
+        });
     }
 
     @Override
@@ -165,7 +174,9 @@ public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsC
 
     //// =========================================
     public void getOfflineFactor(){
-        _offlineFactorPresenter.getOfflineFactor(!(_editTextSearchResNum.getText().toString().equals("")) ? _editTextSearchResNum.getText().toString() : "");
+        if (_offlineFactorPresenter != null){
+            _offlineFactorPresenter.getOfflineFactor(!(_editTextSearchResNum.getText().toString().equals("")) ? _editTextSearchResNum.getText().toString() : "");
+        }
     }
 
 

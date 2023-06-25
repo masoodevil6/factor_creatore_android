@@ -65,6 +65,7 @@
                     <EditText
                         android:id="@+id/editText_infoUnitActivity_titleUnit"
                         android:textColor="@color/black"
+                        style="@style/text_black_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center" />

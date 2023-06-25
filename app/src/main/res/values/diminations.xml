@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="textSizeLow">12dp</dimen>
-    <dimen name="textSizeMedium">15dp</dimen>
-    <dimen name="textSizeLarge">16dp</dimen>
+    <dimen name="heightStatusBar">34dp</dimen>
+
+    <dimen name="textSizeLow">15.5dp</dimen>
+    <dimen name="textSizeMedium">16dp</dimen>
+    <dimen name="textSizeLarge">16.5dp</dimen>
     <dimen name="textSizeXLarge">17dp</dimen>
 
 

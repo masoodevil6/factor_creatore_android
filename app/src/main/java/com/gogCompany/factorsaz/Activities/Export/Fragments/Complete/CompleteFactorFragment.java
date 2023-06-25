@@ -12,10 +12,12 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.gogCompany.factorsaz.Activities.Export.Fragments.Create.CreateFactorPresenter;
 import com.gogCompany.factorsaz.Activities.Export.Fragments.Create.ICreateFactorContract;
+import com.gogCompany.factorsaz.Core.G;
 import com.gogCompany.factorsaz.R;
 
 public class CompleteFactorFragment extends Fragment  implements ICompleteFactorContract.CompleteFactorView ,  View.OnClickListener{
@@ -25,6 +27,7 @@ public class CompleteFactorFragment extends Fragment  implements ICompleteFactor
     View _view;
     Button _btnCancel , _btnDownload;
     TextView _textResNum , _textMsgError;
+    LinearLayout _layoutMessage;
 
     String _msgError , _resNum;
     onClickButtons _onClickButtons;
@@ -56,6 +59,7 @@ public class CompleteFactorFragment extends Fragment  implements ICompleteFactor
         _btnCancel = (Button) _view.findViewById(R.id.button_completeFactorFragment_btnCancel);
         _btnDownload = (Button) _view.findViewById(R.id.button_completeFactorFragment_btnDownload);
 
+        _layoutMessage = (LinearLayout) _view.findViewById(R.id.linearLayout_completeFactorFragment_layoutMessage);
         _textResNum = (TextView) _view.findViewById(R.id.textView_completeFactorFragment_textResNum);
         _textMsgError = (TextView) _view.findViewById(R.id.textView_completeFactorFragment_textMsgError);
     }
@@ -73,7 +77,9 @@ public class CompleteFactorFragment extends Fragment  implements ICompleteFactor
             _textMsgError.setText(_msgError);
         }
         else {
-            _textMsgError.setVisibility(View.GONE);
+            G.refreshNewFactor = true;
+
+            _layoutMessage.setVisibility(View.GONE);
 
             _textResNum.setText(getContext().getString(R.string.text_exportActivity_titleTextResNumResult) + " : " + _resNum);
         }

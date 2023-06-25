@@ -16,6 +16,7 @@ import android.widget.Toast;
 import androidx.core.content.FileProvider;
 
 import com.gogCompany.factorsaz.BuildConfig;
+import com.gogCompany.factorsaz.Services.DownloadService;
 import com.google.android.material.snackbar.Snackbar;
 
 import java.io.File;
@@ -31,17 +32,37 @@ public class BroadCastCompleteDownload extends BroadcastReceiver
     public void onReceive(Context context, Intent intent) {
         if (intent.getAction() == "android.intent.action.DOWNLOAD_COMPLETE"){
 
-            long id = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1L);
-            if (id != -1L) {
-                DownloadManager manager = (DownloadManager) context.getSystemService(Context.DOWNLOAD_SERVICE);
-                Uri uri = manager.getUriForDownloadedFile(id);
-                if (uri != null){
-                    if (_onCompleteDownload!=null){
-                        _onCompleteDownload.onFinishDownload(uri);
+
+            Bundle extras = intent.getExtras();
+            if (extras != null){
+                if (extras.containsKey(DownloadService.IntentUriPath)){
+                    String uriString = intent.getStringExtra(DownloadService.IntentUriPath);
+                    Uri uri = Uri.parse(uriString);
+
+                    String fileName = "";
+                    if (extras.containsKey(DownloadService.IntentFileName)){
+                        fileName = intent.getStringExtra(DownloadService.IntentFileName);
                     }
-                    //openDownloadFile(context , uri);
+
+                    if (_onCompleteDownload!=null){
+                        _onCompleteDownload.onFinishDownload(uri , fileName);
+                    }
+                }
+                else if (extras.containsKey(DownloadManager.EXTRA_DOWNLOAD_ID)){
+                    long id = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1L);
+                    if (id != -1L) {
+                        DownloadManager manager = (DownloadManager) context.getSystemService(Context.DOWNLOAD_SERVICE);
+                        Uri uri = manager.getUriForDownloadedFile(id);
+                        if (uri != null){
+                            if (_onCompleteDownload!=null){
+                                _onCompleteDownload.onFinishDownload(uri , "");
+                            }
+                            //openDownloadFile(context , uri);
+                        }
+                    }
                 }
             }
+
         }
     }
 
@@ -59,11 +80,12 @@ public class BroadCastCompleteDownload extends BroadcastReceiver
         }
     }
 
+
     public void setOnCompleteDownload(OnCompleteDownload onCompleteDownload){
         this._onCompleteDownload = onCompleteDownload;
     }
 
     public interface OnCompleteDownload{
-        void onFinishDownload(Uri uri);
+        void onFinishDownload(Uri uri , String fileName);
     }
 }

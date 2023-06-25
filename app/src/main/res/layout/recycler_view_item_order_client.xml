@@ -49,6 +49,7 @@
                     <TextView
                         android:text="@string/textView_listOrderPanelFragment_recyclerViewItemOrderClient_titleResNumOrder"
                         android:gravity="center"
+                        style="@style/text_black_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"/>
 
@@ -58,6 +59,7 @@
                     android:id="@+id/textView_recyclerViewItemOrderClient_resNumOrder"
                     tools:text="......"
                     android:gravity="center"
+                    style="@style/text_black_medium"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"/>
@@ -91,6 +93,7 @@
                     <TextView
                         android:text="@string/textView_listOrderPanelFragment_recyclerViewItemOrderClient_titleAmountOrder"
                         android:gravity="center"
+                        style="@style/text_black_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"/>
 
@@ -100,6 +103,7 @@
                     android:id="@+id/textView_recyclerViewItemOrderClient_amountOrder"
                     tools:text="......"
                     android:gravity="center"
+                    style="@style/text_black_medium"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"/>
@@ -132,6 +136,7 @@
                     <TextView
                         android:text="@string/textView_listOrderPanelFragment_recyclerViewItemOrderClient_titleDateCreatedOrder"
                         android:gravity="center"
+                        style="@style/text_black_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"/>
 
@@ -141,6 +146,7 @@
                     android:id="@+id/textView_recyclerViewItemOrderClient_dateCreatedOrder"
                     tools:text="......"
                     android:gravity="center"
+                    style="@style/text_black_medium"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"/>
@@ -174,6 +180,7 @@
                     <TextView
                         android:text="@string/textView_listOrderPanelFragment_recyclerViewItemOrderClient_titleResultOrder"
                         android:gravity="center"
+                        style="@style/text_black_medium"
                         android:textColor="@color/white"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"/>
@@ -184,6 +191,7 @@
                     android:id="@+id/textView_recyclerViewItemOrderClient_resultOrder"
                     tools:text="......"
                     android:gravity="center"
+                    style="@style/text_black_medium"
                     android:textColor="@color/white"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"

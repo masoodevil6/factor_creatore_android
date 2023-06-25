@@ -1,23 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
     <androidx.cardview.widget.CardView
+        android:id="@+id/cardView_navigationViewHeader_topLogo"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
+        android:layout_height="@dimen/heightStatusBar"
         android:elevation="1dp"
         app:cardCornerRadius="0dp"
-        app:cardBackgroundColor="@color/PrimaryColor"/>
+        app:cardBackgroundColor="@color/SecondaryColor"
+        />
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardView_navigationViewHeader_bgLogo"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:layout_below="@id/cardView_navigationViewHeader_topLogo"
+        android:elevation="1dp"
+        app:cardCornerRadius="0dp"
+        app:cardBackgroundColor="@color/PrimaryColor"
+       />
 
     <ImageView
         android:layout_width="100dp"
         android:layout_height="100dp"
         android:elevation="2dp"
         android:layout_gravity="center_horizontal"
-        android:layout_marginTop="-50dp"
-        android:background="@drawable/logo"/>
+        android:layout_below="@+id/cardView_navigationViewHeader_topLogo"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/logo"
+        android:layout_centerHorizontal="true"/>
 
-</LinearLayout>
+</RelativeLayout>

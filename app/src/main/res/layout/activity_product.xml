@@ -168,6 +168,7 @@
                                         android:layout_width="match_parent"
                                         android:layout_height="wrap_content"
                                         android:text="1"
+                                        style="@style/text_black_medium"
                                         android:gravity="center"/>
 
                                 </com.google.android.material.textfield.TextInputLayout>
@@ -478,11 +479,11 @@
 
                             <com.google.android.material.textview.MaterialTextView
                                 android:id="@+id/textView_productActivity_txtTotalPriceProduct"
-                                style="@style/text_red_large"
+                                style="@style/text_red_medium"
                                 android:layout_width="0dp"
                                 android:layout_height="match_parent"
                                 android:layout_weight="2"
-                                android:gravity="center_vertical"
+                                android:gravity="center"
                                 android:hint="@string/textView_productActivity_textTotalPriceProduct" />
 
                             <com.google.android.material.card.MaterialCardView

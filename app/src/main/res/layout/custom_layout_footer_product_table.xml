@@ -27,8 +27,8 @@
 
             <TextView
                 android:text="@string/textView_infoFactorActivity_footerTotalPriceProducts"
-                style="@style/text_white_medium"
                 android:gravity="center"
+                style="@style/text_black_medium"
                 android:textColor="@color/white"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"/>
@@ -39,6 +39,7 @@
             android:id="@+id/textView_footerCustomLayout_totalPriceProduct"
             tools:text="......"
             android:gravity="center"
+            style="@style/text_black_medium"
             android:textColor="@color/white"
             android:layout_width="0dp"
             android:layout_height="wrap_content"

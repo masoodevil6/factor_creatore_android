@@ -54,6 +54,7 @@
                     <TextView
                         android:text="@string/textView_recyclerViewItemBasket_titleRowBasket"
                         android:gravity="center"
+                        style="@style/text_black_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"/>
 
@@ -63,6 +64,7 @@
                     android:id="@+id/textView_recyclerViewItemBasket_textRowBasket"
                     tools:text="......"
                     android:gravity="center"
+                    style="@style/text_black_medium"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"/>
@@ -93,6 +95,7 @@
                     <TextView
                         android:text="@string/textView_recyclerViewItemBasket_titleNameBasket"
                         android:gravity="center"
+                        style="@style/text_black_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"/>
 
@@ -102,6 +105,7 @@
                     android:id="@+id/textView_recyclerViewItemBasket_textTitleBasket"
                     tools:text="......"
                     android:gravity="center"
+                    style="@style/text_black_medium"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"/>
@@ -131,6 +135,7 @@
             <TextView
                 android:text="@string/textView_recyclerViewItemBasket_titlePriceBasket"
                 android:gravity="center"
+                style="@style/text_black_medium"
                 android:background="@color/blue_gray_200"
                 android:textColor="@color/white"
                 android:paddingVertical="@dimen/marginCenterStandard"
@@ -160,12 +165,14 @@
                         android:layout_height="wrap_content"
                         android:textColor="@color/white"
                         android:gravity="center"
-                        tools:text="0"/>
+                        tools:text="0"
+                        style="@style/text_black_medium"/>
 
                 </com.google.android.material.card.MaterialCardView>
 
                 <TextView
                     android:id="@+id/textView_recyclerViewItemBasket_textTotalPrice"
+                    style="@style/text_black_medium"
                     android:paddingHorizontal="@dimen/marginCenterStandard"
                     android:layout_width="0dp"
                     android:layout_weight="1"

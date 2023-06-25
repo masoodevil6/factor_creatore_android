@@ -32,13 +32,8 @@
             style="@style/text_grey_low"
             android:layout_marginRight="@dimen/marginCenterStandard"
             android:paddingVertical="@dimen/marginCenterStandard"
-            />
+            android:paddingLeft="@dimen/marginSurroundingStandard"/>
 
-        <ImageView
-            app:srcCompat="@drawable/icon_arrow_black"
-            android:layout_width="20dp"
-            android:layout_height="match_parent"
-            tools:ignore="VectorDrawableCompat" />
 
     </LinearLayout>
 

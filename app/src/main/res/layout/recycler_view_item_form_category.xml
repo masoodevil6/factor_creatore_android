@@ -21,6 +21,7 @@
         android:textAlignment="center"
         android:paddingVertical="@dimen/marginCenterStandard"
         android:gravity="center"
+        style="@style/text_black_medium"
         android:drawableLeft="@drawable/icon_arrow_black"
         android:padding="@dimen/marginSurroundingStandard"/>
 

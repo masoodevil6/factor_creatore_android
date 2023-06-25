@@ -51,6 +51,7 @@
                     <TextView
                         android:text="@string/textView_infoFactorActivity_headerNameProduct"
                         android:gravity="center"
+                        style="@style/text_black_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"/>
 
@@ -60,6 +61,7 @@
                     android:id="@+id/textView_recyclerViewItemProduct_txtNameProduct"
                     tools:text="......"
                     android:gravity="center"
+                    style="@style/text_black_medium"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"/>
@@ -94,6 +96,7 @@
                     <TextView
                         android:text="@string/textView_infoFactorActivity_headerNumProduct"
                         android:gravity="center"
+                        style="@style/text_black_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"/>
 
@@ -103,6 +106,7 @@
                     android:id="@+id/textView_recyclerViewItemProduct_txtNumProduct"
                     tools:text="......"
                     android:gravity="center"
+                    style="@style/text_black_medium"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"/>
@@ -138,6 +142,7 @@
                     <TextView
                         android:text="@string/textView_infoFactorActivity_headerPriceOneProduct"
                         android:gravity="center"
+                        style="@style/text_black_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"/>
 
@@ -147,6 +152,7 @@
                     android:id="@+id/textView_recyclerViewItemProduct_txtOnePriceProduct"
                     tools:text="......"
                     android:gravity="center"
+                    style="@style/text_black_medium"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"/>
@@ -186,6 +192,7 @@
                     <TextView
                         android:text="@string/textView_infoFactorActivity_headerOffPriceProduct"
                         android:gravity="center"
+                        style="@style/text_black_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"/>
 
@@ -195,6 +202,7 @@
                     android:id="@+id/textView_recyclerViewItemProduct_txtOffPriceProduct"
                     tools:text="......"
                     android:gravity="center"
+                    style="@style/text_black_medium"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"/>
@@ -232,6 +240,7 @@
                     <TextView
                         android:text="@string/textView_infoFactorActivity_headerPriceTotalProduct"
                         android:gravity="center"
+                        style="@style/text_black_medium"
                         android:textColor="@color/white"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"/>
@@ -242,6 +251,7 @@
                     android:id="@+id/textView_recyclerViewItemProduct_txtTotalPriceProduct"
                     tools:text="......"
                     android:gravity="center"
+                    style="@style/text_black_medium"
                     android:textColor="@color/white"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
