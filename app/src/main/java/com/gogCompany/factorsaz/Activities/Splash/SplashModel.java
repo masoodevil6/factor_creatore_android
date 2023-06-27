@@ -1,16 +1,20 @@
 package com.gogCompany.factorsaz.Activities.Splash;
 
 import android.content.Context;
+import android.os.Build;
 import android.util.Log;
 
+import com.gogCompany.factorsaz.BuildConfig;
 import com.gogCompany.factorsaz.Core.BaseModel;
 
 import Public.Helpers;
 import Public.Variables;
 import Retrofit.APIs.IApiFactorRequest;
 import Retrofit.APIs.IApiLoginRequest;
+import Retrofit.APIs.IApiPublicRequest;
 import Retrofit.Context.NetworkContext;
 import Retrofit.Models.Login.CheckTokenAndEmailModel;
+import Retrofit.Models.ReportCrashModel;
 import Room.Interfaces.Repository.IFactorRepository;
 import Room.Repositories.FactorRepository;
 import retrofit2.Call;
@@ -22,7 +26,6 @@ public class SplashModel extends BaseModel {
     ISplashContract.SplashView _view;
 
     private IApiLoginRequest _apiLoginRequest;
-    OnGetStateLoginClient _onGetStateLoginClient;
 
     public SplashModel(Context context){
         super(context);
@@ -32,9 +35,29 @@ public class SplashModel extends BaseModel {
 
 
     public void getStateLoginClient(OnGetStateLoginClient onGetStateLoginClient){
-        _onGetStateLoginClient = onGetStateLoginClient;
 
-        _apiLoginRequest.checkTokenAndEmail().enqueue(new Callback<CheckTokenAndEmailModel>() {
+        String report = getLastReportCrash();
+        ReportCrashModel reportCrashModel = null;
+        if (report != null && !report.equals("")){
+            reportCrashModel = new ReportCrashModel();
+            reportCrashModel.setAppVersionName(BuildConfig.VERSION_NAME);
+            reportCrashModel.setAppVersionCode(String.valueOf(BuildConfig.VERSION_CODE));
+            reportCrashModel.setDeviceModel(Build.DEVICE);
+            reportCrashModel.setDeviceBrand( Build.BRAND);
+            reportCrashModel.setDeviceId(String.valueOf(Build.ID));
+            reportCrashModel.setAndroidVersionLevel(String.valueOf(android.os.Build.VERSION.SDK_INT));
+            reportCrashModel.setReport(report);
+        }
+
+        Call<CheckTokenAndEmailModel> request;
+        if (reportCrashModel != null){
+            request = _apiLoginRequest.checkTokenAndEmail(reportCrashModel);
+        }
+        else {
+            request = _apiLoginRequest.checkTokenAndEmail();
+        }
+
+        request.enqueue(new Callback<CheckTokenAndEmailModel>() {
             @Override
             public void onResponse(Call<CheckTokenAndEmailModel> call, Response<CheckTokenAndEmailModel> response) {
                 if (_view != null){
@@ -42,6 +65,7 @@ public class SplashModel extends BaseModel {
                     if (result!= null && result.isStatus() && result.isValid()){
                         setClientEmailConnected();
                     }
+                    removeLastReportCrash();
                     onGetStateLoginClient.onCheckedFinish();
                 }
             }
@@ -58,5 +82,7 @@ public class SplashModel extends BaseModel {
     public interface OnGetStateLoginClient{
         void onCheckedFinish();
     }
+
+
 
 }

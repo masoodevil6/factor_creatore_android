@@ -29,7 +29,7 @@ public class PopUpWindowMassage{
     private PopupWindow popupWindow;
 
     private  View view ;
-    @SuppressLint("StaticFieldLeak")
+
     private static PopUpWindowMassage popUpWindowMassage;
 
     Context context;
@@ -48,7 +48,7 @@ public class PopUpWindowMassage{
         return popUpWindowMassage;
     }
 
-    @SuppressLint("InflateParams")
+
     private void preparePopUpWindowMassage(){
         LayoutInflater layoutInflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
         view = layoutInflater.inflate(R.layout.custom_layout_toast_massage , null , false);

@@ -46,7 +46,6 @@ public class PaymentPurchaseFragment extends Fragment implements IPaymentPurchas
         return _view;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -61,7 +60,6 @@ public class PaymentPurchaseFragment extends Fragment implements IPaymentPurchas
         _checkNet = (View) _view.findViewById(R.id.layout_purchasePaymentActivity_paymentPurchaseFragment_layoutProgressPayment);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _paymentPurchaseContractPresenter = new PaymentPurchasePresenter(_subscribeSlug , _codeOff , getContext() , getActivity() , _checkNet , _activityResultRegistry);
         _paymentPurchaseContractPresenter.onAttach(this);

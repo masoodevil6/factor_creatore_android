@@ -80,7 +80,6 @@ public class PaymentActivity extends AppCompatActivity implements IPaymentContra
         return true;
     }
 
-    @SuppressLint("NonConstantResourceId")
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();

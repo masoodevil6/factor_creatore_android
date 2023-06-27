@@ -113,7 +113,6 @@ public class DownloadService extends Service {
 
 
 
-
     public void DownloadFile(){
         Thread thread = new Thread(new Runnable() {
             @Override

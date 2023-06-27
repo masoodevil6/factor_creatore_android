@@ -56,7 +56,6 @@ public class BasketPurchaseFragment extends Fragment implements IBasketPurchaseC
         return _view;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -80,7 +79,6 @@ public class BasketPurchaseFragment extends Fragment implements IBasketPurchaseC
         _checkNet = (View) _view.findViewById(R.id.layout_purchasePaymentActivity_basketPurchaseFragment_layoutProgressBasket);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _purchaseContractPresenter = new BasketPurchasePresenter(_subscribeSlug , getContext() , getActivity() , getChildFragmentManager(), _checkNet , _layoutBtnCheckCodeOff , _layoutBtnGoToPayment);
         _purchaseContractPresenter.onAttach(this);
@@ -90,7 +88,6 @@ public class BasketPurchaseFragment extends Fragment implements IBasketPurchaseC
         _btnCancelPayment.setOnClickListener(this);
     }
 
-    @SuppressLint("NonConstantResourceId")
     @Override
     public void onClick(View v) {
         int id = v.getId();

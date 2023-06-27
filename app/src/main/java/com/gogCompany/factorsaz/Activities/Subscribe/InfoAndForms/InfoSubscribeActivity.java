@@ -110,7 +110,6 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
         return true;
     }
 
-    @SuppressLint("NonConstantResourceId")
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
@@ -211,8 +210,6 @@ public class InfoSubscribeActivity extends AppCompatActivity implements IInfoSub
         }
     }
 
-
-    @SuppressLint("NonConstantResourceId")
     @Override
     public void onClick(View v) {
         int itemId = v.getId();

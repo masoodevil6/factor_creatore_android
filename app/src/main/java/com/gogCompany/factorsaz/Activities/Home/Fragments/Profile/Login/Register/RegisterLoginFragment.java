@@ -45,7 +45,6 @@ public class RegisterLoginFragment extends Fragment implements IRegisterLoginCon
         return _view;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -109,7 +108,6 @@ public class RegisterLoginFragment extends Fragment implements IRegisterLoginCon
     }
 
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _registerLoginPresenter = new RegisterLoginPresenter(getContext() , _layoutBtnSubmit);
         _registerLoginPresenter.onAttach(this);

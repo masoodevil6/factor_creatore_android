@@ -248,7 +248,6 @@ public class ImageFactorPresenter extends ImageFactorModel  implements IImageFac
         }
     }
 
-    @SuppressLint("Range")
     @Override
     public void getResultSelectedImageFactor(int requestCode, int resultCode, @Nullable Intent data) {
         if (_view != null){

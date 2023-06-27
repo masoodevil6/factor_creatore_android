@@ -20,12 +20,16 @@ import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.TextView;
 
 import static com.gogCompany.factorsaz.Core.G.ClientEmail;
+
+import static okhttp3.internal.Internal.instance;
 
 import com.gogCompany.factorsaz.Adapters.HomeViewPagerAdapter;
 import com.gogCompany.factorsaz.R;
@@ -68,6 +72,15 @@ public class HomeActivity extends AppCompatActivity
         preparationMVP();
 
         actionPage();
+
+
+//        FirebaseApp.initializeApp(this);
+//        FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(true);
+
+
+
+
+
     }
 
 

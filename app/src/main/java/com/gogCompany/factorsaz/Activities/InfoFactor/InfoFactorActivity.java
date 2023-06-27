@@ -180,7 +180,6 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
         return true;
     }
 
-    @SuppressLint("NonConstantResourceId")
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
@@ -224,8 +223,6 @@ public class InfoFactorActivity extends AppCompatActivity implements IInfoFactor
         _infoFactorPresenter.selectedTab(Variables.tabOneInfoFactor);
     }
 
-
-    @SuppressLint("NonConstantResourceId")
     @Override
     public void onClick(View v) {
 

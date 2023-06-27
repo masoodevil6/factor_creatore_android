@@ -35,7 +35,6 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
     Context _context;
     Activity _activity;
     ActivityResultRegistry _activityResultRegistry;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public PaymentPurchasePresenter(String subscribeSlug , String codeOff , Context context , Activity activity , View checkNet , ActivityResultRegistry activityResultRegistry) {
         super(context);
         this._subscribeSlug = subscribeSlug;

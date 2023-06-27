@@ -66,7 +66,6 @@ public class PaymentPurchaseActivity extends AppCompatActivity implements IPayme
         return true;
     }
 
-    @SuppressLint("NonConstantResourceId")
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();

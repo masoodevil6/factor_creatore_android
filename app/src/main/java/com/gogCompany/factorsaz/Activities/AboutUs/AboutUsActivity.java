@@ -66,7 +66,6 @@ public class AboutUsActivity extends AppCompatActivity implements IAboutUsContra
         return true;
     }
 
-    @SuppressLint("NonConstantResourceId")
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();

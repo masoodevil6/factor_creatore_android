@@ -90,7 +90,6 @@ public class ImageFactorFragment extends Fragment implements IImageFactorContrac
         _imageFactorPresenter.getResultSelectedImageFactor(requestCode , resultCode , data);
     }
 
-    @SuppressLint("NonConstantResourceId")
     @Override
     public void onClick(View v) {
         int itemId = v.getId();

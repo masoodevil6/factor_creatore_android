@@ -32,7 +32,6 @@ public class CompletePurchasePresenter extends CompletePurchaseModel implements 
     Context _context;
     Activity _activity;
     FragmentManager _fragmentManager;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public CompletePurchasePresenter(PurchaseInfo purchaseInfo , Context context , Activity activity  , FragmentManager fragmentManager , View checkNet) {
         super(context);
         this._purchaseInfo = purchaseInfo;

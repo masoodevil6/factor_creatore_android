@@ -52,7 +52,6 @@ public class ListStoreActivity extends AppCompatActivity implements IListStoreCo
         return true;
     }
 
-    @SuppressLint("NonConstantResourceId")
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();

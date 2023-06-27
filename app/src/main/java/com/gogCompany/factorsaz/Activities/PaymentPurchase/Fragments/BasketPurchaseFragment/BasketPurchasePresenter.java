@@ -39,7 +39,6 @@ public class BasketPurchasePresenter extends BasketPurchaseModel implements IBas
     Context _context;
     Activity _activity;
     FragmentManager _fragmentManager;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     public BasketPurchasePresenter(String subscribeSlug , Context context, Activity activity , FragmentManager fragmentManager, View checkNet , View layoutBtnCheckCodeOff, View layoutBtnGoToPayment) {
         super(context);
         this._subscribeSlug = subscribeSlug;

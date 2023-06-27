@@ -44,7 +44,6 @@ public class CompletePurchaseFragment extends Fragment implements ICompletePurch
         return _view;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -60,7 +59,6 @@ public class CompletePurchaseFragment extends Fragment implements ICompletePurch
         _checkNet = (View) _view.findViewById(R.id.layout_completePurchaseFragment_layoutProgressResultPayment);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void preparationMVP() {
         _completePurchaseContractPresenter = new CompletePurchasePresenter(_purchaseInfo , getContext(), getActivity() , getChildFragmentManager() , _checkNet);
         _completePurchaseContractPresenter.onAttach(this);

@@ -39,7 +39,7 @@ public class FactorRepository extends BaseRepository<FactorModel , IFactorDao> i
     }
 
 
-    @RequiresApi(api = Build.VERSION_CODES.O)
+
     @Override
     public long insertInfoFactor(FactorModel factor, List<FactorProductModel> products) {
         long id = 0;
@@ -68,7 +68,7 @@ public class FactorRepository extends BaseRepository<FactorModel , IFactorDao> i
     }
 
 
-    @RequiresApi(api = Build.VERSION_CODES.O)
+
     @Override
     public long updateInfoFactor(FactorModel factor, List<FactorProductModel> products) {
 

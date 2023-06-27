@@ -40,7 +40,7 @@ public class ExportActivity extends AppCompatActivity implements IExportContract
 
     long _factorId=0;
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -86,7 +86,7 @@ public class ExportActivity extends AppCompatActivity implements IExportContract
 
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+
     private void preparationMVP() {
         _exportPresenter = new ExportPresenter(ExportActivity.this , this , getSupportFragmentManager() , _factorId);
         _exportPresenter.onAttach(this);
@@ -103,7 +103,7 @@ public class ExportActivity extends AppCompatActivity implements IExportContract
         return true;
     }
 
-    @SuppressLint("NonConstantResourceId")
+
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();

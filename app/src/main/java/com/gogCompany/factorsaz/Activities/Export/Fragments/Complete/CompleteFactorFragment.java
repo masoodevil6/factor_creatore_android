@@ -68,7 +68,7 @@ public class CompleteFactorFragment extends Fragment  implements ICompleteFactor
         _completeFactorPresenter = new CompleteFactorPresenter(getContext() , getActivity() , _view , _resNum);
         _completeFactorPresenter.onAttach(this);
     }
-    @SuppressLint("SetTextI18n")
+
     private void preparationView() {
         if (!_msgError.equals("") && _resNum.equals("")){
             _btnDownload.setVisibility(View.GONE);

@@ -119,8 +119,6 @@ public class BasketFragment extends Fragment implements IBasketContract.BasketCo
         _basketContractPresenter.getListBasketClient();
     }
 
-
-    @SuppressLint("NonConstantResourceId")
     @Override
     public void onClick(View v) {
         int itemId = v.getId();

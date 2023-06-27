@@ -38,7 +38,7 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
     Context _context;
     Activity _activity;
     long _factorId;
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+
     public ExportPresenter(Context context , Activity activity, FragmentManager fragmentManager , long factorId) {
         super(context);
         _context = context;

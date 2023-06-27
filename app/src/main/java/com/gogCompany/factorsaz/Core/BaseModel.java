@@ -4,12 +4,21 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.net.URL;
 import java.sql.Timestamp;
+import java.util.ArrayList;
 import java.util.List;
 
 import static com.gogCompany.factorsaz.Core.G.ClientEmail;
+
+import com.gogCompany.factorsaz.Services.CreateLogCrashApp;
 
 import Room.Context.LocalContext;
 import Room.Interfaces.Repository.IProductUnitRepository;
@@ -200,6 +209,29 @@ public class BaseModel {
 
 
 
+
+    protected String getLastReportCrash(){
+        try {
+            InputStream file =context.openFileInput(CreateLogCrashApp.File_REPORT_CRASH);
+            BufferedReader reader = new BufferedReader(new InputStreamReader(file));
+            return reader.readLine();
+        }
+        catch(IOException ioe) {
+            return "";
+        }
+
+    }
+
+    protected void removeLastReportCrash(){
+        try {
+            File file = context.getFileStreamPath(CreateLogCrashApp.File_REPORT_CRASH);
+            boolean res = file.delete();
+        }
+        catch(Exception e) {
+            Log.d("log", "removeLastReportCrash: " + e);
+        }
+
+    }
 
 
     ////// ================================================================

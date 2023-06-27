@@ -69,7 +69,6 @@ public class InfoOrderFragment extends Fragment implements IInfoOrderContract.In
         _iconBack.setOnClickListener(this);
     }
 
-    @SuppressLint("NonConstantResourceId")
     @Override
     public void onClick(View v) {
         int itemId = v.getId();

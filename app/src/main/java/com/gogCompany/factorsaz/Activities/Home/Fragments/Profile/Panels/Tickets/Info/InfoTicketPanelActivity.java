@@ -83,7 +83,6 @@ public class InfoTicketPanelActivity extends AppCompatActivity implements IInfoT
         return true;
     }
 
-    @SuppressLint("NonConstantResourceId")
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();

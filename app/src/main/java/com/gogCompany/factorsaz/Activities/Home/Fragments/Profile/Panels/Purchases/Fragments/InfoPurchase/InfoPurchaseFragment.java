@@ -76,7 +76,6 @@ public class InfoPurchaseFragment extends Fragment implements IInfoPurchaseContr
     }
 
 
-    @SuppressLint("NonConstantResourceId")
     @Override
     public void onClick(View v) {
         int itemId = v.getId();

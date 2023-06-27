@@ -63,7 +63,7 @@ public class AddCommentActivity extends AppCompatActivity implements IAddComment
         return true;
     }
 
-    @SuppressLint("NonConstantResourceId")
+
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();

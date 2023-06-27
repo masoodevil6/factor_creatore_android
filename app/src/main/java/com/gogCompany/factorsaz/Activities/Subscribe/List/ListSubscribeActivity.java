@@ -54,7 +54,6 @@ public class ListSubscribeActivity extends AppCompatActivity implements IListSub
         return true;
     }
 
-    @SuppressLint("NonConstantResourceId")
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();

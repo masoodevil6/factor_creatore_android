@@ -54,7 +54,6 @@ public class ListCommentActivity extends AppCompatActivity implements IListComme
         return true;
     }
 
-    @SuppressLint("NonConstantResourceId")
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
@@ -72,12 +71,9 @@ public class ListCommentActivity extends AppCompatActivity implements IListComme
         return  false;
     }
 
-
-
     private void actionPage() {
 
     }
-
 
     @Override
     public void onClick(View v) {
@@ -88,8 +84,6 @@ public class ListCommentActivity extends AppCompatActivity implements IListComme
                 break;*/
         }
     }
-
-
 
     @Override
     protected void onDestroy() {

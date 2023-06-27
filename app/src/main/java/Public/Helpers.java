@@ -2,6 +2,7 @@ package Public;
 
 import android.annotation.SuppressLint;
 import android.content.ContentProvider;
+import android.content.ContentResolver;
 import android.content.Context;
 import android.database.Cursor;
 import android.graphics.Bitmap;
@@ -31,11 +32,14 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
 import java.nio.channels.FileChannel;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
 import java.util.Locale;
+import java.util.Random;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -47,6 +51,18 @@ public class Helpers {
     public static int GenerateRandomNum(){
         return  (int)Math.floor(Math.random() * (_maxNumRandom - _minNumRandom + 1) + _maxNumRandom);
     }
+
+
+    public static String GenerateRandomString(int stringLength){
+        byte[] array = new byte[stringLength]; // length is bounded by 7
+        new Random().nextBytes(array);
+        return new String(array, StandardCharsets.UTF_8);
+    }
+
+
+
+
+
 
 
     public static String getUnauthenticatedResponse(Context context){
@@ -103,19 +119,25 @@ public class Helpers {
 
 
 
-    @SuppressLint("Range")
     public static String getFileName(Context context, Uri uri) {
         String result = null;
-        if (uri.getScheme().equals("content")) {
+        /*if (uri.getScheme().equals("content")) {
             Cursor cursor = context.getContentResolver().query(uri, null, null, null, null);
             try {
                 if (cursor != null && cursor.moveToFirst()) {
                     result = cursor.getString(cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME));
                 }
-            } finally {
+            }
+            catch (Exception e){
+
+            }
+            finally {
                 cursor.close();
             }
-        }
+        }*/
+        result = queryName(context , uri);
+
+
         if (result == null) {
             result = uri.getPath();
             int cut = result.lastIndexOf('/');
@@ -125,6 +147,19 @@ public class Helpers {
         }
         return result;
     }
+
+    private static String queryName( Context context ,Uri uri) {
+        Cursor returnCursor = context.getContentResolver().query(uri, null, null, null, null);
+        assert returnCursor != null;
+        int nameIndex = returnCursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+        returnCursor.moveToFirst();
+        String name = returnCursor.getString(nameIndex);
+        returnCursor.close();
+        return name;
+    }
+
+
+
 
     public static String getFilePath(Context context, Uri uri){
         String result = null;
