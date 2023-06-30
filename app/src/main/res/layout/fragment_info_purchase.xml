@@ -16,11 +16,6 @@
         android:layout_alignParentLeft="true"
         android:layout_alignParentRight="true">
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            style="@style/line_horizontal_table_white_separately"/>
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -47,7 +42,6 @@
                 android:text="@string/textView_infoPurchasePanelFragment_titlePage"/>
 
         </LinearLayout>
-
 
     </FrameLayout>
 

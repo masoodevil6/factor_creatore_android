@@ -13,6 +13,7 @@ import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
 import com.gogCompany.factorsaz.R;
 
+import Retrofit.Models.PhoneStore.PurchaseInfoModel;
 import ir.cafebazaar.poolakey.entity.PurchaseInfo;
 
 public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IPaymentPurchaseContract.PaymentPurchaseContractPresenter {
@@ -50,7 +51,9 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
 
     private void preparationBasketPurchaseFragment() {
         if (_view != null){
-            _basketPurchaseFragment = new BasketPurchaseFragment(_subscribeSlug, new BasketPurchaseFragment.OnGetFunc() {
+
+            _basketPurchaseFragment = BasketPurchaseFragment.newInstance(_subscribeSlug);
+            _basketPurchaseFragment.setOnGetFunc(new BasketPurchaseFragment.OnGetFunc() {
                 @Override
                 public void goToBack() {
                     _view.goToBack();
@@ -80,7 +83,8 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
 
     private void preparationPaymentPurchaseFragment(String subscribeSlug, String codeOff){
         if (_view != null){
-            _paymentPurchaseFragment = new PaymentPurchaseFragment(subscribeSlug, codeOff, _view.getActivityResultRegistryForPaymentPurchase(), new PaymentPurchaseFragment.OnGetFunc() {
+            _paymentPurchaseFragment = PaymentPurchaseFragment.newInstance(subscribeSlug, codeOff , _view.getActivityResultRegistryForPaymentPurchase());
+            _paymentPurchaseFragment.setOnGetFunc(new PaymentPurchaseFragment.OnGetFunc() {
                 @Override
                 public void gotoLogin(String msg) {
                     goToHomeFragmentLoginWithError(msg);
@@ -95,8 +99,7 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
                 public void completePurchase(PurchaseInfo purchaseInfo) {
                     preparationCompletePurchaseFragment(purchaseInfo);
                 }
-            }
-            );
+            });
             _publicCodeFragmentManager.commitFragment(_paymentPurchaseFragment);
             _step = 2;
             showTabSelected();
@@ -105,7 +108,20 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
 
     private void preparationCompletePurchaseFragment(PurchaseInfo purchaseInfo) {
         if (_view != null){
-            _completePurchaseFragment = new CompletePurchaseFragment(purchaseInfo, new CompletePurchaseFragment.OnGetFun() {
+
+            PurchaseInfoModel purchaseInfoModel = new PurchaseInfoModel();
+            purchaseInfoModel.setOrderId(purchaseInfo.getOrderId());
+            purchaseInfoModel.setPurchaseToken(purchaseInfo.getPurchaseToken());
+            purchaseInfoModel.setPayload(purchaseInfo.getPayload());
+            purchaseInfoModel.setPackageName(purchaseInfo.getPackageName());
+            purchaseInfoModel.setPurchaseState(purchaseInfo.getPurchaseState());
+            purchaseInfoModel.setPurchaseTime(purchaseInfo.getPurchaseTime());
+            purchaseInfoModel.setProductId(purchaseInfo.getProductId());
+            purchaseInfoModel.setOriginalJson(purchaseInfo.getOriginalJson());
+            purchaseInfoModel.setDataSignature(purchaseInfo.getDataSignature());
+
+            _completePurchaseFragment = CompletePurchaseFragment.newInstance(purchaseInfoModel);
+            _completePurchaseFragment.setOnGetFun(new CompletePurchaseFragment.OnGetFun() {
                 @Override
                 public void gotoLogin(String msg) {
                     goToHomeFragmentLoginWithError(msg);
@@ -121,6 +137,7 @@ public class PaymentPurchasePresenter extends PaymentPurchaseModel implements IP
                     _intentBetweenActivity.goToInfoPurchaseActivityFromPaymentActivity(orderResNum , _activity);
                 }
             });
+
             _publicCodeFragmentManager.commitFragment(_completePurchaseFragment);
             _step = 3;
             showTabSelected();

@@ -45,7 +45,8 @@ public class PaymentPresenter extends PaymentModel implements IPaymentContract.P
     private void preparationPaymentFragment() {
         if (_view != null){
             if (_resNum == null || _resNum.equals("")){
-                _paymentFragment = new PaymentFragment(new PaymentFragment.OnGoToFoPayment() {
+                _paymentFragment = PaymentFragment.newInstance();
+                _paymentFragment.setOnGoToFoPayment(new PaymentFragment.OnGoToFoPayment() {
                     @Override
                     public void goToPayment(String urlPayment) {
                         goToUrlRequestPayment(urlPayment);
@@ -56,7 +57,8 @@ public class PaymentPresenter extends PaymentModel implements IPaymentContract.P
                 showTabSelected();
             }
             else {
-                _resultFragment = new ResultFragment(_resNum, new ResultFragment.OnGetFun() {
+                _resultFragment = ResultFragment.newInstance(_resNum);
+                _resultFragment.setOnGetFun(new ResultFragment.OnGetFun() {
                     @Override
                     public void onGetErrorNotExistPayment() {
                         _publicCodeFragmentManager.deleteAllFragments();

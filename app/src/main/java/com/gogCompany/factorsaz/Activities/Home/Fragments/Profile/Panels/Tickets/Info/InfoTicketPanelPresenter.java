@@ -2,7 +2,6 @@ package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Ticket
 
 import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
 import android.view.View;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -11,11 +10,10 @@ import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.LoadingDataLayout;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemTicketAnswerClient;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemTicketAnswerClient;
 
 import java.util.List;
 
-import Public.Helpers;
 import Retrofit.Models.Tickets.InfoTicketModel;
 import Retrofit.Models.Tickets.TicketModel;
 

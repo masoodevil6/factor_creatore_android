@@ -1,7 +1,6 @@
 package com.gogCompany.factorsaz.Activities.Export.Fragments.Info;
 
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -20,11 +19,13 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemProductsInfoFactor;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemProductsInfoFactor;
 import com.squareup.picasso.Picasso;
 
 
 public class InfoFactorFragment extends Fragment implements IInfoFactorContract.InfoFactorView, View.OnClickListener  {
+
+    private static final String ARG_FACTOR_ID = "factor_id";
 
     IInfoFactorContract.InfoFactorPresenter _infoFactorPresenter;
 
@@ -41,10 +42,33 @@ public class InfoFactorFragment extends Fragment implements IInfoFactorContract.
 
     long _factorId;
     onClickButtons _onClickButtons;
-    public InfoFactorFragment(long factorId , onClickButtons onClickButtons) {
-        _onClickButtons = onClickButtons;
-        _factorId = factorId;
+
+
+    public static InfoFactorFragment newInstance(long factorId) {
+        InfoFactorFragment fragment = new InfoFactorFragment();
+        Bundle args = new Bundle();
+        args.putLong(ARG_FACTOR_ID, factorId);
+        fragment.setArguments(args);
+        return fragment;
     }
+
+
+    public void setOnClickButtons(onClickButtons onClickButtons) {
+        _onClickButtons = onClickButtons;
+    }
+
+    public InfoFactorFragment() {}
+
+
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            this._factorId = getArguments().getLong(ARG_FACTOR_ID);
+        }
+    }
+
+
+
 
 
     @Override

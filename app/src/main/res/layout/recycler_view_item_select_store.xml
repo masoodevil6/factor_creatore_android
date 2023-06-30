@@ -2,7 +2,7 @@
 <androidx.cardview.widget.CardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/cardView_recyclerViewItemSelectStore_cardStore"
-    android:layout_width="225dp"
+    android:layout_width="175dp"
     android:layout_height="35dp"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"

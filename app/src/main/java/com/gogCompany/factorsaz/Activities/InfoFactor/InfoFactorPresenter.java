@@ -4,25 +4,21 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.Drawable;
-import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ArrayAdapter;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.content.res.AppCompatResources;
-import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.gogCompany.factorsaz.Activities.Product.ProductModel;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
 import com.gogCompany.factorsaz.Publics.Views.DialogConfirmDelete;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemProductsInFactor;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemSelectStore;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemProductsInFactor;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemSelectStore;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -4,7 +4,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -12,7 +11,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemTicketClient;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemTicketClient;
 
 public class TicketPanelActivity extends AppCompatActivity implements ITicketPanelContract.TicketPanelView , View.OnClickListener{
 

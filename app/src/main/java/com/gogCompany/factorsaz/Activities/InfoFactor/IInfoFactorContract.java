@@ -1,8 +1,6 @@
 package com.gogCompany.factorsaz.Activities.InfoFactor;
 
 import android.content.Intent;
-import android.graphics.drawable.Drawable;
-import android.widget.ArrayAdapter;
 
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -10,12 +8,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Core.BasePresenter;
 import com.gogCompany.factorsaz.Core.BaseView;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFormCategory;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemProductsInFactor;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemSelectStore;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemStores;
-
-import Room.Models.UserStoreModel;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemProductsInFactor;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemSelectStore;
 
 public interface IInfoFactorContract {
 

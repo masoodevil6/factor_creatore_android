@@ -52,8 +52,7 @@ public class Variables {
 
     };
 
-    ////-------------------------------------------------------
-    public static final String LOG  = "log";
+
     public static final String PassPrice  = " تومان ";
 
     ////-------------------------------------------------------
@@ -82,4 +81,10 @@ public class Variables {
 
     ////-------------------------------------------------------
     public static final int ResultSmsBroadcastReceiver=2001;
+
+
+
+    ////-------------------------------------------------------
+    public static final String LOG  = "log";
+    public static final String ViewHolder  = "view_holder";
 }

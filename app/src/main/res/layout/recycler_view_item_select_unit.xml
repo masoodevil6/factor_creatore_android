@@ -27,12 +27,13 @@
         <TextView
             android:id="@+id/textView_recyclerViewItemSelectUnit_titleUnit"
             tools:text="عنوان"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             style="@style/text_grey_low"
-            android:layout_marginRight="@dimen/marginCenterStandard"
+
+            android:layout_marginRight="@dimen/marginSurroundingStandard"
             android:paddingVertical="@dimen/marginCenterStandard"
-            android:paddingLeft="@dimen/marginSurroundingStandard"/>
+            android:paddingLeft="@dimen/marginDoubleSurroundingStandard"/>
 
 
     </LinearLayout>

@@ -113,6 +113,11 @@
 
 
 
+    <style name="text_red_low">
+        <item name="android:textSize"> @dimen/textSizeLow </item>
+        <item name="android:textColor">@color/red_400</item>
+    </style>
+
     <style name="text_red_medium">
         <item name="android:textSize"> @dimen/textSizeMedium </item>
         <item name="android:textColor">@color/red_400</item>

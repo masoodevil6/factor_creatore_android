@@ -17,6 +17,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Online.OnlineFactorsFragment;
 import com.gogCompany.factorsaz.BroadcastReceivers.SmsReceiver;
 import com.gogCompany.factorsaz.R;
 import com.google.android.gms.auth.api.phone.SmsRetriever;
@@ -33,6 +34,8 @@ import Retrofit.Models.Login.RegisterEmailOrPhoneClientModel;
 
 public class ConfirmLoginFragment extends Fragment implements IConfirmLoginContract.ConfirmLoginView{
 
+    private static final String ARG_DATA_REGISTER = "data_register";
+
     SmsReceiver _smsReceiver;
 
     private ConfirmLoginPresenter _confirmLoginPresenter;
@@ -46,10 +49,28 @@ public class ConfirmLoginFragment extends Fragment implements IConfirmLoginContr
 
     OnFinishConfirmLoginClient _onFinishConfirmLoginClient;
 
-    public ConfirmLoginFragment(  RegisterEmailOrPhoneClientModel dataRegister ,OnFinishConfirmLoginClient onFinishConfirmLoginClient) {
-        _onFinishConfirmLoginClient = onFinishConfirmLoginClient;
-        _dataRegister = dataRegister;
+    public static ConfirmLoginFragment newInstance(RegisterEmailOrPhoneClientModel dataRegister) {
+        ConfirmLoginFragment confirmLoginFragment = new ConfirmLoginFragment();
+        Bundle args = new Bundle();
+        args.putParcelable(ARG_DATA_REGISTER, dataRegister);
+        confirmLoginFragment.setArguments(args);
+        return confirmLoginFragment;
     }
+
+    public void setOnFinishConfirmLoginClient(OnFinishConfirmLoginClient onFinishConfirmLoginClient) {
+        _onFinishConfirmLoginClient = onFinishConfirmLoginClient;
+    }
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            _dataRegister = getArguments().getParcelable(ARG_DATA_REGISTER);
+        }
+    }
+
+
+    public ConfirmLoginFragment() {}
 
 
     @Override

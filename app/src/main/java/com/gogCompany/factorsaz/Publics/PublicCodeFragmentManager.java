@@ -48,7 +48,7 @@ public class PublicCodeFragmentManager {
         for(int i = 0; i < fragmentManager.getBackStackEntryCount(); ++i) {
             FragmentManager.BackStackEntry backEntry = fragmentManager.getBackStackEntryAt(i);
             String tag = backEntry.getName();
-            if (tag.equals(titleBackStack)){
+            if (tag!=null && tag.equals(titleBackStack)){
                 fragmentManager.popBackStack();
                 //fragmentManager.beginTransaction().remove(fragmentManager.getFragments().get(i));
             }

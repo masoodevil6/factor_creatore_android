@@ -2,7 +2,6 @@ package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Commen
 
 import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
 import android.view.View;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -12,17 +11,17 @@ import com.gogCompany.factorsaz.Publics.Views.CrazyLoading;
 import com.gogCompany.factorsaz.Publics.Views.DialogConfirmDelete;
 import com.gogCompany.factorsaz.Publics.Views.IPublicCallBackResponse;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemComment;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemCommentClient;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemSubscribe;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.RecyclersWithCarziLoading.RecyclerViewItemCommentClient;
 
 import java.util.List;
+
+import Retrofit.Models.Comments.CommentModel;
 
 public class CommentPanelPresenter extends CommentPanelModel implements ICommentPanelContract.CommentPanelPresenter{
 
     PopUpWindowMassage _popUpWindowMassage;
     IntentBetweenActivity _intentBetweenActivity;
-    CrazyLoading<RecyclerViewItemCommentClient> crazyLoading;
+    CrazyLoading<CommentModel,RecyclerViewItemCommentClient> crazyLoading;
     DialogConfirmDelete _dialogConfirmDelete;
 
     Context _context;
@@ -53,14 +52,16 @@ public class CommentPanelPresenter extends CommentPanelModel implements IComment
             _view.showListComments();
 
             LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
-            crazyLoading = new CrazyLoading<RecyclerViewItemCommentClient>(_context, _checkNet, _recyclerView, linearLayoutManager, new CrazyLoading.OnGetStatusLoading<RecyclerViewItemCommentClient>() {
+
+            crazyLoading = new CrazyLoading<CommentModel , RecyclerViewItemCommentClient>(_context, _checkNet, _recyclerView, linearLayoutManager,
+                    new CrazyLoading.OnGetStatusLoading<CommentModel , RecyclerViewItemCommentClient>() {
                 @Override
-                public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
+                public void onGetDataResponse(int page, IPublicCallBackResponse<CommentModel> publicCallBackResponse) {
                     setOnGetCommentsClient(page , publicCallBackResponse);
                 }
 
                 @Override
-                public RecyclerViewItemCommentClient onReadyRecyclerViewItem(List data) {
+                public RecyclerViewItemCommentClient onReadyRecyclerViewItem(List<CommentModel> data) {
                     return readyRecyclerViewItemCommentClient(data);
                 }
 
@@ -84,7 +85,7 @@ public class CommentPanelPresenter extends CommentPanelModel implements IComment
     }
 
 
-    private RecyclerViewItemCommentClient readyRecyclerViewItemCommentClient(List listComments) {
+    private RecyclerViewItemCommentClient readyRecyclerViewItemCommentClient(List<CommentModel> listComments) {
         if (_view != null){
             if (listComments.size() == 0){
                 _view.showNotExistComment();

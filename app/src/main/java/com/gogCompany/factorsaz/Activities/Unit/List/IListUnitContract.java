@@ -4,7 +4,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Core.BasePresenter;
 import com.gogCompany.factorsaz.Core.BaseView;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemUnits;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.RecyclersWithCarziLoading.RecyclerViewItemUnits;
 
 public interface IListUnitContract {
 

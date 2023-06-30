@@ -17,10 +17,11 @@ import android.widget.FrameLayout;
 
 import com.gogCompany.factorsaz.R;
 
-import ir.cafebazaar.poolakey.entity.PurchaseInfo;
-
+import Retrofit.Models.PhoneStore.PurchaseInfoModel;
 
 public class CompletePurchaseFragment extends Fragment implements ICompletePurchasePresenter.CompletePurchaseContractView  , View.OnClickListener{
+
+    private static final String ARG_PURCHASE_INFO = "purchase_info";
 
     ICompletePurchasePresenter.CompletePurchaseContractPresenter _completePurchaseContractPresenter;
 
@@ -30,11 +31,32 @@ public class CompletePurchaseFragment extends Fragment implements ICompletePurch
     View _checkNet;
 
 
-    PurchaseInfo _purchaseInfo;
+    PurchaseInfoModel _purchaseInfoModel;
     OnGetFun _onGetFun;
-    public CompletePurchaseFragment(PurchaseInfo purchaseInfo , OnGetFun onGetFun) {
-        this._purchaseInfo = purchaseInfo;
+
+
+    public static CompletePurchaseFragment newInstance(PurchaseInfoModel purchaseInfoModel) {
+        CompletePurchaseFragment fragment = new CompletePurchaseFragment();
+        Bundle args = new Bundle();
+        args.putParcelable(ARG_PURCHASE_INFO, purchaseInfoModel);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+    public void setOnGetFun(OnGetFun onGetFun) {
         this._onGetFun = onGetFun;
+    }
+
+
+    public CompletePurchaseFragment() {}
+
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            this._purchaseInfoModel = getArguments().getParcelable(ARG_PURCHASE_INFO);
+        }
     }
 
 
@@ -60,7 +82,7 @@ public class CompletePurchaseFragment extends Fragment implements ICompletePurch
     }
 
     private void preparationMVP() {
-        _completePurchaseContractPresenter = new CompletePurchasePresenter(_purchaseInfo , getContext(), getActivity() , getChildFragmentManager() , _checkNet);
+        _completePurchaseContractPresenter = new CompletePurchasePresenter(_purchaseInfoModel , getContext(), getActivity() , getChildFragmentManager() , _checkNet);
         _completePurchaseContractPresenter.onAttach(this);
     }
 

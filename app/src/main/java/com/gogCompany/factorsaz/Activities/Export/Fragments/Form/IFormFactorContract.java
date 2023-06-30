@@ -1,17 +1,12 @@
 package com.gogCompany.factorsaz.Activities.Export.Fragments.Form;
 
-import android.text.Spanned;
-import android.widget.ArrayAdapter;
-
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Core.BasePresenter;
 import com.gogCompany.factorsaz.Core.BaseView;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFormCategory;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFormInCategory;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOnlineFactor;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemPageForm;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemFormCategory;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemFormInCategory;
 
 public interface IFormFactorContract {
 

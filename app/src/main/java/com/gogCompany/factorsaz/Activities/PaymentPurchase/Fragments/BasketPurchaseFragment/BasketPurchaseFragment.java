@@ -1,12 +1,9 @@
 package com.gogCompany.factorsaz.Activities.PaymentPurchase.Fragments.BasketPurchaseFragment;
 
-import android.annotation.SuppressLint;
-import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -15,17 +12,17 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-import com.gogCompany.factorsaz.Activities.Home.Fragments.Basket.BasketFragment;
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFormSelectedInSubscribe;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemFormSelectedInSubscribe;
 
 public class BasketPurchaseFragment extends Fragment implements IBasketPurchaseContract.BasketPurchaseContractView , View.OnClickListener{
+
+    private static final String ARG_SUBSCRIBE_SLUG = "subscribe_slug";
 
     IBasketPurchaseContract.BasketPurchaseContractPresenter _purchaseContractPresenter;
 
@@ -44,10 +41,30 @@ public class BasketPurchaseFragment extends Fragment implements IBasketPurchaseC
 
     String _subscribeSlug = "";
     OnGetFunc _onGetFunc;
-    public BasketPurchaseFragment(String subscribeSlug , OnGetFunc onGetFunc) {
-        this._subscribeSlug = subscribeSlug;
+
+
+    public static BasketPurchaseFragment newInstance(String subscribeSlug) {
+        BasketPurchaseFragment fragment = new BasketPurchaseFragment();
+        Bundle args = new Bundle();
+        args.putString(ARG_SUBSCRIBE_SLUG, subscribeSlug);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+    public void setOnGetFunc(OnGetFunc onGetFunc) {
         this._onGetFunc = onGetFunc;
     }
+
+    public BasketPurchaseFragment() {}
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            this._subscribeSlug = getArguments().getString(ARG_SUBSCRIBE_SLUG);
+        }
+    }
+
 
     
     @Override

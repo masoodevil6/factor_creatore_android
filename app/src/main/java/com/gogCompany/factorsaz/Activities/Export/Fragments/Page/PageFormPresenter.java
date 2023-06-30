@@ -2,18 +2,14 @@ package com.gogCompany.factorsaz.Activities.Export.Fragments.Page;
 
 import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
-import android.text.Html;
-import android.text.Spanned;
 import android.widget.ArrayAdapter;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.gogCompany.factorsaz.Activities.Export.Fragments.Form.FormFactorModel;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemPageForm;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemPageForm;
 
 import java.util.ArrayList;
 import java.util.List;

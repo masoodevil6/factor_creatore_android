@@ -14,12 +14,14 @@ import android.widget.Button;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
-import com.gogCompany.factorsaz.Activities.Export.Fragments.Form.FormFactorPresenter;
-import com.gogCompany.factorsaz.Activities.Export.Fragments.Form.IFormFactorContract;
+
 import com.gogCompany.factorsaz.R;
 
 
 public class CreateFactorFragment extends Fragment implements ICreateFactorContract.CreateFactorView ,  View.OnClickListener{
+
+    private static final String ARG_FACTOR_ID = "factor_id";
+    private static final String ARG_PAGE_SIZE = "page_size";
 
     ICreateFactorContract.CreateFactorPresenter _createFactorPresenter;
 
@@ -31,11 +33,33 @@ public class CreateFactorFragment extends Fragment implements ICreateFactorContr
     long _factorId;
     String _pageSize;
     onClickButtons _onClickButtons;
-    public CreateFactorFragment(long factorId  ,  String pageSize , onClickButtons onClickButtons) {
-        _factorId = factorId;
-        _pageSize = pageSize;
+
+    public static CreateFactorFragment newInstance(long factorId  ,  String pageSize) {
+        CreateFactorFragment fragment = new CreateFactorFragment();
+        Bundle args = new Bundle();
+        args.putLong(ARG_FACTOR_ID, factorId);
+        args.putString(ARG_PAGE_SIZE, pageSize);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+    public void setOnClickButtons(onClickButtons onClickButtons) {
         _onClickButtons = onClickButtons;
     }
+
+
+    public CreateFactorFragment() {}
+
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            this._factorId = getArguments().getLong(ARG_FACTOR_ID);
+            this._pageSize = getArguments().getString(ARG_PAGE_SIZE);
+        }
+    }
+
 
 
     @Override

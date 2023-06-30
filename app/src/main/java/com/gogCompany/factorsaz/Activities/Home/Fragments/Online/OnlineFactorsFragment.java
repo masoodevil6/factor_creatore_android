@@ -1,7 +1,5 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Online;
 
-import android.content.Intent;
-import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -19,13 +17,11 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 
 import com.gogCompany.factorsaz.Core.G;
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFromSelected;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOnlineFactor;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemOnlineFactor;
 import com.squareup.picasso.Picasso;
 
 
@@ -48,9 +44,15 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
 
     OnGetFunc _onGetFunc;
 
-    public OnlineFactorsFragment(OnGetFunc onGetError) {
+    public static OnlineFactorsFragment newInstance() {
+        return new OnlineFactorsFragment();
+    }
+
+    public void setOnGetFunc(OnGetFunc onGetError){
         _onGetFunc = onGetError;
     }
+
+    public OnlineFactorsFragment() {}
 
 
     @Override

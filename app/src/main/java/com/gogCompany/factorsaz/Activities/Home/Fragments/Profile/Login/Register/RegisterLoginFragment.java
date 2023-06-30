@@ -21,6 +21,8 @@ import Retrofit.Models.Login.RegisterEmailOrPhoneClientModel;
 
 public class RegisterLoginFragment extends Fragment implements IRegisterLoginContract.RegisterLoginView{
 
+    private static final String ARG_ERROR_MESSAGE = "error_msg";
+
     private RegisterLoginPresenter _registerLoginPresenter;
     String _textErrorMsg = "";
 
@@ -31,10 +33,26 @@ public class RegisterLoginFragment extends Fragment implements IRegisterLoginCon
     TextView _ErrorMsg , _textStateLogin;
 
 
+    public static RegisterLoginFragment newInstance(String textErrorMsg ,  OnSendRegisterDataClient onSendRegisterDataClient) {
+        RegisterLoginFragment fragment = new RegisterLoginFragment(onSendRegisterDataClient);
+        Bundle args = new Bundle();
+        args.putString(ARG_ERROR_MESSAGE, textErrorMsg);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+
     OnSendRegisterDataClient _onSendRegisterDataClient;
-    public RegisterLoginFragment(String textErrorMsg ,  OnSendRegisterDataClient onSendRegisterDataClient) {
-        this._textErrorMsg = textErrorMsg;
+    public RegisterLoginFragment(OnSendRegisterDataClient onSendRegisterDataClient) {
         _onSendRegisterDataClient = onSendRegisterDataClient;
+    }
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            this._textErrorMsg = getArguments().getString(ARG_ERROR_MESSAGE);
+        }
     }
 
 

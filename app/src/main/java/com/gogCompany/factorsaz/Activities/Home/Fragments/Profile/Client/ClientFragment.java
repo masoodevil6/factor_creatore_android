@@ -13,6 +13,7 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Online.OnlineFactorsFragment;
 import com.gogCompany.factorsaz.R;
 
 import Public.Variables;
@@ -31,10 +32,18 @@ public class ClientFragment extends Fragment implements ClientContract.ClientVie
 
     View _view;
 
+
     OnGetFunc _onGetFunc;
-    public ClientFragment(OnGetFunc onGetFunc) {
+    public static ClientFragment newInstance() {
+        return new ClientFragment();
+    }
+
+    public void setOnGetFunc(OnGetFunc onGetFunc) {
         _onGetFunc = onGetFunc;
     }
+
+
+    public ClientFragment() {}
 
 
     @Override

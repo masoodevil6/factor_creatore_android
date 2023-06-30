@@ -1,7 +1,6 @@
 package com.gogCompany.factorsaz.Activities.Product;
 
 import android.content.Intent;
-import android.widget.ArrayAdapter;
 
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -9,12 +8,11 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Core.BasePresenter;
 import com.gogCompany.factorsaz.Core.BaseView;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemSelectStore;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemSelectUnit;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemSelectUnit;
 
 public interface IProductContract {
     interface ProductView extends BaseView {
-        void onGetListUnitClient(RecyclerViewItemSelectUnit recyclerViewItemSelectUnit , LinearLayoutManager linearLayoutManager);
+        void onGetListUnitClient(RecyclerViewItemSelectUnit recyclerViewItemSelectUnit , GridLayoutManager gridLayoutManager);
 
         void OnGetDefaultValueProduct(String productName , double Num  , String onePrice , String offPrice);
         void OnGetTextNumAndUnit(String result);

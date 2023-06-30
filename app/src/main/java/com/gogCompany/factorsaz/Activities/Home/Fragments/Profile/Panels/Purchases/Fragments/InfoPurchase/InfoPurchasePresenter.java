@@ -2,7 +2,6 @@ package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Purcha
 
 import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
 import android.view.View;
 
 import androidx.fragment.app.FragmentManager;
@@ -15,14 +14,13 @@ import com.gogCompany.factorsaz.Publics.LoadingDataLayout;
 import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemBasket;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemBasket;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import Retrofit.Models.Orders.OrderBasketModel;
 import Retrofit.Models.Orders.OrderInfoPriceModel;
-import Retrofit.Models.Orders.ResultInfoOrderModel;
 import Retrofit.Models.PhoneStore.PhoneStorePurchaseModel;
 
 public class InfoPurchasePresenter extends InfoPurchaseModel implements IInfoPurchaseContract.InfoPurchasePanelPresenter{

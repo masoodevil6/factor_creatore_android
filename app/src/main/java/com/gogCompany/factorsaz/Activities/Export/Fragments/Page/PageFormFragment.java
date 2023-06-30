@@ -1,6 +1,5 @@
 package com.gogCompany.factorsaz.Activities.Export.Fragments.Page;
 
-import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -17,18 +16,20 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 
-import com.gogCompany.factorsaz.Activities.Export.Fragments.Form.FormFactorFragment;
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemPageForm;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemPageForm;
 import com.squareup.picasso.Picasso;
 
 
 public class PageFormFragment extends Fragment implements IPageFormContract.IPageFormView , View.OnClickListener {
+
+    private static final String ARG_FACTOR_ID = "factor_id";
+    private static final String ARG_FORM_ID = "form_id";
+
 
     IPageFormContract.IPageFormPresenter _pageFormPresenter;
 
@@ -44,17 +45,34 @@ public class PageFormFragment extends Fragment implements IPageFormContract.IPag
     RecyclerView _listPagesForm;
 
 
-
-
     long _factorId;
     long _formId;
     onClickButtons _onClickButtons;
-    public PageFormFragment(long factorId , long formId , onClickButtons onClickButtons) {
-        this._factorId = factorId;
-        this._formId = formId;
+
+
+    public static PageFormFragment newInstance(long factorId , long formId) {
+        PageFormFragment fragment = new PageFormFragment();
+        Bundle args = new Bundle();
+        args.putLong(ARG_FACTOR_ID, factorId);
+        args.putLong(ARG_FORM_ID, formId);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+    public PageFormFragment() {}
+
+    public void setOnClickButtons(onClickButtons onClickButtons) {
         this._onClickButtons = onClickButtons;
     }
 
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            this._factorId = getArguments().getLong(ARG_FACTOR_ID);
+            this._formId = getArguments().getLong(ARG_FORM_ID);
+        }
+    }
 
 
     @Override

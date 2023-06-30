@@ -48,7 +48,8 @@ public class PurchasePanelPresenter extends PurchasePanelModel implements IPurch
     private void readyFragmentPurchase() {
         if (_view != null){
             if (_purchaseResNum != null && !_purchaseResNum.equals("")){
-                _infoPurchaseFragment = new InfoPurchaseFragment(_purchaseResNum, new InfoPurchaseFragment.OnGetFunc() {
+                _infoPurchaseFragment = InfoPurchaseFragment.newInstance(_purchaseResNum);
+                _infoPurchaseFragment.setOnGetFunc( new InfoPurchaseFragment.OnGetFunc() {
                     @Override
                     public void clientIsUnauthenticatedApp(String errorMsg) {
                         _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg , _activity);
@@ -70,7 +71,8 @@ public class PurchasePanelPresenter extends PurchasePanelModel implements IPurch
 
             }
             else {
-                _listPurchasesFragment = new ListPurchasesFragment(new ListPurchasesFragment.OnGetFunc() {
+                _listPurchasesFragment = ListPurchasesFragment.newInstance();
+                _listPurchasesFragment.setOnGetFunc(new ListPurchasesFragment.OnGetFunc() {
                     @Override
                     public void clientIsUnauthenticatedApp(String errorMsg) {
                         _intentBetweenActivity.goToHomeActivityInLoginFragment(errorMsg , _activity);

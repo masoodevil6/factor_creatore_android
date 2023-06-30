@@ -15,12 +15,13 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import com.gogCompany.factorsaz.Activities.Export.Fragments.Create.CreateFactorPresenter;
-import com.gogCompany.factorsaz.Activities.Export.Fragments.Create.ICreateFactorContract;
 import com.gogCompany.factorsaz.Core.G;
 import com.gogCompany.factorsaz.R;
 
 public class CompleteFactorFragment extends Fragment  implements ICompleteFactorContract.CompleteFactorView ,  View.OnClickListener{
+
+    private static final String ARG_MESSAGE_ERROR = "message_error";
+    private static final String ARG_RES_NUM = "res_num";
 
     ICompleteFactorContract.CompleteFactorPresenter _completeFactorPresenter;
 
@@ -31,11 +32,35 @@ public class CompleteFactorFragment extends Fragment  implements ICompleteFactor
 
     String _msgError , _resNum;
     onClickButtons _onClickButtons;
-    public CompleteFactorFragment(String msgError ,String resNum , onClickButtons onClickButtons) {
-        _msgError = msgError;
-        _resNum = resNum;
+
+
+
+    public static CompleteFactorFragment newInstance(String msgError ,String resNum) {
+        CompleteFactorFragment fragment = new CompleteFactorFragment();
+        Bundle args = new Bundle();
+        args.putString(ARG_MESSAGE_ERROR, msgError);
+        args.putString(ARG_RES_NUM, resNum);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+    public void setOnClickButtons(onClickButtons onClickButtons) {
         _onClickButtons = onClickButtons;
     }
+
+    public CompleteFactorFragment() {}
+
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            this._msgError = getArguments().getString(ARG_MESSAGE_ERROR);
+            this._resNum = getArguments().getString(ARG_RES_NUM);
+        }
+    }
+
+
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,   Bundle savedInstanceState) {

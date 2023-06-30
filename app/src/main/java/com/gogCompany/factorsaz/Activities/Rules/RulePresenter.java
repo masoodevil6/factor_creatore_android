@@ -2,20 +2,17 @@ package com.gogCompany.factorsaz.Activities.Rules;
 
 import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
 import android.view.View;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.gogCompany.factorsaz.Activities.Home.Fragments.Basket.BasketModel;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.LoadingDataLayout;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemRule;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemRule;
 
 import java.util.List;
 
-import Retrofit.Models.Orders.ResultListBasketModel;
 import Retrofit.Models.Rules.RuleModel;
 
 public class RulePresenter extends RulesModel implements IRulesContract.RulesPresenter {

@@ -1,6 +1,5 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Offline;
 
-import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -17,19 +16,16 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.ProgressBar;
 
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFromSelected;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOfflineFactor;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemFromSelected;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemOfflineFactor;
 
 
 public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsContract.OfflineFactorView , View.OnClickListener  {
 
     IOfflineFactorsContract.OfflineFactorPresenter _offlineFactorPresenter;
     boolean _viewCreated = false;
-    boolean _attachedRecycler = false;
     View _view;
 
     RecyclerView _listOfflineFactors;
@@ -42,10 +38,17 @@ public class OfflineFactorsFragment extends Fragment implements IOfflineFactorsC
     RecyclerView _listFormSelected;
 
 
-    OnGetFunc _onGetFunc;
-    public OfflineFactorsFragment(OnGetFunc onGetFunc) {
+
+    static OnGetFunc _onGetFunc;
+    public static OfflineFactorsFragment newInstance() {
+        return new OfflineFactorsFragment();
+    }
+
+    public void setOnGetFunc(OnGetFunc onGetFunc){
         _onGetFunc = onGetFunc;
     }
+
+    public OfflineFactorsFragment() {}
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {

@@ -2,30 +2,24 @@ package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Messag
 
 import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
 import android.view.View;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Tickets.TicketPanelModel;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
-import com.gogCompany.factorsaz.Publics.LoadingDataLayout;
 import com.gogCompany.factorsaz.Publics.Views.CrazyLoading;
 import com.gogCompany.factorsaz.Publics.Views.IPublicCallBackResponse;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemCommentClient;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemMessageClient;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.RecyclersWithCarziLoading.RecyclerViewItemMessageClient;
 
 import java.util.List;
 
-import Retrofit.Models.ListResultRequestModel;
 import Retrofit.Models.Messages.MessageModel;
-import Retrofit.Models.Tickets.TicketModel;
 
 public class MessagesPanelPresenter extends MessagesPanelModel implements IMessagesPanelContract.MessagesPanelPresenter{
 
     PopUpWindowMassage _popUpWindowMassage;
-    CrazyLoading<RecyclerViewItemMessageClient> crazyLoading;
+    CrazyLoading<MessageModel,RecyclerViewItemMessageClient> crazyLoading;
     IntentBetweenActivity _intentBetweenActivity;
 
     Context _context;
@@ -54,14 +48,15 @@ public class MessagesPanelPresenter extends MessagesPanelModel implements IMessa
         if (_view != null){
             LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
 
-            crazyLoading = new CrazyLoading<>(_context, _checkNet, _recyclerView, linearLayoutManager, new CrazyLoading.OnGetStatusLoading<RecyclerViewItemMessageClient>() {
+            crazyLoading = new CrazyLoading<MessageModel , RecyclerViewItemMessageClient>(_context, _checkNet, _recyclerView, linearLayoutManager,
+                    new CrazyLoading.OnGetStatusLoading<MessageModel , RecyclerViewItemMessageClient>() {
                 @Override
-                public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
+                public void onGetDataResponse(int page, IPublicCallBackResponse<MessageModel> publicCallBackResponse) {
                     setOnGetListMessagesClient(page , publicCallBackResponse);
                 }
 
                 @Override
-                public RecyclerViewItemMessageClient onReadyRecyclerViewItem(List data) {
+                public RecyclerViewItemMessageClient onReadyRecyclerViewItem(List<MessageModel> data) {
                     return readyRecyclerViewItemMessageClient(data);
                 }
 
@@ -83,7 +78,7 @@ public class MessagesPanelPresenter extends MessagesPanelModel implements IMessa
         }
     }
 
-    private RecyclerViewItemMessageClient readyRecyclerViewItemMessageClient(List listMessages) {
+    private RecyclerViewItemMessageClient readyRecyclerViewItemMessageClient(List<MessageModel> listMessages) {
         if (_view != null){
             if (listMessages.size() == 0){
                 _view.showNotExistComment();

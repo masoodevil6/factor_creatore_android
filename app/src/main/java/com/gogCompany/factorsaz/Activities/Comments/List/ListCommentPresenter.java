@@ -2,7 +2,6 @@ package com.gogCompany.factorsaz.Activities.Comments.List;
 
 import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
 import android.view.View;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -13,18 +12,19 @@ import com.gogCompany.factorsaz.Publics.Interfaces.IOnCompleteResponse;
 import com.gogCompany.factorsaz.Publics.Views.CrazyLoading;
 import com.gogCompany.factorsaz.Publics.Views.IPublicCallBackResponse;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemComment;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.RecyclersWithCarziLoading.RecyclerViewItemComment;
 
 import java.util.List;
 
 import Public.Helpers;
+import Retrofit.Models.Comments.CommentModel;
 import Retrofit.Models.Comments.ResultLikeOrDislikeComment;
 
 public class ListCommentPresenter extends ListCommentModel implements IListCommentContract.ListCommentPresenter{
 
     PopUpWindowMassage _popUpWindowMassage;
     IntentBetweenActivity _intentBetweenActivity;
-    CrazyLoading<RecyclerViewItemComment> crazyLoading;
+    CrazyLoading<CommentModel , RecyclerViewItemComment> crazyLoading;
 
     Context _context;
     Activity _activity;
@@ -52,15 +52,15 @@ public class ListCommentPresenter extends ListCommentModel implements IListComme
         if (_view != null){
             LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
 
-            crazyLoading = new CrazyLoading<RecyclerViewItemComment>(_context , _checkNet, _recyclerView , linearLayoutManager ,
-                    new CrazyLoading.OnGetStatusLoading<RecyclerViewItemComment>() {
+            crazyLoading = new CrazyLoading<CommentModel , RecyclerViewItemComment>(_context , _checkNet, _recyclerView , linearLayoutManager ,
+                    new CrazyLoading.OnGetStatusLoading<CommentModel , RecyclerViewItemComment>() {
                         @Override
-                        public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
+                        public void onGetDataResponse(int page, IPublicCallBackResponse<CommentModel> publicCallBackResponse) {
                             setOnGetComments(page , publicCallBackResponse);
                         }
 
                         @Override
-                        public RecyclerViewItemComment onReadyRecyclerViewItem(List data) {
+                        public RecyclerViewItemComment onReadyRecyclerViewItem(List<CommentModel> data) {
                             return readyRecyclerViewItemComment(data);
                         }
 
@@ -82,7 +82,7 @@ public class ListCommentPresenter extends ListCommentModel implements IListComme
         }
     }
 
-    private RecyclerViewItemComment readyRecyclerViewItemComment(List listComments) {
+    private RecyclerViewItemComment readyRecyclerViewItemComment(List<CommentModel> listComments) {
         if (_view != null){
             return new RecyclerViewItemComment(_context, listComments, new RecyclerViewItemComment.OnClickItemComment() {
                 @Override

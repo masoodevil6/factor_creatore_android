@@ -2,7 +2,6 @@ package com.gogCompany.factorsaz.Activities.Subscribe.List;
 
 import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
 import android.view.View;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -12,16 +11,18 @@ import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.CrazyLoading;
 import com.gogCompany.factorsaz.Publics.Views.IPublicCallBackResponse;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemSubscribe;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.RecyclersWithCarziLoading.RecyclerViewItemSubscribe;
 
 import java.util.List;
+
+import Retrofit.Models.Subscribes.SubscribesModel;
 
 public class ListSubscribePresenter extends ListSubscribeModel implements IListSubscribeContract.ListSubscribePresenter {
 
     PopUpWindowMassage _popUpWindowMassage;
     IntentBetweenActivity _intentBetweenActivity;
 
-    CrazyLoading<RecyclerViewItemSubscribe> crazyLoading;
+    CrazyLoading<SubscribesModel, RecyclerViewItemSubscribe> crazyLoading;
 
     Context _context;
     Activity _activity;
@@ -49,15 +50,15 @@ public class ListSubscribePresenter extends ListSubscribeModel implements IListS
     private void getListSubscribes() {
         if (_view != null){
             LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
-            crazyLoading = new CrazyLoading<RecyclerViewItemSubscribe>(_context , _checkNet,_recyclerView , linearLayoutManager ,
-                    new CrazyLoading.OnGetStatusLoading<RecyclerViewItemSubscribe>() {
+            crazyLoading = new CrazyLoading<SubscribesModel ,RecyclerViewItemSubscribe>(_context , _checkNet,_recyclerView , linearLayoutManager ,
+                    new CrazyLoading.OnGetStatusLoading<SubscribesModel , RecyclerViewItemSubscribe>() {
                         @Override
-                        public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
+                        public void onGetDataResponse(int page, IPublicCallBackResponse<SubscribesModel> publicCallBackResponse) {
                             setOnGetMoreSubscribeLoading(page , publicCallBackResponse);
                         }
 
                         @Override
-                        public RecyclerViewItemSubscribe onReadyRecyclerViewItem(List data) {
+                        public RecyclerViewItemSubscribe onReadyRecyclerViewItem(List<SubscribesModel> data) {
                             return readyRecyclerViewItemSubscribe(data);
                         }
 
@@ -79,7 +80,7 @@ public class ListSubscribePresenter extends ListSubscribeModel implements IListS
         }
     }
 
-    public RecyclerViewItemSubscribe readyRecyclerViewItemSubscribe(List data){
+    public RecyclerViewItemSubscribe readyRecyclerViewItemSubscribe(List<SubscribesModel> data){
         if (_view != null){
             return  new RecyclerViewItemSubscribe(_context, data, new RecyclerViewItemSubscribe.OnClickItemSubscribe() {
                 @Override

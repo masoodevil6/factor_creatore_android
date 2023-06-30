@@ -19,6 +19,7 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Offline.OfflineFactorsFragment;
 import com.gogCompany.factorsaz.Activities.Home.Fragments.Online.OnlineFactorsPresenter;
 import com.gogCompany.factorsaz.R;
 import com.squareup.picasso.Picasso;
@@ -30,13 +31,19 @@ public class ImageFactorFragment extends Fragment implements IImageFactorContrac
 
     IImageFactorContract.ImageFactorPresenter _imageFactorPresenter;
 
+    View _view;
     ImageView _imageLogoImage  , _imageLogoNotExitImage, _imageMohrImage , _imageMohrNotExitImage;
     TextView _textImageLogoImage , _textImageMohrImage;
     Button _chooseLogoImage , _chooseMohrImage;
     View _layoutBtnSaveLogo , _layoutBtnSaveMohr;
     CardView _btnDeleteLogoImage , _btnDeleteLogoMohr;
 
-    View _view;
+
+
+    public static ImageFactorFragment newInstance() {
+        return new ImageFactorFragment();
+    }
+
     public ImageFactorFragment() {
 
     }

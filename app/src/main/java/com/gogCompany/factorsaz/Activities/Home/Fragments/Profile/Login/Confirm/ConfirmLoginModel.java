@@ -3,6 +3,7 @@ package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Login.Confirm
 import android.content.Context;
 
 import com.gogCompany.factorsaz.Core.BaseModel;
+import com.gogCompany.factorsaz.Core.G;
 
 import Public.Helpers;
 import Retrofit.APIs.IApiLoginRequest;

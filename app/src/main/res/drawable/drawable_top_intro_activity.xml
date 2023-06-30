@@ -3,6 +3,6 @@
 
     <solid android:color="@color/PrimaryColor"/>
 
-    <corners android:bottomRightRadius="75dp" android:bottomLeftRadius="75dp"/>
+    <corners android:bottomRightRadius="40dp" android:bottomLeftRadius="40dp"/>
 
 </shape>

@@ -18,6 +18,9 @@ import com.gogCompany.factorsaz.R;
 
 public class ResultFragment extends Fragment implements IResultContract.ResultContractView , View.OnClickListener{
 
+    private static final String ARG_RES_NUM = "res_num";
+
+
     IResultContract.ResultContractPresenter _resultContractPresenter;
 
     CardView _layoutResultPayment;
@@ -27,10 +30,30 @@ public class ResultFragment extends Fragment implements IResultContract.ResultCo
     View _view;
     String _resNum;
     OnGetFun _onGetFun;
-    public ResultFragment(String resNum , OnGetFun onGetFun) {
-        this._resNum = resNum;
+
+    public static ResultFragment newInstance(String resNum) {
+        ResultFragment fragment = new ResultFragment();
+        Bundle args = new Bundle();
+        args.putString(ARG_RES_NUM, resNum);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+    public void setOnGetFun(OnGetFun onGetFun) {
         this._onGetFun = onGetFun;
     }
+
+    public ResultFragment() {}
+
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            this._resNum = getArguments().getString(ARG_RES_NUM);
+        }
+    }
+
 
 
     @Override

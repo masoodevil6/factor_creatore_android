@@ -1,7 +1,5 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Orders.Fragments.InfoOrder;
 
-import android.annotation.SuppressLint;
-import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -14,13 +12,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import android.widget.ImageView;
 
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemBasket;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemBasket;
 
 public class InfoOrderFragment extends Fragment implements IInfoOrderContract.InfoOrderPanelView , View.OnClickListener{
+
+    private static final String ARG_ORDER_RES_NUM = "order_res_num";
 
     IInfoOrderContract.InfoOrderPanelPresenter _infoOrderPanelPresenter;
 
@@ -32,9 +31,31 @@ public class InfoOrderFragment extends Fragment implements IInfoOrderContract.In
     View _view;
     String _orderResNum;
     OnGetFunc _onGetFunc;
-    public InfoOrderFragment(String orderResNum , OnGetFunc onGetFunc) {
-        this._orderResNum = orderResNum;
+
+
+
+    public static InfoOrderFragment newInstance(String orderResNum) {
+        InfoOrderFragment fragment = new InfoOrderFragment();
+        Bundle args = new Bundle();
+        args.putString(ARG_ORDER_RES_NUM, orderResNum);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+    public void setOnGetFunc(OnGetFunc onGetFunc) {
         this._onGetFunc = onGetFunc;
+    }
+
+    public InfoOrderFragment() {}
+
+
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            this._orderResNum = getArguments().getString(ARG_ORDER_RES_NUM);
+        }
     }
 
 

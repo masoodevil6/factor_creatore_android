@@ -1,12 +1,10 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Online;
 
-import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Core.BasePresenter;
 import com.gogCompany.factorsaz.Core.BaseView;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOfflineFactor;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOnlineFactor;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemOnlineFactor;
 
 public interface IOnlineFactorsContract {
 

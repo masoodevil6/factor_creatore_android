@@ -2,15 +2,15 @@ package com.gogCompany.factorsaz.Activities.Home.Fragments.Offline;
 
 import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
+
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.DialogConfirmDelete;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFromSelected;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOfflineFactor;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemFromSelected;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemOfflineFactor;
 
 import java.util.List;
 

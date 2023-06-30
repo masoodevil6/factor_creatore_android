@@ -60,19 +60,18 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
 
     private void preparationInfoFactorFragment() {
         if (_view != null){
-            _infoFactorFragment = new InfoFactorFragment(
-                    _factorId ,
-                    new InfoFactorFragment.onClickButtons() {
-                        @Override
-                        public void onClickGoNext() {
-                            preparationFormFactorFragment();
-                        }
+            _infoFactorFragment = InfoFactorFragment.newInstance(_factorId);
+            _infoFactorFragment.setOnClickButtons(new InfoFactorFragment.onClickButtons() {
+                @Override
+                public void onClickGoNext() {
+                    preparationFormFactorFragment();
+                }
 
-                        @Override
-                        public void onClickCancel() {
-                            _view.cancelExportFactor();
-                        }
-                    });
+                @Override
+                public void onClickCancel() {
+                    _view.cancelExportFactor();
+                }
+            });
             _publicCodeFragmentManager.commitFragment(_infoFactorFragment);
             _step = 1;
             showTabSelected();
@@ -81,25 +80,24 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
 
     private void preparationFormFactorFragment() {
         if (_view != null){
-            _formFactorFragment = new FormFactorFragment(
-                    _factorId ,
-                    new FormFactorFragment.onClickButtons() {
-                        @Override
-                        public void onClickGoNext(long formId) {
-                            preparationSelectPageFormFragment(formId);
-                        }
+            _formFactorFragment = FormFactorFragment.newInstance(_factorId);
+            _formFactorFragment.setOnClickButtons(new FormFactorFragment.onClickButtons() {
+                @Override
+                public void onClickGoNext(long formId) {
+                    preparationSelectPageFormFragment(formId);
+                }
 
-                        @Override
-                        public void onClickGoBack(boolean unauthenticated) {
-                            if (unauthenticated){
-                                onBackPressed();
-                                _publicCodeFragmentManager.deleteBackStackFragment(Variables.BACK_STACK_CHOOSE_FORM_FACTOR);
-                            }
-                            else {
-                                _intentBetweenActivity.goToHomeActivityInLoginFragment(_context.getString(R.string.Errors_notNotLoginForCreateFactor) , _activity);
-                            }
-                        }
-                    });
+                @Override
+                public void onClickGoBack(boolean unauthenticated) {
+                    if (unauthenticated){
+                        onBackPressed();
+                        _publicCodeFragmentManager.deleteBackStackFragment(Variables.BACK_STACK_CHOOSE_FORM_FACTOR);
+                    }
+                    else {
+                        _intentBetweenActivity.goToHomeActivityInLoginFragment(_context.getString(R.string.Errors_notNotLoginForCreateFactor) , _activity);
+                    }
+                }
+            });
             _publicCodeFragmentManager.commitFragment(_formFactorFragment , Variables.BACK_STACK_CHOOSE_FORM_FACTOR);
             _step = 2;
             showTabSelected();
@@ -107,29 +105,29 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
     }
 
     private void preparationSelectPageFormFragment(long formId){
-        _pageFormFragment = new PageFormFragment(_factorId, formId,
-                new PageFormFragment.onClickButtons() {
-                    @Override
-                    public void onGetNotActiveForm(String subscribeSlug) {
-                        _intentBetweenActivity.goToInfoSubscribeActivity(subscribeSlug);
-                    }
+        _pageFormFragment = PageFormFragment.newInstance(_factorId, formId);
+        _pageFormFragment.setOnClickButtons( new PageFormFragment.onClickButtons() {
+            @Override
+            public void onGetNotActiveForm(String subscribeSlug) {
+                _intentBetweenActivity.goToInfoSubscribeActivity(subscribeSlug);
+            }
 
-                    @Override
-                    public void onClickGoNext(String pageTitle, long formId) {
-                        preparationCreateFactorFragment(pageTitle , formId);
-                    }
+            @Override
+            public void onClickGoNext(String pageTitle, long formId) {
+                preparationCreateFactorFragment(pageTitle , formId);
+            }
 
-                    @Override
-                    public void onClickGoBack(boolean unauthenticated) {
-                        if (unauthenticated){
-                            onBackPressed();
-                            _publicCodeFragmentManager.deleteBackStackFragment(Variables.BACK_STACK_CHOOSE_PAGE_FORM_FACTOR);
-                        }
-                        else {
-                            _intentBetweenActivity.goToHomeActivityInLoginFragment(_context.getString(R.string.Errors_notNotLoginForCreateFactor) , _activity);
-                        }
-                    }
-                });
+            @Override
+            public void onClickGoBack(boolean unauthenticated) {
+                if (unauthenticated){
+                    onBackPressed();
+                    _publicCodeFragmentManager.deleteBackStackFragment(Variables.BACK_STACK_CHOOSE_PAGE_FORM_FACTOR);
+                }
+                else {
+                    _intentBetweenActivity.goToHomeActivityInLoginFragment(_context.getString(R.string.Errors_notNotLoginForCreateFactor) , _activity);
+                }
+            }
+        });
         _publicCodeFragmentManager.commitFragment(_pageFormFragment , Variables.BACK_STACK_CHOOSE_PAGE_FORM_FACTOR);
         _step = 3;
         showTabSelected();
@@ -137,7 +135,8 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
 
     private void preparationCreateFactorFragment(String pageTitle , long formId) {
         if (_view != null){
-            _createFactorFragment = new CreateFactorFragment(_factorId, pageTitle, new CreateFactorFragment.onClickButtons() {
+            _createFactorFragment = CreateFactorFragment.newInstance(_factorId, pageTitle);
+            _createFactorFragment.setOnClickButtons(new CreateFactorFragment.onClickButtons() {
                 @Override
                 public void onFinishSuccessCreate(String ResNum) {
                     preparationCompleteFactorFragment("" , ResNum);
@@ -161,7 +160,8 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
 
     private void preparationCompleteFactorFragment(String msgError , String resNum) {
         if (_view != null){
-            _completeFactorFragment = new CompleteFactorFragment(msgError, resNum, new CompleteFactorFragment.onClickButtons() {
+            _completeFactorFragment = CompleteFactorFragment.newInstance(msgError, resNum);
+            _completeFactorFragment.setOnClickButtons(new CompleteFactorFragment.onClickButtons() {
                 @Override
                 public void onClickCancel() {
                     closeActivity(false);

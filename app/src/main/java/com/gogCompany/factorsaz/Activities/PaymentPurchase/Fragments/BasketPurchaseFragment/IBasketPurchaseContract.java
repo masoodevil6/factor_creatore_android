@@ -4,8 +4,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Core.BasePresenter;
 import com.gogCompany.factorsaz.Core.BaseView;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFormSelectedInSubscribe;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemPayment;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemFormSelectedInSubscribe;
 
 public interface IBasketPurchaseContract {
     interface BasketPurchaseContractView extends BaseView {

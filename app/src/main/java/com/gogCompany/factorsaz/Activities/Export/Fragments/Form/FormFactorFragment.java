@@ -1,6 +1,5 @@
 package com.gogCompany.factorsaz.Activities.Export.Fragments.Form;
 
-import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -10,29 +9,21 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import android.text.Spanned;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.webkit.WebView;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
-import android.widget.Spinner;
-import android.widget.TextView;
 
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFormCategory;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFormInCategory;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemPageForm;
-import com.squareup.picasso.Picasso;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemFormCategory;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemFormInCategory;
 
 
 public class FormFactorFragment extends Fragment implements IFormFactorContract.FormFactorView , View.OnClickListener{
+
+    private static final String ARG_FACTOR_ID = "factor_id";
 
     IFormFactorContract.FormFactorPresenter _formFactorPresenter;
     View _view;
@@ -46,9 +37,30 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
 
     onClickButtons _onClickButtons;
     long _factorId;
-    public FormFactorFragment(long factorId , onClickButtons onClickButtons) {
-        _factorId = factorId;
+
+    public static FormFactorFragment newInstance(long factorId) {
+        FormFactorFragment fragment = new FormFactorFragment();
+        Bundle args = new Bundle();
+        args.putLong(ARG_FACTOR_ID, factorId);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+    public void setOnClickButtons(onClickButtons onClickButtons) {
         _onClickButtons = onClickButtons;
+    }
+
+
+    public FormFactorFragment() {}
+
+
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            this._factorId = getArguments().getLong(ARG_FACTOR_ID);
+        }
     }
 
 

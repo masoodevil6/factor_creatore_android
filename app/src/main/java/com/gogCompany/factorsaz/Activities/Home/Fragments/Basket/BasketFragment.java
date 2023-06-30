@@ -1,7 +1,5 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Basket;
 
-import android.annotation.SuppressLint;
-import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -17,11 +15,9 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.RelativeLayout;
-import android.widget.TextView;
 
-import com.gogCompany.factorsaz.Activities.Home.Fragments.Image.IImageFactorContract;
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemBasket;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemBasket;
 
 
 public class BasketFragment extends Fragment implements IBasketContract.BasketContractView , View.OnClickListener {
@@ -37,9 +33,17 @@ public class BasketFragment extends Fragment implements IBasketContract.BasketCo
 
     View _view;
     OnGetFunc _onGetFunc;
-    public BasketFragment(OnGetFunc onGetFunc) {
+
+    public static BasketFragment newInstance() {
+        return new BasketFragment();
+    }
+
+    public void setOnGetFunc(OnGetFunc onGetFunc){
         this._onGetFunc = onGetFunc;
     }
+
+
+    public BasketFragment() {}
 
 
     @Override

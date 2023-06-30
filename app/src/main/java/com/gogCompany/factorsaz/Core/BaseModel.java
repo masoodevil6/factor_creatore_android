@@ -50,6 +50,7 @@ public class BaseModel {
         editor.putString("inputLogin" , clientEmail)
                 .putString("clientToken" , clientToken)
                 .apply();
+        G.refreshNewFactor = true;
         ClientEmail = clientEmail;
     }
 

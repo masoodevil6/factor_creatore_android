@@ -2,10 +2,10 @@
 <resources>
     <dimen name="heightStatusBar">34dp</dimen>
 
-    <dimen name="textSizeLow">15.5dp</dimen>
-    <dimen name="textSizeMedium">16dp</dimen>
-    <dimen name="textSizeLarge">16.5dp</dimen>
-    <dimen name="textSizeXLarge">17dp</dimen>
+    <dimen name="textSizeLow">11dp</dimen>
+    <dimen name="textSizeMedium">12dp</dimen>
+    <dimen name="textSizeLarge">13dp</dimen>
+    <dimen name="textSizeXLarge">14dp</dimen>
 
 
     <dimen name="cardView_radiusLow">5dp</dimen>

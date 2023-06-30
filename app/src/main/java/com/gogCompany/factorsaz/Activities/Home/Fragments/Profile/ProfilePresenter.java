@@ -107,7 +107,7 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
 
     private void preparationRegisterFragment() {
         if (_view != null){
-            _registerLoginFragment = new RegisterLoginFragment(_textErrorMsg,
+            _registerLoginFragment = RegisterLoginFragment.newInstance(_textErrorMsg ,
                     new RegisterLoginFragment.OnSendRegisterDataClient() {
                         @Override
                         public void onRegisterFinish(RegisterEmailOrPhoneClientModel dataRegister) {
@@ -121,7 +121,9 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
 
     private void preparationConfirmFragment(RegisterEmailOrPhoneClientModel dataRegister) {
         if (_view != null){
-            _confirmLoginFragment = new ConfirmLoginFragment(dataRegister , new ConfirmLoginFragment.OnFinishConfirmLoginClient() {
+
+            _confirmLoginFragment = ConfirmLoginFragment.newInstance(dataRegister);
+            _confirmLoginFragment.setOnFinishConfirmLoginClient(new ConfirmLoginFragment.OnFinishConfirmLoginClient() {
                 @Override
                 public void onConfirmFinish() {
                     _publicCodeFragmentManager.deleteAllBackStackFragments();
@@ -161,7 +163,8 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
 
     private void preparationProfileFragment() {
         if (_view != null){
-            _clientFragment = new ClientFragment(new ClientFragment.OnGetFunc() {
+            _clientFragment = ClientFragment.newInstance();
+            _clientFragment.setOnGetFunc(new ClientFragment.OnGetFunc() {
                 @Override
                 public void goToPanelFragment(String panelName) {
                     gotoFragmentPanelSelected(panelName);
@@ -208,6 +211,7 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
                     _view.goToSite();
                 }
             });
+
 
             _publicCodeFragmentManager.commitFragment(_clientFragment);
         }

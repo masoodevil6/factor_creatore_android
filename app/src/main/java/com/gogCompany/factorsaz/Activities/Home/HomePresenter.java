@@ -213,7 +213,10 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     private void readyFragmentsTab() {
         if (_view != null){
             ///fragments
-            _offlineFactorsFragment = new OfflineFactorsFragment(new OfflineFactorsFragment.OnGetFunc() {
+
+
+            _offlineFactorsFragment = OfflineFactorsFragment.newInstance();
+            _offlineFactorsFragment.setOnGetFunc(new OfflineFactorsFragment.OnGetFunc() {
                 @Override
                 public void gotoAddFactor() {
                     goToAddNewFactor();
@@ -225,7 +228,11 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
                 }
             });
 
-            _onlineFactorsFragment = new OnlineFactorsFragment(new OnlineFactorsFragment.OnGetFunc() {
+
+
+
+            _onlineFactorsFragment = OnlineFactorsFragment.newInstance();
+            _onlineFactorsFragment.setOnGetFunc(new OnlineFactorsFragment.OnGetFunc() {
                 @Override
                 public void onUnauthenticated() {
                     _view.readyItemDrawerMenus();
@@ -243,16 +250,18 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
                 }
             });
 
-            _imageFactorFragment = new ImageFactorFragment();
 
-        /*_basketFragment = new BasketFragment(new BasketFragment.OnGetFunc() {
-            @Override
-            public void gotoLogin(String msg) {
-                goToLoginFragmentWithError(msg);
-            }
-        });*/
 
-            _profileFragment = new ProfileFragment(_textErrorMsg, new ProfileFragment.OnGetFunc() {
+
+
+            _imageFactorFragment = ImageFactorFragment.newInstance();
+
+
+
+
+
+            _profileFragment = ProfileFragment.newInstance(_textErrorMsg);
+            _profileFragment.setOnGetFunc(new ProfileFragment.OnGetFunc() {
                 @Override
                 public void clientIsUnauthenticatedApp() {
                     _view.readyItemDrawerMenus();
@@ -341,6 +350,9 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
                     goToSiteUrl();
                 }
             });
+
+
+
 
             ///pager
             _homeViewPagerAdapter.addFragmentInList(_offlineFactorsFragment);

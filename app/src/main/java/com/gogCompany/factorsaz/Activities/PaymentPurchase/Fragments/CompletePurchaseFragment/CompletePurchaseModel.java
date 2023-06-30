@@ -10,6 +10,7 @@ import Retrofit.APIs.IApiCafeBazaarPaymentRequest;
 import Retrofit.Context.NetworkContext;
 import Retrofit.Models.Banks.ResultSubmitFinishPaymentModel;
 import Retrofit.Models.PhoneStore.PhoneStorePurchaseModel;
+import Retrofit.Models.PhoneStore.PurchaseInfoModel;
 import ir.cafebazaar.poolakey.entity.PurchaseInfo;
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -29,10 +30,10 @@ public class CompletePurchaseModel extends BaseModel {
     }
 
 
-    protected void setOnGetCompletePayment(PurchaseInfo purchaseInfo , OnGetCompletePayment onGetCompletePayment){
+    protected void setOnGetCompletePayment(PurchaseInfoModel purchaseInfoModel , OnGetCompletePayment onGetCompletePayment){
         if (Helpers.isInternetConnection(_context)){
 
-            _apiCafeBazaarPaymentRequest.checkConsumptionPayment(purchaseInfo).enqueue(new Callback<PhoneStorePurchaseModel>() {
+            _apiCafeBazaarPaymentRequest.checkConsumptionPayment(purchaseInfoModel).enqueue(new Callback<PhoneStorePurchaseModel>() {
                 @Override
                 public void onResponse(Call<PhoneStorePurchaseModel> call, Response<PhoneStorePurchaseModel> response) {
                     if (_view != null){

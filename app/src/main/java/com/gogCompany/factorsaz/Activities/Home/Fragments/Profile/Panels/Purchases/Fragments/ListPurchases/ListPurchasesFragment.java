@@ -18,7 +18,6 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.Spinner;
 
-import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Orders.Fragments.ListOrders.ListOrderPresenter;
 import com.gogCompany.factorsaz.R;
 
 
@@ -36,9 +35,17 @@ public class ListPurchasesFragment extends Fragment implements IListPurchasesCon
     View _checkNet;
 
     OnGetFunc _onGetFunc;
-    public ListPurchasesFragment(OnGetFunc onGetFunc) {
+
+
+    public static ListPurchasesFragment newInstance() {
+        return  new ListPurchasesFragment();
+    }
+
+    public void  setOnGetFunc(OnGetFunc onGetFunc) {
         this._onGetFunc = onGetFunc;
     }
+
+    public ListPurchasesFragment() {}
 
 
 
@@ -87,7 +94,7 @@ public class ListPurchasesFragment extends Fragment implements IListPurchasesCon
             case R.id.imageView_listPurchasePanelFragment_iconBack:
                 getActivity().onBackPressed();
                 break;
-            case R.id.cardView_listOrderPanelFragment_btnSearchOrder:
+            case R.id.cardView_listPurchasePanelFragment_btnSearchPurchase:
                 _listPurchasePanelPresenter.setItemsSearcher(_editTextSearchResNum.getText().toString());
                 break;
         }
@@ -120,6 +127,7 @@ public class ListPurchasesFragment extends Fragment implements IListPurchasesCon
 
     @Override
     public void startLoading() {
+        _listPurchase.setVisibility(View.GONE);
         _layoutNotExistOrder.setVisibility(View.GONE);
     }
 

@@ -69,7 +69,6 @@ public class LoadingDataLayout {
         loadingData.setVisibility(View.VISIBLE);
 
         loadingCustom.showLoadingLayout();
-
     }
 
     public void showErrorLayout(){

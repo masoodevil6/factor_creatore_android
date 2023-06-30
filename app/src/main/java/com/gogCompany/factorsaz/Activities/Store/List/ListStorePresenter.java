@@ -2,14 +2,13 @@ package com.gogCompany.factorsaz.Activities.Store.List;
 
 import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.DialogConfirmDelete;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemStores;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemStores;
 
 import java.util.List;
 

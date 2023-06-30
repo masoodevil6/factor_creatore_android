@@ -13,13 +13,18 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import com.gogCompany.factorsaz.Activities.Home.Fragments.Image.ImageFactorFragment;
 import com.gogCompany.factorsaz.Activities.Home.IHomeContract;
 import com.gogCompany.factorsaz.R;
+
+import java.util.Objects;
 
 import Public.Helpers;
 
 
 public class ProfileFragment extends Fragment implements IProfileContract.ProfileView{
+
+    private static final String ARG_ERROR_MSG = "error_msg";
 
     IProfileContract.ProfilePresenter _profilePresenter;
     View _view;
@@ -27,12 +32,32 @@ public class ProfileFragment extends Fragment implements IProfileContract.Profil
 
     String _textErrorMsg="";
     OnGetFunc _onGetFunc;
-    public ProfileFragment(String textErrorMsg , OnGetFunc onGetFunc) {
-        _textErrorMsg = textErrorMsg;
+
+    public static ProfileFragment newInstance(String textErrorMsg) {
+        ProfileFragment profileFragment = new ProfileFragment();
+        Bundle args = new Bundle();
+        args.putString(ARG_ERROR_MSG, textErrorMsg);
+        profileFragment.setArguments(args);
+
+        return profileFragment;
+    }
+
+    public void setOnGetFunc(OnGetFunc onGetFunc){
         _onGetFunc = onGetFunc;
     }
 
 
+
+    public ProfileFragment() {}
+
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            _textErrorMsg = getArguments().getString(ARG_ERROR_MSG);
+        }
+    }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -58,7 +83,7 @@ public class ProfileFragment extends Fragment implements IProfileContract.Profil
     }
 
     private void preparationMVP() {
-        _profilePresenter = new ProfilePresenter(getContext() , getActivity() , getParentFragmentManager() , _textErrorMsg);
+        _profilePresenter = new ProfilePresenter(getContext() , getActivity() , requireActivity().getSupportFragmentManager() , _textErrorMsg);
         _profilePresenter.onAttach(this);
 
     }

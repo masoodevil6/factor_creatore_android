@@ -2,7 +2,6 @@ package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Purcha
 
 import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
 import android.view.View;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -10,15 +9,16 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.gogCompany.factorsaz.Publics.Views.CrazyLoading;
 import com.gogCompany.factorsaz.Publics.Views.IPublicCallBackResponse;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOrderClient;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemPurchaseClient;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.RecyclersWithCarziLoading.RecyclerViewItemPurchaseClient;
 
 import java.util.List;
+
+import Retrofit.Models.PhoneStore.PhoneStorePurchaseModel;
 
 public class ListPurchasesPresenter extends ListPurchasesModel implements IListPurchasesContract.ListPurchasePanelPresenter{
 
     PopUpWindowMassage _popUpWindowMassage;
-    CrazyLoading<RecyclerViewItemPurchaseClient> _crazyLoading;
+    CrazyLoading<PhoneStorePurchaseModel, RecyclerViewItemPurchaseClient> _crazyLoading;
 
     String _searchPurchaseResNum = "";
     Context _context;
@@ -47,15 +47,16 @@ public class ListPurchasesPresenter extends ListPurchasesModel implements IListP
         if (_view != null){
             LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
 
-            _crazyLoading = new CrazyLoading<>(_context, _checkNet, _recyclerView, linearLayoutManager, new CrazyLoading.OnGetStatusLoading<RecyclerViewItemPurchaseClient>() {
+            _crazyLoading = new CrazyLoading<PhoneStorePurchaseModel , RecyclerViewItemPurchaseClient>(_context, _checkNet, _recyclerView, linearLayoutManager,
+                    new CrazyLoading.OnGetStatusLoading<PhoneStorePurchaseModel , RecyclerViewItemPurchaseClient>() {
                 @Override
-                public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
+                public void onGetDataResponse(int page, IPublicCallBackResponse<PhoneStorePurchaseModel> publicCallBackResponse) {
 
                     setOnGetListPurchaseClient(_searchPurchaseResNum , page , publicCallBackResponse);
                 }
 
                 @Override
-                public RecyclerViewItemPurchaseClient onReadyRecyclerViewItem(List data) {
+                public RecyclerViewItemPurchaseClient onReadyRecyclerViewItem(List<PhoneStorePurchaseModel> data) {
                     return readyRecyclerViewItemPurchaseClient(data);
                 }
 
@@ -77,7 +78,7 @@ public class ListPurchasesPresenter extends ListPurchasesModel implements IListP
         }
     }
 
-    private RecyclerViewItemPurchaseClient readyRecyclerViewItemPurchaseClient(List data) {
+    private RecyclerViewItemPurchaseClient readyRecyclerViewItemPurchaseClient(List<PhoneStorePurchaseModel> data) {
         if (_view != null){
             return new RecyclerViewItemPurchaseClient(_context, data, new RecyclerViewItemPurchaseClient.OnClickPurchase() {
                 @Override

@@ -96,6 +96,7 @@
                     android:layout_marginTop="16dp"
                     android:layout_marginRight="16dp"
                     android:drawableLeft="@drawable/icon_email_black"
+                    android:inputType="number"
                     android:hint="@string/editText_loginActivity_hintInsertOtpCode" />
 
                 <include

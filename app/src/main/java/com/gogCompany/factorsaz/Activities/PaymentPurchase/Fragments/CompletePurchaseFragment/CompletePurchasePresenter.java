@@ -19,6 +19,7 @@ import com.gogCompany.factorsaz.R;
 import Public.Helpers;
 import Retrofit.Models.Banks.ResultSubmitFinishPaymentModel;
 import Retrofit.Models.PhoneStore.PhoneStorePurchaseModel;
+import Retrofit.Models.PhoneStore.PurchaseInfoModel;
 import ir.cafebazaar.poolakey.entity.PurchaseInfo;
 
 public class CompletePurchasePresenter extends CompletePurchaseModel implements ICompletePurchasePresenter.CompletePurchaseContractPresenter{
@@ -28,13 +29,13 @@ public class CompletePurchasePresenter extends CompletePurchaseModel implements 
 
     String _orderResNum;
 
-    PurchaseInfo _purchaseInfo;
+    PurchaseInfoModel _purchaseInfoModel;
     Context _context;
     Activity _activity;
     FragmentManager _fragmentManager;
-    public CompletePurchasePresenter(PurchaseInfo purchaseInfo , Context context , Activity activity  , FragmentManager fragmentManager , View checkNet) {
+    public CompletePurchasePresenter(PurchaseInfoModel purchaseInfoModel , Context context , Activity activity  , FragmentManager fragmentManager , View checkNet) {
         super(context);
-        this._purchaseInfo = purchaseInfo;
+        this._purchaseInfoModel = purchaseInfoModel;
         this._context = context;
         this._activity = activity;
         this._fragmentManager = fragmentManager;
@@ -58,7 +59,7 @@ public class CompletePurchasePresenter extends CompletePurchaseModel implements 
                 @Override
                 public void onFinish() {
 
-                    setOnGetCompletePayment(_purchaseInfo, new OnGetCompletePayment() {
+                    setOnGetCompletePayment(_purchaseInfoModel, new OnGetCompletePayment() {
                         @Override
                         public void onGetResult(PhoneStorePurchaseModel phoneStorePurchaseModel) {
                             _orderResNum = phoneStorePurchaseModel.getResNum();

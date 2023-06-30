@@ -16,7 +16,7 @@ import com.gogCompany.factorsaz.Publics.RequestRunTimePermission;
 import com.gogCompany.factorsaz.Publics.Views.DialogConfirmDelete;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOnlineFactor;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemOnlineFactor;
 import com.google.android.material.snackbar.Snackbar;
 
 import java.util.List;

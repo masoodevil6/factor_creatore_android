@@ -2,28 +2,20 @@ package com.gogCompany.factorsaz.Activities.Export.Fragments.Form;
 
 import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
-import android.text.Html;
-import android.text.Spanned;
-import android.widget.ArrayAdapter;
 
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
-import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFormCategory;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemFormInCategory;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemPageForm;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemFormCategory;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemFormInCategory;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import Retrofit.Models.CategoryAndForm.FormCategoryModel;
 import Retrofit.Models.CategoryAndForm.Forms.FormModel;
 import Retrofit.Models.CategoryAndForm.InfoForm.InfoFormModel;
-import Retrofit.Models.CategoryAndForm.InfoForm.InfoFormPageModel;
 
 public class FormFactorPresenter extends FormFactorModel implements IFormFactorContract.FormFactorPresenter {
 

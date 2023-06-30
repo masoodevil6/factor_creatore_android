@@ -2,14 +2,11 @@ package com.gogCompany.factorsaz.Activities.Home.Fragments.Basket;
 
 import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
 import android.view.View;
 
 import androidx.fragment.app.FragmentManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.gogCompany.factorsaz.Activities.Home.Fragments.Image.ImageFactorModel;
-import com.gogCompany.factorsaz.Activities.Home.Fragments.Online.OnlineFactorModel;
 import com.gogCompany.factorsaz.FragmentComponent.InfoOrder.InfoPriceBasketFragmentComponent;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.LoadingDataLayout;
@@ -18,11 +15,8 @@ import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
 import com.gogCompany.factorsaz.Publics.Views.DialogConfirmDelete;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemBasket;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemBasket;
 
-import java.util.List;
-
-import Retrofit.Models.FactorAndProduct.UserFactorModel;
 import Retrofit.Models.Orders.ResultListBasketModel;
 
 public class BasketPresenter extends BasketModel implements IBasketContract.BasketContractPresenter {

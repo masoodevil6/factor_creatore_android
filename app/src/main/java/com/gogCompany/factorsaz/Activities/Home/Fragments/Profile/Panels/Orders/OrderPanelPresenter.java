@@ -44,7 +44,9 @@ public class OrderPanelPresenter extends OrderPanelModel implements IOrderPanelC
     private void readyFragmentOrder() {
         if (_view != null){
             if (_orderResNum != null && !_orderResNum.equals("")){
-                _infoOrderFragment = new InfoOrderFragment(_orderResNum, new InfoOrderFragment.OnGetFunc() {
+
+                _infoOrderFragment = InfoOrderFragment.newInstance(_orderResNum);
+                _infoOrderFragment.setOnGetFunc(new InfoOrderFragment.OnGetFunc() {
                     @Override
                     public void clientIsUnauthenticatedApp() {
                         _view.clientIsUnauthenticatedApp();
@@ -57,9 +59,11 @@ public class OrderPanelPresenter extends OrderPanelModel implements IOrderPanelC
                     }
                 });
                 _publicCodeFragmentManager.commitFragment(_infoOrderFragment , Variables.BACK_STACK_INFO_ORDER_SELECTED , false);
+
             }
             else {
-                _listOrdersFragment = new ListOrdersFragment(new ListOrdersFragment.OnGetFunc() {
+                _listOrdersFragment = ListOrdersFragment.newInstance();
+                _listOrdersFragment.setOnGetFunc(new ListOrdersFragment.OnGetFunc() {
                     @Override
                     public void clientIsUnauthenticatedApp() {
                         _view.clientIsUnauthenticatedApp();

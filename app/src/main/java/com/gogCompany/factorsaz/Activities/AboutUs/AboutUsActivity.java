@@ -6,22 +6,16 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import android.annotation.SuppressLint;
-import android.os.Build;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.webkit.WebView;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import com.gogCompany.factorsaz.Activities.Export.ExportActivity;
-import com.gogCompany.factorsaz.Activities.Export.ExportPresenter;
-import com.gogCompany.factorsaz.Activities.Store.List.ListStoreActivity;
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemSocial;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemSocial;
 
 public class AboutUsActivity extends AppCompatActivity implements IAboutUsContract.AboutUsView{
 

@@ -4,7 +4,7 @@
     <solid android:color="@color/white"/>
 
     <corners
-        android:topLeftRadius="@dimen/cardView_radiusLarge"
+        android:topLeftRadius="@dimen/cardView_radiusMedium"
         android:topRightRadius="@dimen/cardView_radiusMedium"/>
 
 </shape>

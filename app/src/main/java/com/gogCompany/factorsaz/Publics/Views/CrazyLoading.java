@@ -9,25 +9,26 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.gogCompany.factorsaz.Publics.LoadingDataLayout;
+import com.gogCompany.factorsaz.RecyclerViews.Base.BasePagerRecyclerView;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class CrazyLoading<T extends RecyclerView.Adapter<RecyclerView.ViewHolder>> {
+public class CrazyLoading<D ,  T extends BasePagerRecyclerView> {
 
     T _recyclerAdapter;
     LoadingDataLayout loadingDataLayout;
 
     boolean existMoreSubscribe = true;
-    List _data = new ArrayList<>();
+    List<D> _data = new ArrayList<>();
     int _page=1;
     boolean loadingMoreData= false;
 
     Context _context;
     RecyclerView _recyclerView;
     LinearLayoutManager _linearLayoutManager;
-    OnGetStatusLoading<T> _onGetStatusLoading;
-    public CrazyLoading(Context context , View _checkNet , RecyclerView recyclerView, LinearLayoutManager linearLayoutManager , OnGetStatusLoading<T> onGetStatusLoading){
+    OnGetStatusLoading<D , T> _onGetStatusLoading;
+    public CrazyLoading(Context context , View _checkNet , RecyclerView recyclerView, LinearLayoutManager linearLayoutManager , OnGetStatusLoading<D , T> onGetStatusLoading){
         _context = context;
         _recyclerView = recyclerView;
         _onGetStatusLoading = onGetStatusLoading;
@@ -67,14 +68,15 @@ public class CrazyLoading<T extends RecyclerView.Adapter<RecyclerView.ViewHolder
         handler.postDelayed(new Runnable() {
             @Override
             public void run() {
-                _data.remove(_data.size() - 1);
-                int scrollPosition = _data.size();
-                _recyclerAdapter.notifyItemRemoved(scrollPosition);
+                if (_data.size() > 0){
+                    _data.remove(_data.size() - 1);
+                    int scrollPosition = _data.size();
+                    _recyclerAdapter.notifyItemRemoved(scrollPosition);
 
-                ////
-                _page ++;
-                getDataResponse(false);
-
+                    ////
+                    _page ++;
+                    getDataResponse(false);
+                }
             }
         }, 1500);
     }
@@ -83,9 +85,9 @@ public class CrazyLoading<T extends RecyclerView.Adapter<RecyclerView.ViewHolder
     //   On Get Data Response
     //// ---------------------------------------------------------
     private void getDataResponse(boolean isForStart ) {
-        IPublicCallBackResponse publicCallBackResponse = new IPublicCallBackResponse() {
+        IPublicCallBackResponse<D> publicCallBackResponse = new IPublicCallBackResponse<D>() {
             @Override
-            public void onGetData(List data, boolean existNextPage) {
+            public void onGetData(List<D> data, boolean existNextPage) {
                 if (isForStart){
                     _data = data;
                     _recyclerAdapter = _onGetStatusLoading.onReadyRecyclerViewItem(_data);
@@ -100,7 +102,7 @@ public class CrazyLoading<T extends RecyclerView.Adapter<RecyclerView.ViewHolder
                     }
                 }
                 else {
-                    _data.addAll(_data.size() , _data);
+                    _data.addAll(_data.size() , data);
                     _recyclerAdapter.notifyDataSetChanged();
                     loadingMoreData = false;
                 }
@@ -150,17 +152,17 @@ public class CrazyLoading<T extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
     public void resetPagerRecyclerView(){
         existMoreSubscribe = true;
+        //_recyclerAdapter.resetRecyclerView();
         _data = new ArrayList<>();
         _page=1;
         loadingMoreData= false;
         onStartLoading();
-        //_recyclerAdapter.notifyDataSetChanged();
     }
 
     //// ===============================================
-    public interface OnGetStatusLoading<T>{
-        void onGetDataResponse(int page , IPublicCallBackResponse publicCallBackResponse);
-        T onReadyRecyclerViewItem(List data);
+    public interface OnGetStatusLoading<D , T>{
+        void onGetDataResponse(int page , IPublicCallBackResponse<D> publicCallBackResponse);
+        T onReadyRecyclerViewItem(List<D> data);
         void onGetError(String msgError);
         void onGetStatusExistRecordForFirst(boolean statusExist);
         void onErrorUnauthenticated(String errorMsg);

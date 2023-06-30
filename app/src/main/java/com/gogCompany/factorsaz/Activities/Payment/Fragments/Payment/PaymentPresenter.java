@@ -2,30 +2,26 @@ package com.gogCompany.factorsaz.Activities.Payment.Fragments.Payment;
 
 import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
 import android.view.View;
 
 import androidx.fragment.app.FragmentManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.gogCompany.factorsaz.Activities.Home.Fragments.Basket.BasketModel;
 import com.gogCompany.factorsaz.FragmentComponent.InfoOrder.InfoPriceBasketFragmentComponent;
 import com.gogCompany.factorsaz.Publics.LoadingDataLayout;
 import com.gogCompany.factorsaz.Publics.PublicCodeFragmentManager;
 import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemPayment;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemPayment;
 
 import java.util.List;
 
-import Public.Helpers;
 import Retrofit.Models.Banks.BankModel;
 import Retrofit.Models.Banks.ResultReadyForRequestPaymentModel;
 import Retrofit.Models.Banks.ResultSubmitRequestPaymentModel;
 import Retrofit.Models.CodeOff.ResultCheckCodeOffModel;
 import Retrofit.Models.Orders.OrderInfoPriceModel;
-import Retrofit.Models.Orders.ResultListBasketModel;
 
 public class PaymentPresenter extends PaymentModel implements IPaymentContract.PaymentContractPresenter {
 

@@ -1,6 +1,5 @@
 package com.gogCompany.factorsaz.Activities.Payment.Fragments.Payment;
 
-import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -19,10 +18,12 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemPayment;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemPayment;
 
 
 public class PaymentFragment extends Fragment implements IPaymentContract.PaymentContractView{
+
+
 
     IPaymentContract.PaymentContractPresenter _paymentContractPresenter;
 
@@ -37,9 +38,17 @@ public class PaymentFragment extends Fragment implements IPaymentContract.Paymen
 
     View _view;
     OnGoToFoPayment _onGoToFoPayment;
-    public PaymentFragment(OnGoToFoPayment onGoToFoPayment){
+
+
+    public static PaymentFragment newInstance() {
+        return new PaymentFragment();
+    }
+
+    public void setOnGoToFoPayment(OnGoToFoPayment onGoToFoPayment){
         this._onGoToFoPayment = onGoToFoPayment;
     }
+
+    public PaymentFragment(){}
 
 
     @Override

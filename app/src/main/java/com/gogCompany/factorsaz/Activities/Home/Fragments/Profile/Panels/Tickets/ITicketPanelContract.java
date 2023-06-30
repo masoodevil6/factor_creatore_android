@@ -4,8 +4,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Core.BasePresenter;
 import com.gogCompany.factorsaz.Core.BaseView;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemSubscribeActive;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemTicketClient;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemTicketClient;
 
 public interface ITicketPanelContract {
 

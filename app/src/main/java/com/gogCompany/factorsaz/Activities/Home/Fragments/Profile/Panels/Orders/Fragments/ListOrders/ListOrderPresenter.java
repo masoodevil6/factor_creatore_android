@@ -2,7 +2,6 @@ package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Orders
 
 import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -11,15 +10,16 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.gogCompany.factorsaz.Publics.Views.CrazyLoading;
 import com.gogCompany.factorsaz.Publics.Views.IPublicCallBackResponse;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemMessageClient;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemOrderClient;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.RecyclersWithCarziLoading.RecyclerViewItemOrderClient;
 
 import java.util.List;
+
+import Retrofit.Models.Orders.OrderModel;
 
 public class ListOrderPresenter extends ListOrderModel implements IListOrderContract.ListOrderPanelPresenter{
 
     PopUpWindowMassage _popUpWindowMassage;
-    CrazyLoading<RecyclerViewItemOrderClient> _crazyLoading;
+    CrazyLoading<OrderModel, RecyclerViewItemOrderClient> _crazyLoading;
 
     String _searchOrderResNum = "";
     int _searchIsFinish = -1;
@@ -59,15 +59,16 @@ public class ListOrderPresenter extends ListOrderModel implements IListOrderCont
         if (_view != null){
             LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
 
-            _crazyLoading = new CrazyLoading<>(_context, _checkNet, _recyclerView, linearLayoutManager, new CrazyLoading.OnGetStatusLoading<RecyclerViewItemOrderClient>() {
+            _crazyLoading = new CrazyLoading<OrderModel , RecyclerViewItemOrderClient>(_context, _checkNet, _recyclerView, linearLayoutManager,
+                    new CrazyLoading.OnGetStatusLoading<OrderModel , RecyclerViewItemOrderClient>() {
                 @Override
-                public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
+                public void onGetDataResponse(int page, IPublicCallBackResponse<OrderModel> publicCallBackResponse) {
 
                     setOnGetListOrdersClient(_searchOrderResNum , _searchIsFinish , page , publicCallBackResponse);
                 }
 
                 @Override
-                public RecyclerViewItemOrderClient onReadyRecyclerViewItem(List data) {
+                public RecyclerViewItemOrderClient onReadyRecyclerViewItem(List<OrderModel> data) {
                     return readyRecyclerViewItemOrderClient(data);
                 }
 
@@ -90,7 +91,7 @@ public class ListOrderPresenter extends ListOrderModel implements IListOrderCont
         }
     }
 
-    private RecyclerViewItemOrderClient readyRecyclerViewItemOrderClient(List data) {
+    private RecyclerViewItemOrderClient readyRecyclerViewItemOrderClient(List<OrderModel> data) {
         if (_view != null){
             return new RecyclerViewItemOrderClient(_context, data, new RecyclerViewItemOrderClient.OnClickOrder() {
                 @Override

@@ -321,7 +321,6 @@
     <string name="textView_recyclerViewItemSelectStore_titleDeleteStore"> [خالی ] </string>
 
 
-
     <string name="textView_infoFactorActivity_titleFormCustomer"> خریدار </string>
     <string name="textView_infoFactorActivity_textNameCustomer"> نام خریدار </string>
     <string name="textView_infoFactorActivity_textPhoneCustomer"> شماره خریدار </string>
@@ -509,7 +508,7 @@
     <string name="textView_listPurchasePanelFragment_titleNotExistPurchase"> سفارشی یافت نشد </string>
     <string name="button_listPurchasePanelFragment_btnNewSubscribe"> اشتراک ها </string>
 
-
+    <string name="textView_listPurchasePanelFragment_titlePage">  سفارشات </string>
     <string name="textView_infoPurchasePanelFragment_titlePage"> اطلاعات سفارش </string>
     <string name="textView_infoPurchasePanelFragment_titleListBasket"> لیست سبد خرید </string>
     <string name="textView_infoPurchasePanelFragment_titleInfoPrice"> جمع بندی  </string>

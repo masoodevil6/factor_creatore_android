@@ -3,7 +3,6 @@ package com.gogCompany.factorsaz.Activities.Subscribe.InfoAndForms;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.os.Build;
 import android.view.View;
 
 import androidx.annotation.Nullable;
@@ -14,19 +13,19 @@ import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.CrazyLoading;
 import com.gogCompany.factorsaz.Publics.Views.IPublicCallBackResponse;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemForm;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemSubscribe;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.RecyclersWithCarziLoading.RecyclerViewItemForm;
 
 import java.util.List;
 
 import Public.Variables;
+import Retrofit.Models.CategoryAndForm.Forms.FormModel;
 import Retrofit.Models.Subscribes.SubscribesModel;
 
 public class InfoSubscribePresenter extends InfoSubscribeModel implements IInfoSubscribeContract.InfoSubscribePresenter {
 
     PopUpWindowMassage _popUpWindowMassage;
     IntentBetweenActivity _intentBetweenActivity;
-    CrazyLoading<RecyclerViewItemForm> crazyLoading;
+    CrazyLoading<FormModel, RecyclerViewItemForm> crazyLoading;
 
     Context _context;
     Activity _activity;
@@ -93,16 +92,16 @@ public class InfoSubscribePresenter extends InfoSubscribeModel implements IInfoS
 
             LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.VERTICAL , false);
 
-            crazyLoading = new CrazyLoading<RecyclerViewItemForm>(_context, _checkNet, _listForms, linearLayoutManager,
-                    new CrazyLoading.OnGetStatusLoading<RecyclerViewItemForm>() {
+            crazyLoading = new CrazyLoading<FormModel , RecyclerViewItemForm>(_context, _checkNet, _listForms, linearLayoutManager,
+                    new CrazyLoading.OnGetStatusLoading<FormModel , RecyclerViewItemForm>() {
                         @Override
-                        public void onGetDataResponse(int page, IPublicCallBackResponse publicCallBackResponse) {
+                        public void onGetDataResponse(int page, IPublicCallBackResponse<FormModel> publicCallBackResponse) {
                             setOnGetMoreFormLoading(_subscribeSlug , page , publicCallBackResponse);
 
                         }
 
                         @Override
-                        public RecyclerViewItemForm onReadyRecyclerViewItem(List data) {
+                        public RecyclerViewItemForm onReadyRecyclerViewItem(List<FormModel> data) {
                             _view.finishLoadingFirstForms();
                             return readyRecyclerViewItemForm(data);
                         }
@@ -125,7 +124,7 @@ public class InfoSubscribePresenter extends InfoSubscribeModel implements IInfoS
         }
     }
 
-    public RecyclerViewItemForm readyRecyclerViewItemForm(List data){
+    public RecyclerViewItemForm readyRecyclerViewItemForm(List<FormModel> data){
         if (_view != null){
             return  new RecyclerViewItemForm(_context, data, new RecyclerViewItemForm.OnClickItemForm() {
                 @Override

@@ -1,7 +1,5 @@
 package com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Purchases.Fragments.InfoPurchase;
 
-import android.annotation.SuppressLint;
-import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -16,13 +14,13 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 
-import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Orders.Fragments.InfoOrder.InfoOrderFragment;
-import com.gogCompany.factorsaz.Activities.Home.Fragments.Profile.Panels.Orders.Fragments.InfoOrder.InfoOrderPresenter;
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemBasket;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemBasket;
 
 
 public class InfoPurchaseFragment extends Fragment implements IInfoPurchaseContract.InfoPurchasePanelView , View.OnClickListener {
+
+    private static final String ARG_PURCHASE_RES_NUM = "purchase_res_num";
 
     IInfoPurchaseContract.InfoPurchasePanelPresenter _infoPurchasePanelPresenter;
 
@@ -35,10 +33,32 @@ public class InfoPurchaseFragment extends Fragment implements IInfoPurchaseContr
     View _view;
     String _purchaseResNum;
     OnGetFunc _onGetFunc;
-    public InfoPurchaseFragment(String purchaseResNum , OnGetFunc onGetFunc) {
-        this._purchaseResNum = purchaseResNum;
+
+
+
+    public static InfoPurchaseFragment newInstance(String purchaseResNum) {
+        InfoPurchaseFragment fragment = new InfoPurchaseFragment();
+        Bundle args = new Bundle();
+        args.putString(ARG_PURCHASE_RES_NUM, purchaseResNum);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+
+    public void setOnGetFunc(OnGetFunc onGetFunc) {
         this._onGetFunc = onGetFunc;
     }
+
+    public InfoPurchaseFragment() {}
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            this._purchaseResNum =  getArguments().getString(ARG_PURCHASE_RES_NUM);
+        }
+    }
+
 
 
     @Override

@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
@@ -22,7 +21,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemSelectUnit;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemSelectUnit;
 
 import Room.Models.FactorProductModel;
 
@@ -138,8 +137,8 @@ public class ProductActivity extends AppCompatActivity
 
 
     @Override
-    public void onGetListUnitClient(RecyclerViewItemSelectUnit recyclerViewItemSelectUnit ,LinearLayoutManager linearLayoutManager) {
-        _listUnit.setLayoutManager(linearLayoutManager);
+    public void onGetListUnitClient(RecyclerViewItemSelectUnit recyclerViewItemSelectUnit , GridLayoutManager gridLayoutManager) {
+        _listUnit.setLayoutManager(gridLayoutManager);
         _listUnit.setAdapter(recyclerViewItemSelectUnit);
     }
 

@@ -22,6 +22,9 @@ import ir.cafebazaar.poolakey.entity.PurchaseInfo;
 
 public class PaymentPurchaseFragment extends Fragment implements IPaymentPurchaseContract.PaymentPurchaseContractView {
 
+    private static final String ARG_SUBSCRIBE_SLUG = "subscribe_slug";
+    private static final String ARG_CODE_OFF = "code_off";
+
     IPaymentPurchaseContract.PaymentPurchaseContractPresenter _paymentPurchaseContractPresenter;
 
     View _view;
@@ -32,12 +35,39 @@ public class PaymentPurchaseFragment extends Fragment implements IPaymentPurchas
     String _codeOff;
     OnGetFunc _onGetFunc;
     ActivityResultRegistry _activityResultRegistry;
-    public PaymentPurchaseFragment(String subscribeSlug , String codeOff , ActivityResultRegistry activityResultRegistry , OnGetFunc onGetFunc ) {
-        this._subscribeSlug = subscribeSlug;
-        this._codeOff = codeOff;
-        this._activityResultRegistry = activityResultRegistry;
+
+
+    public static PaymentPurchaseFragment newInstance(String subscribeSlug , String codeOff , ActivityResultRegistry activityResultRegistry) {
+        PaymentPurchaseFragment fragment = new PaymentPurchaseFragment(activityResultRegistry);
+        Bundle args = new Bundle();
+        args.putString(ARG_SUBSCRIBE_SLUG, subscribeSlug);
+        args.putString(ARG_CODE_OFF, codeOff);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+
+
+    public void  setOnGetFunc(OnGetFunc onGetFunc ) {
         this._onGetFunc = onGetFunc;
     }
+
+
+    public PaymentPurchaseFragment(ActivityResultRegistry activityResultRegistry) {
+        this._activityResultRegistry = activityResultRegistry;
+    }
+
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            this._subscribeSlug = getArguments().getString(ARG_SUBSCRIBE_SLUG);
+            this._codeOff = getArguments().getString(ARG_CODE_OFF);
+        }
+    }
+
+
 
 
     @Override

@@ -56,8 +56,10 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:boxBackgroundColor="@android:color/transparent"
-                    app:boxStrokeWidth="1dp"
+                    app:boxStrokeColor="@color/green_success"
+                    app:boxBackgroundColor="@color/grey_50"
+                    app:boxStrokeWidth="2dp"
+                    app:hintTextColor="@color/green_400"
                     app:startIconDrawable="@drawable/icon_hash_number_black"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:hint="@string/textView_unitActivity_titleUnit">
@@ -73,9 +75,6 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
             </LinearLayout>
-
-
-
 
         </LinearLayout>
 

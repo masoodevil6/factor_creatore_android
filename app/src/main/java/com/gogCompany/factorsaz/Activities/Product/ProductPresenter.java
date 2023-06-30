@@ -3,23 +3,19 @@ package com.gogCompany.factorsaz.Activities.Product;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
-import android.widget.ArrayAdapter;
 
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.gogCompany.factorsaz.Activities.Unit.List.ListUnitModel;
 import com.gogCompany.factorsaz.Publics.IntentBetweenActivity;
 import com.gogCompany.factorsaz.Publics.Views.ButtonSubmitData;
 import com.gogCompany.factorsaz.Publics.Views.DialogConfirmDelete;
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
 import com.gogCompany.factorsaz.R;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemSelectUnit;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemSelectUnit;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -115,8 +111,8 @@ public class ProductPresenter extends ProductModel implements IProductContract.P
             }
             OnChangeTextUnitProduct(_productModel.getFactorProductNum());
 
+            GridLayoutManager gridLayoutManager = new GridLayoutManager(_context, 2 , GridLayoutManager.HORIZONTAL , false);
 
-            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.HORIZONTAL , false);
             RecyclerViewItemSelectUnit recyclerViewItemSelectUnit = new RecyclerViewItemSelectUnit(
                     _context, _unitSelected , _listUnits,
                     new RecyclerViewItemSelectUnit.OnClickItemSelectUnit() {
@@ -136,7 +132,7 @@ public class ProductPresenter extends ProductModel implements IProductContract.P
                             deleteProductUnitClient(unitId , productUnitSelected );
                         }
                     });
-            _view.onGetListUnitClient(recyclerViewItemSelectUnit , linearLayoutManager);
+            _view.onGetListUnitClient(recyclerViewItemSelectUnit , gridLayoutManager);
         }
     }
 

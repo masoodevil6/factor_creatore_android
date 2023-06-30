@@ -33,9 +33,18 @@ public class ListOrdersFragment extends Fragment implements IListOrderContract.L
 
     View _view;
     OnGetFunc _onGetFunc;
-    public ListOrdersFragment(OnGetFunc onGetFunc){
+
+
+    public static ListOrdersFragment newInstance() {
+        return  new ListOrdersFragment();
+    }
+
+    public void setOnGetFunc(OnGetFunc onGetFunc){
         this._onGetFunc = onGetFunc;
     }
+
+    public ListOrdersFragment(){}
+
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {

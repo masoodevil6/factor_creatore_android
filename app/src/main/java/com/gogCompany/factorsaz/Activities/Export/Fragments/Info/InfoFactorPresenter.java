@@ -3,19 +3,17 @@ package com.gogCompany.factorsaz.Activities.Export.Fragments.Info;
 import android.app.Activity;
 import android.content.Context;
 import android.net.Uri;
-import android.os.Build;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gogCompany.factorsaz.Publics.Views.PopUpWindowMassage;
-import com.gogCompany.factorsaz.RecyclerViews.RecyclerViewItemProductsInfoFactor;
+import com.gogCompany.factorsaz.RecyclerViews.Recyclers.Sample.RecyclerViewItemProductsInfoFactor;
 
 import java.util.List;
 
 import Public.Helpers;
 import Room.Models.FactorModel;
 import Room.Models.FactorProductModel;
-import Room.Models.UserStoreModel;
 
 
 public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorContract.InfoFactorPresenter {
