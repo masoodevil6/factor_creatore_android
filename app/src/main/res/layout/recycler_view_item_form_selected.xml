@@ -2,7 +2,7 @@
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="wrap_content"
-    android:layout_height="150dp"
+    android:layout_height="120dp"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/cardView_recyclerViewItemFormSelected_itemFormSelected"
@@ -12,21 +12,22 @@
 
     <RelativeLayout
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layoutDirection="ltr">
+        android:layout_height="wrap_content">
 
         <ImageView
             android:id="@+id/imageView_recyclerViewItemFormSelected_imgSubscribe"
             android:layout_width="150dp"
-            android:layout_height="150dp"
-            android:src="@drawable/icon_not_exist_image_gray"/>
+            android:layout_height="wrap_content"
+            android:cropToPadding="true"
+            android:scaleType="fitCenter"
+            android:src="@drawable/icon_not_exist_image_gray" />
 
         <include
             layout="@layout/custom_layout_button_zoom"
             android:id="@+id/layout_recyclerViewItemFormSelected_btnZoomImage"
             android:layout_width="25dp"
             android:layout_height="25dp"
-            android:layout_alignParentBottom="true"
+
             android:layout_margin="@dimen/marginCenterStandard"/>
 
     </RelativeLayout>

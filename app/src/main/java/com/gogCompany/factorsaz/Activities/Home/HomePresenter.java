@@ -456,7 +456,7 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     private void goToLoginFragmentWithError(String msgError){
         if (_view != null){
             _view.selectedTab(Variables.tabFiveProfileFragment);
-            _profileFragment.resetLoginFragment(msgError);
+            _profileFragment.setTextErrorMessage(msgError);
         }
     }
 
