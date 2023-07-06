@@ -195,6 +195,7 @@
                                         android:layout_height="wrap_content"
                                         android:text="1"
                                         style="@style/text_black_medium"
+                                        android:maxLength="5"
                                         android:gravity="center"/>
 
                                 </com.google.android.material.textfield.TextInputLayout>
@@ -326,6 +327,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     style="@style/text_black_medium"
+                                    android:maxLength="10"
                                     android:gravity="center"/>
 
                             </com.google.android.material.textfield.TextInputLayout>
@@ -419,6 +421,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     style="@style/text_black_medium"
+                                    android:maxLength="10"
                                     android:gravity="center"/>
 
                             </com.google.android.material.textfield.TextInputLayout>

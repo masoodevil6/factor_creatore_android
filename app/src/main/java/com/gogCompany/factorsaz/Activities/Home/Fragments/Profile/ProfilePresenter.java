@@ -56,6 +56,7 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
     /// ----------------------------------
     /// confirm_fragment
     /// ----------------------------------
+    boolean cancelRegister = false;
     SmsReceiver _smsReceiver;
     ButtonSubmitData _buttonSubmitData;
     ButtonSubmitData _buttonResendOtpCodeData;
@@ -439,6 +440,7 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
 
             IntentFilter intentFilter = new IntentFilter(SmsRetriever.SMS_RETRIEVED_ACTION);
             _activity.registerReceiver(_smsReceiver , intentFilter);
+            cancelRegister = false;
         }
     }
 
@@ -475,9 +477,6 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
         if (_timer != null){
             _timer.cancel();
         }
-        if (_smsReceiver != null){
-            _activity.unregisterReceiver(_smsReceiver);
-        }
         _view.getUserEmail(getClientEmailConnected());
     }
 
@@ -503,8 +502,9 @@ public class ProfilePresenter extends ProfileModel implements IProfileContract.P
         if (_timer != null){
             _timer.cancel();
         }
-        if (_smsReceiver != null){
+        if (_smsReceiver != null && !cancelRegister){
             _activity.unregisterReceiver(_smsReceiver);
+            cancelRegister = true;
         }
     }
 
