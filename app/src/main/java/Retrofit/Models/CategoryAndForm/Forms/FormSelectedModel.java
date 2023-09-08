@@ -32,7 +32,7 @@ public class FormSelectedModel {
     }
 
     public String getImage() {
-        return Variables.Web + image;
+        return /*Variables.Web +*/ image;
     }
 
     public void setImage(String image) {
