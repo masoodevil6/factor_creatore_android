@@ -12,7 +12,14 @@ public interface IFormFactorContract {
 
     interface FormFactorView extends BaseView {
         void loadingGetData();
-        void finishLoadingData(boolean success , boolean unauthenticated);
+
+
+        void setBackFinishLoadingData();
+        void successFinishLoadingData();
+        void unauthenticatedFinishLoadingData();
+        void onGetErrorFactor(String msgError);
+
+
         void onGetListFormCategories(RecyclerViewItemFormCategory recyclerViewItemFormCategory , GridLayoutManager gridLayoutManager);
 
         void startLoadingListForms();

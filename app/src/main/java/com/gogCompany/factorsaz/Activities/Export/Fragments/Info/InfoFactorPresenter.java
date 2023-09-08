@@ -19,8 +19,6 @@ import Room.Models.FactorProductModel;
 public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorContract.InfoFactorPresenter {
 
 
-    PopUpWindowMassage _popUpWindowMassage;
-
     Context _context;
     Activity _activity;
     long _factorId;
@@ -29,8 +27,6 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
         _context = context;
         _activity = activity;
         _factorId = factorId;
-
-        _popUpWindowMassage = new PopUpWindowMassage(_context);
     }
 
     @Override
@@ -66,8 +62,7 @@ public class InfoFactorPresenter extends InfoFactorModel implements IInfoFactorC
 
                 @Override
                 public void onError(String errorMsg) {
-                    _popUpWindowMassage.showMassage(errorMsg);
-                    _view.onGetErrorFactor();
+                    _view.onGetErrorFactor(errorMsg);
                 }
             });
         }

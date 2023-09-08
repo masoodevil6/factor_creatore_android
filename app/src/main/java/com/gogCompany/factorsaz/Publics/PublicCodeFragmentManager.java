@@ -40,7 +40,7 @@ public class PublicCodeFragmentManager {
             fragmentTransaction.add(ViewFragmentId , fragment);
         }
 
-        fragmentTransaction.commit();
+        fragmentTransaction.commitAllowingStateLoss();
     }
 
 

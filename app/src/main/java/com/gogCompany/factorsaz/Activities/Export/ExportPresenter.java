@@ -68,6 +68,11 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
                 }
 
                 @Override
+                public void onGetErrorMsg(String msgError) {
+                    _popUpWindowMassage.showMassage(msgError);
+                }
+
+                @Override
                 public void onClickCancel() {
                     _view.cancelExportFactor();
                 }
@@ -88,14 +93,19 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
                 }
 
                 @Override
-                public void onClickGoBack(boolean unauthenticated) {
-                    if (unauthenticated){
-                        onBackPressed();
-                        _publicCodeFragmentManager.deleteBackStackFragment(Variables.BACK_STACK_CHOOSE_FORM_FACTOR);
-                    }
-                    else {
-                        _intentBetweenActivity.goToHomeActivityInLoginFragment(_context.getString(R.string.Errors_notNotLoginForCreateFactor) , _activity);
-                    }
+                public void onGetErrorMsg(String msgError) {
+                    _popUpWindowMassage.showMassage(msgError);
+                }
+
+                @Override
+                public void onClickGoBack() {
+                    onBackPressed();
+                    _publicCodeFragmentManager.deleteBackStackFragment(Variables.BACK_STACK_CHOOSE_FORM_FACTOR);
+                }
+
+                @Override
+                public void unauthenticatedFinishLoadingData() {
+                    _intentBetweenActivity.goToHomeActivityInLoginFragment(_context.getString(R.string.Errors_notNotLoginForCreateFactor) , _activity);
                 }
             });
             _publicCodeFragmentManager.commitFragment(_formFactorFragment , Variables.BACK_STACK_CHOOSE_FORM_FACTOR);
@@ -115,6 +125,11 @@ public class ExportPresenter extends ExportModel implements IExportContract.Expo
             @Override
             public void onClickGoNext(String pageTitle, long formId) {
                 preparationCreateFactorFragment(pageTitle , formId);
+            }
+
+            @Override
+            public void onGetErrorMsg(String msgError) {
+                _popUpWindowMassage.showMassage(msgError);
             }
 
             @Override

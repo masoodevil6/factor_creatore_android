@@ -4,8 +4,11 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
+import android.provider.Settings;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -83,7 +86,11 @@ public class RequestRunTimePermission {
              return  true;
            }
            else{
-               Toast.makeText(_context , "برای ادامه کار شما به مجوزهای مربوطه نیاز دارید" , Toast.LENGTH_SHORT).show();
+               Toast.makeText(_context , "نیاز به تایید مجوز 'فایل ها و رسانه ها' برای فاکتور ساز " , Toast.LENGTH_SHORT).show();
+               Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+               Uri uri = Uri.fromParts("package", _context.getPackageName(), null);
+               intent.setData(uri);
+               _context.startActivity(intent);
            }
        }
         return  false;

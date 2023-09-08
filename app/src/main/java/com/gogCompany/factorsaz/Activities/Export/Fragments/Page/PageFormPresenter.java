@@ -20,16 +20,12 @@ import Retrofit.Models.CategoryAndForm.InfoForm.InfoFormPageModel;
 
 public class PageFormPresenter extends PageFormModel implements IPageFormContract.IPageFormPresenter{
 
-    PopUpWindowMassage _popUpWindowMassage;
     IntentBetweenActivity _intentBetweenActivity;
-
 
 
     InfoFormModel _infoFormSelected = new InfoFormModel();
     FormModel _formSelected = new FormModel();
     String imageFormSrc=null;
-
-
 
 
     Context _context;
@@ -44,7 +40,6 @@ public class PageFormPresenter extends PageFormModel implements IPageFormContrac
         this._formId = formId;
 
         _intentBetweenActivity = new IntentBetweenActivity(_context);
-        _popUpWindowMassage = new PopUpWindowMassage(_context);
     }
 
     @Override
@@ -71,7 +66,7 @@ public class PageFormPresenter extends PageFormModel implements IPageFormContrac
 
                 @Override
                 public void onError(String errorMsg) {
-                    _popUpWindowMassage.showMassage(errorMsg);
+                    _view.onGetErrorFactor(errorMsg);
                     _view.existErrorForForm(false);
                 }
             });
@@ -101,7 +96,7 @@ public class PageFormPresenter extends PageFormModel implements IPageFormContrac
                 _view.finishLoadingInfoForm();
             }
             else {
-                _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorNotSelectedForm));
+                _view.onGetErrorFactor(_context.getString(R.string.Errors_getErrorNotSelectedForm));
                 _view.existErrorForForm(true);
             }
         }
@@ -154,7 +149,7 @@ public class PageFormPresenter extends PageFormModel implements IPageFormContrac
                         }
                         else {
                             //// goto form info category
-                            _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorNotSelectedActiveForm));
+                            _view.onGetErrorFactor(_context.getString(R.string.Errors_getErrorNotSelectedActiveForm));
                             _view.existErrorForForm(true);
                             _view.onFailedFinishSelectedForm( slug );
                         }
@@ -162,13 +157,13 @@ public class PageFormPresenter extends PageFormModel implements IPageFormContrac
 
                     @Override
                     public void onError(String errorMsg, boolean  Unauthenticated) {
-                        _popUpWindowMassage.showMassage(errorMsg);
+                        _view.onGetErrorFactor(errorMsg);
                         _view.existErrorForForm(Unauthenticated);
                     }
                 });
             }
             else {
-                _popUpWindowMassage.showMassage(_context.getString(R.string.Errors_getErrorNotSelectedForm));
+                _view.onGetErrorFactor(_context.getString(R.string.Errors_getErrorNotSelectedForm));
                 _view.existErrorForForm(true);
             }
         }

@@ -15,7 +15,7 @@ public interface IInfoFactorContract {
         void finishLoadingData();
 
         void showImageLogo(Uri logo);
-        void onGetErrorFactor();
+        void onGetErrorFactor(String msgError);
         void onGetDataInfoFactor(String resNum , String dateCreated ,
                                  String storeName , String storePhone, String storeAddress ,
                                  String customerName, String customerPhone,String customerAddress ,

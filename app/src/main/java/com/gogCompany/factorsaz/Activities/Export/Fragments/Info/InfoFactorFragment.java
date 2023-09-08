@@ -156,7 +156,8 @@ public class InfoFactorFragment extends Fragment implements IInfoFactorContract.
     }
 
     @Override
-    public void onGetErrorFactor() {
+    public void onGetErrorFactor(String msgError) {
+        //_onClickButtons.onGetErrorMsg(msgError);
         _onClickButtons.onClickCancel();
     }
 
@@ -192,6 +193,7 @@ public class InfoFactorFragment extends Fragment implements IInfoFactorContract.
     //// ============================================================
     public interface onClickButtons{
         void onClickGoNext();
+        void onGetErrorMsg(String msgError);
         void onClickCancel();
     }
 

@@ -49,7 +49,10 @@ public class RecyclerViewItemFormSelected extends RecyclerView.Adapter<RecyclerV
 
     @Override
     public int getItemCount() {
-        return _listForm.size();
+        if (_listForm != null){
+            return _listForm.size();
+        }
+        return 0;
     }
 
     public static class ItemFormSelectedViewHolder extends RecyclerView.ViewHolder{

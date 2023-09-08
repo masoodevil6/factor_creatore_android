@@ -173,7 +173,9 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
 
     @Override
     public void clientIsUnauthenticatedApp() {
-        _onGetFunc.onUnauthenticated();
+        if (_onGetFunc != null){
+            _onGetFunc.onUnauthenticated();
+        }
         checkStatusLogin();
     }
 
@@ -186,10 +188,14 @@ public class OnlineFactorsFragment extends Fragment implements IOnlineFactorsCon
                 getOnlineFactor();
                 break;
             case R.id.button_fragmentOnlineFactors_btnGoToLogin:
-                _onGetFunc.gotoLogin();
+                if (_onGetFunc != null){
+                    _onGetFunc.gotoLogin();
+                }
                 break;
             case R.id.button_fragmentOnlineFactors_btnGoToAddFactor:
-                _onGetFunc.gotoAddFactor();
+                if (_onGetFunc != null){
+                    _onGetFunc.gotoAddFactor();
+                }
                 break;
         }
     }

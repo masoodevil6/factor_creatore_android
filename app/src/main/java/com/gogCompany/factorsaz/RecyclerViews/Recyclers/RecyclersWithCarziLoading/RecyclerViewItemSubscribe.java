@@ -70,7 +70,10 @@ public class RecyclerViewItemSubscribe extends BasePagerRecyclerView<SubscribesM
         List<FormSelectedModel> listForms = itemSubscribe.getForms();
         LinearLayoutManager linearLayoutManager = new LinearLayoutManager(_context , LinearLayoutManager.HORIZONTAL , false);
 
-        RecyclerViewItemFormSelected recyclerViewItemFormSelected = new RecyclerViewItemFormSelected(_context, listForms, new RecyclerViewItemFormSelected.OnClickItemForm() {
+        RecyclerViewItemFormSelected recyclerViewItemFormSelected = new RecyclerViewItemFormSelected(
+                _context,
+                listForms,
+                new RecyclerViewItemFormSelected.OnClickItemForm() {
             @Override
             public void onClickImageForm(String imageSrc) {
                 if (imageSrc != null && !imageSrc.equals("")){

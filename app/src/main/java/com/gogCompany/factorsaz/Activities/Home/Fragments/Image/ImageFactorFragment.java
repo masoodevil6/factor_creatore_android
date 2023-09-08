@@ -94,7 +94,9 @@ public class ImageFactorFragment extends Fragment implements IImageFactorContrac
     }
 
     public void getResultSelectedImageFactor(int requestCode, int resultCode, @Nullable Intent data){
-        _imageFactorPresenter.getResultSelectedImageFactor(requestCode , resultCode , data);
+        if (_imageFactorPresenter != null){
+            _imageFactorPresenter.getResultSelectedImageFactor(requestCode , resultCode , data);
+        }
     }
 
     @Override

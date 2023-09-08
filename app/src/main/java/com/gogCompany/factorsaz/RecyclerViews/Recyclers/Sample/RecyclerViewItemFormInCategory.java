@@ -18,6 +18,7 @@ import com.squareup.picasso.Picasso;
 
 import java.util.List;
 
+import Retrofit.Models.CategoryAndForm.Forms.FormImageModel;
 import Retrofit.Models.CategoryAndForm.Forms.FormModel;
 
 public class RecyclerViewItemFormInCategory extends RecyclerView.Adapter<RecyclerViewItemFormInCategory.ItemFormInCategoryViewHolder> {
@@ -70,15 +71,20 @@ public class RecyclerViewItemFormInCategory extends RecyclerView.Adapter<Recycle
         });
 
 
-        String imageFormSrc =  itemForm.getImages().getCurrentImageSource();
-        Picasso.with(_context).load(imageFormSrc).into(holder._imageForm);
 
-        holder._btnZoomImage.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                _onClickItemFormInCategoryFactor.onShowWebImageForm(imageFormSrc);
-            }
-        });
+        FormImageModel formImageModel = itemForm.getImages();
+        if (formImageModel !=null ){
+            String imageFormSrc =  itemForm.getImages().getCurrentImageSource();
+            Picasso.with(_context).load(imageFormSrc).into(holder._imageForm);
+
+            holder._btnZoomImage.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    _onClickItemFormInCategoryFactor.onShowWebImageForm(imageFormSrc);
+                }
+            });
+        }
+
     }
 
     @Override

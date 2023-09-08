@@ -19,7 +19,6 @@ import Retrofit.Models.CategoryAndForm.InfoForm.InfoFormModel;
 
 public class FormFactorPresenter extends FormFactorModel implements IFormFactorContract.FormFactorPresenter {
 
-    PopUpWindowMassage _popUpWindowMassage;
     IntentBetweenActivity _intentBetweenActivity;
 
 
@@ -33,7 +32,6 @@ public class FormFactorPresenter extends FormFactorModel implements IFormFactorC
         _factorId = factorId;
 
         _intentBetweenActivity = new IntentBetweenActivity(_context);
-        _popUpWindowMassage = new PopUpWindowMassage(_context);
     }
 
     @Override
@@ -53,13 +51,15 @@ public class FormFactorPresenter extends FormFactorModel implements IFormFactorC
                 public void onGetData(List<FormCategoryModel> formCategories, List<FormModel> forms, InfoFormModel infoFormSelected, FormModel formSelected, long formCategoryIdSelected) {
                     readyRecyclerViewItemFormCategory(formCategories , formCategoryIdSelected);
                     readyRecyclerItemFormsInCategory(forms);
-                    _view.finishLoadingData(true , true);
+                    _view.successFinishLoadingData();
                 }
 
                 @Override
                 public void onError(String errorMsg , boolean unauthenticated) {
-                    _popUpWindowMassage.showMassage(errorMsg);
-                    _view.finishLoadingData(false , unauthenticated);
+                    _view.onGetErrorFactor(errorMsg);
+                    if (unauthenticated){
+                        _view.unauthenticatedFinishLoadingData();
+                    }
                 }
             });
         }
@@ -94,7 +94,7 @@ public class FormFactorPresenter extends FormFactorModel implements IFormFactorC
 
                 @Override
                 public void onError(String errorMsg) {
-                    _popUpWindowMassage.showMassage(errorMsg);
+                    _view.onGetErrorFactor(errorMsg);
                     _view.finishLoadingListForms();
                 }
             });

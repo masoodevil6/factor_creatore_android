@@ -14,6 +14,7 @@ public interface IPageFormContract {
 
         void startLoadingInfoForm();
         void finishLoadingInfoForm();
+        void onGetErrorFactor(String msgError);
         void onSuccessFinish(long formId , String pageTitle);
         void onFailedFinishSelectedForm(String slug);
         void existErrorForForm(boolean unauthenticated);

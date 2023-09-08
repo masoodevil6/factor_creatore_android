@@ -108,7 +108,7 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
         int itemId = v.getId();
         switch (itemId){
             case R.id.button_formFactorFragment_btnBack:
-                _onClickButtons.onClickGoBack(true);
+                _onClickButtons.onClickGoBack();
                 break;
         }
     }
@@ -121,14 +121,35 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
         _layoutProgress.setVisibility(View.VISIBLE);
     }
 
+
+
+
     @Override
-    public void finishLoadingData(boolean success, boolean unauthenticated) {
+    public void setBackFinishLoadingData() {
+
+    }
+
+    @Override
+    public void successFinishLoadingData() {
+        FinishLoadingData();
+    }
+
+    @Override
+    public void unauthenticatedFinishLoadingData() {
+        FinishLoadingData();
+        _onClickButtons.onClickGoBack();
+    }
+
+    public void FinishLoadingData(){
         _layoutProgress.setVisibility(View.GONE);
         _layoutFormFactor.setVisibility(View.VISIBLE);
-        if (!success){
-            _onClickButtons.onClickGoBack(unauthenticated);
-        }
     }
+
+    @Override
+    public void onGetErrorFactor(String msgError) {
+        _onClickButtons.onGetErrorMsg(msgError);
+    }
+
 
     @Override
     public void onGetListFormCategories(RecyclerViewItemFormCategory recyclerViewItemFormCategory, GridLayoutManager gridLayoutManager) {
@@ -163,10 +184,11 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
 
 
 
-
     @Override
     public void onSuccessFinishSelectedForm(long formId) {
-        _onClickButtons.onClickGoNext(formId);
+        if (_onClickButtons != null){
+            _onClickButtons.onClickGoNext(formId);
+        }
     }
 
 
@@ -182,7 +204,9 @@ public class FormFactorFragment extends Fragment implements IFormFactorContract.
     //// ============================================================
     public interface onClickButtons{
         void onClickGoNext(long formId);
-        void onClickGoBack(boolean unauthenticated);
+        void onClickGoBack();
+        void unauthenticatedFinishLoadingData();
+        void onGetErrorMsg(String msgError);
     }
 
 }

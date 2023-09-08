@@ -176,6 +176,11 @@ public class PageFormFragment extends Fragment implements IPageFormContract.IPag
     }
 
     @Override
+    public void onGetErrorFactor(String msgError) {
+        _onClickButtons.onGetErrorMsg(msgError);
+    }
+
+    @Override
     public void existErrorForForm(boolean unauthenticated) {
         _onClickButtons.onClickGoBack( unauthenticated);
     }
@@ -208,6 +213,7 @@ public class PageFormFragment extends Fragment implements IPageFormContract.IPag
     public interface onClickButtons{
         void onGetNotActiveForm(String subscribeSlug);
         void onClickGoNext(String pageTitle ,long formId);
+        void onGetErrorMsg(String msgError);
         void onClickGoBack(boolean unauthenticated);
     }
 }

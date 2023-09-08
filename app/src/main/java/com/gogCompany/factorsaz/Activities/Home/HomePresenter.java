@@ -537,7 +537,9 @@ public class HomePresenter extends HomeModel implements IHomeContract.HomePresen
     @Override
     public void getResultSelectedImageFactor(int requestCode, int resultCode, @Nullable Intent data) {
         if (_view != null){
-            if ((requestCode == Variables.REQUEST_CODE_CHOOSE_LOGO_FACTOR_FILE || requestCode == Variables.REQUEST_CODE_CHOOSE_MOHR_FACTOR_FILE) && resultCode == Activity.RESULT_OK){
+            if ((requestCode == Variables.REQUEST_CODE_CHOOSE_LOGO_FACTOR_FILE || requestCode == Variables.REQUEST_CODE_CHOOSE_MOHR_FACTOR_FILE) &&
+                    resultCode == Activity.RESULT_OK &&
+                    data != null){
                 _imageFactorFragment.getResultSelectedImageFactor(requestCode , resultCode , data);
             }
         }
